@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="MămPlan — Lên kế hoạch bữa ăn và theo dõi ngân sách dành cho sinh viên.">
+  <title>MămPlan · Trang chủ</title>
+  <link rel="icon" href="/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-role="pending">
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <header class="topbar">
+    <a class="brand" href="#/home" aria-label="MămPlan — Trang chủ">
+      <img src="/assets/brand.svg" width="38" height="38" alt="">
+      <span><strong>Măm<span>Plan</span></strong><small>DÀNH CHO SINH VIÊN</small></span>
+    </a>
+    <div class="header-tools"><span class="preview-badge">Bản xem trước</span><a id="admin-account-link" href="#/profile" hidden>Tài khoản</a><button id="shell-logout" type="button" class="auth-secondary" hidden>Đăng xuất</button><span id="shell-message" role="status"></span></div>
+  </header>
+  <nav class="main-nav" aria-label="Điều hướng chính"></nav>
+  <main id="main-content" tabindex="-1">
+    <div class="preview-note">Đăng nhập để cập nhật hồ sơ và tạo thực đơn. Đi chợ hỗ trợ tạo đợt mua, checklist và ghi nhận thực chi.</div>
+    <div id="connection-alert" class="connection-alert" role="status" hidden>
+      <span>Chưa thể kết nối. Vui lòng thử lại.</span>
+      <button id="retry-connection" type="button">Thử lại</button>
+    </div>
+    <div id="page-content"></div>
+  </main>
+  <noscript><p class="noscript">Vui lòng bật JavaScript để xem giao diện MămPlan.</p></noscript>
+</body>
+</html>

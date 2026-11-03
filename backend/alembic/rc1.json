@@ -1,0 +1,3102 @@
+{
+  "status": "RC1_CONSOLIDATED_AWAITING_OFFICIAL_SCHEMA_APPROVAL",
+  "ddl_or_migration_authorized": false,
+  "rounding_candidate": "[Thiết kế đã chốt] provisional HALF_UP_LINE_1_VND; not deployment approval",
+  "version_status_candidate": "[Thiết kế đã chốt] provisional HIEU_LUC/HET_HIEU_LUC; preserve historical content",
+  "source_sha256": "d664d1aa2b54f89efdd895bcf28ff349ee4c6da5cd3897ccd24866c268edbc3c",
+  "tables": [
+    {
+      "name": "TaiKhoan",
+      "source_block": "B0197",
+      "columns": [
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0197",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "hoTen",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "source_constraint": "Unique",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SCH02/R01 approved design; uniqueness moves to normalized key",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Thiết kế đã chốt]"
+        },
+        {
+          "name": "matKhauHash",
+          "type": "VARCHAR(255)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "vaiTro",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "soLanDangNhapSai",
+          "type": "INT",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "khoaDangNhapDen",
+          "type": "DATETIME2(0)",
+          "source_constraint": "Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayCapNhat",
+          "type": "DATETIME2(0)",
+          "source_constraint": "Not Null",
+          "source_block": "B0197",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "emailChuanHoa",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R01 B; trim/lower toàn email; UNIQUE binary comparison; thay unique email raw",
+          "collation_candidate": "Latin1_General_100_BIN2",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] email raw NOT NULL; uniqueness sang emailChuanHoa COLLATE Latin1_General_100_BIN2 (candidate kỹ thuật rõ; xác minh server hỗ trợ trước DDL, không tự đổi nếu thiếu).",
+        "[Đề xuất] UNIQUE(emailChuanHoa); CHECK soLanDangNhapSai>=0. Enum trạng thái account SRS chưa liệt kê: chưa đặt CHECK enum hoặc thêm khóa tài khoản nghiệp vụ ngoài UC1."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "emailChuanHoa"
+          ],
+          "filter": null,
+          "origin": "R01 B"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_TaiKhoan_Counter",
+          "predicate": "soLanDangNhapSai >= 0",
+          "classification": "[Đề xuất] nonnegative counter sanity CHECK, not a verbatim SRS constraint",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "PhienDangNhap",
+      "source_block": "B0199",
+      "columns": [
+        {
+          "name": "maPhien",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0199",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0199",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maPhienHash",
+          "type": "VARCHAR(255)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0199",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "thoiDiemTao",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0199",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "thoiDiemHetHan",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0199",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "thoiDiemThuHoi",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NULL",
+          "source_block": "B0199",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] UNIQUE(maPhienHash); CHECK hetHan>tao, thuHoi NULL hoặc >=tao; TTL absolute 24h theo R08; token/password không log.",
+        "[Đề xuất] Index maTaiKhoan và thoiDiemHetHan theo truy vấn; session không thêm idle column."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maPhienHash"
+          ],
+          "filter": null,
+          "origin": "Technical session integrity"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_Phien_ThoiGian",
+          "predicate": "thoiDiemHetHan > thoiDiemTao AND (thoiDiemThuHoi IS NULL OR thoiDiemThuHoi >= thoiDiemTao)",
+          "classification": "[Đề xuất] time ordering",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "HoSoAnUong",
+      "source_block": "B0201",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0201",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0201",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "nganSachTuan",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0201",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "[Thiết kế đã chốt F02] incomplete profile allowed; original SRS NOT NULL retained in source_constraint",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Thiết kế đã chốt F02]"
+        },
+        {
+          "name": "cheDoAn",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0201",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "[Thiết kế đã chốt F02] incomplete profile allowed; original SRS NOT NULL retained in source_constraint",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Thiết kế đã chốt F02]"
+        },
+        {
+          "name": "ngayCapNhat",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0201",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[SRS] B0201 source budget/diet NOT NULL; [Thiết kế đã chốt F02] both nullable while incomplete, independent profile updates; no fake defaults; planning requires complete profile per UC3.1.",
+        "[Thiết kế đã chốt] UNIQUE account; per-field writes and transaction prevent lost updates. Diet/day rules validated atomically by service."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maTaiKhoan"
+          ],
+          "filter": null,
+          "origin": "SCH02"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_HoSo_Budget",
+          "predicate": "nganSachTuan IS NULL OR (nganSachTuan > 0 AND nganSachTuan = FLOOR(nganSachTuan))",
+          "classification": "[SRS] positive integer on budget input; [Thiết kế đã chốt F02] NULL while incomplete",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "NgayAnChay",
+      "source_block": "B0203",
+      "columns": [
+        {
+          "name": "maNgayChay",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0203",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0203",
+          "primary_key": false,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayDuongLich",
+          "type": "DATE",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0203",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] UNIQUE(maHoSo,ngayDuongLich); chỉ lưu ngày dương, không recurrence hoặc cột âm; R10 conditional chưa chốt library/range."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maHoSo",
+            "ngayDuongLich"
+          ],
+          "filter": null,
+          "origin": "UC2.3 technical integrity"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "HoSoDungCu",
+      "source_block": "B0205",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0205",
+          "primary_key": true,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0205",
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép maHoSo/maDungCu như SRS; số dụng cụ >=1 kiểm tra transaction/service khi hồ sơ hoàn chỉnh."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "NguyenLieuCanTranh",
+      "source_block": "B0207",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0207",
+          "primary_key": true,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0207",
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "loaiCanTranh",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "PK",
+          "source_block": "B0207",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ghiChu",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0207",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "N''",
+          "default_origin": "R14"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giữ PK ba cột; hai loại dị ứng/không muốn ăn; default ghiChu rỗng theo R14, không thêm required form; hai nhóm trống là không có row."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_CanTranh_Loai",
+          "predicate": "loaiCanTranh IN (N'DI_UNG', N'KHONG_MUON_AN')",
+          "classification": "[Thiết kế đã chốt] R14; [Đề xuất] storage codes",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "MonAn",
+      "source_block": "B0209",
+      "columns": [
+        {
+          "name": "maMon",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0209",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0209",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0209",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayCapNhat",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NULL",
+          "source_block": "B0209",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Trạng thái Công khai/Ngừng phục vụ theo UC6.4; không thêm pointer current trong RC1 để tránh song song với version state.",
+        "[Đề xuất] Không hard delete khi ngừng; ingredient không phù hợp được lọc khi tạo plan, không tự chuyển trạng thái/version."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "PhienBanMon",
+      "source_block": "B0211",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0211",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maMon",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": [
+            "MonAn",
+            "maMon"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "soPhienBan",
+          "type": "INT",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenMon",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "moTa",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "N''",
+          "default_origin": "[Thiết kế đã chốt F05]"
+        },
+        {
+          "name": "loaiChayMan",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "huongDanCheBien",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThaiPhienBan",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0211",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[SRS] Giữ 9 cột gồm trangThaiPhienBan; [Thiết kế đã chốt] tạm chọn HIEU_LUC current/HET_HIEU_LUC không dùng cho plan mới, không phải enum gốc SRS.",
+        "[Thiết kế đã chốt] unique filtered(maMon) WHERE state HIEU_LUC, unique(maMon,soPhienBan); nội dung/associations cũ không ghi đè/xóa; status metadata đổi khi replacement cùng transaction.",
+        "[Đề xuất kỹ thuật] Parent unique(maMon,maPhienBan) cho approved exact version; lock/stale-check theo món, expire old then insert new, rollback hoàn toàn nếu lỗi.",
+        "[Thiết kế đã chốt F05] moTa NOT NULL DEFAULT N''; service NULL/blank→rỗng, PATCH absent giữ nguyên; không sửa published version; hướng dẫn chế biến vẫn bắt buộc."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maMon",
+            "soPhienBan"
+          ],
+          "filter": null,
+          "origin": "Version numbering integrity"
+        },
+        {
+          "columns": [
+            "maMon",
+            "maPhienBan"
+          ],
+          "filter": null,
+          "origin": "R13 composite parent key"
+        },
+        {
+          "columns": [
+            "maMon"
+          ],
+          "filter": "trangThaiPhienBan = N'HIEU_LUC'",
+          "origin": "[Thiết kế đã chốt] R04 provisional selected; database not approved"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_PhienBan_TrangThai",
+          "predicate": "trangThaiPhienBan IN (N'HIEU_LUC', N'HET_HIEU_LUC')",
+          "classification": "[Thiết kế đã chốt] R04 provisional design",
+          "executed": false
+        },
+        {
+          "name": "CK_PhienBan_So",
+          "predicate": "soPhienBan > 0",
+          "classification": "[Đề xuất] technical numbering",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "CongThucNguyenLieu",
+      "source_block": "B0213",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0213",
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0213",
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "source_constraint": "FK ",
+          "source_block": "B0213",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "RC1 technical clarification; final approval required",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "soLuong",
+          "type": "DECIMAL(18,3)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0213",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép như SRS; lượng>0; unit NOT NULL theo validation UC6.1/6.2; FK ghép ingredient/unit -> NguyenLieuDonVi để chặn unit không hợp lệ.",
+        "[Đề xuất] Mỗi ingredient có dòng quy đổi về unit chuẩn, unit chuẩn hệ số 1; invariant kỹ thuật trình duyệt, không suy số quy đổi thực tế từ tên."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maNguyenLieu",
+            "maDonVi"
+          ],
+          "target_table": "NguyenLieuDonVi",
+          "target_columns": [
+            "maNguyenLieu",
+            "maDonVi"
+          ]
+        }
+      ],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_CongThuc_SoLuong",
+          "predicate": "soLuong > 0",
+          "classification": "[SRS] positive recipe qty",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "MonDungCu",
+      "source_block": "B0215",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0215",
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0215",
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenDungCuChot",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition, not original SRS",
+          "added": true,
+          "type_classification": "[Thiết kế đã chốt F04]",
+          "constraint_classification": "[Thiết kế đã chốt F04]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[SRS] Giữ PK/FK(maPhienBan,maDungCu). [Thiết kế đã chốt F04] tenDungCuChot ghi khi tạo version; không sửa snapshot/nội dung khi version đã công bố, không theo rename DungCu. Không thêm snapshot khác."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "BuaPhuHop",
+      "source_block": "B0217",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0217",
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "PK",
+          "source_block": "B0217",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép như SRS; ba loại bữa từ UC; associations version bất biến."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "YeuThich",
+      "source_block": "B0219",
+      "columns": [
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0219",
+          "primary_key": true,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maMon",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0219",
+          "primary_key": true,
+          "references": [
+            "MonAn",
+            "maMon"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayThem",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0219",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép như SRS; index maMon; OQ-12 nghĩa lọc/report theo ngày vẫn chưa tự lấp."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "NhomNguyenLieu",
+      "source_block": "B0221",
+      "columns": [
+        {
+          "name": "maNhom",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0221",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenNhom",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0221",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "moTa",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0221",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "N''",
+          "default_origin": "[Thiết kế đã chốt F05]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giữ cột SRS; không tự đặt unique tên nhóm khi chưa có đặc tả.",
+        "[Thiết kế đã chốt F05] moTa NOT NULL DEFAULT N''; service NULL/blank→rỗng, PATCH absent giữ nguyên; không sửa published version; hướng dẫn chế biến vẫn bắt buộc."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "NguyenLieu",
+      "source_block": "B0223",
+      "columns": [
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0223",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNhom",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": [
+            "NhomNguyenLieu",
+            "maNhom"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonViChuan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonViTinhGia",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenNguyenLieu",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "giaThamChieu",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0223",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenNguyenLieuChuanHoa",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition, not original SRS",
+          "added": true,
+          "type_classification": "[Thiết kế đã chốt nguyên tắc F03; kỹ thuật có điều kiện]",
+          "constraint_classification": "[Thiết kế đã chốt nguyên tắc F03; kỹ thuật có điều kiện]",
+          "collation_candidate": "Latin1_General_100_BIN2"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giá NULL hoặc >0; public recipe phải đủ giá; ngừng sử dụng không xóa record hoặc avoid links.",
+        "[Thiết kế đã chốt nguyên tắc F03] NFC+casefold, giữ dấu, whitespace normalization; key UNIQUE toàn catalog cả inactive. [Đề xuất kỹ thuật] BIN2 và lookup bằng cùng key; SELECT242 PASS, physical UNIQUE/concurrency chưa chạy. Key không nhận từ client; chi tiết hidden-control/Unicode version chốt trước module catalog."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "tenNguyenLieuChuanHoa"
+          ],
+          "filter": null,
+          "origin": "F03 principle confirmed; physical UNIQUE/concurrency NOT RUN",
+          "ignore_dup_key": false
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieu_Gia",
+          "predicate": "giaThamChieu IS NULL OR giaThamChieu > 0",
+          "classification": "[SRS] nullable type/required positive public cost; [Đề xuất] nullable CHECK",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DonVi",
+      "source_block": "B0225",
+      "columns": [
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0225",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenDonVi",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0225",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "kyHieu",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0225",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "nhomDoLuong",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0225",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giữ cột SRS; chưa đặt enum nhóm đo hoặc unique tên/ký hiệu chưa được đặc tả."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "NguyenLieuDonVi",
+      "source_block": "B0227",
+      "columns": [
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0227",
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0227",
+          "primary_key": true,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "heSoQuyDoi",
+          "type": "DECIMAL(18,6)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0227",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép; hệ số>0, một unit=k unit chuẩn theo UC7; không lấy hệ số giá mới để sửa snapshot."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_QuyDoi_HeSo",
+          "predicate": "heSoQuyDoi > 0",
+          "classification": "[SRS] positive conversion",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DungCu",
+      "source_block": "B0229",
+      "columns": [
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0229",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenDungCu",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0229",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "moTa",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0229",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "N''",
+          "default_origin": "[Thiết kế đã chốt F05]"
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0229",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giữ cột SRS, trạng thái kiểm tra khi chọn; không tự thêm màn CRUD danh mục nếu chưa đặc tả.",
+        "[Thiết kế đã chốt F05] moTa NOT NULL DEFAULT N''; service NULL/blank→rỗng, PATCH absent giữ nguyên; không sửa published version; hướng dẫn chế biến vẫn bắt buộc."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "ThucDon",
+      "source_block": "B0231",
+      "columns": [
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0231",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0231",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayBatDauTuan",
+          "type": "DATE",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0231",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "nganSachChot",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0231",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayXacNhan",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NULL",
+          "source_block": "B0231",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0231",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] R03 đã chốt: unique filtered(maTaiKhoan,ngayBatDauTuan) CHỈ khi trangThai=DA_XAC_NHAN; không unique cặp vô điều kiện.",
+        "[Đề xuất] DA_XAC_NHAN phải có ngayXacNhan; row chưa xác nhận không nằm index, nhưng RC1 không tự cấp workflow persist draft hoặc state mới.",
+        "[Đề xuất] Ngân sách chốt>0 nguyên; không chỉnh/ghi đè bản chốt. Đánh dấu đã nấu/đợt mua/thực chi vẫn là vận hành hợp lệ theo UC.",
+        "[Đề xuất] Không thêm quyTacLamTronChot/buocLamTronChot trong R11 RC1; tổng tiền lấy SUM leaf snapshot. Cấm tạo lùi tuần ở service, không CHECK dynamic date."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maTaiKhoan",
+            "ngayBatDauTuan"
+          ],
+          "filter": "trangThai = N'DA_XAC_NHAN'",
+          "origin": "R03 CONFIRMED policy / proposed implementation"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_ThucDon_Budget",
+          "predicate": "nganSachChot > 0 AND nganSachChot = FLOOR(nganSachChot)",
+          "classification": "[SRS] positive/integer budget",
+          "executed": false
+        },
+        {
+          "name": "CK_ThucDon_XacNhan",
+          "predicate": "(trangThai = N'DA_XAC_NHAN' AND ngayXacNhan IS NOT NULL) OR (trangThai <> N'DA_XAC_NHAN' AND ngayXacNhan IS NULL)",
+          "classification": "[Đề xuất] coherence; not permission to introduce persisted draft workflow",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "BuaAn",
+      "source_block": "B0233",
+      "columns": [
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0233",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0233",
+          "primary_key": false,
+          "references": [
+            "ThucDon",
+            "maThucDon"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayAn",
+          "type": "DATE",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0233",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0233",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "daNau",
+          "type": "BIT",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0233",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "0",
+          "default_origin": "[SRS] initial flag"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] UNIQUE(maThucDon,ngayAn,loaiBua); UNIQUE(maBuaAn,maThucDon) để FK R12; default daNau=0.",
+        "[Đề xuất] Ngày ăn thuộc tuần và plan ownership kiểm tra service; không CHECK tham chiếu bảng khác."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maThucDon",
+            "ngayAn",
+            "loaiBua"
+          ],
+          "filter": null,
+          "origin": "UC3 meal uniqueness"
+        },
+        {
+          "columns": [
+            "maBuaAn",
+            "maThucDon"
+          ],
+          "filter": null,
+          "origin": "R12 B"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "MonTrongBua",
+      "source_block": "B0235",
+      "columns": [
+        {
+          "name": "maMonTrongBua",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0235",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0235",
+          "primary_key": false,
+          "references": [
+            "BuaAn",
+            "maBuaAn"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0235",
+          "primary_key": false,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "soLuongPhan",
+          "type": "DECIMAL(18,3)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0235",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] FK exact recipe version; soLuongPhan>0. Cấu trúc một người giữ SRS; không tự mở nhiều người hoặc quy tắc ghép món chưa duyệt."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_MonTrongBua_Phan",
+          "predicate": "soLuongPhan > 0",
+          "classification": "[Đề xuất] positive amount; portions/algorithm rule not invented",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieuKeHoach",
+      "source_block": "B0237",
+      "columns": [
+        {
+          "name": "maNLKeHoach",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0237",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maMonTrongBua",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": [
+            "MonTrongBua",
+            "maMonTrongBua"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenNguyenLieuChot",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonViSoLuongChot",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "kyHieuDonViChot",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonViTinhGiaChot",
+          "type": "BIGINT",
+          "source_constraint": "FK",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "RC1 technical clarification; final approval required",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "soLuongChot",
+          "type": "DECIMAL(18,3)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "donGiaChot",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "heSoQuyDoiChot",
+          "type": "DECIMAL(18,6)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0237",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "kyHieuDonViTinhGiaChot",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "[Thiết kế đã chốt F01] new snapshot column, not SRS source",
+          "added": true,
+          "design_note": "F01 business design confirmed; candidate only, not deployed.",
+          "type_classification": "[Thiết kế đã chốt F01]",
+          "constraint_classification": "[Thiết kế đã chốt F01]"
+        },
+        {
+          "name": "thanhTienChot",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "[Thiết kế đã chốt F01] new snapshot column, not SRS source",
+          "added": true,
+          "design_note": "F01 business design confirmed; candidate only, not deployed.",
+          "type_classification": "[Thiết kế đã chốt F01]",
+          "constraint_classification": "[Thiết kế đã chốt F01]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Thiết kế đã chốt F01] SUM frozen source costs; same complete basis only scalar price; mixed NULL; missing source blocks whole batch. This is business design confirmation, not schema authorization.",
+        "[SRS] Operands/keys/types theo B0237; [Thiết kế đã chốt] money HALF_UP 1 VND theo từng dòng, giữ source scale.",
+        "[Thiết kế đã chốt F01] 2 cột kyHieuDonViTinhGiaChot/thanhTienChot; price-unit NOT NULL; unique(maMonTrongBua,maNguyenLieu). q đã nhân phần một lần; k theo quantity unit/price unit.",
+        "[Thiết kế đã chốt] Không ép một basis giá/ingredient/plan. Giữ từng P/unit giá/k khác nhau, tổng plan/batch cộng C_i đã chốt; không tính lại bằng scalar price."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maMonTrongBua",
+            "maNguyenLieu"
+          ],
+          "filter": null,
+          "origin": "F01 frozen-leaf uniqueness; technical candidate"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NLKeHoach_Operands",
+          "predicate": "soLuongChot > 0 AND donGiaChot > 0 AND heSoQuyDoiChot > 0",
+          "classification": "[SRS] positive operands",
+          "executed": false
+        },
+        {
+          "name": "CK_NLKeHoach_ThanhTien",
+          "predicate": "thanhTienChot >= 0 AND thanhTienChot = FLOOR(thanhTienChot)",
+          "classification": "[Thiết kế đã chốt] R06 integer rounded leaf amount; snapshot column itself pending R11 detail",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DotMua",
+      "source_block": "B0239",
+      "columns": [
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0239",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": [
+            "ThucDon",
+            "maThucDon"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenDot",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayDuKienMua",
+          "type": "DATE",
+          "source_constraint": "NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "R02 A approved design resolving UC4.1 vs nullable table",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Thiết kế đã chốt]"
+        },
+        {
+          "name": "ngayMuaThucTe",
+          "type": "DATE",
+          "source_constraint": "NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tongThucChi",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayGhiNhan",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NULL",
+          "source_block": "B0239",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] R02 A: ngayDuKienMua NOT NULL, không default hôm nay; UNIQUE(maDotMua,maThucDon) hỗ trợ R12.",
+        "[Đề xuất] Thực chi NULL là chưa ghi nhận, 0 là đã ghi 0; CHECK tongThucChi NULL hoặc nguyên >=0; ngày tiền đi cùng khi ghi nhận.",
+        "[Đề xuất] Miền ngày hợp lệ khác required còn OQ-10, không tự cấm future/outside week. Tổng thực chi sửa cùng row, không cộng khoản mới."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maDotMua",
+            "maThucDon"
+          ],
+          "filter": null,
+          "origin": "R12 B"
+        }
+      ],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DotMua_ThucChi",
+          "predicate": "(tongThucChi IS NULL AND ngayMuaThucTe IS NULL AND ngayGhiNhan IS NULL) OR (tongThucChi IS NOT NULL AND ngayMuaThucTe IS NOT NULL AND ngayGhiNhan IS NOT NULL AND tongThucChi >= 0 AND tongThucChi = FLOOR(tongThucChi))",
+          "classification": "[Đề xuất] atomic recording metadata; [SRS] actual integer >=0/date required",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "BuaTrongDot",
+      "source_block": "B0241",
+      "columns": [
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0241",
+          "primary_key": true,
+          "references": [
+            "BuaAn",
+            "maBuaAn"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0241",
+          "primary_key": false,
+          "references": [
+            "DotMua",
+            "maDotMua"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": [
+            "ThucDon",
+            "maThucDon"
+          ],
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R12 B: thành phần hai composite FK cùng plan",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Giữ PK maBuaAn; index maDotMua. Hai composite FK (maBuaAn,maThucDon)->BuaAn và (maDotMua,maThucDon)->DotMua.",
+        "[Đề xuất] Chống cross-plan ở DB, ownership vẫn server; phân bổ + batch + tổng hợp nguyên tử; không tự thêm chuyển/xóa đợt."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maBuaAn",
+            "maThucDon"
+          ],
+          "target_table": "BuaAn",
+          "target_columns": [
+            "maBuaAn",
+            "maThucDon"
+          ]
+        },
+        {
+          "columns": [
+            "maDotMua",
+            "maThucDon"
+          ],
+          "target_table": "DotMua",
+          "target_columns": [
+            "maDotMua",
+            "maThucDon"
+          ]
+        }
+      ],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "NguyenLieuDot",
+      "source_block": "B0243",
+      "columns": [
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0243",
+          "primary_key": true,
+          "references": [
+            "DotMua",
+            "maDotMua"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0243",
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenNguyenLieuChot",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDonViChot",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "kyHieuDonViChot",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "soLuongCanMua",
+          "type": "DECIMAL(18,3)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "donGiaDuKien",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "[Đề xuất F01] NOT NULL -> NULL for mixed price bases; not approved",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Thiết kế đã chốt F01]",
+          "design_note": "F01 business design confirmed; candidate only, not deployed."
+        },
+        {
+          "name": "daMua",
+          "type": "BIT",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0243",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "0",
+          "default_origin": "[SRS] initial flag"
+        },
+        {
+          "name": "thanhTienDuKien",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "[Thiết kế đã chốt F01] new snapshot column, not SRS source",
+          "added": true,
+          "design_note": "F01 business design confirmed; candidate only, not deployed.",
+          "type_classification": "[Thiết kế đã chốt F01]",
+          "constraint_classification": "[Thiết kế đã chốt F01]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Thiết kế đã chốt F01] SUM frozen source costs; same complete basis only scalar price; mixed NULL; missing source blocks whole batch. This is business design confirmation, not schema authorization.",
+        "[SRS] Giữ PK(maDotMua,maNguyenLieu) và type/scale cột nguồn; [Thiết kế đã chốt] chưa thêm bảng hoặc đổi grain.",
+        "[Thiết kế đã chốt F01] donGiaDuKien nullable: P chỉ khi một full basis; mixed basis NULL, không coi là 0 hoặc thiếu tổng dự toán. Metadata/breakdown đọc từ leaf snapshots.",
+        "[Thiết kế đã chốt F01] thêm thanhTienDuKien = SUM thanhTienChot trong transaction tạo đợt, đối soát source; CHECK đơn row không đảm bảo tổng liên bảng. q>0, P NULL hoặc >0, total integer>=0; default daMua=0 theo UC4.1.",
+        "[Thiết kế đã chốt] Quantity cộng sau compatible conversion; không ép mọi source row cùng P/price unit/k; không SUM DISTINCT giá trị, không round lại sau gộp."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NLDeMua_Operands",
+          "predicate": "soLuongCanMua > 0 AND (donGiaDuKien IS NULL OR donGiaDuKien > 0)",
+          "classification": "[Đề xuất F01] mixed-price NULL allowed",
+          "executed": false
+        },
+        {
+          "name": "CK_NLDeMua_ThanhTien",
+          "predicate": "thanhTienDuKien >= 0 AND thanhTienDuKien = FLOOR(thanhTienDuKien)",
+          "classification": "[Đề xuất F01] frozen source SUM; [Thiết kế đã chốt] R06 integer money",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DeXuatMon",
+      "source_block": "B0245",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "source_constraint": "PK; NOT NULL",
+          "source_block": "B0245",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguoiGui",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguoiDuyet",
+          "type": "BIGINT",
+          "source_constraint": "FK; NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenMon",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "loaiChayMan",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "huongDanCheBien",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "trangThaiDuyet",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayGui",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayXuLy",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "lyDoTuChoi",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NULL",
+          "source_block": "B0245",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maMonSauDuyet",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "identity": false,
+          "references": [
+            "MonAn",
+            "maMon"
+          ],
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R05 B/R13 A: FK thường, không unique link món",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "maPhienBanSauDuyet",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "identity": false,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ],
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R13 A: exact version bất biến, cặp FK bảo đảm đúng món",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Thiết kế đã chốt] Two links both NULL or both NOT NULL; ordinary nonunique dish FK per R05; composite FK protects correct version-dish pair.",
+        "[Đề xuất kỹ thuật theo yêu cầu] CK_DeXuatMon_LienKetSauDuyet_DongBoNull uses explicit IS NULL/IS NOT NULL; composite FK alone is insufficient.",
+        "[SRS] UC6.3 checks role/pending/current data, approval/rejection/person/time/notification. Service stores both links atomically from real records; already processed request must not create duplicate dish/version.",
+        "[Chưa xác định] Report stop-state mapping is not solved by link CHECK; no rewriting historical approval when catalog dish stops."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maMonSauDuyet",
+            "maPhienBanSauDuyet"
+          ],
+          "target_table": "PhienBanMon",
+          "target_columns": [
+            "maMon",
+            "maPhienBan"
+          ]
+        }
+      ],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DeXuatMon_LienKetSauDuyet_DongBoNull",
+          "predicate": "(maMonSauDuyet IS NULL AND maPhienBanSauDuyet IS NULL) OR (maMonSauDuyet IS NOT NULL AND maPhienBanSauDuyet IS NOT NULL)",
+          "classification": "[Thiết kế đã chốt] explicit user invariant; [Đề xuất] CHECK predicate document only",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DeXuatThanhPhan",
+      "source_block": "B0247",
+      "columns": [
+        {
+          "name": "maThanhPhanDX",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0247",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieuDaChon",
+          "type": "BIGINT",
+          "source_constraint": "FK",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": true,
+          "null_origin": "RC1 technical clarification; final approval required",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "tenNguyenLieuMoi",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NULL",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "tenDonViDeXuat",
+          "type": "NVARCHAR(200)",
+          "source_constraint": "NULL",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "soLuong",
+          "type": "DECIMAL(18,3)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "giaUocTinh",
+          "type": "DECIMAL(18,2)",
+          "source_constraint": "NULL",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": null,
+          "nullable": true,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maNguyenLieuSauDuyet",
+          "type": "BIGINT",
+          "source_constraint": "FK",
+          "source_block": "B0247",
+          "primary_key": false,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "nullable": true,
+          "null_origin": "RC1 technical clarification; final approval required",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "maDonViDaChon",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "identity": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ],
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R13 A: đơn vị ingredient có sẵn; null với ingredient mới",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "kyHieuDonViDaChon",
+          "type": "NVARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "identity": false,
+          "references": null,
+          "source_constraint": null,
+          "source_block": null,
+          "null_origin": "Design addition; not an original SRS column",
+          "added": true,
+          "design_note": "R13 A: giữ label đơn vị input gốc; không lấy nhãn catalog mới",
+          "type_classification": "[Thiết kế đã chốt]",
+          "constraint_classification": "[Đề xuất]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] R13 A: XOR hai nguồn input, không XOR với kết quả map sau duyệt; giữ original qty/unit và normalized result trong linked recipe version.",
+        "[Đề xuất] Unique filtered(maDeXuat,maNguyenLieuDaChon) với maNguyenLieuDaChon IS NOT NULL; nhiều input nguyên liệu mới có NULL được phép.",
+        "[Đề xuất] Existing input phải có unit hợp lệ, new input tên/unit/giá>0; không bắt giá mọi row vì UC3.2 cho gửi thiếu tổng chi phí. CHECK phải xét NULL rõ.",
+        "[Đề xuất] FK ghép maNguyenLieuDaChon/maDonViDaChon -> NguyenLieuDonVi; hai NULL chỉ dành source mới; dữ liệu gốc không bị sửa đè khi map/gộp recipe."
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maDeXuat",
+            "maNguyenLieuDaChon"
+          ],
+          "filter": "maNguyenLieuDaChon IS NOT NULL",
+          "origin": "R13 A"
+        }
+      ],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maNguyenLieuDaChon",
+            "maDonViDaChon"
+          ],
+          "target_table": "NguyenLieuDonVi",
+          "target_columns": [
+            "maNguyenLieu",
+            "maDonVi"
+          ]
+        }
+      ],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DeXuatThanhPhan_SoLuong",
+          "predicate": "soLuong > 0 AND (giaUocTinh IS NULL OR giaUocTinh > 0)",
+          "classification": "[SRS] qty positive; [Đề xuất] nullable positive estimate",
+          "executed": false
+        },
+        {
+          "name": "CK_DeXuatThanhPhan_Nguon",
+          "predicate": "(maNguyenLieuDaChon IS NOT NULL AND maDonViDaChon IS NOT NULL AND kyHieuDonViDaChon IS NOT NULL AND LEN(LTRIM(RTRIM(kyHieuDonViDaChon))) > 0 AND tenNguyenLieuMoi IS NULL AND tenDonViDeXuat IS NULL) OR (maNguyenLieuDaChon IS NULL AND maDonViDaChon IS NULL AND kyHieuDonViDaChon IS NULL AND tenNguyenLieuMoi IS NOT NULL AND LEN(LTRIM(RTRIM(tenNguyenLieuMoi))) > 0 AND tenDonViDeXuat IS NOT NULL AND LEN(LTRIM(RTRIM(tenDonViDeXuat))) > 0 AND giaUocTinh IS NOT NULL AND giaUocTinh > 0)",
+          "classification": "[Đề xuất] explicit nullable XOR for two input sources; does not XOR mapped-after field",
+          "executed": false
+        }
+      ]
+    },
+    {
+      "name": "DeXuatDungCu",
+      "source_block": "B0249",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0249",
+          "primary_key": true,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK",
+          "source_block": "B0249",
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép và FK như SRS."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "DeXuatBua",
+      "source_block": "B0251",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "source_constraint": "PK; FK ",
+          "source_block": "B0251",
+          "primary_key": true,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "source_constraint": "PK",
+          "source_block": "B0251",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] PK ghép và FK như SRS; ba loại bữa từ UC3.2."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    },
+    {
+      "name": "ThongBao",
+      "source_block": "B0253",
+      "columns": [
+        {
+          "name": "maThongBao",
+          "type": "BIGINT",
+          "source_constraint": "PK",
+          "source_block": "B0253",
+          "primary_key": true,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": true,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "source_constraint": "FK; NOT NULL",
+          "source_block": "B0253",
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ],
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "source_constraint": "FK",
+          "source_block": "B0253",
+          "primary_key": false,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ],
+          "nullable": true,
+          "null_origin": "RC1 technical clarification; final approval required",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[Đề xuất]"
+        },
+        {
+          "name": "noiDung",
+          "type": "NVARCHAR(MAX)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0253",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0253",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]"
+        },
+        {
+          "name": "daDoc",
+          "type": "BIT",
+          "source_constraint": "NOT NULL",
+          "source_block": "B0253",
+          "primary_key": false,
+          "references": null,
+          "nullable": false,
+          "null_origin": "SRS/PK",
+          "added": false,
+          "identity": false,
+          "type_classification": "[SRS]",
+          "constraint_classification": "[SRS]",
+          "default_candidate": "0",
+          "default_origin": "[SRS] initial flag"
+        }
+      ],
+      "constraints_and_notes": [
+        "[Đề xuất] Default daDoc=0; index(maTaiKhoan,daDoc,ngayTao); nullable maDeXuat chỉ rõ cho trường hợp thông báo khác nếu được đặc tả, không tự tạo tính năng push/email."
+      ],
+      "unique_indexes_candidate": [],
+      "composite_foreign_keys_candidate": [],
+      "source_classification": "[SRS]",
+      "check_constraints_candidate": []
+    }
+  ],
+  "approval_phrase_required": "Duyệt schema cuối, cho phép tạo Database.",
+  "review_findings_pending": [
+    "F01 mixed-basis donGiaDuKien nullable + batch total storage",
+    "F02 partial profile budget/diet nullable vs source NOT NULL",
+    "F03 ingredient-name uniqueness normalization/collation",
+    "F04 referenced dictionary labels/historical tool names",
+    "F05 default moTa rather than new required form"
+  ],
+  "confirmed_changes_not_deployment": [
+    "F01 frozen sums / nullable mixed-basis price",
+    "F02 nullable budget/diet; independent profile updates"
+  ],
+  "review_document": "schema-final-document-check.md",
+  "f03_technical_status": "SELECT242_PASS_PHYSICAL_UNIQUE_CONCURRENCY_NOT_RUN"
+}

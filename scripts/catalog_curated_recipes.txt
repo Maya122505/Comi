@@ -1,0 +1,104 @@
+# source ordinal|diet|method|one-person ingredients in grams; adapted, not verbatim source quantities
+1|MAN|nuong|Sườn non:150;Ớt chuông đỏ:50;Khoai tây:80;Thơm:40
+2|MAN|salad|Thịt đùi gà:120;Thơm:50;Xà lách:80;Cà chua bi:50;Bắp hạt:30;Dưa leo:50;Mật ong:5
+3|MAN|xao|Thịt bò:100;Đậu rồng:150;Cà rốt:50;Sa tế:3;Nước tương:5
+4|MAN|canh|Mồng tơi:150;Tôm bóc vỏ:70;Bắp hạt:20;Giò sống:30;Cà rốt:20
+5|MAN|canh|Cá tầm:120;Thơm:40;Cà chua:50;Nấm rơm:40;Rau nhút:30;Kèo nèo:30;Rau om:2;Nước cốt me:10
+6|MAN|canh|Thịt nghêu:80;Nấm kim châm:60;Tần ô:80;Hành tây:30;Đậu hũ:70;Hành lá:3
+7|CHAY|xao|Chả lụa chay:50;Tôm chay:40;Nấm rơm:40;Cà rốt:40;Bí ngòi:80;Hạnh nhân:10;Tàu hũ ky:15;Boa rô:5;Dầu hào chay:5
+8|MAN|apchao|Thịt bò:120;Bắp hạt:50;Đậu bắp:80;Cà chua bi:50;Mù tạt xanh:2;Mayonnaise:10
+9|MAN|mi|Mì Ý khô:80;Thịt cua:80;Bơ lạt:5;Cà chua cô đặc:20;Kem sữa:30;Phô mai Parmesan:10;Lá oregano:0.5
+10|MAN|mi|Mì Ý khô:80;Thịt ba chỉ xông khói:40;Nấm hương:40;Nấm kim châm:40;Nấm rơm:40;Đậu Hà Lan:30;Rượu vang trắng:10
+11|MAN|pho|Bánh phở:180;Thịt bò:80;Gầu bò:40;Nước dùng bò:400;Củ cải trắng:40;Hành tây:30;Gừng:5;Quế:0.5;Hoa hồi:0.5;Hành lá:5;Giá đỗ:40
+12|MAN|pho|Bánh phở:180;Thịt bò:80;Gầu bò:30;Nước dùng bò:400;Hành tây:30;Gừng:5;Cải ngọt:60;Hành lá:5
+13|MAN|pho|Bánh phở:180;Thịt nạm bò:70;Bắp bò:70;Bò viên:30;Nước dùng bò:400;Hành tây:30;Gừng:5;Hành lá:5;Giá đỗ:40
+14|MAN|nhoi|Ức gà:140;Phô mai Mozzarella:15;Thịt nguội:20;Trứng gà:25;Bột mì:15;Bột chiên xù:20;Mayonnaise:10
+15|MAN|canh|Thịt cua đồng:80;Cá thác lác:50;Thịt heo xay:30;Cải xoong:100;Nấm rơm:30;Hành tím:5
+16|MAN|xao|Cải xoong:150;Tôm bóc vỏ:80;Nấm đùi gà:50;Ớt sừng:5;Hành tím:3
+17|MAN|canh|Thịt bò:70;Cải xoong:150;Hành tím:5
+18|MAN|canh|Tôm bóc vỏ:50;Giò sống:40;Nấm kim châm:40;Nấm hương:30;Nấm rơm:30;Cà rốt:30;Rong biển khô:2;Tần ô:40;Nước dùng gà:350
+19|MAN|canh|Cánh gà:140;Lá giang:20;Cà chua:60;Nấm bào ngư:70;Hành tím:5;Rau om:2
+20|MAN|canh|Thịt đùi gà:100;Nấm mỡ:60;Cà rốt:40;Bông cải xanh:60;Giò sống:30;Nước dùng gà:350;Hành lá:3
+21|MAN|xao|Thịt lươn:120;Hành tây:70;Nước cốt dừa:50;Đậu phộng:10;Sả:8;Bột cà ri:2;Miến khô:20;Nấm mèo khô:3;Ngò gai:2
+22|MAN|xao|Tim heo:100;Măng tây:130;Hành tím:10;Hành tây:40;Bột bắp:3;Rượu Brandy:5
+23|MAN|xao|Thịt cua:100;Nấm bào ngư:70;Măng tây:70;Ớt chuông đỏ:30;Hành tây:30;Dầu hào:5
+24|MAN|xao|Măng tây:100;Mực:60;Tôm bóc vỏ:60;Bắp non:50;Ớt chuông vàng:40;Hành tây:30;Dầu hào:5
+25|MAN|kho|Thịt vịt:150;Măng luộc:80;Sấu:25;Nước dừa:80;Ớt hiểm:2;Đường:3
+26|MAN|mien|Miến khô:70;Thịt nghêu:100;Cải thảo:80;Cà rốt:40;Cần tây:15;Hành tây:30;Cà chua:50;Hành lá:3
+27|MAN|mien|Miến khô:70;Thịt cua:90;Măng tây:90;Thơm:40;Ớt chuông đỏ:40;Cà rốt:30;Hành tây:30;Cần tây:10;Dầu hào:5
+28|MAN|mien|Miến khô:70;Thịt cua:90;Cà rốt:50;Hành tây:40;Hành lá:5;Ngò rí:2;Nước tương:5
+29|MAN|khoquet|Tôm khô:15;Thịt heo xay:50;Mỡ heo:15;Nước mắm:15;Đường:8;Ớt hiểm:2;Bầu:100;Cà rốt:50
+30|MAN|khoquet|Khô cá cơm:15;Cá lóc phi lê:100;Tôm khô:10;Mỡ heo:15;Nước mắm:10;Đường:5;Tiêu xanh:3;Cải thảo:100;Cà rốt:50
+31|CHAY|canh|Đu đủ:120;Nấm rơm:50;Củ cải trắng:50;Đậu hũ:100;Boa rô:10;Lá lốt:3
+32|MAN|chien|Thịt heo:120;Bột mì:15;Bột chiên xù:25;Trứng gà:25;Cơm chín:150;Bắp cải:70;Mayonnaise:10
+33|MAN|canh|Thịt đùi gà:100;Giò sống:40;Cà rốt:50;Đậu Hà Lan:30;Bắp hạt:30;Củ sâm đất:80;Nấm hương:20;Nước dùng gà:350
+34|MAN|xao|Tôm bóc vỏ:80;Xúc xích heo:30;Bông cải trắng:60;Bông cải xanh:60;Cà rốt:30;Bắp non:30;Trứng cút đã bóc vỏ:40;Nước tương:5
+35|MAN|canh|Sườn non:120;Bí đao:180;Hành tím:5;Hành lá:5;Ngò rí:2
+36|MAN|nuong|Sườn non:180;Mật ong:12;Nước tương:8;Hành tím:5
+37|CHAY|xao|Nấm bào ngư:180;Sả:12;Ớt sừng:5;Nước tương:6
+38|MAN|canh|Cá lăng:140;Bụt giấm:20;Dưa bồn bồn:80;Cà chua:50;Rau om:2
+39|MAN|nuong|Cá điêu hồng phi lê:160;Dưa leo muối:60;Sả:10;Ớt sừng:5;Nước tương:5
+40|CHAY|mi|Mì chay khô:80;Nấm hương:30;Nấm bào ngư:60;Củ hủ dừa:80;Táo đỏ khô:10;Nước dùng rau củ:300
+41|MAN|kho|Thịt heo quay:120;Măng luộc:120;Nước tương:8;Đường:4;Hành tím:5
+42|MAN|canh|Rau dền:160;Thịt nghêu:90;Hành tím:5
+43|MAN|xao|Khổ qua tây:160;Thịt bò:100;Hành tây:30;Dầu hào:5
+44|MAN|vien|Đậu hũ:100;Thịt heo xay:80;Cà rốt:40;Đậu Hà Lan:30;Bột bắp:5;Hành lá:5
+45|MAN|kho|Chả cá:100;Trứng gà:50;Nước dừa:70;Nước mắm:8;Đường:5;Hành lá:5
+46|MAN|xao|Ngọn su su:170;Tôm bóc vỏ:90;Nước tương:5
+47|MAN|canh|Sườn non:120;Hạt sen tươi:60;Cà rốt:50;Hành lá:5
+48|MAN|canh|Thịt gà:120;Củ sen:100;Cà rốt:40;Gừng:5;Hành lá:5
+49|MAN|com|Cơm gạo lứt chín:180;Thịt nghêu:90;Cà rốt:40;Đậu Hà Lan:30;Trứng gà:50;Hành lá:5
+50|MAN|nuong|Thịt đùi gà:160;Sả:12;Nước cốt chanh:8;Mayonnaise:15;Nước tương:5
+51|MAN|chien|Tôm bóc vỏ:140;Trứng gà:25;Bột mì:15;Bột chiên xù:25;Mayonnaise:10
+52|MAN|chien|Tôm bóc vỏ:80;Mực:80;Bột chiên giòn:35;Trứng gà:25;Tương ớt:10
+53|MAN|comnam|Cơm chín:180;Cà rốt:30;Bông cải xanh:30;Bắp hạt:30;Trứng gà:50;Rong biển khô:2;Thịt nguội:30
+54|MAN|mien|Mì trứng khô:80;Thịt heo:90;Cải ngọt:80;Cà rốt:40;Hành tây:30;Nước tương:5
+55|MAN|mien|Bánh đa khô:80;Thịt gà:100;Cà rốt:40;Hành tây:40;Cà chua:60;Giấm gạo:5;Đường:3
+56|MAN|mien|Bánh đa khô:80;Tôm bóc vỏ:60;Mực:60;Cải ngọt:80;Cà rốt:40;Nước tương:5
+57|MAN|kho|Cá kèo:150;Kim chi củ cải:100;Hành lá:10;Ớt sừng:5;Đường:3
+58|MAN|kho|Thịt giò heo:150;Củ cải trắng:100;Bắp non:40;Hành tím:5;Nước mắm:8;Đường:4
+59|MAN|xoivien|Xôi chín:170;Giò sống:40;Thịt heo xay:40;Lạp xưởng:15;Lòng đỏ trứng muối:15;Nấm mèo khô:3
+60|MAN|kho|Cá đối:150;Cà chua:120;Hành tím:5;Hành lá:5;Nước mắm:8;Đường:3
+61|MAN|kho|Cá đối:150;Cải chua:100;Cà chua:60;Hành tím:5;Nước mắm:8;Đường:3
+62|MAN|kho|Cá nục:150;Thịt ba chỉ:30;Thơm:60;Mía:20;Ớt sừng:5;Nước mắm:8;Đường:3
+63|MAN|canh|Thịt đùi gà:120;Măng chua:120;Hành lá:5;Ngò gai:3;Ớt sừng:3
+64|MAN|xao|Nhộng tằm:120;Măng chua:130;Ngò gai:3;Hành tím:5;Ớt sừng:5
+65|MAN|canh|Thịt gà:120;Măng chua:80;Lá giang:30;Cà chua:60;Hành tím:5
+66|MAN|xao|Thịt sò lông:130;Cà chua:70;Hành tây:60;Thơm:50;Húng quế:3;Giấm gạo:5;Đường:3
+67|MAN|kho|Thịt sò lông:120;Thịt ba chỉ:30;Rau răm:5;Tiêu xanh:5;Nước dừa:80;Nước mắm:8
+68|MAN|xao|Tôm bóc vỏ:60;Mực:60;Bắp cải tím:100;Giá đỗ:80;Hành tây:30;Cần tây:10;Nước tương:5
+69|MAN|canh|Bắp cải tím:100;Tép:80;Thơm:50;Cà chua:60;Nước cốt me:15
+70|MAN|nuong|Thịt vịt:180;Chao:20;Hành tím:10;Nước cốt chanh:5;Đường:4;Sa tế:3
+71|MAN|xao|Thịt bò:100;Đậu cove:160;Cần ta:20;Hành tây:40;Ớt sừng:5;Nước tương:5
+72|CHAY|mi|Mì Udon chay:180;Thịt bò chay:40;Cá viên chay:60;Nấm kim châm:50;Me vắt:10;Nước dùng rau củ:350;Ớt bột:1
+73|MAN|nuong|Khoai tây:180;Thịt ba chỉ xông khói:30;Phô mai Mozzarella:25;Ngò tây:2;Ớt bột:0.5
+74|MAN|xao|Ức gà:100;Bông cải xanh:80;Bắp non:40;Cà chua:50;Thơm:40;Nước tương:5
+75|MAN|nuongnoi|Đùi gà:180;Tiêu xanh:5;Lá chanh:2;Hành tím:30;Ớt hiểm:2;Nước tương:8
+76|MAN|com|Cơm chín:180;Thịt nguội:40;Cải ngọt:60;Cà rốt:30;Trứng gà:50;Mayonnaise:12
+77|MAN|com|Cơm chín:180;Xá xíu:40;Đậu Hà Lan:30;Lạp xưởng:20;Cà rốt:30;Trứng gà:50;Hành lá:5
+78|CHAY|hap|Đậu hũ:130;Nấm hương:30;Nấm mèo khô:3;Củ năng:30;Cà rốt:30;Boa rô:10;Miến khô:15;Chao:10;Bột năng:8
+79|MAN|canh|Cá khoai:150;Lá giang:20;Thơm:50;Cà chua:70;Rau om:3
+80|MAN|xao|Cải thìa:160;Nấm hương:60;Thịt cua:70;Bột ngũ vị hương:0.3;Nước tương:5
+81|MAN|chien|Thịt heo:110;Khoai lang:100;Măng tây:60;Mè đen:4;Húng quế:3;Bột cà ri:2;Bột chiên giòn:25
+82|MAN|nuong|Sườn non:180;Thịt gấc:20;Bột hành:3;Ớt bột Paprika:1;Nước cam:15;Mật ong:5
+83|MAN|salad|Cá hồi:120;Xà lách:80;Dưa leo:70;Ớt chuông đỏ:40;Trứng gà:50;Mayonnaise:15
+84|MAN|salad|Thịt bò:120;Thơm:40;Táo:50;Dưa leo:50;Lê:50;Xà lách:50;Mayonnaise:10
+85|MAN|phoxao|Bánh phở:180;Thịt bò:100;Cải ngọt:140;Trứng gà:25;Nước tương:8
+86|CHAY|chien|Nấm đùi gà:80;Nấm kim châm:70;Hành tây:80;Bột chiên giòn chay:35;Mayonnaise chay:10
+87|MAN|mien|Mì trứng khô:80;Thịt bò:100;Cà rốt:40;Cải ngọt:100;Nước tương:6
+88|CHAY|kho|Sườn chay khô:25;Đậu hũ:100;Cà tím:120;Mắm chay:15;Nước dừa:100
+89|MAN|mien|Hủ tiếu tươi:180;Tép:80;Thịt ba chỉ:40;Bông điên điển:80;Hành tây:40;Giá đỗ:50;Dầu hào:5
+90|MAN|chien|Cánh gà:180;Bơ lạt:10;Bột chiên giòn:25;Xà lách:50;Cà chua bi:50;Xoài chín:40;Mayonnaise:10
+91|MAN|xot|Đậu hũ non:160;Thịt heo xay:80;Hành lá:5;Gừng:3;Hành tím:5;Ớt hiểm:2;Nước tương:8
+92|MAN|com|Cơm chín:180;Thịt bò xay:60;Thịt ba chỉ xông khói:20;Nấm đùi gà:50;Xúc xích heo:30;Cà rốt:30;Đậu Hà Lan:30;Nước tương:5
+93|MAN|comthit|Cơm chín:180;Thịt heo xay:100;Dưa leo:100;Hành lá:5;Hành tím:5;Sa tế:3;Tương ớt:5
+94|MAN|comtrung|Cơm chín:180;Thanh cua:60;Cà rốt:30;Bắp hạt:30;Hành lá:5;Trứng gà:100;Nước tương:5
+95|CHAY|comnieu|Gạo tím:70;Hạt sen tươi:30;Đậu Hà Lan:30;Cà rốt:30;Nấm hương:20;Sườn chay khô:20;Nước dừa:80
+96|MAN|com|Cơm chín:180;Tôm bóc vỏ:80;Thơm:60;Trứng gà:50;Hành lá:5
+97|MAN|com|Cơm chín:180;Tôm bóc vỏ:90;Bông cải xanh:80;Đậu Hà Lan:25;Bắp hạt:25;Trứng gà:50;Bột chiên giòn:15
+98|MAN|canh|Thịt hàu:120;Hành tây:40;Cà chua:70;Hành tím:5;Đậu hũ:70;Trứng cút đã bóc vỏ:40;Sả:5;Nước cốt me:10
+99|MAN|canh|Cá dứa:150;Bông súng:70;Thơm:50;Bông điên điển:50;Nước cốt me:15;Cà chua:60;Mỡ heo:5;Đậu phộng:10
+100|MAN|canh|Tôm bóc vỏ:120;Bồn bồn:100;Bông điên điển:60;Cà chua:50;Nước cốt me:15;Thơm:50
+106|CHAY|canh|Đậu hũ non:120;Nấm rơm:50;Hạt sen tươi:40;Hành tím:5;Gừng:3;Rau chùm ngây:60;Bột sắn dây:8;Nước dùng rau củ:350
+119|CHAY|xao|Mướp hương:150;Bí đỏ:80;Đậu phộng:20;Boa rô:10;Ngò rí:3;Chả lụa chay:40;Ớt sừng:3
+123|CHAY|mien|Mì chay khô:80;Nấm rơm:40;Thịt nguội chay:30;Chả lụa chay:30;Nấm kim châm:30;Cà rốt:30;Cần tây:15;Cải thảo:60

@@ -1,0 +1,3 @@
+# Preserve exact bytes for supplied sources, frozen manifests and hashed evidence.
+# Disabling text conversion does not disable textual diffs.
+* -text
