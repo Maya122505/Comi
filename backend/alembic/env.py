@@ -11,8 +11,9 @@ if context.is_offline_mode():
 provided = context.config.attributes.get("connection")
 if provided is not None:
     if provided.exec_driver_sql("SELECT DB_NAME()").scalar_one() not in {
-        "MamPlan_Development",
+        "Comi_Development",
         "MamPlan_PatchA_Rehearsal",
+        "MamPlan_Lean_Rehearsal_02",
     }:
         raise RuntimeError("Migration connection outside authorized development allowlist")
     context.configure(

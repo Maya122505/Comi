@@ -4,7 +4,9 @@ import base64
 import datetime as dt
 import hashlib
 import hmac
+import json
 import logging
+import os
 import secrets
 
 import sqlalchemy as sa
@@ -13,7 +15,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from backend.app.models import metadata
 
 ACCOUNT = metadata.tables["dbo.TaiKhoan"]
-SESSION = metadata.tables["dbo.PhienDangNhap"]
+SIGNING_KEY = (os.getenv("COMI_AUTH_SECRET") or os.getenv("MAMPLAN_AUTH_SECRET", "")).encode() or secrets.token_bytes(32)
 COOKIE = "mamplan_session"
 ACTIVE = "HOAT_DONG"
 STUDENT = "SINH_VIEN"
@@ -82,15 +84,13 @@ def register(engine, name, email, password):
     now = utcnow()
     payload = dict(
         hoTen=name.strip(),
-        email=email.strip(),
-        emailChuanHoa=normalize_email(email),
+        email=normalize_email(email),
         matKhauHash=password_hash(password),
         vaiTro=STUDENT,
         trangThai=ACTIVE,
         soLanDangNhapSai=0,
         khoaDangNhapDen=None,
         ngayTao=now,
-        ngayCapNhat=now,
     )
     try:
         with engine.begin() as cn:
@@ -104,46 +104,64 @@ def register(engine, name, email, password):
     return {"maTaiKhoan": key, "message": "Đăng ký tài khoản thành công. Vui lòng đăng nhập."}
 
 
+def issue_token(account, now=None):
+    now = now or utcnow()
+    claims = {
+        "sub": account,
+        "iat": int(now.replace(tzinfo=dt.timezone.utc).timestamp()),
+        "exp": int((now + dt.timedelta(hours=24)).replace(tzinfo=dt.timezone.utc).timestamp()),
+        "nonce": secrets.token_hex(16),
+    }
+    body = (
+        base64.urlsafe_b64encode(json.dumps(claims, separators=(",", ":")).encode())
+        .decode()
+        .rstrip("=")
+    )
+    return body + "." + hmac.new(SIGNING_KEY, body.encode(), hashlib.sha256).hexdigest()
+
+
 def lookup_session(connection, raw_token, now=None):
-    if not raw_token or len(raw_token) != 64:
+    now = now or utcnow()
+    try:
+        if not raw_token or len(raw_token) > 1024 or not raw_token.isascii():
+            raise ValueError()
+        body, signature = raw_token.split(".")
+        if not hmac.compare_digest(
+            signature, hmac.new(SIGNING_KEY, body.encode(), hashlib.sha256).hexdigest()
+        ):
+            raise ValueError()
+        claims = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+        stamp = int(now.replace(tzinfo=dt.timezone.utc).timestamp())
+        if (
+            type(claims["sub"]) is not int
+            or claims["sub"] <= 0
+            or claims["exp"] <= stamp
+            or claims["iat"] > stamp
+            or claims["exp"] - claims["iat"] != 86400
+        ):
+            raise ValueError()
+    except (ValueError, KeyError, TypeError, UnicodeError):
         raise AuthError(
             401,
             "SESSION_REQUIRED",
             "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
-        )
-    try:
-        hashed = token_hash(raw_token)
-    except UnicodeEncodeError:
-        raise AuthError(401, "SESSION_REQUIRED", "Vui lòng đăng nhập lại.") from None
-    now = now or utcnow()
+        ) from None
     row = (
         connection.execute(
             sa.select(
-                ACCOUNT.c.maTaiKhoan,
-                ACCOUNT.c.hoTen,
-                ACCOUNT.c.email,
-                ACCOUNT.c.vaiTro,
-                SESSION.c.maPhien,
-                SESSION.c.thoiDiemHetHan,
-            )
-            .join(SESSION, SESSION.c.maTaiKhoan == ACCOUNT.c.maTaiKhoan)
-            .where(
-                SESSION.c.maPhienHash == hashed,
-                SESSION.c.thoiDiemThuHoi.is_(None),
-                SESSION.c.thoiDiemHetHan > now,
-                ACCOUNT.c.trangThai == ACTIVE,
-            )
+                ACCOUNT.c.maTaiKhoan, ACCOUNT.c.hoTen, ACCOUNT.c.email, ACCOUNT.c.vaiTro
+            ).where(ACCOUNT.c.maTaiKhoan == claims["sub"], ACCOUNT.c.trangThai == ACTIVE)
         )
         .mappings()
         .one_or_none()
     )
     if row is None:
-        raise AuthError(
-            401,
-            "SESSION_REQUIRED",
-            "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
+        raise AuthError(401, "SESSION_REQUIRED", "Vui lòng đăng nhập lại.")
+    return dict(row) | {
+        "thoiDiemHetHan": dt.datetime.fromtimestamp(claims["exp"], dt.timezone.utc).replace(
+            tzinfo=None
         )
-    return dict(row)
+    }
 
 
 def login(engine, email, password, current_token=None):
@@ -162,7 +180,7 @@ def login(engine, email, password, current_token=None):
         row = (
             cn.execute(
                 sa.select(ACCOUNT)
-                .where(ACCOUNT.c.emailChuanHoa == normalize_email(email))
+                .where(ACCOUNT.c.email == normalize_email(email))
                 .with_hint(ACCOUNT, "WITH (UPDLOCK, HOLDLOCK)", dialect_name="mssql")
             )
             .mappings()
@@ -190,7 +208,7 @@ def login(engine, email, password, current_token=None):
                 cn.execute(
                     ACCOUNT.update()
                     .where(ACCOUNT.c.maTaiKhoan == row["maTaiKhoan"])
-                    .values(soLanDangNhapSai=count, khoaDangNhapDen=until, ngayCapNhat=now)
+                    .values(soLanDangNhapSai=count, khoaDangNhapDen=until)
                 )
                 error = (
                     AuthError(
@@ -204,22 +222,11 @@ def login(engine, email, password, current_token=None):
                     )
                 )
             else:
-                # Each independent device gets its own opaque token; only its hash is stored.
-                token = secrets.token_hex(32)
-                expires = now + dt.timedelta(hours=24)
+                token = issue_token(row["maTaiKhoan"], now)
                 cn.execute(
                     ACCOUNT.update()
                     .where(ACCOUNT.c.maTaiKhoan == row["maTaiKhoan"])
-                    .values(soLanDangNhapSai=0, khoaDangNhapDen=None, ngayCapNhat=now)
-                )
-                cn.execute(
-                    SESSION.insert().values(
-                        maTaiKhoan=row["maTaiKhoan"],
-                        maPhienHash=token_hash(token),
-                        thoiDiemTao=now,
-                        thoiDiemHetHan=expires,
-                        thoiDiemThuHoi=None,
-                    )
+                    .values(soLanDangNhapSai=0, khoaDangNhapDen=None)
                 )
                 result = lookup_session(cn, token, now), token
     # Raise after committing invalid-attempt counters, never rollback the lock counter itself.
@@ -229,18 +236,9 @@ def login(engine, email, password, current_token=None):
 
 
 def logout(engine, raw_token):
-    if not raw_token:
-        return
-    try:
-        hashed = token_hash(raw_token)
-    except UnicodeEncodeError:
-        return
-    with engine.begin() as cn:
-        cn.execute(
-            SESSION.update()
-            .where(SESSION.c.maPhienHash == hashed, SESSION.c.thoiDiemThuHoi.is_(None))
-            .values(thoiDiemThuHoi=utcnow())
-        )
+    # Stateless auth: the router clears the current browser cookie. No server-side
+    # token revocation is promised; copied tokens expire at their signed deadline.
+    return None
 
 
 def public_session(engine, session, token):

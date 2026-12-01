@@ -3,16 +3,16 @@
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
-from pydantic import UUID4, BaseModel, ConfigDict, Field, field_validator, model_validator
-from sqlalchemy.exc import IntegrityError
+from pydantic import Field, field_validator, model_validator
 
 from backend.app.routers.auth import engine_for
-from backend.app.routers.profile import session_for
+from backend.app.routers.profile import IngredientId, session_for
 from backend.app.services import menus, proposals
+from backend.app.validation import BIGINT_MAX, Id, RequestBody
 
 
 class ProposalRoute(APIRoute):
@@ -23,28 +23,16 @@ class ProposalRoute(APIRoute):
             try:
                 return await original(request)
             except RequestValidationError as error:
-                if request.url.path == "/api/proposals" and any(
-                    "clientRequestId" in item.get("loc", ()) for item in error.errors()
-                ):
-                    return JSONResponse(
-                        status_code=422,
-                        content={
-                            "error": {
-                                "code": "PROPOSAL_REQUEST_KEY",
-                                "message": "Mã yêu cầu gửi không hợp lệ hoặc trang đang dùng phiên bản cũ. Vui lòng giữ lại nội dung đang nhập và tải lại trang.",
-                                "fields": ["Mã yêu cầu gửi"],
-                            }
-                        },
-                        headers={"Cache-Control": "no-store"},
-                    )
                 labels = {
                     "tenMon": "Tên món ăn",
                     "buaAn": "Bữa ăn phù hợp",
                     "dungCu": "Dụng cụ",
                     "huongDanCheBien": "Các bước chế biến",
                     "loaiChayMan": "Phân loại chay/mặn",
+                    "loaiMon": "Loại món",
                     "ingredients": "Nguyên liệu",
                     "soLuong": "Định lượng",
+                    "soNguoiCongThuc": "Số người của công thức",
                     "maDonVi": "Đơn vị",
                     "giaUocTinh": "Giá ước tính",
                     "tenNguyenLieuMoi": "Tên nguyên liệu mới",
@@ -79,18 +67,18 @@ class ProposalRoute(APIRoute):
 router = APIRouter(
     prefix="/api/proposals", tags=["Student recipe proposals"], route_class=ProposalRoute
 )
-Id = Annotated[int, Field(strict=True, gt=0)]
 Quantity = Annotated[Decimal, Field(gt=0, max_digits=18, decimal_places=3)]
 Price = Annotated[Decimal, Field(gt=0, max_digits=18, decimal_places=2)]
 
 
-class Body(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class Body(RequestBody):
+    pass
 
 
 class Ingredient(Body):
+    duongDanAnh: str | None = Field(default=None, max_length=500)
     soLuong: Quantity
-    maNguyenLieu: Id | None = None
+    maNguyenLieu: IngredientId | None = None
     maDonVi: Id | None = None
     tenNguyenLieuMoi: str | None = None
     tenDonViDeXuat: str | None = None
@@ -121,19 +109,31 @@ class Ingredient(Body):
 
 
 class Quote(Body):
+    soNguoiCongThuc: Id = 1
     ingredients: list[Ingredient] = Field(min_length=1)
 
 
 class Submit(Quote):
+    moTaNgan: str | None = None
+    thoiGianChuanBi: Annotated[int, Field(strict=True, ge=0, le=2147483647)] | None = None
+    thoiGianNau: Annotated[int, Field(strict=True, ge=0, le=2147483647)] | None = None
+    doKho: str | None = Field(default=None, max_length=100)
+    meoNau: str | None = None
     tenMon: str
+    loaiMon: (
+        Literal["CANH", "KHO", "XAO", "CHIEN_RAN", "LUOC_HAP", "MON_NUOC", "MON_TINH_BOT", "KHAC"]
+        | None
+    ) = None
     huongDanCheBien: str
     loaiChayMan: Literal["CHAY", "MAN"]
     buaAn: list[Literal["SANG", "TRUA", "TOI"]] = Field(min_length=1)
     dungCu: list[Id] = Field(min_length=1)
+    duongDanAnh: str | None = Field(default=None, max_length=500)
 
 
 class Submission(Submit):
-    clientRequestId: UUID4
+    dungCu: list[Id]
+    dungCuMoi: list[str] = Field(default_factory=list)
 
 
 def run(request, response, write, operation, *args):
@@ -150,26 +150,27 @@ def options(request: Request, response: Response):
     return run(request, response, False, lambda cn, account: proposals.options(cn))
 
 
+@router.get("")
+def history(
+    request: Request,
+    response: Response,
+    before: Annotated[int | None, Query(gt=0, le=BIGINT_MAX)] = None,
+):
+    return run(request, response, False, proposals.history, before)
+
+
 @router.post("/quote")
 def quote(body: Quote, request: Request, response: Response):
     return run(
         request,
         response,
         True,
-        lambda cn, account: proposals.prepare_lines(cn, [r.model_dump() for r in body.ingredients])[
-            1
-        ],
+        lambda cn, account: proposals.recipe_quote(
+            cn, [r.model_dump() for r in body.ingredients], body.soNguoiCongThuc
+        ),
     )
 
 
 @router.post("", status_code=201)
 def submit(body: Submission, request: Request, response: Response):
-    payload = body.model_dump(exclude={"clientRequestId"})
-    try:
-        result = run(request, response, True, proposals.submit_once, body.clientRequestId, payload)
-    except IntegrityError as error:
-        if "UX_DeXuatMon_NguoiGui_RequestKey" not in str(error.orig):
-            raise
-        result = run(request, response, True, proposals.submit_once, body.clientRequestId, payload)
-    response.status_code = 200 if result["replayed"] else 201
-    return result
+    return run(request, response, True, proposals.submit, body.model_dump())

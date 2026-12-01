@@ -2,33 +2,33 @@
 
 import datetime as dt
 from decimal import Decimal
-from typing import Annotated
 
-from fastapi import APIRouter, Path, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from fastapi import APIRouter, Request, Response
+from pydantic import Field, StrictBool, field_validator, model_validator
 
 from backend.app.routers.auth import engine_for
-from backend.app.routers.profile import session_for
+from backend.app.routers.profile import IngredientId, session_for
 from backend.app.services import menus, shopping
+from backend.app.validation import Id as PositiveId
+from backend.app.validation import PathId, RequestBody
 
 router = APIRouter(prefix="/api/shopping", tags=["Shopping"])
-PositiveId = Annotated[int, Field(strict=True, ge=1)]
-PathId = Annotated[int, Path(ge=1)]
 
 
-class Body(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class Body(RequestBody):
+    pass
 
 
 class Create(Body):
     maThucDon: PositiveId
-    tenDot: str
-    ngayDuKienMua: str
+    tenDot: str | None = None
     meals: list[PositiveId] = Field(min_length=1)
 
     @field_validator("tenDot")
     @classmethod
     def name(cls, value):
+        if value is None:
+            return None
         value = value.strip()
         if not value or len(value.encode("utf-16-le")) // 2 > 200:
             raise ValueError("Invalid name")
@@ -37,6 +37,13 @@ class Create(Body):
 
 class Purchased(Body):
     daMua: StrictBool
+    daCoSan: StrictBool = False
+
+    @model_validator(mode="after")
+    def exclusive_state(self):
+        if self.daMua and self.daCoSan:
+            raise ValueError("Ingredient cannot be both purchased and on hand")
+        return self
 
 
 class Actual(Body):
@@ -80,7 +87,6 @@ def create(body: Create, request: Request, response: Response):
         shopping.create,
         body.maThucDon,
         body.tenDot,
-        body.ngayDuKienMua,
         body.meals,
     )
 
@@ -93,12 +99,21 @@ def detail(batch_id: PathId, request: Request, response: Response):
 @router.put("/batches/{batch_id}/ingredients/{ingredient_id}")
 def purchased(
     batch_id: PathId,
-    ingredient_id: PathId,
+    ingredient_id: IngredientId,
     body: Purchased,
     request: Request,
     response: Response,
 ):
-    return run(request, response, True, shopping.purchased, batch_id, ingredient_id, body.daMua)
+    return run(
+        request,
+        response,
+        True,
+        shopping.purchased,
+        batch_id,
+        ingredient_id,
+        body.daMua,
+        body.daCoSan,
+    )
 
 
 @router.put("/batches/{batch_id}/actual")

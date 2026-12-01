@@ -9,5 +9,5 @@ def build_engine(database_url: str):
         raise ValueError("DATABASE_URL is not configured")
     url = make_url(database_url)
     if url.drivername != "mssql+pyodbc":
-        raise ValueError("MamPlan requires Microsoft SQL Server with pyodbc")
+        raise ValueError("Comi requires Microsoft SQL Server with pyodbc")
     return create_engine(url, pool_pre_ping=True, hide_parameters=True)

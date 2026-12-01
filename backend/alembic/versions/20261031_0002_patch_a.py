@@ -17,7 +17,7 @@ def upgrade():
     require_development()
     cn = op.get_bind()
     if cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() not in {
-        "MamPlan_Development",
+        "Comi_Development",
         "MamPlan_PatchA_Rehearsal",
     }:
         raise RuntimeError("Development allowlist only")

@@ -10,13 +10,12 @@ REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
 def workbook(report):
     rows = [
-        ["BÁO CÁO HỆ THỐNG MĂMPLAN"],
-        ["Từ ngày", report["first"]],
-        ["Đến ngày", report["last"]],
+        ["BÁO CÁO HỆ THỐNG COMI"],
+        ["Phạm vi", report.get("scopeLabel") or "Toàn bộ dữ liệu hiện có"],
         ["Thời điểm tổng hợp", report["generatedAt"]],
         [],
         ["Chỉ số", "Số lượng"],
-        ["Tài khoản sinh viên đăng ký mới", report["students"]],
+        ["Tài khoản sinh viên", report["students"]],
         ["Thực đơn tuần đã xác nhận", report["plans"]],
         ["Đề xuất đã gửi", report["proposalTotal"]],
         [],
@@ -29,9 +28,30 @@ def workbook(report):
         "NGUNG_PHUC_VU": "Ngừng phục vụ",
     }
     rows += [[labels[k], v] for k, v in report["proposals"].items()]
-    rows += [[], ["Món ăn yêu thích", "Số sinh viên hiện còn lưu trong kỳ"]] + [
-        [r["name"], r["count"]] for r in report["favorites"]
-    ]
+    comm = report.get("commercial") or {}
+    if comm:
+        rows += [
+            [],
+            ["Chỉ số vận hành & Lợi nhuận", "Giá trị"],
+            ["Tổng ngân sách thực đơn (VNĐ)", int(round(comm.get("totalBudgetGMV") or 0))],
+            ["Ngân sách tuần trung bình (VNĐ)", int(round(comm.get("avgWeeklyBudget") or 0))],
+            ["Tổng số bữa ăn đã lên", int(comm.get("totalMeals") or 0)],
+            ["Bữa nấu gộp", int(comm.get("batchMeals") or 0)],
+            ["Bữa ăn ngoài", int(comm.get("eatOutMeals") or 0)],
+            ["Chi tiêu ăn ngoài (VNĐ)", int(round(comm.get("eatOutGMV") or 0))],
+            ["Món công khai đang phục vụ", int(comm.get("activeDishes") or 0)],
+        ]
+        top_ings = comm.get("topIngredients") or []
+        if top_ings:
+            rows += [[], ["Nguyên liệu có dự toán cao nhất", "Dự toán (VNĐ)"]]
+            rows += [
+                [f"{i.get('name', '')} ({i.get('quantity', 0)} {i.get('unit', '')})", int(i.get("amount") or 0)]
+                for i in top_ings
+            ]
+        groups = comm.get("groupSpending") or []
+        if groups:
+            rows += [[], ["Dự toán theo nhóm nguyên liệu", "Dự toán (VNĐ)"]]
+            rows += [[g.get("name", ""), int(g.get("amount") or 0)] for g in groups]
     sheet = E.Element("worksheet", xmlns=NS)
     cols = E.SubElement(sheet, "cols")
     E.SubElement(cols, "col", min="1", max="1", width="55", customWidth="1")

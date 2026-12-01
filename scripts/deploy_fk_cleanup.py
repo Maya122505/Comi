@@ -106,7 +106,7 @@ def main():
     with be.connect() as cn:
         cur = cn.connection.driver_connection.cursor()
         for sql in [
-            "BACKUP DATABASE [MamPlan_Development] TO DISK = ? WITH COPY_ONLY,CHECKSUM",
+            "BACKUP DATABASE [Comi_Development] TO DISK = ? WITH COPY_ONLY,CHECKSUM",
             "RESTORE VERIFYONLY FROM DISK = ? WITH CHECKSUM",
         ]:
             cur.execute(sql, backup)

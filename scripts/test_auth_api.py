@@ -67,7 +67,7 @@ def login(c, email=EMAIL, password=PASSWORD):
 
 before = structure()
 result = {
-    "database": "MamPlan_Development",
+    "database": "Comi_Development",
     "scope": "UC1/OQ-04 real API and SQL integration; no DDL",
 }
 try:

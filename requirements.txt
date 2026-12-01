@@ -1,0 +1,9 @@
+# Comi (MămPlan) Production Dependencies
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+sqlalchemy==2.1.6
+pyodbc==5.3.0
+pydantic==2.14.2
+alembic==1.20.1
+lunar-vn==1.4.0
+Pillow==13.0.0

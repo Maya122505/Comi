@@ -32,7 +32,7 @@ def login(page, email, password):
     page.get_by_role("button", name="Đăng nhập", exact=True).click()
     if email.startswith("admin_") or email == "admin.test@example.com":
         expect(page.locator("#admin-dashboard")).to_be_visible()
-        page.locator("#admin-account-link").click()
+        page.locator("#account-menu-toggle").click()
     expect(page.locator("#account-email")).to_have_text(email)
 
 

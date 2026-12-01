@@ -16,11 +16,19 @@ class Export(Body):
 
 
 @router.get("")
-def report(request: Request, response: Response, first: str | None = None, last: str | None = None):
+def report(
+    request: Request,
+    response: Response,
+    period: str = "all",
+    year: int | None = None,
+    month: int | None = None,
+):
     with engine_for(request).connect().execution_options(isolation_level="SERIALIZABLE") as cn:
         with cn.begin():
             session = session_for(cn, request, role=auth.ADMIN)
-            result = system_reports.generate(cn, session["maTaiKhoan"], first, last)
+            result = system_reports.generate(
+                cn, session["maTaiKhoan"], period=period, year=year, month=month
+            )
     response.headers["Cache-Control"] = "no-store"
     return result
 
@@ -36,6 +44,6 @@ def export(body: Export, request: Request):
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={
             "Cache-Control": "no-store",
-            "Content-Disposition": f'attachment; filename="MamPlan-{report["first"]}-{report["last"]}.xlsx"',
+            "Content-Disposition": 'attachment; filename="Comi-tong-hop.xlsx"',
         },
     )

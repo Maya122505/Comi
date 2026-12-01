@@ -4,11 +4,12 @@ import hmac
 import re
 
 from fastapi import APIRouter, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 
 from backend.app.database import build_engine
 from backend.app.development_db import development_engine
 from backend.app.services import auth
+from backend.app.validation import RequestBody
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
@@ -37,8 +38,7 @@ def same_origin(request):
         raise auth.AuthError(403, "ORIGIN_REJECTED", "Yêu cầu không hợp lệ.")
 
 
-class LoginBody(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class LoginBody(RequestBody):
     email: str = Field(min_length=3, max_length=255)
     password: SecretStr
 
@@ -130,7 +130,7 @@ def logout(request: Request):
         except UnicodeEncodeError:
             expected = "invalid"
         supplied = request.headers.get("x-csrf-token", "")
-        if not supplied or not hmac.compare_digest(supplied, expected):
+        if not supplied or not supplied.isascii() or not hmac.compare_digest(supplied, expected):
             raise auth.AuthError(
                 403, "CSRF_REJECTED", "Yêu cầu không hợp lệ. Vui lòng tải lại trang."
             )

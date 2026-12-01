@@ -78,7 +78,7 @@ def schema_signature():
 
 
 result = {
-    "database": "MamPlan_Development",
+    "database": "Comi_Development",
     "scope": "UC2 profile API/SQL; sample catalog preserved; no schema changes",
 }
 before = schema_signature()

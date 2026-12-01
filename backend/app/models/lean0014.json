@@ -1,0 +1,1317 @@
+{
+  "revision": "20261106_0013",
+  "tables": [
+    {
+      "name": "TaiKhoan",
+      "columns": [
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "hoTen",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "matKhauHash",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "vaiTro",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "soLanDangNhapSai",
+          "type": "INT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "khoaDangNhapDen",
+          "type": "DATETIME2(0)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "email"
+          ],
+          "filter": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_TaiKhoan_1",
+          "predicate": "soLanDangNhapSai>=0 AND vaiTro IN (N'SINH_VIEN',N'QUAN_TRI_VIEN') AND trangThai IN (N'HOAT_DONG',N'NGUNG_HOAT_DONG')"
+        }
+      ]
+    },
+    {
+      "name": "HoSoAnUong",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ]
+        },
+        {
+          "name": "nganSachTuan",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "cheDoAn",
+          "type": "NVARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "soNguoiAn",
+          "type": "INT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "1"
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maTaiKhoan"
+          ],
+          "filter": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_HoSoAnUong_1",
+          "predicate": "(nganSachTuan IS NULL OR (nganSachTuan>0 AND nganSachTuan=ROUND(nganSachTuan,0))) AND (cheDoAn IS NULL OR cheDoAn IN (N'AN_MAN',N'CHAY_TRUONG',N'CHAY_LINH_HOAT'))"
+        },
+        {
+          "name": "CK_HoSoAnUong_soNguoiAn",
+          "predicate": "soNguoiAn >= 1"
+        }
+      ]
+    },
+    {
+      "name": "HoSoDungCu",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ]
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NgayAnChay",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ]
+        },
+        {
+          "name": "ngayDuongLich",
+          "type": "DATE",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        },
+        {
+          "name": "anChay",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "1"
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieuCanTranh",
+      "columns": [
+        {
+          "name": "maHoSo",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "HoSoAnUong",
+            "maHoSo"
+          ]
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "loaiCanTranh",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieuCanTranh_1",
+          "predicate": "loaiCanTranh IN (N'DI_UNG',N'KHONG_MUON_AN')"
+        }
+      ]
+    },
+    {
+      "name": "DungCu",
+      "columns": [
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "tenDungCu",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ]
+    },
+    {
+      "name": "NhomNguyenLieu",
+      "columns": [
+        {
+          "name": "maNhom",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "tenNhom",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ]
+    },
+    {
+      "name": "DonVi",
+      "columns": [
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "tenDonVi",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "kyHieu",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "nhomDoLuong",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieu",
+      "columns": [
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "maNhom",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "NhomNguyenLieu",
+            "maNhom"
+          ]
+        },
+        {
+          "name": "maDonViChuan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ]
+        },
+        {
+          "name": "maDonViTinhGia",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ]
+        },
+        {
+          "name": "tenNguyenLieu",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "giaThamChieu",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "duongDanAnh",
+          "type": "NVARCHAR(500)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "tenNguyenLieu"
+          ],
+          "filter": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieu_1",
+          "predicate": "(giaThamChieu IS NULL OR giaThamChieu>0) AND trangThai IN (N'DANG_SU_DUNG',N'NGUNG_SU_DUNG')"
+        },
+        {
+          "name": "CK_NguyenLieu_Code",
+          "predicate": "LEFT(maNguyenLieu,2)='NL'\nAND TRY_CONVERT(BIGINT,SUBSTRING(maNguyenLieu,3,19)) IS NOT NULL\nAND TRY_CONVERT(BIGINT,SUBSTRING(maNguyenLieu,3,19))>0\nAND maNguyenLieu='NL'+CONVERT(VARCHAR(19),TRY_CONVERT(BIGINT,SUBSTRING(maNguyenLieu,3,19)))\nAND DATALENGTH(maNguyenLieu)=DATALENGTH('NL'+CONVERT(VARCHAR(19),TRY_CONVERT(BIGINT,SUBSTRING(maNguyenLieu,3,19))))"
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieuDonVi",
+      "columns": [
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ]
+        },
+        {
+          "name": "heSoQuyDoi",
+          "type": "DECIMAL(18,6)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieuDonVi_1",
+          "predicate": "heSoQuyDoi>0"
+        }
+      ]
+    },
+    {
+      "name": "MonAn",
+      "columns": [
+        {
+          "name": "maMon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "trangThai",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "maDeXuatNguon",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ]
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_MonAn_1",
+          "predicate": "trangThai IN (N'CONG_KHAI',N'NGUNG_PHUC_VU',N'RIENG_TU')"
+        },
+        {
+          "name": "CK_MonAn_PrivateSource",
+          "predicate": "trangThai<>N'RIENG_TU' OR maDeXuatNguon IS NOT NULL"
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maDeXuatNguon"
+          ],
+          "filter": "maDeXuatNguon IS NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "PhienBanMon",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maMon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "MonAn",
+            "maMon"
+          ]
+        },
+        {
+          "name": "tenMon",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "loaiChayMan",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "huongDanCheBien",
+          "type": "NVARCHAR(MAX)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "ngayTao",
+          "type": "DATETIME2(0)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "trangThaiPhienBan",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "loaiMon",
+          "type": "NVARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "duongDanAnh",
+          "type": "NVARCHAR(500)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maMon"
+          ],
+          "filter": "trangThaiPhienBan=N'HIEU_LUC'"
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_PhienBanMon_1",
+          "predicate": "loaiChayMan IN (N'CHAY',N'MAN') AND trangThaiPhienBan IN (N'HIEU_LUC',N'HET_HIEU_LUC')"
+        },
+        {
+          "name": "CK_PhienBanMon_loaiMon",
+          "predicate": "loaiMon IS NULL OR loaiMon IN (N'CANH',N'KHO',N'XAO',N'CHIEN_RAN',N'LUOC_HAP',N'MON_NUOC',N'MON_TINH_BOT',N'KHAC')"
+        }
+      ]
+    },
+    {
+      "name": "CongThucNguyenLieu",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ]
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "maDonVi",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "DonVi",
+            "maDonVi"
+          ]
+        },
+        {
+          "name": "soLuong",
+          "type": "DECIMAL(18,3)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maNguyenLieu",
+            "maDonVi"
+          ],
+          "target_table": "NguyenLieuDonVi",
+          "target_columns": [
+            "maNguyenLieu",
+            "maDonVi"
+          ]
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_CongThucNguyenLieu_1",
+          "predicate": "soLuong>0"
+        }
+      ]
+    },
+    {
+      "name": "MonDungCu",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ]
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ]
+        },
+        {
+          "name": "tenDungCuChot",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ]
+    },
+    {
+      "name": "BuaPhuHop",
+      "columns": [
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ]
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_BuaPhuHop_1",
+          "predicate": "loaiBua IN (N'SANG',N'TRUA',N'TOI')"
+        }
+      ]
+    },
+    {
+      "name": "ThucDon",
+      "columns": [
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ]
+        },
+        {
+          "name": "ngayBatDauTuan",
+          "type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "nganSachChot",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maTaiKhoan",
+            "ngayBatDauTuan"
+          ],
+          "filter": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_ThucDon_1",
+          "predicate": "nganSachChot>0"
+        }
+      ]
+    },
+    {
+      "name": "BuaAn",
+      "columns": [
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "ThucDon",
+            "maThucDon"
+          ]
+        },
+        {
+          "name": "ngayAn",
+          "type": "DATE",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "daNau",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "0"
+        },
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maThucDon",
+            "ngayAn",
+            "loaiBua"
+          ],
+          "filter": null
+        }
+      ],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maDotMua",
+            "maThucDon"
+          ],
+          "target_table": "DotMua",
+          "target_columns": [
+            "maDotMua",
+            "maThucDon"
+          ]
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_BuaAn_1",
+          "predicate": "loaiBua IN (N'SANG',N'TRUA',N'TOI')"
+        }
+      ]
+    },
+    {
+      "name": "MonTrongBua",
+      "columns": [
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "BuaAn",
+            "maBuaAn"
+          ]
+        },
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieuKeHoach",
+      "columns": [
+        {
+          "name": "maBuaAn",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        },
+        {
+          "name": "maPhienBan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "tenNguyenLieuChot",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "soLuongChot",
+          "type": "DECIMAL(18,3)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "kyHieuDonViChot",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "thanhTienChot",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "composite_foreign_keys_candidate": [
+        {
+          "columns": [
+            "maBuaAn",
+            "maPhienBan"
+          ],
+          "target_table": "MonTrongBua",
+          "target_columns": [
+            "maBuaAn",
+            "maPhienBan"
+          ]
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieuKeHoach_1",
+          "predicate": "soLuongChot>0 AND thanhTienChot>=0 AND thanhTienChot=ROUND(thanhTienChot,0)"
+        }
+      ]
+    },
+    {
+      "name": "DotMua",
+      "columns": [
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maThucDon",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "ThucDon",
+            "maThucDon"
+          ]
+        },
+        {
+          "name": "tenDot",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "ngayMuaThucTe",
+          "type": "DATE",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "tongThucChi",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "unique_indexes_candidate": [
+        {
+          "columns": [
+            "maDotMua",
+            "maThucDon"
+          ],
+          "filter": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DotMua_1",
+          "predicate": "(tongThucChi IS NULL AND ngayMuaThucTe IS NULL) OR (tongThucChi IS NOT NULL AND ngayMuaThucTe IS NOT NULL AND tongThucChi>=0 AND tongThucChi=ROUND(tongThucChi,0))"
+        }
+      ]
+    },
+    {
+      "name": "NguyenLieuDot",
+      "columns": [
+        {
+          "name": "maDotMua",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DotMua",
+            "maDotMua"
+          ]
+        },
+        {
+          "name": "maNguyenLieu",
+          "type": "VARCHAR(21)",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "NguyenLieu",
+            "maNguyenLieu"
+          ],
+          "collation_candidate": "Latin1_General_100_BIN2"
+        },
+        {
+          "name": "daMua",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "0"
+        },
+        {
+          "name": "daCoSan",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "0"
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_NguyenLieuDot_purchase_availability",
+          "predicate": "NOT (daMua = 1 AND daCoSan = 1)"
+        }
+      ]
+    },
+    {
+      "name": "DeXuatMon",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maNguoiGui",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ]
+        },
+        {
+          "name": "maNguoiDuyet",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ]
+        },
+        {
+          "name": "tenMon",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "loaiChayMan",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "huongDanCheBien",
+          "type": "NVARCHAR(MAX)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "trangThaiDuyet",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "lyDoTuChoi",
+          "type": "NVARCHAR(MAX)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "maPhienBanSauDuyet",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "references": [
+            "PhienBanMon",
+            "maPhienBan"
+          ]
+        },
+        {
+          "name": "loaiMon",
+          "type": "NVARCHAR(30)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "duongDanAnh",
+          "type": "NVARCHAR(500)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DeXuatMon_1",
+          "predicate": "(trangThaiDuyet=N'CHO_DUYET' AND maNguoiDuyet IS NULL AND maPhienBanSauDuyet IS NULL AND lyDoTuChoi IS NULL) OR (trangThaiDuyet=N'DA_DUYET' AND maNguoiDuyet IS NOT NULL AND maPhienBanSauDuyet IS NOT NULL AND lyDoTuChoi IS NULL) OR (trangThaiDuyet=N'TU_CHOI' AND maNguoiDuyet IS NOT NULL AND maPhienBanSauDuyet IS NULL AND lyDoTuChoi IS NOT NULL AND LEN(LTRIM(RTRIM(lyDoTuChoi)))>0)"
+        },
+        {
+          "name": "CK_DeXuatMon_LoaiMon",
+          "predicate": "loaiMon IS NULL OR loaiMon IN (N'CANH',N'KHO',N'XAO',N'CHIEN_RAN',N'LUOC_HAP',N'MON_NUOC',N'MON_TINH_BOT',N'KHAC')"
+        }
+      ]
+    },
+    {
+      "name": "DeXuatThanhPhan",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ]
+        },
+        {
+          "name": "soDong",
+          "type": "INT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        },
+        {
+          "name": "tenNguyenLieuDeXuat",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "soLuong",
+          "type": "DECIMAL(18,3)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "donViDeXuat",
+          "type": "NVARCHAR(200)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "giaUocTinh",
+          "type": "DECIMAL(18,2)",
+          "nullable": true,
+          "primary_key": false,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DeXuatThanhPhan_1",
+          "predicate": "soDong>0 AND soLuong>0 AND (giaUocTinh IS NULL OR giaUocTinh>0)"
+        }
+      ]
+    },
+    {
+      "name": "DeXuatDungCu",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ]
+        },
+        {
+          "name": "maDungCu",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DungCu",
+            "maDungCu"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DeXuatBua",
+      "columns": [
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ]
+        },
+        {
+          "name": "loaiBua",
+          "type": "NVARCHAR(30)",
+          "nullable": false,
+          "primary_key": true,
+          "references": null
+        }
+      ],
+      "check_constraints_candidate": [
+        {
+          "name": "CK_DeXuatBua_1",
+          "predicate": "loaiBua IN (N'SANG',N'TRUA',N'TOI')"
+        }
+      ]
+    },
+    {
+      "name": "ThongBao",
+      "columns": [
+        {
+          "name": "maThongBao",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": true,
+          "references": null,
+          "identity": true
+        },
+        {
+          "name": "maTaiKhoan",
+          "type": "BIGINT",
+          "nullable": false,
+          "primary_key": false,
+          "references": [
+            "TaiKhoan",
+            "maTaiKhoan"
+          ]
+        },
+        {
+          "name": "maDeXuat",
+          "type": "BIGINT",
+          "nullable": true,
+          "primary_key": false,
+          "references": [
+            "DeXuatMon",
+            "maDeXuat"
+          ]
+        },
+        {
+          "name": "noiDung",
+          "type": "NVARCHAR(MAX)",
+          "nullable": false,
+          "primary_key": false,
+          "references": null
+        },
+        {
+          "name": "daDoc",
+          "type": "BIT",
+          "nullable": false,
+          "primary_key": false,
+          "references": null,
+          "default_candidate": "0"
+        }
+      ]
+    }
+  ]
+}

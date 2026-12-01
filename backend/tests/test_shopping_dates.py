@@ -65,7 +65,10 @@ def test_backend_actual_rejects_before_database_access():
     assert error.value.code == "INVALID_ACTUAL_DATE"
 
 
-def test_backend_create_rejects_invalid_date_before_database_access():
-    with pytest.raises(AuthError) as error:
-        shopping.create(None, 1, 1, "Test", "2026-02-29", [1])
-    assert error.value.code == "INVALID_PURCHASE_DATE"
+def test_planned_date_is_not_part_of_create_contract():
+    from pydantic import ValidationError
+
+    from backend.app.routers.shopping import Create
+
+    with pytest.raises(ValidationError):
+        Create(maThucDon=1, tenDot="Đợt mua", meals=[1], ngayDuKienMua="2026-11-01")

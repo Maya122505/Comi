@@ -77,7 +77,7 @@ def aggregate_frozen(rows):
 def assert_content_editable(connection, table_name, key):
     table = metadata.tables["dbo." + table_name]
     pk = next(iter(table.primary_key))
-    row = (
+    (
         connection.execute(
             sa.select(table)
             .where(pk == key)
@@ -86,9 +86,7 @@ def assert_content_editable(connection, table_name, key):
         .mappings()
         .one()
     )
-    if table_name == "PhienBanMon" or (
-        table_name == "ThucDon" and row["trangThai"] == "DA_XAC_NHAN"
-    ):
+    if table_name in {"PhienBanMon", "ThucDon"}:
         raise HistoricalContentError(
             "Published recipe / confirmed plan content cannot be overwritten"
         )
@@ -106,27 +104,19 @@ def replace_recipe_version(connection, dish_id, content, ingredient_rows, tool_i
         raise ValueError("Recipe requires ingredients, tools and suitable meals")
     if not content.get("tenMon", "").strip() or not content.get("huongDanCheBien", "").strip():
         raise ValueError("Name and instructions are mandatory")
-    previous_description = connection.execute(
-        sa.select(ver.c.moTa).where(ver.c.maMon == dish_id, ver.c.trangThaiPhienBan == "HIEU_LUC")
-    ).scalar_one_or_none()
-    seq = (
-        connection.execute(
-            sa.select(sa.func.max(ver.c.soPhienBan)).where(ver.c.maMon == dish_id)
-        ).scalar_one()
-        or 0
-    )
     connection.execute(
         ver.update()
         .where(ver.c.maMon == dish_id, ver.c.trangThaiPhienBan == "HIEU_LUC")
         .values(trangThaiPhienBan="HET_HIEU_LUC")
     )
     payload = {k: content[k] for k in ("tenMon", "loaiChayMan", "huongDanCheBien", "ngayTao")}
+    payload["loaiMon"] = content.get("loaiMon")
+    payload["duongDanAnh"] = content.get("duongDanAnh")
+    from backend.app.services.recipe_content import fields
+
+    payload.update(fields(content))
     payload.update(
         maMon=dish_id,
-        soPhienBan=seq + 1,
-        moTa=description_value(content["moTa"])
-        if "moTa" in content
-        else (previous_description or ""),
         trangThaiPhienBan="HIEU_LUC",
     )
     key = connection.execute(ver.insert().values(**payload)).inserted_primary_key[0]

@@ -9,14 +9,23 @@ import sqlalchemy as sa
 from backend.app.services import auth, proposals
 from backend.app.services.db_integrity import replace_recipe_version
 from backend.app.services.profile import table as t
+from backend.app.services.recipe_content import fields
 
 
 def listing(cn, q="", state=None):
     dish, ver = t("MonAn"), t("PhienBanMon")
     stmt = (
-        sa.select(dish.c.maMon, dish.c.trangThai, ver.c.maPhienBan, ver.c.tenMon, ver.c.soPhienBan)
+        sa.select(
+            dish.c.maMon,
+            dish.c.trangThai,
+            ver.c.maPhienBan,
+            ver.c.tenMon,
+            ver.c.loaiChayMan,
+            ver.c.loaiMon,
+            ver.c.duongDanAnh,
+        )
         .join(ver, ver.c.maMon == dish.c.maMon)
-        .where(ver.c.trangThaiPhienBan == "HIEU_LUC")
+        .where(ver.c.trangThaiPhienBan == "HIEU_LUC", dish.c.trangThai != "RIENG_TU")
     )
     if state:
         stmt = stmt.where(dish.c.trangThai == state)
@@ -34,7 +43,7 @@ def detail(cn, identity, write=False):
     if write:
         stmt = stmt.with_hint(dish, "WITH (UPDLOCK,HOLDLOCK)", dialect_name="mssql")
     row = cn.execute(stmt).mappings().one_or_none()
-    if row is None:
+    if row is None or row["trangThai"] == "RIENG_TU":
         raise auth.AuthError(
             404, "DISH_NOT_FOUND", "Món ăn không còn tồn tại. Vui lòng tải lại danh sách."
         )
@@ -52,26 +61,52 @@ def detail(cn, identity, write=False):
             "Không tìm thấy phiên bản hiện hành. Vui lòng tải lại danh sách.",
         )
     version = current["maPhienBan"]
+    recipe, ing, unit = t("CongThucNguyenLieu"), t("NguyenLieu"), t("DonVi")
     ingredients = [
-        dict(r) | {"soLuong": str(r["soLuong"])}
+        dict(
+            maNguyenLieu=r["maNguyenLieu"],
+            tenNguyenLieu=r["tenNguyenLieu"],
+            soLuong=str(r["soLuong"]),
+            maDonVi=r["maDonVi"],
+            donVi=r["kyHieu"],
+            duongDanAnh=r["duongDanAnh"],
+        )
         for r in cn.execute(
-            sa.select(t("CongThucNguyenLieu"))
-            .where(t("CongThucNguyenLieu").c.maPhienBan == version)
-            .order_by(t("CongThucNguyenLieu").c.maNguyenLieu)
+            sa.select(
+                recipe.c.maNguyenLieu,
+                ing.c.tenNguyenLieu,
+                ing.c.duongDanAnh,
+                recipe.c.soLuong,
+                recipe.c.maDonVi,
+                unit.c.kyHieu,
+            )
+            .select_from(
+                recipe.join(ing, ing.c.maNguyenLieu == recipe.c.maNguyenLieu).join(
+                    unit, unit.c.maDonVi == recipe.c.maDonVi
+                )
+            )
+            .where(recipe.c.maPhienBan == version)
+            .order_by(recipe.c.maNguyenLieu)
         ).mappings()
     ]
-    for r in ingredients:
-        r.pop("maPhienBan")
+    tools = list(
+        cn.execute(
+            sa.select(t("MonDungCu").c.tenDungCuChot)
+            .where(t("MonDungCu").c.maPhienBan == version)
+            .order_by(t("MonDungCu").c.maDungCu)
+        ).scalars()
+    )
     result = dict(
         maMon=identity,
         trangThai=row["trangThai"],
         maPhienBan=version,
-        soPhienBan=current["soPhienBan"],
         tenMon=current["tenMon"],
-        huongDanCheBien=current["huongDanCheBien"],
+        **fields(current),
         loaiChayMan=current["loaiChayMan"],
-        moTa=current["moTa"],
+        loaiMon=current["loaiMon"],
+        duongDanAnh=current["duongDanAnh"],
         ingredients=ingredients,
+        tools=tools,
     )
     for key, name, column in [
         ("dungCu", "MonDungCu", "maDungCu"),
@@ -85,14 +120,13 @@ def detail(cn, identity, write=False):
         )
     result["token"] = hashlib.sha256(
         json.dumps(result, ensure_ascii=False, sort_keys=True).encode()
-        + str(row["ngayCapNhat"]).encode()
     ).hexdigest()
     return result
 
 
 def validate(cn, payload, lock=False):
     name = proposals.utf16(payload["tenMon"], 200)
-    instructions = payload["huongDanCheBien"].strip()
+    instructions = fields(payload)["huongDanCheBien"]
     if (
         not instructions
         or not payload["ingredients"]
@@ -174,19 +208,17 @@ def save(cn, payload, identity=None):
     now = auth.utcnow()
     if old is None:
         identity = cn.execute(
-            t("MonAn").insert().values(trangThai="CONG_KHAI", ngayTao=now, ngayCapNhat=now)
+            t("MonAn").insert().values(trangThai="CONG_KHAI")
         ).inserted_primary_key[0]
-    else:
-        cn.execute(
-            t("MonAn").update().where(t("MonAn").c.maMon == identity).values(ngayCapNhat=now)
-        )
     replace_recipe_version(
         cn,
         identity,
         dict(
             tenMon=name,
             loaiChayMan=payload["loaiChayMan"],
-            huongDanCheBien=instructions,
+            loaiMon=payload.get("loaiMon", old["loaiMon"] if old else None),
+            duongDanAnh=payload.get("duongDanAnh", old.get("duongDanAnh") if old else None),
+            **fields(payload),
             ngayTao=now,
         ),
         [{k: r[k] for k in ["maNguyenLieu", "maDonVi", "soLuong"]} for r in payload["ingredients"]],
@@ -213,9 +245,89 @@ def availability(cn, identity, token, activate):
         t("MonAn")
         .update()
         .where(t("MonAn").c.maMon == identity)
-        .values(trangThai="CONG_KHAI" if activate else "NGUNG_PHUC_VU", ngayCapNhat=auth.utcnow())
+        .values(trangThai="CONG_KHAI" if activate else "NGUNG_PHUC_VU")
     )
     return detail(cn, identity) | {
         "quote": quote,
         "message": "Đã kích hoạt lại món ăn" if activate else "Đã ngừng phục vụ món ăn",
     }
+
+
+def bulk_update(cn, rows):
+    updated = skipped = 0
+    for index, row in enumerate(rows, 1):
+        identity = row["maMon"]
+        try:
+            old = detail(cn, identity, True)
+        except auth.AuthError as error:
+            if error.code not in {"DISH_NOT_FOUND", "DISH_VERSION_MISSING"}:
+                raise
+            skipped += 1
+            continue
+
+        changes = {
+            key: value
+            for key in ("tenMon", "loaiMon", "loaiChayMan")
+            if (value := (row.get(key) or "").strip()) and value != old[key]
+        }
+
+        for key in ("moTaNgan", "thoiGianChuanBi", "thoiGianNau", "doKho", "huongDanCheBien", "meoNau"):
+            value = row.get(key)
+            if value is None or not str(value).strip():
+                continue
+            value = str(value).strip()
+            if key in ("thoiGianChuanBi", "thoiGianNau"):
+                if not value.isascii() or not value.isdigit() or int(value) > 2147483647:
+                    raise auth.AuthError(422, "INVALID_RECIPE_TIME", f"Dòng dữ liệu {index}: {key} phải là số phút nguyên không âm.")
+                value = int(value)
+            if value != old.get(key):
+                changes[key] = value
+
+        state = row.get("trangThai")
+        change_state = state is not None and state != old["trangThai"]
+        try:
+            if changes:
+                old = save(cn, old | changes | {"expectedToken": old["token"]}, identity)
+            if change_state:
+                availability(cn, identity, old["token"], state == "CONG_KHAI")
+        except auth.AuthError as error:
+            raise auth.AuthError(
+                error.status, error.code, f"Dòng dữ liệu {index} (món {identity}): {error.message}"
+            ) from error
+
+        if changes or change_state:
+            updated += 1
+        else:
+            skipped += 1
+    return {
+        "updated": updated,
+        "skipped": skipped,
+        "message": f"Đã cập nhật {updated} món ăn (bỏ qua {skipped} dòng).",
+    }
+
+
+def create_tool(cn, name):
+    """Add a catalog tool; serialize duplicate-name checks without schema changes."""
+    name = name.strip()
+    if not name or len(name.encode("utf-16-le")) // 2 > 200:
+        raise auth.AuthError(
+            422, "INVALID_TOOL_NAME", "Vui lòng nhập tên dụng cụ từ 1 đến 200 ký tự."
+        )
+    tools = t("DungCu")
+    existing = (
+        cn.execute(
+            sa.select(tools.c.tenDungCu).with_hint(
+                tools, "WITH (TABLOCKX, HOLDLOCK)", dialect_name="mssql"
+            )
+        )
+        .scalars()
+        .all()
+    )
+    if name in existing:
+        raise auth.AuthError(
+            409, "TOOL_EXISTS", "Dụng cụ đã có trong danh mục. Vui lòng chọn dụng cụ hiện có."
+        )
+    identity = cn.execute(
+        tools.insert().values(tenDungCu=name, trangThai="DANG_SU_DUNG")
+    ).inserted_primary_key[0]
+    return {"maDungCu": identity, "tenDungCu": name, "trangThai": "DANG_SU_DUNG"}

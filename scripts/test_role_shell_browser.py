@@ -107,13 +107,13 @@ try:
         page.locator('.main-nav [data-route="admin/proposals"]').click()
         expect(page.locator("#moderation")).to_be_visible()
         check("moderation_route_available", True)
-        page.locator("#admin-account-link").click()
+        page.locator("#account-menu-toggle").click()
         expect(page.locator("#account-email")).to_have_text(email)
         check(
-            "account_page_is_admin_shell",
-            page.locator(".page-heading h1").inner_text() == "Tài khoản quản trị",
+            "account_popover_preserves_current_route",
+            page.url.endswith("#/admin/proposals"),
         )
-        page.locator("#shell-logout").click()
+        page.locator("#logout-button").click()
         expect(page.locator("[name=email]")).to_be_visible()
         check(
             "header_logout_on_account_clears_admin",
@@ -126,7 +126,7 @@ try:
         second = secondctx.new_page()
         login(second, email)
         expect(second.locator("#admin-dashboard")).to_be_visible()
-        page.locator("#shell-logout").click()
+        page.locator("#logout-button").click()
         expect(page.locator("[name=email]")).to_be_visible()
         second.reload(wait_until="networkidle")
         expect(second.locator("#admin-dashboard")).to_be_visible()
@@ -143,7 +143,7 @@ try:
         second.locator("#retry-session").click()
         expect(second.locator("#admin-dashboard")).to_be_visible()
         check("session_retry_recovers_role", True)
-        second.locator("#shell-logout").click()
+        second.locator("#logout-button").click()
         expect(second.locator("[name=email]")).to_be_visible()
         check(
             "logout_brand_returns_student",

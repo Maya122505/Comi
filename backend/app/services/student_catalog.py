@@ -1,46 +1,80 @@
 """Approved OQ14: browse public/current recipes without personal profile filtering."""
 
+import math
 import unicodedata
 
 import sqlalchemy as sa
 
-from backend.app.services import auth
+from backend.app.services import auth, private_recipes, rice_side
 from backend.app.services.profile import table as t
+from backend.app.services.recipe_content import fields as recipe_fields
+
+PAGE_SIZE = 21
+SEARCH_SCAN_SIZE = 500
 
 
-def favorite_flag(account, dish):
-    f = t("YeuThich")
-    exists = sa.exists(sa.select(f.c.maMon).where(f.c.maMon == dish, f.c.maTaiKhoan == account))
-    return sa.case((exists, True), else_=False)
-
-
-def listing(cn, account, q=""):
+def listing(cn, account, q="", page=1):
     d, v = t("MonAn"), t("PhienBanMon")
-    stmt = (
+    base = (
         sa.select(
             d.c.maMon,
             v.c.maPhienBan,
             v.c.tenMon,
             v.c.loaiChayMan,
-            favorite_flag(account, d.c.maMon).label("yeuThich"),
+            v.c.loaiMon,
+            v.c.duongDanAnh,
+            d.c.trangThai,
         )
         .join(v, v.c.maMon == d.c.maMon)
-        .where(d.c.trangThai == "CONG_KHAI", v.c.trangThaiPhienBan == "HIEU_LUC")
-        .order_by(d.c.maMon)
+        .where(private_recipes.visible(d, account), v.c.trangThaiPhienBan == "HIEU_LUC")
     )
+    rice_ids = [r["maMon"] for r in rice_side.identities()]
+    if rice_ids:
+        base = base.where(d.c.maMon.not_in(rice_ids))
     key = unicodedata.normalize("NFC", q).casefold().strip()
-    return [
-        dict(r)
-        for r in cn.execute(stmt).mappings()
-        if key in unicodedata.normalize("NFC", r["tenMon"]).casefold()
-    ]
+    if not key:
+        sub = base.subquery()
+        total = cn.execute(sa.select(sa.func.count()).select_from(sub)).scalar() or 0
+        rows = (
+            cn.execute(base.order_by(d.c.maMon).offset((page - 1) * PAGE_SIZE).limit(PAGE_SIZE + 1))
+            .mappings()
+            .all()
+        )
+        has_more = len(rows) > PAGE_SIZE
+        rows = rows[:PAGE_SIZE]
+    else:
+        all_rows = cn.execute(base.order_by(d.c.maMon)).mappings().all()
+        matched = [
+            r
+            for r in all_rows
+            if key in unicodedata.normalize("NFC", r["tenMon"]).casefold()
+        ]
+        total = len(matched)
+        start = (page - 1) * PAGE_SIZE
+        rows = matched[start : start + PAGE_SIZE]
+        has_more = (start + PAGE_SIZE) < total
+
+    items = [dict(row) for row in rows]
+    total_pages = math.ceil(total / PAGE_SIZE) if total > 0 else 1
+    return dict(
+        items=items,
+        page=page,
+        pageSize=PAGE_SIZE,
+        hasMore=has_more,
+        total=total,
+        totalPages=total_pages,
+    )
 
 
 def detail(cn, account, identity):
+    if rice_side.is_dish(identity):
+        raise auth.AuthError(
+            404, "CATALOG_DISH_UNAVAILABLE", "Phần cơm được chọn tại màn hình lập thực đơn."
+        )
     d, v = t("MonAn"), t("PhienBanMon")
     parent = cn.execute(
         sa.select(d.c.maMon)
-        .where(d.c.maMon == identity, d.c.trangThai == "CONG_KHAI")
+        .where(d.c.maMon == identity, private_recipes.visible(d, account))
         .with_hint(d, "WITH (HOLDLOCK)", dialect_name="mssql")
     ).first()
     if parent is None:
@@ -60,9 +94,14 @@ def detail(cn, account, identity):
         )
     recipe, ing, unit = t("CongThucNguyenLieu"), t("NguyenLieu"), t("DonVi")
     ingredients = [
-        dict(tenNguyenLieu=r["tenNguyenLieu"], soLuong=str(r["soLuong"]), donVi=r["kyHieu"])
+        dict(
+            tenNguyenLieu=r["tenNguyenLieu"],
+            soLuong=str(r["soLuong"]),
+            donVi=r["kyHieu"],
+            duongDanAnh=r["duongDanAnh"],
+        )
         for r in cn.execute(
-            sa.select(ing.c.tenNguyenLieu, recipe.c.soLuong, unit.c.kyHieu)
+            sa.select(ing.c.tenNguyenLieu, ing.c.duongDanAnh, recipe.c.soLuong, unit.c.kyHieu)
             .select_from(
                 recipe.join(ing, ing.c.maNguyenLieu == recipe.c.maNguyenLieu).join(
                     unit, unit.c.maDonVi == recipe.c.maDonVi
@@ -97,15 +136,10 @@ def detail(cn, account, identity):
         maPhienBan=row["maPhienBan"],
         tenMon=row["tenMon"],
         loaiChayMan=row["loaiChayMan"],
-        huongDanCheBien=row["huongDanCheBien"],
+        loaiMon=row["loaiMon"],
+        duongDanAnh=row["duongDanAnh"],
+        **recipe_fields(row),
         buaAn=meals,
         ingredients=ingredients,
         tools=tools,
-        yeuThich=bool(
-            cn.scalar(
-                sa.select(favorite_flag(account, d.c.maMon))
-                .select_from(d)
-                .where(d.c.maMon == identity)
-            )
-        ),
     )

@@ -12,6 +12,7 @@ from menu_fixture import MenuFixture, t
 from backend.app.development_db import development_engine
 from backend.app.main import create_app
 from backend.app.services import auth, profile
+from backend.app.services.db_integrity import replace_recipe_version
 
 engine = development_engine()
 f = MenuFixture(engine)
@@ -40,29 +41,85 @@ def client(email=None):
 
 try:
     f.create()
+    with engine.begin() as cn:
+        for index in range(22):
+            dish = cn.execute(
+                t("MonAn")
+                .insert()
+                .values(trangThai="CONG_KHAI", ngayTao=auth.utcnow(), ngayCapNhat=None)
+            ).inserted_primary_key[0]
+            replace_recipe_version(
+                cn,
+                dish,
+                dict(
+                    tenMon=f"{f.tag} món {index:02d}",
+                    loaiChayMan="MAN",
+                    huongDanCheBien="Công thức kiểm thử.",
+                    ngayTao=auth.utcnow(),
+                ),
+                [dict(maNguyenLieu=f.ids["NguyenLieu"], maDonVi=f.ids["gram"], soLuong=70)],
+                [f.ids["DungCu"]],
+                ["SANG"],
+            )
     s, n = client(f.email), client()
     path = "/api/catalog/dishes"
     id = f.ids["MonAn"]
     check("anonymous denied", n.get(path).status_code == 401)
     rows = s.get(path)
     check(
-        "incomplete profile may browse",
-        rows.status_code == 200 and any(r["maMon"] == id for r in rows.json()),
+        "default pagination contract",
+        rows.status_code == 200
+        and rows.json()["page"] == 1
+        and rows.json()["pageSize"] == 21
+        and len(rows.json()["items"]) <= 21,
     )
-    selected = next(r for r in rows.json() if r["maMon"] == id)
+    selected_page = s.get(path, params={"q": "MÓN MỚI"})
+    selected = next(r for r in selected_page.json()["items"] if r["maMon"] == id)
+    check("incomplete profile may browse", selected_page.status_code == 200)
     check(
         "current version only",
         selected["maPhienBan"] == f.versions[-1] and selected["tenMon"] == "[Test] Món mới",
     )
+    page_one = s.get(path, params={"q": f.tag})
+    page_two = s.get(path, params={"q": f.tag, "page": 2})
+    page_three = s.get(path, params={"q": f.tag, "page": 3})
+    first_ids = [r["maMon"] for r in page_one.json()["items"]]
+    second_ids = [r["maMon"] for r in page_two.json()["items"]]
+    check(
+        "server-side page boundary and ordering",
+        len(first_ids) == 21
+        and page_one.json()["hasMore"]
+        and len(second_ids) == 1
+        and not page_two.json()["hasMore"]
+        and first_ids == sorted(first_ids)
+        and second_ids == sorted(second_ids)
+        and len(set(first_ids + second_ids)) == 22,
+    )
+    check("page lower bound", s.get(path, params={"page": 0}).status_code == 422)
+    check(
+        "page beyond results is empty",
+        page_three.status_code == 200
+        and page_three.json()["items"] == []
+        and page_three.json()["page"] == 3
+        and not page_three.json()["hasMore"],
+    )
     check(
         "NFC casefold search",
-        any(r["maMon"] == id for r in s.get(path, params={"q": "MÓN MỚI"}).json()),
+        any(
+            r["maMon"] == id
+            for r in s.get(path, params={"q": "MÓN MỚI"}).json()["items"]
+        ),
     )
     check(
         "accents preserved",
-        not any(r["maMon"] == id for r in s.get(path, params={"q": "mon moi"}).json()),
+        not any(
+            r["maMon"] == id for r in s.get(path, params={"q": "mon moi"}).json()["items"]
+        ),
     )
-    check("literal wildcard search", s.get(path, params={"q": "%_["}).json() == [])
+    check(
+        "literal wildcard search",
+        s.get(path, params={"q": f"{f.tag}%_["}).json()["items"] == [],
+    )
     d = s.get(path + f"/{id}")
     check("current detail", d.status_code == 200 and d.json()["huongDanCheBien"] == "Các bước mới.")
     check("version tool snapshot", d.json()["tools"] == ["[Test] Chảo mới"])
@@ -78,12 +135,19 @@ try:
         profile.save(
             cn, f.accounts[0], "avoid", {"diUng": [f.ids["NguyenLieu"]], "khongMuonAn": []}
         )
-    check("catalog not personalized", any(r["maMon"] == id for r in s.get(path).json()))
+    check(
+        "catalog not personalized",
+        any(r["maMon"] == id for r in s.get(path, params={"q": "MÓN MỚI"}).json()["items"]),
+    )
     saved = s.put(f"/api/dishes/{id}/favorite", json={"yeuThich": True})
     check("favorite existing endpoint", saved.status_code == 200)
     check(
         "favorite reflected in list",
-        next(r for r in s.get(path).json() if r["maMon"] == id)["yeuThich"],
+        next(
+            r
+            for r in s.get(path, params={"q": "MÓN MỚI"}).json()["items"]
+            if r["maMon"] == id
+        )["yeuThich"],
     )
     check("favorite reflected in detail", s.get(path + f"/{id}").json()["yeuThich"])
     s.put(f"/api/dishes/{id}/favorite", json={"yeuThich": True})
@@ -98,7 +162,10 @@ try:
         cn.execute(
             t("MonAn").update().where(t("MonAn").c.maMon == id).values(trangThai="NGUNG_PHUC_VU")
         )
-    check("stopped excluded", not any(r["maMon"] == id for r in s.get(path).json()))
+    check(
+        "stopped excluded",
+        not any(r["maMon"] == id for r in s.get(path, params={"q": "MÓN MỚI"}).json()["items"]),
+    )
     check("stopped detail denied", s.get(path + f"/{id}").status_code == 404)
     check(
         "stopped history accessible",

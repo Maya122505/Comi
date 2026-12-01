@@ -83,7 +83,7 @@ with TestClient(create_app()) as client:
 engine=development_engine()
 try:
     with engine.connect() as cn:
-        assert cn.exec_driver_sql('SELECT DB_NAME()').scalar_one() == 'MamPlan_Development'
+        assert cn.exec_driver_sql('SELECT DB_NAME()').scalar_one() == 'Comi_Development'
         assert cn.exec_driver_sql('SELECT version_num FROM dbo.alembic_version').scalar_one() == '20261102_0005'
 finally: engine.dispose()
 print('Fresh venv imports/API/static/OpenAPI and SELECT-only SQL head check PASS')

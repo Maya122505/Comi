@@ -1,4 +1,4 @@
-"""Create/migrate only localhost/MamPlan_Development. Never reset existing data."""
+"""Create/migrate only localhost/Comi_Development. Never reset existing data."""
 
 import json
 import sys

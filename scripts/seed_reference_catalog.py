@@ -44,7 +44,7 @@ def main():
     ]
 
     def preflight(cn):
-        if cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() != "MamPlan_Development":
+        if cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() != "Comi_Development":
             raise RuntimeError("Wrong target")
         if (
             cn.exec_driver_sql("SELECT version_num FROM dbo.alembic_version").scalar_one()
@@ -166,7 +166,7 @@ def main():
         cursor = cn.connection.driver_connection.cursor()
         try:
             cursor.execute(
-                "BACKUP DATABASE [MamPlan_Development] TO DISK = ? WITH COPY_ONLY, CHECKSUM", backup
+                "BACKUP DATABASE [Comi_Development] TO DISK = ? WITH COPY_ONLY, CHECKSUM", backup
             )
             while cursor.nextset():
                 pass

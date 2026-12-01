@@ -15,17 +15,18 @@ def money(value):
 
 
 def batches(cn, account, *, plan_id=None, first=None, last=None):
-    batch, plan, ing = (t(n) for n in ("DotMua", "ThucDon", "NguyenLieuDot"))
+    batch, plan, ing = (t(n) for n in ("DotMua", "ThucDon", "NguyenLieuKeHoach"))
     cost = (
-        sa.select(sa.func.sum(ing.c.thanhTienDuKien))
-        .where(ing.c.maDotMua == batch.c.maDotMua)
+        sa.select(sa.func.sum(ing.c.thanhTienChot))
+        .select_from(ing.join(t("BuaAn"), t("BuaAn").c.maBuaAn == ing.c.maBuaAn))
+        .where(t("BuaAn").c.maDotMua == batch.c.maDotMua)
         .correlate(batch)
         .scalar_subquery()
     )
     stmt = (
         sa.select(batch, cost.label("estimate"))
         .join(plan, plan.c.maThucDon == batch.c.maThucDon)
-        .where(plan.c.maTaiKhoan == account, plan.c.trangThai == "DA_XAC_NHAN")
+        .where(plan.c.maTaiKhoan == account)
     )
     if plan_id is not None:
         stmt = stmt.where(batch.c.maThucDon == plan_id)
@@ -65,19 +66,46 @@ def week(cn, account, start):
             sa.select(t("ThucDon")).where(
                 t("ThucDon").c.maTaiKhoan == account,
                 t("ThucDon").c.ngayBatDauTuan == start,
-                t("ThucDon").c.trangThai == "DA_XAC_NHAN",
             )
         )
         .mappings()
         .one_or_none()
     )
+    end = start + dt.timedelta(days=6)
+    eat_out_tbl = t("BuaAnNgoai")
+    eat_out_rows = (
+        cn.execute(
+            sa.select(eat_out_tbl)
+            .where(
+                eat_out_tbl.c.maTaiKhoan == account,
+                eat_out_tbl.c.ngayAn >= start,
+                eat_out_tbl.c.ngayAn <= end,
+            )
+            .order_by(eat_out_tbl.c.ngayAn, eat_out_tbl.c.loaiBua)
+        )
+        .mappings()
+        .all()
+    )
+    eat_out_total = sum((Decimal(r["chiPhi"]) for r in eat_out_rows), Decimal(0))
+    eat_out_list = [
+        dict(
+            ngayAn=str(r["ngayAn"]),
+            loaiBua=r["loaiBua"],
+            chiPhi=money(r["chiPhi"]),
+            ghiChu=r["ghiChu"],
+        )
+        for r in eat_out_rows
+    ]
     result = dict(
         mode="week",
         start=str(start),
-        end=str(start + dt.timedelta(days=6)),
+        end=str(end),
         plan=None,
         batches=[],
+        eatOutMeals=eat_out_list,
+        cookedMeals=0,
         tongThucChi=None,
+        tongAnNgoai=money(eat_out_total),
         chenhLech=None,
         recordedBatches=0,
         totalBatches=0,
@@ -85,14 +113,10 @@ def week(cn, account, start):
     )
     if plan is None:
         return result
-    leaf, item, meal = (t(n) for n in ("NguyenLieuKeHoach", "MonTrongBua", "BuaAn"))
+    leaf, meal = (t(n) for n in ("NguyenLieuKeHoach", "BuaAn"))
     estimate = cn.scalar(
         sa.select(sa.func.sum(leaf.c.thanhTienChot))
-        .select_from(
-            leaf.join(item, item.c.maMonTrongBua == leaf.c.maMonTrongBua).join(
-                meal, meal.c.maBuaAn == item.c.maBuaAn
-            )
-        )
+        .select_from(leaf.join(meal, meal.c.maBuaAn == leaf.c.maBuaAn))
         .where(meal.c.maThucDon == plan["maThucDon"])
     )
     if estimate is None:
@@ -106,8 +130,13 @@ def week(cn, account, start):
         .select_from(meal)
         .where(
             meal.c.maThucDon == plan["maThucDon"],
-            ~sa.exists(sa.select(1).where(t("BuaTrongDot").c.maBuaAn == meal.c.maBuaAn)),
+            meal.c.maDotMua.is_(None),
         )
+    )
+    cooked_count = cn.scalar(
+        sa.select(sa.func.count())
+        .select_from(meal)
+        .where(meal.c.maThucDon == plan["maThucDon"])
     )
     result.update(
         plan=dict(
@@ -116,6 +145,7 @@ def week(cn, account, start):
             tongDuToan=money(estimate),
         ),
         batches=rows,
+        cookedMeals=cooked_count or 0,
         tongThucChi=money(total),
         chenhLech=money(plan["nganSachChot"] - total) if total is not None else None,
         recordedBatches=sum(r["tongThucChi"] is not None for r in rows),
@@ -143,10 +173,35 @@ def month(cn, account, selected=None):
         days[row["ngayMuaThucTe"]] = days.get(row["ngayMuaThucTe"], Decimal(0)) + Decimal(
             row["tongThucChi"]
         )
+    eat_out_tbl = t("BuaAnNgoai")
+    eat_out_rows = (
+        cn.execute(
+            sa.select(eat_out_tbl)
+            .where(
+                eat_out_tbl.c.maTaiKhoan == account,
+                eat_out_tbl.c.ngayAn >= first,
+                eat_out_tbl.c.ngayAn <= last,
+            )
+            .order_by(eat_out_tbl.c.ngayAn, eat_out_tbl.c.loaiBua)
+        )
+        .mappings()
+        .all()
+    )
+    eat_out_total = sum((Decimal(r["chiPhi"]) for r in eat_out_rows), Decimal(0))
     return dict(
         mode="month",
         month=selected,
         tongThucChi=money(recorded_total(rows)),
+        tongAnNgoai=money(eat_out_total),
+        eatOutMeals=[
+            dict(
+                ngayAn=str(r["ngayAn"]),
+                loaiBua=r["loaiBua"],
+                chiPhi=money(r["chiPhi"]),
+                ghiChu=r["ghiChu"],
+            )
+            for r in eat_out_rows
+        ],
         batches=rows,
         days=[dict(date=day, tongThucChi=money(amount)) for day, amount in sorted(days.items())],
     )

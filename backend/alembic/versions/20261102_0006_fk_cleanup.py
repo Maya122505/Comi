@@ -14,7 +14,7 @@ depends_on = None
 def upgrade():
     require_development()
     cn = op.get_bind()
-    if cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() != "MamPlan_Development":
+    if cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() != "Comi_Development":
         raise RuntimeError("Development only")
     for name, table in REMOVED.items():
         op.drop_constraint(name, table, schema="dbo", type_="foreignkey")

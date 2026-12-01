@@ -5,7 +5,7 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 
-DATABASE_NAME = "MamPlan_Development"
+DATABASE_NAME = "Comi_Development"
 
 
 def require_development():

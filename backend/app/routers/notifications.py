@@ -7,12 +7,13 @@ from backend.app.routers.auth import engine_for
 from backend.app.routers.profile import session_for
 from backend.app.services import auth, menus
 from backend.app.services.profile import table as t
+from backend.app.validation import PathId
 
 router = APIRouter(prefix="/api/notifications", tags=["In-app notifications"])
 
 
 @router.post("/{identity}/read")
-def mark_read(identity: int, request: Request, response: Response):
+def mark_read(identity: PathId, request: Request, response: Response):
     with engine_for(request).begin() as cn:
         session = session_for(cn, request, True)
         menus.lock_account(cn, session["maTaiKhoan"], True)
@@ -41,13 +42,12 @@ def list_notifications(request: Request, response: Response):
             dict(
                 maThongBao=r["maThongBao"],
                 noiDung=r["noiDung"],
-                ngayTao=r["ngayTao"].isoformat() + "Z",
                 daDoc=r["daDoc"],
             )
             for r in cn.execute(
                 sa.select(t("ThongBao"))
                 .where(t("ThongBao").c.maTaiKhoan == session["maTaiKhoan"])
-                .order_by(t("ThongBao").c.ngayTao.desc(), t("ThongBao").c.maThongBao.desc())
+                .order_by(t("ThongBao").c.maThongBao.desc())
             )
             .mappings()
             .all()

@@ -58,7 +58,7 @@ with backup_engine.connect() as cn:
     cursor = cn.connection.driver_connection.cursor()
     try:
         cursor.execute(
-            "BACKUP DATABASE [MamPlan_Development] TO DISK = ? WITH COPY_ONLY, CHECKSUM", path
+            "BACKUP DATABASE [Comi_Development] TO DISK = ? WITH COPY_ONLY, CHECKSUM", path
         )
         while cursor.nextset():
             pass
@@ -88,7 +88,7 @@ engine.dispose()
 Path("docs/04-testing/patch-a-deployment-results.json").write_text(
     json.dumps(
         {
-            "database": "MamPlan_Development",
+            "database": "Comi_Development",
             "head": head,
             "business_data_hash_unchanged": True,
             "checks_trusted": trusted,

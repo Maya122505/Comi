@@ -14,11 +14,14 @@ from starlette.exceptions import HTTPException
 from backend.app.config import Settings
 from backend.app.routers.auth import router as auth_router
 from backend.app.routers.dish_catalog import router as dish_catalog_router
+from backend.app.routers.feedback import router as feedback_router
 from backend.app.routers.health import router as health_router
+from backend.app.routers.images import router as images_router
 from backend.app.routers.ingredient_catalog import router as ingredient_catalog_router
 from backend.app.routers.menus import router as menus_router
 from backend.app.routers.moderation import router as moderation_router
 from backend.app.routers.notifications import router as notifications_router
+from backend.app.routers.pantry import router as pantry_router
 from backend.app.routers.planning import router as planning_router
 from backend.app.routers.profile import router as profile_router
 from backend.app.routers.proposals import router as proposals_router
@@ -44,7 +47,7 @@ def create_app():
                 app.state.db_engine.dispose()
 
     app = FastAPI(
-        title="MamPlan API",
+        title="Comi API",
         version="0.2.0",
         lifespan=lifespan,
         description="Giai đoạn4 — authentication/session API trên SQL Server development.",
@@ -61,6 +64,8 @@ def create_app():
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         if request.url.path == "/":
             response.headers["Cache-Control"] = "no-cache"
             response.headers["Content-Security-Policy"] = (
@@ -138,8 +143,11 @@ def create_app():
     app.include_router(proposals_router)
     app.include_router(moderation_router)
     app.include_router(ingredient_catalog_router)
+    app.include_router(images_router)
     app.include_router(dish_catalog_router)
     app.include_router(notifications_router)
+    app.include_router(feedback_router)
+    app.include_router(pantry_router)
     app.include_router(menus_router)
     app.include_router(planning_router)
     app.include_router(health_router)

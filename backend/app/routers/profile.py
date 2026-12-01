@@ -7,21 +7,31 @@ from typing import Annotated, Literal
 
 import sqlalchemy as sa
 from fastapi import APIRouter, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from backend.app.routers.auth import engine_for, same_origin
 from backend.app.services import auth, profile
 from backend.app.services.db_integrity import ingredient_key
+from backend.app.validation import Id, RequestBody, calendar_date_input
 
 router = APIRouter(prefix="/api", tags=["Eating profile"])
-Id = Annotated[int, Field(strict=True, gt=0)]
+IngredientId = Annotated[str, Field(pattern=r"^NL[1-9][0-9]{0,18}$")]
 
 
-class Body(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class Body(RequestBody):
+    pass
 
 
 class Budget(Body):
+    soNguoiAn: Annotated[int, Field(strict=True, ge=1, le=2147483647)] | None = None
+
+    @field_validator("soNguoiAn", mode="before")
+    @classmethod
+    def supplied_count_not_null(cls, value):
+        if value is None:
+            raise ValueError("Số người ăn phải là số nguyên từ 1 trở lên")
+        return value
+
     nganSachTuan: Decimal = Field(
         gt=0, lt=Decimal("10000000000000000"), max_digits=18, decimal_places=0
     )
@@ -34,17 +44,25 @@ class Tools(Body):
 class Diet(Body):
     cheDoAn: Literal["AN_MAN", "CHAY_TRUONG", "CHAY_LINH_HOAT"]
     ngayAnChay: list[dt.date] = Field(default_factory=list)
+    ngayKhongAnChay: list[dt.date] = Field(default_factory=list)
+
+    @field_validator("ngayAnChay", "ngayKhongAnChay", mode="before")
+    @classmethod
+    def calendar_days(cls, values):
+        if not isinstance(values, list):
+            raise ValueError("A list of calendar dates is required")
+        return [calendar_date_input(value) for value in values]
 
     @model_validator(mode="after")
-    def flexible_needs_day(self):
-        if self.cheDoAn == "CHAY_LINH_HOAT" and not self.ngayAnChay:
-            raise ValueError("Vui lòng chọn ít nhất một ngày ăn chay")
+    def disjoint_days(self):
+        if set(self.ngayAnChay) & set(self.ngayKhongAnChay):
+            raise ValueError("Một ngày không thể vừa chọn vừa bỏ ăn chay")
         return self
 
 
 class Avoid(Body):
-    diUng: list[Id]
-    khongMuonAn: list[Id]
+    diUng: list[IngredientId]
+    khongMuonAn: list[IngredientId]
 
 
 def session_for(cn, request, write=False, *, role=auth.STUDENT):
@@ -114,9 +132,7 @@ def catalog_tools(request: Request, response: Response):
         result = [
             dict(r)
             for r in cn.execute(
-                sa.select(obj.c.maDungCu, obj.c.tenDungCu, obj.c.moTa, obj.c.trangThai).order_by(
-                    obj.c.maDungCu
-                )
+                sa.select(obj.c.maDungCu, obj.c.tenDungCu, obj.c.trangThai).order_by(obj.c.maDungCu)
             ).mappings()
         ]
     response.headers["Cache-Control"] = "no-store"
@@ -136,9 +152,7 @@ def catalog_ingredients(request: Request, response: Response, q: str = ""):
                 raise auth.AuthError(
                     422, "INVALID_SEARCH", "Nội dung tìm kiếm không hợp lệ."
                 ) from None
-            statement = statement.where(
-                obj.c.tenNguyenLieuChuanHoa.contains(search_key, autoescape=True)
-            )
+            statement = statement.where(obj.c.tenNguyenLieu.contains(search_key, autoescape=True))
         result = [dict(r) for r in cn.execute(statement.order_by(obj.c.maNguyenLieu)).mappings()]
     response.headers["Cache-Control"] = "no-store"
     return result

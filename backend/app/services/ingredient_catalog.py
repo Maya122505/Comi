@@ -56,13 +56,13 @@ def detail(cn, identity, write=False):
 
 def listing(cn, q="", group=None, state=None):
     obj = t("NguyenLieu")
-    stmt = sa.select(obj)
+    stmt = sa.select(obj).where(obj.c.trangThai != "RIENG_TU")
     if q.strip():
         try:
             key = ingredient_key(q).replace("[", "[[]")
         except ValueError:
             raise auth.AuthError(422, "INVALID_SEARCH", "Nội dung tìm kiếm không hợp lệ.") from None
-        stmt = stmt.where(obj.c.tenNguyenLieuChuanHoa.contains(key, autoescape=True))
+        stmt = stmt.where(obj.c.tenNguyenLieu.contains(key, autoescape=True))
     if group is not None:
         stmt = stmt.where(obj.c.maNhom == group)
     if state is not None:
@@ -76,7 +76,7 @@ def listing(cn, q="", group=None, state=None):
 
 def duplicate(cn, key, exclude=None):
     obj = t("NguyenLieu")
-    stmt = sa.select(obj).where(obj.c.tenNguyenLieuChuanHoa == key)
+    stmt = sa.select(obj).where(obj.c.tenNguyenLieu == key, obj.c.trangThai != "RIENG_TU")
     if exclude is not None:
         stmt = stmt.where(obj.c.maNguyenLieu != exclude)
     row = cn.execute(stmt).mappings().one_or_none()
@@ -84,7 +84,7 @@ def duplicate(cn, key, exclude=None):
         raise auth.AuthError(
             409,
             "DUPLICATE_INGREDIENT",
-            f"Nguyên liệu này đã tồn tại trong danh mục: {row['maNghiepVu']} — "
+            f"Nguyên liệu này đã tồn tại trong danh mục: {row['maNguyenLieu']} — "
             + ("Đang sử dụng" if row["trangThai"] == "DANG_SU_DUNG" else "Ngừng sử dụng")
             + ".",
         )
@@ -99,7 +99,6 @@ def impact(cn, identity):
             sa.select(
                 ver.c.maMon,
                 ver.c.tenMon,
-                ver.c.soPhienBan,
                 ver.c.trangThaiPhienBan,
                 dish.c.trangThai,
             )
@@ -109,7 +108,7 @@ def impact(cn, identity):
                 )
             )
             .where(recipe.c.maNguyenLieu == identity)
-            .order_by(ver.c.maMon, ver.c.soPhienBan)
+            .order_by(ver.c.maMon, ver.c.maPhienBan)
         )
         .mappings()
         .all()
@@ -117,14 +116,14 @@ def impact(cn, identity):
     return dict(ingredient=row, recipes=links)
 
 
-def save(cn, payload, identity=None):
+def save(cn, payload, identity=None, *, validate_only=False):
     old = detail(cn, identity, True) if identity else None
     if old and payload["expectedToken"] != old["token"]:
         raise auth.AuthError(
             409, "CATALOG_CHANGED", "Bản ghi đã thay đổi. Vui lòng tải lại danh sách."
         )
-    name = proposals.utf16(payload["tenNguyenLieu"], 200)
     try:
+        name = ingredient_key(proposals.utf16(payload["tenNguyenLieu"], 200))
         key = ingredient_key(name)
     except ValueError:
         raise auth.AuthError(422, "INVALID_NAME", "Tên nguyên liệu không hợp lệ.") from None
@@ -184,7 +183,11 @@ def save(cn, payload, identity=None):
     ):
         raise auth.AuthError(422, "INVALID_CATALOG_REFERENCE", "Nhóm hoặc đơn vị không hợp lệ.")
     values = {k: payload[k] for k in ["maNhom", "maDonViChuan", "maDonViTinhGia", "giaThamChieu"]}
-    values.update(tenNguyenLieu=name, tenNguyenLieuChuanHoa=key)
+    if "duongDanAnh" in payload:
+        values["duongDanAnh"] = payload["duongDanAnh"]
+    values.update(tenNguyenLieu=key)
+    if validate_only:
+        return None
     if old:
         cn.execute(
             t("NguyenLieu")

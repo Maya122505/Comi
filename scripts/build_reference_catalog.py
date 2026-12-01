@@ -175,6 +175,11 @@ def classify(name):
 
 
 def main():
+    raise RuntimeError(
+        "Legacy synthetic recipe builder is disabled after fidelity audit 2026-11-06. "
+        "Do not regenerate or publish templated instructions/estimated ingredient amounts. "
+        "Use individually verified source recipes and a reviewed replacement plan."
+    )
     sources = json.loads((ROOT / ".tmp/catalog-sources/recipes.json").read_text(encoding="utf8"))
     recipes = []
     catalog = {}

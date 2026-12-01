@@ -11,82 +11,36 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 SUITES = [
-    ("lint", ["-m", "ruff", "check", "backend", "scripts"]),
-    ("unit", ["-m", "pytest", "-q"]),
-    ("database", ["scripts/test_development_db.py"]),
-]
-SUITES += [
-    (n + "_api", ["scripts/test_" + n + "_api.py"])
-    for n in [
-        "auth",
-        "profile",
-        "menu",
-        "planning",
-        "shopping",
-        "statistics",
-        "proposals",
-        "moderation",
-        "ingredient_catalog",
-        "dish_catalog",
-        "system_reports",
-        "student_catalog",
-        "login_destination",
-    ]
-]
-SUITES += [
-    ("idempotency_runtime", ["scripts/test_idempotency_runtime.py"]),
-    ("cross_role", ["scripts/test_cross_role_journey.py"]),
-]
-SUITES += [
-    (n + "_browser", ["scripts/test_" + n + "_browser.py"])
-    for n in [
-        "auth",
-        "profile",
-        "menu",
-        "planning",
-        "shopping",
-        "statistics",
-        "proposals",
-        "moderation",
-        "ingredient_catalog",
-        "dish_catalog",
-        "system_reports",
-        "student_catalog",
-        "login_home",
-        "idempotency",
-        "role_shell",
-    ]
-]
-SUITES += [
-    ("profile_failure_api", ["scripts/test_profile_failure_api.py"]),
-    ("profile_edge_browser", ["scripts/test_profile_edge_browser.py"]),
-    ("planning_edge_browser", ["scripts/test_planning_edge_browser.py"]),
-    ("menu_edge_browser", ["scripts/test_menu_edge_browser.py"]),
-    ("shopping_edge_browser", ["scripts/test_shopping_edge_browser.py"]),
-    ("auth_failure_api", ["scripts/test_auth_failure_api.py"]),
-    ("auth_failure_browser", ["scripts/test_auth_failure_browser.py"]),
-    ("xlsx_reader", ["scripts/verify_report_xlsx_reader.py"]),
-    ("delivery_audit", ["scripts/verify_idempotency_delivery.py"]),
+    ("lint", ["-m", "ruff", "check", "backend", "scripts", "--no-cache"]),
+    ("unit", ["-B", "-m", "pytest", "-q", "-p", "no:cacheprovider"]),
+    ("lean_database", ["scripts/test_lean_database.py"]),
+    ("lean_api", ["scripts/test_lean_system.py"]),
+    ("backend_actors", ["scripts/test_backend_actors.py"]),
+    ("lean_browser", ["scripts/test_lean_browser.py"]),
 ]
 
 
 def main():
     from backend.app.development_db import development_engine
+    from scripts.deploy_lean_schema import rehearsal_engine
 
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="+", choices=[n for n, _ in SUITES])
+    parser.add_argument("--target", choices=["rehearsal", "main"], default="rehearsal")
     args = parser.parse_args()
-    engine = development_engine()
+    expected_revision = "20261114_0015"
+    engine = development_engine() if args.target == "main" else rehearsal_engine()
     try:
         with engine.connect() as cn:
             if (
-                cn.exec_driver_sql("SELECT DB_NAME()").scalar_one() != "MamPlan_Development"
+                cn.exec_driver_sql("SELECT DB_NAME()").scalar_one()
+                != ("Comi_Development" if args.target == "main" else "MamPlan_Lean_Rehearsal_02")
                 or cn.exec_driver_sql("SELECT version_num FROM dbo.alembic_version").scalar_one()
-                != "20261102_0005"
+                != expected_revision
             ):
                 raise RuntimeError(
-                    "Regression requires authorized development at0005; no automatic migration"
+                    f"Regression requires {expected_revision}; no automatic migration"
                 )
     finally:
         engine.dispose()
@@ -97,6 +51,8 @@ def main():
     for name, command in SUITES:
         if args.only and name not in args.only:
             continue
+        if name.startswith("lean_") or name == "backend_actors":
+            command = [*command, "--target", args.target]
         print("RUN " + name, flush=True)
         start = dt.datetime.now(dt.timezone.utc)
         try:
@@ -130,8 +86,8 @@ def main():
             json.dumps(
                 dict(
                     run_id=run_id,
-                    target="localhost/MamPlan_Development",
-                    revision="20261102_0005",
+                    target=args.target,
+                    revision=expected_revision,
                     complete=len(results) == len(args.only or SUITES),
                     results=results,
                 ),

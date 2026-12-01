@@ -6,13 +6,11 @@ __pycache__/
 .ruff_cache/
 .env
 .env.*
-!.env.example
 node_modules/
 coverage/
 *.log
 
-# Environment files: share only the reviewed placeholder template.
-# Existing .env/.env.* rules above also cover nested directories.
+# Keep environment-specific configuration out of Git.
 venv/
 env/
 ENV/
@@ -65,6 +63,9 @@ $RECYCLE.BIN/
 *.sln.docstates
 
 # Local-only settings and credential material; do not ignore shared config.py.
+/cloudflared.exe
+/May
+/.dockerignore
 *.local
 *.local.*
 *.credentials.json
@@ -103,12 +104,12 @@ _netrc
 *.data.sql
 *_data_dump.sql
 
-# User decision: keep documentation and reports local, do not publish to GitHub.
-# These rules do not remove files already tracked or present in Git history.
+# Keep documentation and reports local; the root README is the sole Markdown exception.
 docs/
 documents/
 documentation/
 *.md
+!/README.md
 *.doc
 *.docx
 *.pdf
@@ -119,3 +120,4 @@ documentation/
 *.xls
 *.xlsx
 *.drawio
+/var/uploads/

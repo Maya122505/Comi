@@ -9,6 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend.app.services import auth, menus, proposals
 from backend.app.services.db_integrity import replace_recipe_version
 from backend.app.services.profile import table as t
+from backend.app.services.recipe_content import fields
 
 logger = logging.getLogger("mamplan")
 
@@ -21,17 +22,35 @@ def pending(cn):
             maDeXuat=r["maDeXuat"],
             tenMon=r["tenMon"],
             nguoiGui=r["hoTen"],
-            ngayGui=r["ngayGui"].isoformat() + "Z",
+            loaiChayMan=r["loaiChayMan"],
+            loaiMon=r["loaiMon"],
+            duongDanAnh=r["duongDanAnh"],
         )
         for r in cn.execute(
-            sa.select(obj.c.maDeXuat, obj.c.tenMon, obj.c.ngayGui, account.c.hoTen)
+            sa.select(
+                obj.c.maDeXuat,
+                obj.c.tenMon,
+                account.c.hoTen,
+                obj.c.loaiChayMan,
+                obj.c.loaiMon,
+                obj.c.duongDanAnh,
+            )
             .join(account, account.c.maTaiKhoan == obj.c.maNguoiGui)
             .where(obj.c.trangThaiDuyet == "CHO_DUYET")
-            .order_by(obj.c.ngayGui, obj.c.maDeXuat)
+            .order_by(obj.c.maDeXuat)
         )
         .mappings()
         .all()
     ]
+
+
+def pending_count(cn):
+    obj = t("DeXuatMon")
+    return {
+        "count": cn.scalar(
+            sa.select(sa.func.count()).select_from(obj).where(obj.c.trangThaiDuyet == "CHO_DUYET")
+        )
+    }
 
 
 def proposal(cn, identity, write=False):
@@ -64,29 +83,50 @@ def detail(cn, identity):
         for r in cn.execute(
             sa.select(t("DeXuatThanhPhan"))
             .where(t("DeXuatThanhPhan").c.maDeXuat == identity)
-            .order_by(t("DeXuatThanhPhan").c.maThanhPhanDX)
+            .order_by(t("DeXuatThanhPhan").c.soDong)
         )
         .mappings()
         .all()
     ]
+    dish, version, recipe, unit = (t(name) for name in (
+        "MonAn", "PhienBanMon", "CongThucNguyenLieu", "DonVi"
+    ))
+    source_version = (
+        sa.select(sa.func.min(version.c.maPhienBan))
+        .join(dish, dish.c.maMon == version.c.maMon)
+        .where(dish.c.maDeXuatNguon == identity, dish.c.trangThai == "RIENG_TU")
+        .scalar_subquery()
+    )
+    candidates = cn.execute(
+        sa.select(recipe.c.maNguyenLieu, recipe.c.maDonVi, recipe.c.soLuong, unit.c.kyHieu)
+        .join(unit, unit.c.maDonVi == recipe.c.maDonVi)
+        .where(recipe.c.maPhienBan == source_version)
+    ).all()
+    # The source rows lack catalog IDs. Recover only unambiguous pairs from the
+    # private recipe created in the same submission transaction.
+    if len(candidates) == len(lines):
+        for line in lines:
+            key = (line["soLuong"], line["donViDeXuat"])
+            matches = [r for r in candidates if (r.soLuong, r.kyHieu) == key]
+            if len(matches) == 1 and sum(
+                (r["soLuong"], r["donViDeXuat"]) == key for r in lines
+            ) == 1:
+                line["maNguyenLieuGoiY"] = matches[0].maNguyenLieu
+                line["maDonViGoiY"] = matches[0].maDonVi
     for line in lines:
         for key, value in list(line.items()):
             if isinstance(value, Decimal):
                 line[key] = str(value)
-        if line["maNguyenLieuDaChon"] is not None:
-            line["tenNguyenLieuDaChon"] = cn.scalar(
-                sa.select(t("NguyenLieu").c.tenNguyenLieu).where(
-                    t("NguyenLieu").c.maNguyenLieu == line["maNguyenLieuDaChon"]
-                )
-            )
     return dict(
         maDeXuat=identity,
         tenMon=row["tenMon"],
         loaiChayMan=row["loaiChayMan"],
-        huongDanCheBien=row["huongDanCheBien"],
+        loaiMon=row["loaiMon"],
+        duongDanAnh=row["duongDanAnh"],
+        **fields(row),
         nguoiGui=sender,
-        ngayGui=row["ngayGui"].isoformat() + "Z",
         ingredients=lines,
+        dungCuMoi=proposed_tools(cn, identity),
         dungCu=cn.execute(
             sa.select(t("DeXuatDungCu").c.maDungCu).where(t("DeXuatDungCu").c.maDeXuat == identity)
         )
@@ -98,6 +138,15 @@ def detail(cn, identity):
         .scalars()
         .all(),
     )
+
+
+def proposed_tools(cn, identity):
+    source = t("DeXuatDungCuMoi")
+    return cn.scalars(
+        sa.select(source.c.tenDungCu)
+        .where(source.c.maDeXuat == identity)
+        .order_by(source.c.tenDungCu)
+    ).all()
 
 
 def reject(cn, account, identity, reason):
@@ -113,7 +162,6 @@ def reject(cn, account, identity, reason):
         .values(
             trangThaiDuyet="TU_CHOI",
             maNguoiDuyet=account,
-            ngayXuLy=auth.utcnow(),
             lyDoTuChoi=reason,
         )
     )
@@ -128,6 +176,11 @@ def reject(cn, account, identity, reason):
 def approve(cn, account, identity, payload):
     menus.lock_account(cn, account, True)
     row = proposal(cn, identity, True)
+    tool_mapping = payload.get("toolMapping", {})
+    if set(tool_mapping) != set(proposed_tools(cn, identity)) or not set(
+        tool_mapping.values()
+    ).issubset(payload["dungCu"]):
+        raise auth.AuthError(422, "INVALID_TOOL_MAPPING", "Vui lòng liên kết tất cả dụng cụ mới.")
     source = (
         cn.execute(
             sa.select(t("DeXuatThanhPhan")).where(t("DeXuatThanhPhan").c.maDeXuat == identity)
@@ -139,7 +192,7 @@ def approve(cn, account, identity, payload):
     targets = {r["maNguyenLieu"] for r in payload["ingredients"]}
     if (
         len(mapping) != len(source)
-        or {m["maThanhPhanDX"] for m in mapping} != {r["maThanhPhanDX"] for r in source}
+        or {m["soDong"] for m in mapping} != {r["soDong"] for r in source}
         or {m["maNguyenLieu"] for m in mapping} != targets
     ):
         raise auth.AuthError(
@@ -154,7 +207,7 @@ def approve(cn, account, identity, payload):
             "Vui lòng chọn nguyên liệu đang sử dụng trong danh mục trước khi phê duyệt.",
         )
     name = proposals.utf16(payload["tenMon"], 200)
-    instructions = payload["huongDanCheBien"].strip()
+    instructions = fields(payload)["huongDanCheBien"]
     if (
         not instructions
         or len(set(payload["buaAn"])) != len(payload["buaAn"])
@@ -193,31 +246,68 @@ def approve(cn, account, identity, payload):
             "Chưa đủ giá hoặc quy đổi hợp lệ để phê duyệt. Vui lòng chuẩn hóa danh mục trước.",
         )
     now = auth.utcnow()
-    dish = cn.execute(
-        t("MonAn").insert().values(trangThai="CONG_KHAI", ngayTao=now, ngayCapNhat=now)
-    ).inserted_primary_key[0]
-    version = replace_recipe_version(
-        cn,
-        dish,
-        dict(
-            tenMon=name,
-            loaiChayMan=payload["loaiChayMan"],
-            huongDanCheBien=instructions,
-            ngayTao=now,
-        ),
-        [
-            dict(maNguyenLieu=r["maNguyenLieu"], maDonVi=r["maDonVi"], soLuong=r["soLuong"])
-            for r in payload["ingredients"]
-        ],
-        payload["dungCu"],
-        payload["buaAn"],
-    )
-    for item in mapping:
+    linked = (
         cn.execute(
-            t("DeXuatThanhPhan")
-            .update()
-            .where(t("DeXuatThanhPhan").c.maThanhPhanDX == item["maThanhPhanDX"])
-            .values(maNguyenLieuSauDuyet=item["maNguyenLieu"])
+            sa.select(t("MonAn"))
+            .where(t("MonAn").c.maDeXuatNguon == identity)
+            .with_hint(t("MonAn"), "WITH (UPDLOCK,HOLDLOCK)", dialect_name="mssql")
+        )
+        .mappings()
+        .one_or_none()
+    )
+    if linked:
+        dish = linked["maMon"]
+        if linked["trangThai"] != "RIENG_TU":
+            raise auth.AuthError(
+                409, "PRIVATE_RECIPE_CHANGED", "Món không còn ở trạng thái riêng tư."
+            )
+        cn.execute(
+            t("MonAn").update().where(t("MonAn").c.maMon == dish).values(trangThai="CONG_KHAI")
+        )
+    else:
+        dish = cn.execute(
+            t("MonAn").insert().values(trangThai="CONG_KHAI", maDeXuatNguon=identity)
+        ).inserted_primary_key[0]
+    version = None
+    if linked:
+        from backend.app.services import dish_catalog
+
+        current = dish_catalog.detail(cn, dish)
+
+        def recipe_key(rows):
+            return sorted(
+                (r["maNguyenLieu"], r["maDonVi"], Decimal(str(r["soLuong"]))) for r in rows
+            )
+
+        if (
+            current["tenMon"] == name
+            and current["loaiChayMan"] == payload["loaiChayMan"]
+            and all(current.get(key) == value for key, value in fields(payload).items())
+            and current["loaiMon"] == (payload.get("loaiMon") or row["loaiMon"])
+            and current.get("duongDanAnh") == payload.get("duongDanAnh", row.get("duongDanAnh"))
+            and set(current["dungCu"]) == set(payload["dungCu"])
+            and set(current["buaAn"]) == set(payload["buaAn"])
+            and recipe_key(current["ingredients"]) == recipe_key(payload["ingredients"])
+        ):
+            version = current["maPhienBan"]
+    if version is None:
+        version = replace_recipe_version(
+            cn,
+            dish,
+            dict(
+                loaiMon=payload.get("loaiMon") or row["loaiMon"],
+                tenMon=name,
+                loaiChayMan=payload["loaiChayMan"],
+                **fields(payload),
+                duongDanAnh=payload.get("duongDanAnh", row.get("duongDanAnh")),
+                ngayTao=now,
+            ),
+            [
+                dict(maNguyenLieu=r["maNguyenLieu"], maDonVi=r["maDonVi"], soLuong=r["soLuong"])
+                for r in payload["ingredients"]
+            ],
+            payload["dungCu"],
+            payload["buaAn"],
         )
     cn.execute(
         t("DeXuatMon")
@@ -226,9 +316,7 @@ def approve(cn, account, identity, payload):
         .values(
             trangThaiDuyet="DA_DUYET",
             maNguoiDuyet=account,
-            ngayXuLy=now,
             lyDoTuChoi=None,
-            maMonSauDuyet=dish,
             maPhienBanSauDuyet=version,
         )
     )
@@ -252,7 +340,6 @@ def notify_after_commit(engine, result):
                     maTaiKhoan=result["maNguoiGui"],
                     maDeXuat=result["maDeXuat"],
                     noiDung=result["notification"],
-                    ngayTao=auth.utcnow(),
                     daDoc=False,
                 )
             )

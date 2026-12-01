@@ -1,0 +1,748 @@
+/* Comi 10-Color Culinary Theme System
+ * Palette:
+ *   #CC010A (Crimson Red)    - Primary brand, topbar, primary CTAs, active tabs, error/over-budget
+ *   #D22701 (Chili Red)      - Primary hover, active focus ring, warm hover borders
+ *   #4E070C (Deep Burgundy)  - Pressed state, high-contrast ink on cream/amber/avocado, toast bg
+ *   #FF670E (Warm Orange)    - Favorite highlight, batch/swap accent, culinary highlights
+ *   #FDE4CE (Warm Cream)     - Secondary button fill, soft surfaces, selected hover, soft notices
+ *   #883A61 (Plum Mauve)     - Secondary accent, private dishes, eat-out/not-cook, modified tags
+ *   #E7A545 (Honey Amber)    - Warning, pending, mid-budget meter, recipe tips (with dark ink)
+ *   #AAD15F (Avocado Green)  - Soft positive pills ("Chay", "Còn dư", "Đã duyệt", "Thành công")
+ *   #72B800 (Fresh Lime)     - Healthy progress bar fill, positive meter
+ *   #189E01 (Leaf Green)     - Success icons, positive borders, savings checkmarks
+ */
+
+:root {
+  --primary: #cc010a;
+  --primary-hover: #d22701;
+  --primary-dark: #4e070c;
+  --accent: #e7a545;
+  --orange: #ff670e;
+  --plum: #883a61;
+  --avocado: #aad15f;
+  --lime: #72b800;
+  --success: #189e01;
+  --page: #fcecde;
+  --nav-surface: #fcecde;
+  --card: #fff7ee;
+  --soft: #fde4ce;
+  --soft-alt: #f7ecdb;
+  --ink: #2d241e;
+  --muted: #6f6053;
+  --line: #d8cbb8;
+  --border: #d8cbb8;
+  --backdrop: rgba(30, 20, 10, 0.45);
+}
+
+/* 1. Page & Surfaces */
+body {
+  color: var(--ink);
+  background: var(--page);
+}
+
+.card,
+dialog,
+.profile-dialog,
+.account-popover,
+.notification-panel {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+}
+
+dialog::backdrop,
+.profile-dialog::backdrop,
+.pantry-dialog::backdrop,
+.eatout-confirm-dialog::backdrop,
+.meal-swap-dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* 2. Navigation (Topbar, Bottom Nav, Sidebar) */
+.topbar {
+  background: var(--primary);
+  border-bottom: 1px solid var(--primary-dark);
+  box-shadow: 0 3px 12px rgba(78, 7, 12, 0.16);
+}
+
+.topbar .brand,
+.topbar .brand strong,
+.topbar .brand strong span,
+.topbar #shell-message {
+  color: #fffaf5;
+}
+
+.topbar .header-tools .guest-header-links > .auth-primary {
+  color: var(--primary) !important;
+  background: var(--card) !important;
+  border-color: #fffaf5 !important;
+}
+
+.topbar .header-tools .guest-header-links > .auth-primary:hover {
+  color: var(--primary-dark) !important;
+  background: var(--soft) !important;
+  border-color: var(--soft) !important;
+}
+
+.main-nav {
+  background: var(--nav-surface);
+  border-color: var(--line);
+}
+
+body[data-role=student] .main-nav a[aria-current="page"],
+body[data-role=admin] .main-nav a[aria-current="page"] {
+  color: var(--primary);
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+body[data-role=student] .main-nav a:hover,
+body[data-role=admin] .main-nav a:hover {
+  color: var(--primary-dark);
+  background: var(--soft-alt);
+}
+
+/* 3. Buttons (Primary, Secondary, Filter, Tab, Dialog) */
+.auth-primary,
+.editor-actions .auth-primary,
+.student-dialog-footer .auth-primary,
+.menu-tabs [aria-pressed=true],
+.menu-day-picker [aria-pressed=true],
+.stats-seg-btn.is-active,
+.shopping-state-filters button[aria-pressed=true],
+.shopping-filter-btn[aria-pressed=true],
+.planning-preset-chip.is-active,
+.catalog-filter-chip.is-active {
+  color: #fffaf5;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.auth-primary:hover:not(:disabled),
+.editor-actions .auth-primary:hover:not(:disabled),
+.student-dialog-footer .auth-primary:hover:not(:disabled) {
+  color: #fffaf5;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.auth-primary:active:not(:disabled),
+.editor-actions .auth-primary:active:not(:disabled),
+.student-dialog-footer .auth-primary:active:not(:disabled) {
+  color: #fffaf5;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.auth-secondary,
+.soft-link,
+.student-dialog-close {
+  color: var(--primary-dark);
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+.auth-secondary:hover:not(:disabled),
+.soft-link:hover,
+.student-dialog-close:hover {
+  color: var(--primary);
+  background: var(--nav-surface);
+  border-color: var(--primary-hover);
+}
+
+.ingredient-chip,
+.pantry-chip,
+.pantry-quick-chip {
+  color: var(--primary-dark);
+  background: var(--soft-alt);
+  border-color: var(--line);
+}
+
+.pantry-chip.is-selected,
+.pantry-quick-chip.is-selected {
+  color: var(--ink);
+  background: var(--avocado);
+  border-color: var(--success);
+}
+
+.stats-seg-btn,
+.shopping-state-filters button,
+.shopping-filter-btn,
+.planning-preset-chip,
+.catalog-filter-chip,
+.menu-day-picker button {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+}
+
+.stats-segmented-control {
+  background: var(--soft-alt);
+  border: 1px solid var(--line);
+}
+
+/* 4. Form Controls & Focus States */
+input:not([type=checkbox]):not([type=radio]),
+select,
+textarea,
+.custom-select-trigger,
+.custom-select-menu,
+.custom-datepicker-trigger {
+  color: var(--ink);
+  background: var(--nav-surface);
+  border-color: var(--line);
+}
+
+input[type=checkbox],
+input[type=radio] {
+  accent-color: var(--primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.custom-select-trigger:focus-visible {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: 2px;
+}
+
+.custom-select-item {
+  color: var(--ink);
+  background: transparent;
+}
+
+.custom-select-item:hover,
+.custom-select-item.is-selected,
+.custom-select-item.selected {
+  color: var(--primary-dark);
+  background: var(--soft);
+}
+
+/* 5. Badges & Pills (Guaranteed AA/AAA Contrast) */
+.home-budget-badge.is-safe,
+.status-success,
+.is-success,
+.state-active,
+.approved,
+.badge-remaining:not(.is-over) {
+  color: var(--ink);
+  background: var(--avocado);
+  border-color: var(--success);
+}
+
+.home-budget-badge.is-warn,
+.status-warning,
+.is-warning,
+.state-pending,
+.badge-eatout {
+  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.status-error,
+.is-error,
+.state-rejected,
+.over-budget,
+.badge-remaining.is-over {
+  color: #fffaf5;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.meal-diet.is-man,
+.dish-type.is-man {
+  color: var(--primary);
+  background: var(--soft);
+  border-color: var(--primary-hover);
+}
+
+.meal-diet:not(.is-man):not(.is-mixed),
+.dish-type:not(.is-man):not(.is-private),
+.recipe-diet.diet-chay {
+  color: var(--ink);
+  background: var(--avocado);
+  border-color: var(--success);
+}
+
+.meal-not-cook-tag,
+.catalog-dish .dish-type.is-private,
+.plan-status-pill.is-modified {
+  color: var(--plum);
+  background: var(--soft);
+  border-color: var(--plum);
+}
+
+/* 6. Progress & Meter */
+progress,
+.budget-progress-track,
+.stats-bar-track {
+  background: var(--soft-alt);
+  border-color: var(--line);
+}
+
+.budget-progress-fill,
+.stats-bar-fill {
+  background: var(--lime);
+}
+
+.budget-progress-fill.is-warn {
+  background: var(--accent);
+}
+
+.budget-progress-fill.is-over {
+  background: var(--primary);
+}
+
+/* 7. Tables & Lists */
+table th {
+  color: var(--primary-dark);
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+table td {
+  border-color: var(--line);
+}
+
+/* 8. Notifications, Toasts & Alerts */
+.comi-toast {
+  color: #6f6053;
+  background: #f7ecdb;
+  border: 1px solid #e7a545;
+}
+
+.connection-alert,
+.planning-error,
+[role=alert]:not(:empty) {
+  color: var(--primary-dark);
+  background: var(--soft);
+  border-color: var(--primary);
+}
+
+/* 9. Typography Parity Fixes */
+body[data-role=student] #main-content .stats-month-total .kpi-label {
+  font-size: calc(var(--workspace-text) + 2px) !important;
+  font-weight: 650 !important;
+  color: var(--primary-dark) !important;
+}
+
+body[data-role=student] #main-content .stats-month-total .kpi-val.is-primary {
+  font-size: var(--workspace-kpi-sub) !important;
+  font-weight: 750 !important;
+  color: var(--primary) !important;
+}
+
+/* Planning card: reuse the same card, tab and button language as the rest of Comi. */
+body[data-role=student] .planner-quick {
+  --primary: #d22701;
+  --ink: #4e070c;
+  --muted: #74615a;
+  --line: #e6d9ce;
+  --card: #fff7ee;
+  --nav-surface: #faf4ed;
+  --soft-alt: #f7eadc;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] .planner-quick .planning-top-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0;
+  border-bottom: 0 !important;
+}
+
+body[data-role=student] .planner-quick .planning-title-area h2 {
+  color: var(--ink) !important;
+}
+
+body[data-role=student] .planner-quick .planning-week-picker,
+body[data-role=student] .planner-quick .planning-week-picker input {
+  color: var(--ink) !important;
+  background: var(--nav-surface) !important;
+  border-color: var(--line) !important;
+}
+
+body[data-role=student] .planner-quick .planning-profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body[data-role=student] .planner-quick .planning-profile-badges strong {
+  color: var(--ink) !important;
+}
+
+body[data-role=student] .planner-quick .planning-profile-badges .budget-label {
+  color: var(--muted) !important;
+}
+
+body[data-role=student] .planner-quick .planning-mode-switch {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0;
+  padding: 4px;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+}
+
+body[data-role=student] .planner-quick .planning-mode-switch > .planning-mode-btn {
+  min-height: 44px;
+  color: var(--muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-weight: 650;
+}
+
+body[data-role=student] .planner-quick .planning-mode-switch > .planning-mode-btn[aria-pressed=true] {
+  color: #fffaf5 !important;
+  background: var(--primary) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] .planner-quick .planning-day-picker {
+  background: var(--nav-surface);
+}
+
+body[data-role=student] .planner-quick .planning-meal-modes {
+  background: var(--soft-alt) !important;
+}
+
+body[data-role=student] .planner-quick .planning-meal-modes > .planning-mode-btn {
+  min-height: 44px;
+  color: var(--ink) !important;
+  white-space: normal;
+}
+
+body[data-role=student] .planner-quick .planning-meal-modes > .planning-mode-btn.is-active {
+  background: var(--primary) !important;
+  color: #fffaf5 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] .planner-quick .planning-meal-options > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--soft-alt);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+body[data-role=student] .planner-quick .planning-meal-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+body[data-role=student] .planner-quick .planning-meal-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 90px);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+body[data-role=student] .planner-quick .planning-meal-time input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 8px !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid #cbb5a3 !important;
+  border-radius: 8px;
+}
+
+body[data-role=student] .planner-quick .planning-meal-time input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+body[data-role=student] .planner-quick .planning-meal-time input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+body[data-role=student] .planner-quick .planning-meal-time-hint {
+  display: block;
+  color: var(--muted);
+}
+
+body[data-role=student] .planner-quick .planning-type-slots {
+  margin-top: 4px;
+  padding: 8px 10px;
+  background: var(--nav-surface);
+  border-color: var(--line);
+  border-radius: 8px;
+}
+
+body[data-role=student] .planner-quick .planning-meal-options .planning-rice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 6px 8px;
+}
+
+body[data-role=student] .planner-quick .planning-rice .rice-amount-control {
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 4px;
+  gap: 2px;
+}
+
+body[data-role=student] .planner-quick .planning-rice .rice-amount-control[hidden] {
+  display: none !important;
+}
+
+body[data-role=student] .planner-quick .planning-quick-panel,
+body[data-role=student] .planner-quick .planning-extra-opts {
+  margin: 8px 0;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] .planner-quick .quick-panel-head {
+  margin: 0 0 10px;
+  align-items: center;
+}
+
+body[data-role=student] .planner-quick .quick-selected-badge {
+  color: var(--muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 500;
+}
+
+body[data-role=student] .planner-quick .quick-preset-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+body[data-role=student] .planner-quick .quick-chip {
+  font-size: 15px !important;
+  min-height: 44px;
+  width: 100%;
+  color: var(--ink) !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+
+body[data-role=student] .planner-quick .quick-chip:hover,
+body[data-role=student] .planner-quick .quick-chip.is-selected {
+  color: var(--primary) !important;
+  background: #fde4ce !important;
+  border-color: var(--primary) !important;
+}
+
+body[data-role=student] .planner-quick .planning-extra-opts > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink) !important;
+  background: #fde4ce !important;
+  border: 1px solid #e8c5ab;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 15px !important;
+  font-weight: 600;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+body[data-role=student] .planner-quick #planning-priority-title {
+  margin: 0;
+  color: var(--ink);
+}
+
+body[data-role=student] .planner-quick .planning-extra-opts > summary::-webkit-details-marker {
+  display: none;
+}
+
+body[data-role=student] .planner-quick .planning-details-chevron {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-inline: 4px;
+  color: var(--primary);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+body[data-role=student] .planner-quick :is(.planning-extra-opts, .planning-meal-options)[open] > summary > .planning-details-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+body[data-role=student] .planner-quick .planning-extra-opts[open] > summary {
+  margin-bottom: 8px;
+}
+
+body[data-role=student] .planner-quick .planning-ricecooker-toggle {
+  color: var(--ink) !important;
+  background: transparent !important;
+}
+
+body[data-role=student] .planner-quick .planning-ricecooker-toggle input {
+  accent-color: var(--success) !important;
+}
+
+body[data-role=student] .planner-quick .planning-priority-rank:not(:empty) {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  min-height: 24px;
+  margin-inline-start: auto;
+  border-radius: 6px;
+  background: #fde4ce;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body[data-role=student] .planner-quick .editor-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+body[data-role=student] #planning-profile .profile-badge {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 6px 10px !important;
+  border: 1px solid #e8c5ab !important;
+  border-radius: 8px !important;
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  line-height: 1.4 !important;
+  white-space: normal;
+}
+body[data-role=student] #planning-profile.planning-profile-badges {
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+body[data-role=student] #planning-profile .profile-badge strong {
+  flex: 0 0 auto;
+  color: #2d241e !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  text-align: right;
+}
+body[data-role=student] #planning-profile .profile-badge.badge-diet {
+  justify-content: flex-start;
+}
+body[data-role=student] #planning-profile .profile-badge.badge-diet.is-veg {
+  border-color: #aad15f !important;
+  background: #eef6e2 !important;
+  color: #45651a !important;
+}
+body[data-role=student] .planner-quick .planning-budget-help {
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+body[data-role=student] .planner-quick .planning-budget-help summary {
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+body[data-role=student] .planner-quick .planning-budget-help p {
+  margin: 4px 0 8px;
+  line-height: 1.5;
+}
+body[data-role=student] .planner-quick #planning-generate {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fffcf8 !important;
+  box-shadow: none !important;
+}
+body[data-role=student] .planner-quick #planning-cancel {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+  box-shadow: none !important;
+}
+@media (max-width: 767px) {
+  body[data-role=student] .planner-quick {
+    padding: 16px !important;
+  }
+}
+
+
+/* Dish card photos: clip all four corners, including while the image is zoomed. */
+body:is([data-role=student], [data-role=admin]) :is(.catalog-dish, .admin-dish-card, .admin-proposal-card) :is(.dish-photo-wrap, .admin-dish-photo-wrap) {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+body:is([data-role=student], [data-role=admin]) :is(.catalog-dish, .admin-dish-card, .admin-proposal-card) :is(img.dish-photo, img.admin-dish-photo) {
+  border-radius: 10px !important;
+}
