@@ -1,6 +1,6 @@
 import { guestAuthentication } from './guest.js?v=20261130-fridge-labels-v1';
 import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
-import { mountHome } from './home.js?v=20261130-home-budget-diff-v1';
+import { mountHome } from './home.js?v=20261201-home-weekly-cta';
 import { mountSystemReports } from './system-reports.js?v=20261130-report-status-colors-v1';
 import { mountDishCatalog } from './dish-catalog.js?v=20261130-remove-csv-create-v1';
 import { mountIngredients } from './ingredients.js?v=20261130-remove-csv-create-v1';

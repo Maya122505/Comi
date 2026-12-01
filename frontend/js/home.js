@@ -87,13 +87,13 @@ export async function mountHome(root, session) {
     banner.innerHTML = `
       <div class="guide-banner-body">
         <div class="guide-banner-text">
-          <h3>Lập thực đơn đầu tiên</h3>
+          <h3>Lập thực đơn tuần này</h3>
           <p>${cachedProfile.complete
             ? 'Xem các món phù hợp với ngân sách bạn đã đặt.'
             : 'Chọn ngân sách và dụng cụ đang có để xem các món phù hợp.'}</p>
         </div>
         <div class="guide-banner-actions">
-          <a class="auth-primary guide-cta" href="#/menu?open=plan">Lập thực đơn đầu tiên ${icon('arrow')}</a>
+          <a class="auth-primary guide-cta" href="#/menu?open=plan">Lập thực đơn tuần này ${icon('arrow')}</a>
         </div>
       </div>
     `;
