@@ -6,6 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
@@ -57,6 +58,7 @@ def create_app():
         openapi_url="/api/openapi.json" if settings.app_env != "production" else None,
     )
     app.state.settings = settings
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
@@ -66,13 +68,18 @@ def create_app():
         response.headers["X-Frame-Options"] = "DENY"
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
-        if request.url.path == "/":
+        elif request.url.path == "/":
             response.headers["Cache-Control"] = "no-cache"
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; script-src 'self'; style-src 'self'; "
                 "img-src 'self' data:; connect-src 'self'; font-src 'self'; "
                 "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
             )
+        elif response.status_code == 200 and request.url.path.startswith(("/css/", "/js/", "/assets/")):
+            if request.query_params.get("v"):
+                response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            elif request.url.path.startswith("/assets/"):
+                response.headers["Cache-Control"] = "public, max-age=86400"
         return response
 
     @app.exception_handler(HTTPException)
