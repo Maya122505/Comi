@@ -1,6 +1,6 @@
-import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { profileRequest } from './api.js?v=20261202-tab-session-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-navigation-v1';
+import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-tab-session-v1';
 
 function parseNotification(text) {
   const isRejected = /từ chối/i.test(text);

@@ -1,8 +1,8 @@
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261130-recipe-icons-v1';
-import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261125-dish-constraints-v88';
-import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261125-eatout-popup-v57';
-import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261202-tab-session-v1';
+import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261202-tab-session-v1';
+import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261202-tab-session-v1';
+import { profileRequest } from './api.js?v=20261202-tab-session-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 const ceil1000 = value => {

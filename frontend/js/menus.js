@@ -1,9 +1,9 @@
-﻿import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
+﻿import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
 import { draft } from './drafts.js?v=20261125-real-photos-v96';
-import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261130-recipe-icons-v1';
-import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261125-dish-constraints-v88';
-import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261125-eatout-popup-v57';
-import { mountPlanning } from './planning.js?v=20261130-planning-clean-preview-v1';
+import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261202-tab-session-v1';
+import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261202-tab-session-v1';
+import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261202-tab-session-v1';
+import { mountPlanning } from './planning.js?v=20261202-tab-session-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';

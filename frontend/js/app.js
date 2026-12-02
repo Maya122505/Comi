@@ -1,20 +1,20 @@
 import { guestAuthentication } from './guest.js?v=20261130-fridge-labels-v1';
-import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
-import { mountHome } from './home.js?v=20261202-navigation-v1';
-import { mountSystemReports } from './system-reports.js?v=20261202-navigation-v1';
-import { mountDishCatalog } from './dish-catalog.js?v=20261202-navigation-v1';
-import { mountIngredients } from './ingredients.js?v=20261202-navigation-v1';
-import { mountAuth } from './auth.js?v=20261202-navigation-v1';
-import { mountMenus } from './menus.js?v=20261202-navigation-v1';
-import { mountShopping } from './shopping.js?v=20261202-navigation-v1';
-import { mountStatistics } from './statistics.js?v=20261202-navigation-v1';
-import { mountStudentCatalog } from './student-catalog.js?v=20261202-navigation-v1';
-import { mountModeration } from './moderation.js?v=20261202-navigation-v1';
-import { mountHeaderNotifications } from './header-notifications.js?v=20261202-navigation-v1';
-import { showProfile } from './profile.js?v=20261130-recipe-icons-v1';
+import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
+import { mountHome } from './home.js?v=20261202-tab-session-v1';
+import { mountSystemReports } from './system-reports.js?v=20261202-tab-session-v1';
+import { mountDishCatalog } from './dish-catalog.js?v=20261202-tab-session-v1';
+import { mountIngredients } from './ingredients.js?v=20261202-tab-session-v1';
+import { mountAuth } from './auth.js?v=20261202-tab-session-v1';
+import { mountMenus } from './menus.js?v=20261202-tab-session-v1';
+import { mountShopping } from './shopping.js?v=20261202-tab-session-v1';
+import { mountStatistics } from './statistics.js?v=20261202-tab-session-v1';
+import { mountStudentCatalog } from './student-catalog.js?v=20261202-tab-session-v1';
+import { mountModeration } from './moderation.js?v=20261202-tab-session-v1';
+import { mountHeaderNotifications } from './header-notifications.js?v=20261202-tab-session-v1';
+import { showProfile } from './profile.js?v=20261202-tab-session-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261130-feedback-stars-v1';
-import { navigation, views, initHomeFeatures } from './views.js?v=20261202-pantry-error-v1';
+import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261202-tab-session-v1';
+import { navigation, views, initHomeFeatures } from './views.js?v=20261202-tab-session-v1';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
 
@@ -381,6 +381,7 @@ async function checkConnection() {
   }
 }
 
+window.addEventListener('comi-session-invalidated', render);
 window.addEventListener('hashchange', render);
 document.addEventListener('click', event => {
   const account = document.querySelector('.header-account-menu');

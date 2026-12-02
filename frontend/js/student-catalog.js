@@ -1,7 +1,7 @@
 ﻿import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
+import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
 import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
-import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-navigation-v1';
+import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-tab-session-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };

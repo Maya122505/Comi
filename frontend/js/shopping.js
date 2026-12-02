@@ -1,5 +1,5 @@
 ﻿import { arrangeDialog, formatFriendlyQuantity } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
+import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';

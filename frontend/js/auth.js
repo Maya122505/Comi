@@ -1,4 +1,4 @@
-import { authRequest, consumeAuthNotice } from './api.js?v=20261130-back-navigation-v1';
+import { authRequest, consumeAuthNotice } from './api.js?v=20261202-tab-session-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 
 export async function mountAuth(container, { initialMode = 'login', verifiedSession } = {}) {

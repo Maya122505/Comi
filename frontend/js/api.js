@@ -46,7 +46,84 @@ export async function getHealth({ timeout = 5000 } = {}) {
 }
 
 
-export async function authRequest(path, { method = 'GET', body, csrf } = {}) {
+// undefined means this document has not checked the cookie; null means signed out.
+let tabSession;
+let sessionCheck;
+let sessionGeneration = 0;
+let expiryTimer;
+const authChangeKey = 'comi:auth-change';
+
+function rememberSession(session) {
+  sessionGeneration++;
+  sessionCheck = undefined;
+  clearTimeout(expiryTimer);
+  tabSession = session;
+  setDraftOwner(session?.account ?? null);
+  if (session) {
+    const remaining = Date.parse(session.expiresAt) - Date.now();
+    if (Number.isFinite(remaining)) expiryTimer = setTimeout(expireSession, Math.max(0, remaining));
+  }
+}
+
+function expireSession() {
+  if (tabSession === null) return;
+  pendingAuthNotice = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại';
+  rememberSession(null);
+  window.dispatchEvent(new Event('comi-session-invalidated'));
+}
+
+function recheckCookie() {
+  rememberSession(undefined);
+  window.dispatchEvent(new Event('comi-session-invalidated'));
+}
+
+window.addEventListener('storage', event => {
+  if (event.key === authChangeKey) recheckCookie();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) recheckCookie();
+});
+
+function currentSession() {
+  if (tabSession && Date.parse(tabSession.expiresAt) <= Date.now()) expireSession();
+  if (tabSession === null) throw new ApiError('Vui lòng đăng nhập lại.', 401);
+  if (tabSession && Number.isFinite(Date.parse(tabSession.expiresAt))) return tabSession;
+  if (!sessionCheck) {
+    const generation = sessionGeneration;
+    sessionCheck = sendAuthRequest('me').then(session => {
+      if (generation !== sessionGeneration) return currentSession();
+      rememberSession(session);
+      return session;
+    }, error => {
+      if (generation !== sessionGeneration) return currentSession();
+      sessionCheck = undefined;
+      if (error.status === 401) rememberSession(null);
+      throw error;
+    });
+  }
+  return sessionCheck;
+}
+
+export async function authRequest(path, options = {}) {
+  if (path === 'me') return currentSession();
+  const result = await sendAuthRequest(path, options);
+  if (path === 'login' || path === 'logout') {
+    if (path === 'logout') clearDrafts();
+    rememberSession(path === 'login' ? result : null);
+    // Only a change marker crosses tabs. Each tab reads its own current cookie.
+    try { localStorage.setItem(authChangeKey, `${Date.now()}-${Math.random()}`); } catch { /* Storage unavailable. */ }
+  }
+  return result;
+}
+
+export async function sessionFetch(url, options) {
+  const generation = sessionGeneration;
+  const response = await fetch(url, options);
+  if (response.status === 401 && generation === sessionGeneration) expireSession();
+  return response;
+}
+
+async function sendAuthRequest(path, { method = 'GET', body, csrf } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
@@ -59,11 +136,8 @@ export async function authRequest(path, { method = 'GET', body, csrf } = {}) {
     });
     const data = response.status === 204 ? null : await response.json();
     if (!response.ok) throw new ApiError(data?.error?.message || 'Chưa thể xử lý. Vui lòng thử lại.', response.status);
-    if(data?.account)setDraftOwner(data.account);
-    if(path==='logout'){clearDrafts();setDraftOwner(null);}
     return data;
   } catch (error) {
-    if(path==='me'&&error.status===401)setDraftOwner(null);
     if (error instanceof ApiError) throw error;
     throw new ApiError('Chưa thể kết nối. Vui lòng thử lại.');
   } finally { clearTimeout(timer); }
@@ -76,20 +150,12 @@ export async function profileRequest(path, { method = 'GET', body, csrf } = {}) 
     const headers = { Accept: 'application/json' };
     if (body) headers['Content-Type'] = 'application/json';
     if (csrf) headers['X-CSRF-Token'] = csrf;
-    const response = await fetch(`/api${path}`, { method, headers, credentials: 'same-origin', cache: 'no-store', signal: controller.signal, body: body ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined });
+    const response = await sessionFetch(`/api${path}`, { method, headers, credentials: 'same-origin', cache: 'no-store', signal: controller.signal, body: body ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined });
     const data = await response.json();
     if (!response.ok) throw new ApiError(data?.error?.message || 'Chưa thể xử lý. Vui lòng thử lại.', response.status);
     return data;
   } catch (error) {
-    if (error instanceof ApiError) {
-      if (error.status === 401) {
-        if (method !== 'GET' && path.startsWith('/profile/')) {
-          pendingAuthNotice = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại';
-        }
-        window.dispatchEvent(new Event('hashchange'));
-      }
-      throw error;
-    }
+    if (error instanceof ApiError) throw error;
     throw new ApiError('Chưa thể kết nối. Vui lòng thử lại.');
   } finally { clearTimeout(timer); }
 }

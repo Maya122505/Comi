@@ -1,5 +1,5 @@
 import { adminPageHeader, adminToast } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
 
 const stateMeta = {
   CHO_DUYET: {
@@ -488,7 +488,7 @@ export async function mountSystemReports(root, verifiedSession) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch('/api/admin/reports/export', {
+      const response = await sessionFetch('/api/admin/reports/export', {
         method: 'POST',
         credentials: 'same-origin',
         cache: 'no-store',

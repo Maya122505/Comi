@@ -1,11 +1,11 @@
 import { confirmAdmin, adminForm, paginateAdmin, adminPageHeader, adminToast, enhanceSelect } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { openBulkImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
 import { installFieldValidation, validateTrimmedFields } from './form-validation.js';
 import { getIngredientPhoto, getIngredientGroupIcon } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
-import { persistImage } from './image-upload.js?v=20261201-recipe-media-v2';
+import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
 
 function priceText(value){const [whole,fraction]=String(value).split('.');const tail=(fraction||'').replace(/0+$/,'');return new Intl.NumberFormat('vi-VN').format(BigInt(whole))+(tail?','+tail:'');}
 export async function mountIngredients(root, verifiedSession) {

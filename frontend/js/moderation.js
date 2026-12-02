@@ -1,13 +1,13 @@
 import { confirmAdmin, adminForm, arrangeDialog, adminToast, enhanceSelect } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { installFieldValidation, validateTrimmedFields, requiredGroup } from './form-validation.js';
 import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
 import { renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { openExcelImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
-import { parseRecipeInstructions } from './proposals.js?v=20261202-navigation-v1';
-import { persistImage } from './image-upload.js?v=20261201-recipe-media-v2';
+import { parseRecipeInstructions } from './proposals.js?v=20261202-tab-session-v1';
+import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
 const mealNames = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 function n(tag, text, cls) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; }
 function button(text, action, primary = false) { const el = n('button', text, primary ? 'auth-primary' : 'auth-secondary'); el.type = 'button'; el.onclick = action; return el; }
@@ -54,7 +54,7 @@ export async function mountModeration(root, verifiedSession) {
       const downloadButton = button('Xuất đề xuất', async () => {
         downloadButton.disabled = true;
         try {
-          const response = await fetch('/api/admin/proposals/excel', {
+          const response = await sessionFetch('/api/admin/proposals/excel', {
             credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
           });
           if (!response.ok) {
@@ -79,7 +79,7 @@ export async function mountModeration(root, verifiedSession) {
           title: 'Nhập duyệt đề xuất',
           label: 'Chọn file Excel (.xlsx)',
           onSubmit: async file => {
-            const response = await fetch('/api/admin/proposals/excel', {
+            const response = await sessionFetch('/api/admin/proposals/excel', {
               method: 'POST',
               credentials: 'same-origin',
               cache: 'no-store',

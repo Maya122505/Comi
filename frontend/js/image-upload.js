@@ -1,3 +1,4 @@
+import { sessionFetch } from './api.js?v=20261202-tab-session-v1';
 const uploaded = new Map();
 
 export async function persistImage(value, csrf) {
@@ -11,7 +12,7 @@ export async function persistImage(value, csrf) {
   const bytes = Uint8Array.from(atob(parts[2]), character => character.charCodeAt(0));
   const blob = new Blob([bytes], { type: parts[1] });
   if (blob.size > 5 * 1024 * 1024) throw new Error('Ảnh tối đa 5 MB.');
-  const response = await fetch('/api/images', {
+  const response = await sessionFetch('/api/images', {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': blob.type, 'X-CSRF-Token': csrf },
