@@ -1,5 +1,5 @@
-import { authRequest, consumeAuthNotice } from './api.js';
-import { draft, bindDraft } from './drafts.js?v=20261107-drafts';
+import { authRequest, consumeAuthNotice } from './api.js?v=20261130-back-navigation-v1';
+import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 
 export async function mountAuth(container, { initialMode = 'login' } = {}) {
   let mode = initialMode === 'register' ? 'register' : 'login';

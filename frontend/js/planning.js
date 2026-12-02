@@ -1,9 +1,9 @@
 ﻿import { arrangeDialog } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { profileRequest, showNextStepPrompt } from './api.js';
-import { draft } from './drafts.js?v=20261119-recipe-modal-v22';
-import { getDishPhoto } from './dish-images.js?v=20261119-recipe-modal-v22';
+import { profileRequest, showNextStepPrompt } from './api.js?v=20261130-back-navigation-v1';
+import { draft } from './drafts.js?v=20261125-real-photos-v96';
+import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
-import { icon } from './icons.js?v=20261125-optionA-v12';
+import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const dishTypes = {CANH:"Canh",KHO:"Kho",XAO:"Xào",CHIEN_RAN:"Chiên/rán",LUOC_HAP:"Luộc/hấp",MON_NUOC:"Món nước",MON_TINH_BOT:"Cơm/bún/mì",KHAC:"Khác"};
 const mealNames = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 const money = (value) => {

@@ -1,5 +1,5 @@
-﻿import { profileRequest, showNextStepPrompt, replaceRouteHash } from './api.js';
-import { draft, bindDraft } from './drafts.js?v=20261107-drafts';
+﻿import { profileRequest, showNextStepPrompt, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
+import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { arrangeDialog } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
 

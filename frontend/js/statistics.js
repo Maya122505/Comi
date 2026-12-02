@@ -1,5 +1,5 @@
-import { authRequest, profileRequest } from './api.js';
-import { bindDraft } from './drafts.js?v=20261107-drafts';
+import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
+import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { enhanceDatePicker, enhanceMonthPicker } from './custom-datepicker.js?v=20261128-ux-audit';
 
 function el(tag, text, cls) {

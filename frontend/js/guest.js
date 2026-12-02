@@ -1,4 +1,4 @@
-import { icon } from './icons.js';
+import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 
 export function guestIntroduction() {
   return `<div class="guest-intro"><p class="guest-eyebrow">Trợ lý ăn uống &amp; đi chợ cho sinh viên</p><h1>Ăn uống gọn gàng.<br> <span>Nhẹ đầu mỗi tuần.</span></h1><p class="guest-description">Từ ngân sách tuần, dụng cụ phòng trọ và đồ sẵn trong tủ lạnh — Comi gợi ý thực đơn và tính sẵn danh sách đi chợ tiết kiệm cho bạn.</p><div class="guest-cta"><a class="auth-primary" href="#/register">Bắt đầu cùng Comi ${icon('arrow')}</a><a class="guest-text-link" href="#/profile">Tôi đã có tài khoản</a></div><div class="guest-points"><span>${icon('profile')} Linh hoạt theo số người ăn</span><span>${icon('menu')} Chủ động từng bữa ăn</span></div></div>`;

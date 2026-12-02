@@ -50,7 +50,7 @@ def create_app():
         title="Comi API",
         version="0.2.0",
         lifespan=lifespan,
-        description="Giai đoạn4 — authentication/session API trên SQL Server development.",
+        description="Comi API — hệ thống tự động lập thực đơn và tối ưu ngân sách cho sinh viên.",
         debug=False,
         docs_url="/api/docs" if settings.app_env != "production" else None,
         redoc_url=None,

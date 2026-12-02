@@ -1,5 +1,5 @@
 import { adminPageHeader, adminToast } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js';
+import { authRequest, profileRequest } from './api.js?v=20261130-back-navigation-v1';
 
 const stateMeta = {
   CHO_DUYET: {

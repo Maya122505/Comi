@@ -1,4 +1,4 @@
-import { setDraftOwner, clearDrafts } from './drafts.js?v=20261107-drafts';
+import { setDraftOwner, clearDrafts } from './drafts.js?v=20261125-real-photos-v96';
 let pendingAuthNotice = '';
 export function consumeAuthNotice() {
   const notice = pendingAuthNotice;

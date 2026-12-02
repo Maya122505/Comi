@@ -1,4 +1,4 @@
-import { getIngredientPhoto } from './dish-images.js?v=20261121-ingredient-photos-v162';
+import { getIngredientPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 
 export function createIngredientPhotoUploader({
   labelText = 'Ảnh nguyên liệu',

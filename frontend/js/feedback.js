@@ -1,4 +1,4 @@
-import { profileRequest } from './api.js';
+import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
 
 export function mountFeedback(form, session) {
   const fields = form.querySelector('fieldset');

@@ -1,4 +1,4 @@
-import { profileRequest } from './api.js';
+import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 
 const formatVnd = (v) => {

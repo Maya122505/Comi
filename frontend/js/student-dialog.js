@@ -1,4 +1,4 @@
-import { getDishPhoto } from './dish-images.js?v=20261119-recipe-modal-v22';
+import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 
 let nextDialogId = 0;

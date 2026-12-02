@@ -8600,10 +8600,7 @@ body[data-role=student] .shopping-state-filters button {
   flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
 }
 .pantry-dish-info strong {
-  font-size: 14px; color: #2d241e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.pantry-recipe-btn {
-  padding: 5px 12px !important; font-size: 12.5px !important; flex-shrink: 0;
+  font-size: 14px; color: #2d241e;
 }
 
 /* ─── Đột phá 1, 2, 4 trong Lập thực đơn (planning.js) ─── */
@@ -9933,7 +9930,7 @@ body[data-role=student] .pantry-dish-actions .pantry-recipe-btn .icon {
   width: 17px;
   height: 17px;
 }
-body[data-role=student] .pantry-dish-actions .pantry-recipe-btn:is(.is-error, .is-loading) {
+body[data-role=student] .pantry-dish-actions .pantry-recipe-btn.is-loading {
   width: auto !important;
   height: auto !important;
   min-height: 34px !important;

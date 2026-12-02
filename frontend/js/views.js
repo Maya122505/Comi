@@ -1,6 +1,6 @@
-import { icon } from './icons.js?v=20261125-optionA-v12';
-import { profileRequest, showNextStepPrompt } from './api.js';
-import { getDishPhoto } from './dish-images.js?v=20261119-dish-cards-v30';
+import { icon } from './icons.js?v=20261130-recipe-icons-v1';
+import { profileRequest, showNextStepPrompt } from './api.js?v=20261130-back-navigation-v1';
+import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 

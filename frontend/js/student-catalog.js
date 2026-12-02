@@ -1,9 +1,9 @@
 ﻿import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
-import { bindDraft } from './drafts.js?v=20261119-recipe-modal-v22';
-import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261130-proposals-serving-note-v1';
-import { getDishPhoto } from './dish-images.js?v=20261119-dish-cards-v30';
-import { icon } from './icons.js?v=20261128-catalog-actions';
+import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
+import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261201-recipe-media-v2';
+import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
+import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 function node(tag, text, cls) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; }
 function proposalActionContent(label, symbol) {

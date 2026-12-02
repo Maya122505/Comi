@@ -1,4 +1,4 @@
-﻿import { profileRequest } from './api.js';
+﻿import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 
 export function mealDiet(meal) {
