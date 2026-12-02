@@ -26,8 +26,21 @@ Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơ
 
 - **Frontend:** HTML5, CSS3, JavaScript ES Modules.
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy Core, Alembic.
-- **Cơ sở dữ liệu:** Microsoft SQL Server (phát triển cục bộ) / PostgreSQL (triển khai container/Render qua `DATABASE_URL`).
-- **Triển khai:** Hỗ trợ chạy cục bộ bằng PowerShell và đóng gói container qua `Dockerfile`.
+- **Cơ sở dữ liệu:** Microsoft SQL Server (cục bộ `Comi_Development` qua Windows Authentication; trên môi trường deploy dùng SQL Server từ xa qua `DATABASE_URL` với driver `pyodbc==5.3.0` + `msodbcsql18`).
+- **Triển khai thực tế (Production):** Đang chạy live trên **Render** (Web Service dùng `Dockerfile`).
+
+## Triển khai thực tế (Production / Render)
+
+- **URL ứng dụng live:** `https://comi-1.onrender.com/`
+- **Kho mã nguồn & Auto-deploy:** `https://github.com/Maya122505/Comi` (nhánh `master` — mọi thay đổi được `push` lên `master` sẽ kích hoạt Render tự động build và deploy lại).
+- **Cấu hình container (`Dockerfile`):**
+  - Base image `python:3.13-slim`, cài `msodbcsql18` (Microsoft ODBC Driver 18 for SQL Server) và `requirements.txt`.
+  - Chạy `APP_ENV=production` với lệnh:
+    `uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'`
+- **Cấu hình biến môi trường trên Render:**
+  - `DATABASE_URL`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR` được cấu hình trực tiếp trong Render Dashboard (không lưu secret trong Git).
+- **Duy trì trạng thái hoạt động (Render Free):**
+  - Gói Render Free tự ngủ sau 15 phút không có truy cập; dùng `cron-job.org` ping định kỳ `GET https://comi-1.onrender.com/api/health` để giữ dịch vụ luôn sẵn sàng.
 
 ## Cài đặt và khởi động cục bộ (Windows / PowerShell)
 
