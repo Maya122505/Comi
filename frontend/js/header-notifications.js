@@ -1,6 +1,6 @@
 import { profileRequest } from './api.js?v=20261130-back-navigation-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261201-recipe-media-v2';
+import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-navigation-v1';
 
 function parseNotification(text) {
   const isRejected = /từ chối/i.test(text);
@@ -344,7 +344,9 @@ export function mountHeaderNotifications(root, session) {
     }
   }
 
+  let lastRefresh = 0;
   async function load() {
+    lastRefresh = Date.now();
     const current = ++sequence; body.textContent = 'Đang tải thông báo…';
     try {
       const next = isAdmin
@@ -368,5 +370,10 @@ export function mountHeaderNotifications(root, session) {
   const escape = event => { if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); hide(true); } };
   document.addEventListener('click', outside); document.addEventListener('keydown', escape); document.addEventListener('focusin', outside);
   count(); load();
-  return () => { disposed = true; ++sequence; document.removeEventListener('click', outside); document.removeEventListener('keydown', escape); document.removeEventListener('focusin', outside); host.remove(); };
+  function dispose() { disposed = true; ++sequence; document.removeEventListener('click', outside); document.removeEventListener('keydown', escape); document.removeEventListener('focusin', outside); host.remove(); }
+  function onNavigate() {
+    hide();
+    if (Date.now() - lastRefresh >= 60000) load();
+  }
+  return { dispose, onNavigate };
 }

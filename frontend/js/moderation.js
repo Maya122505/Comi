@@ -6,7 +6,7 @@ import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-re
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
 import { renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { openExcelImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
-import { parseRecipeInstructions } from './proposals.js?v=20261201-recipe-media-v2';
+import { parseRecipeInstructions } from './proposals.js?v=20261202-navigation-v1';
 import { persistImage } from './image-upload.js?v=20261201-recipe-media-v2';
 const mealNames = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 function n(tag, text, cls) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; }
@@ -30,11 +30,11 @@ export function formatSourceQuantity(value) {
   const fraction = (match[2] || '').replace(/0+$/u, '');
   return fraction ? `${match[1]},${fraction}` : match[1];
 }
-export async function mountModeration(root) {
+export async function mountModeration(root, verifiedSession) {
   let session, catalog, ingredientMeta = { groups: [], units: [] }, sequence = 0;
   root.textContent = 'Đang kiểm tra quyền quản trị…';
   try {
-    session = await authRequest('me');
+    session = verifiedSession ?? await authRequest('me');
     if (session.account.vaiTro !== 'QUAN_TRI_VIEN') throw new Error('Chức năng này dành cho Quản trị viên.');
     [catalog, ingredientMeta] = await Promise.all([
       profileRequest('/admin/options'),

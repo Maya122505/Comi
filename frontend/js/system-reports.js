@@ -59,7 +59,7 @@ function node(tag, text, cls) {
   return el;
 }
 
-export async function mountSystemReports(root) {
+export async function mountSystemReports(root, verifiedSession) {
   const vnNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
   const curYear = vnNow.getFullYear();
   const curMonth = vnNow.getMonth() + 1;
@@ -518,7 +518,7 @@ export async function mountSystemReports(root) {
   };
 
   try {
-    session = await authRequest('me');
+    session = verifiedSession ?? await authRequest('me');
   } catch {}
   load();
 }

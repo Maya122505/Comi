@@ -1,7 +1,7 @@
 ﻿import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
 import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
-import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261201-recipe-media-v2';
+import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-navigation-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
@@ -10,7 +10,7 @@ function proposalActionContent(label, symbol) {
   return `${icon(symbol, 'catalog-action-icon')}<span class="catalog-action-label">${label}</span>`;
 }
 
-export async function mountStudentCatalog(root, params = new URLSearchParams()) {
+export async function mountStudentCatalog(root, params = new URLSearchParams(), verifiedSession) {
   root.innerHTML = `<section class="card catalog-toolbar"><div class="catalog-heading"><h2>Kho món ăn</h2><div class="catalog-header-actions" aria-busy="true"><button type="button" class="auth-primary" aria-label="Đề xuất món ăn" disabled>${proposalActionContent('Đề xuất món ăn', 'plus')}</button></div></div><form id="student-catalog-search"><label class="catalog-search-field"><div class="search-input-box"><input name="q" type="search" placeholder="Nhập tên món ăn cần tìm…" aria-label="Tìm tên món"><button type="submit" class="catalog-search-btn"><span>Tìm món</span></button></div></label></form><div class="catalog-filter-controls" role="group" aria-label="Lọc kho món">
     <select id="catalog-dish-type" aria-label="Loại món">
       <option value="">Tất cả loại món</option><option value="CANH">Canh</option><option value="KHO">Kho</option>
@@ -24,8 +24,9 @@ export async function mountStudentCatalog(root, params = new URLSearchParams()) 
   let sequence = 0, page = 1;
   let favSet = new Set();
   let csrfToken = null;
+  const sessionRequest = verifiedSession ? Promise.resolve(verifiedSession) : authRequest('me');
   Promise.all([
-    authRequest('me').catch(() => null),
+    sessionRequest.catch(() => null),
     profileRequest('/favorites').catch(() => ({ favorites: [] })),
   ]).then(([me, favRes]) => {
     if (me?.csrfToken) csrfToken = me.csrfToken;
@@ -197,7 +198,7 @@ export async function mountStudentCatalog(root, params = new URLSearchParams()) 
   }
   root.querySelector('#student-catalog-search').onsubmit = event => { event.preventDefault(); page = 1; load(); };
   try {
-    await authRequest('me'); if (!root.isConnected) return;
+    const session = await sessionRequest; if (!root.isConnected) return;
     const proposalsRoot = root.querySelector('#catalog-proposals');
     const actions = root.querySelector('.catalog-header-actions');
     const historyBtn = node('button', 'Đề xuất của tôi', 'auth-secondary');
@@ -213,7 +214,7 @@ export async function mountStudentCatalog(root, params = new URLSearchParams()) 
       open.title = 'Đề xuất món ăn';
       open.innerHTML = proposalActionContent('Đề xuất món ăn', 'plus');
       actions.replaceChildren(historyBtn, open); section.className = 'catalog-feedback'; section.querySelector('h2').remove();
-    }).finally(() => {
+    }, session).finally(() => {
       if (!root.isConnected) return;
       actions.setAttribute('aria-busy', 'false'); proposalsRoot.dataset.loading = 'false';
       if (!actions.querySelector('#proposal-open')) actions.replaceChildren(historyBtn);

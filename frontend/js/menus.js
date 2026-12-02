@@ -26,10 +26,10 @@ function showMenuToast(message) {
   document.body.append(toast);
   menuToastTimer = setTimeout(() => toast.remove(), 4000);
 }
-export async function mountMenus(root, initialStart = '', savedNotice = '', params = new URLSearchParams()) {
+export async function mountMenus(root, initialStart = '', savedNotice = '', params = new URLSearchParams(), verifiedSession) {
   let session, data, profileData = null, favSet = new Set(), tab = 'day', day, sequence = 0, batchNoticeShown = false;
   root.innerHTML = '<p role="status">Đang tải thực đơn…</p>';
-  try { session = await authRequest('me'); }
+  try { session = verifiedSession ?? await authRequest('me'); }
   catch (error) {
     if (!root.isConnected) return;
     root.innerHTML = '<section class="card"><p role="alert"></p><a class="soft-link" href="#/profile">Đăng nhập tại Hồ sơ</a></section>';

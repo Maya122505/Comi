@@ -1,7 +1,7 @@
 import { authRequest, consumeAuthNotice } from './api.js?v=20261130-back-navigation-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 
-export async function mountAuth(container, { initialMode = 'login' } = {}) {
+export async function mountAuth(container, { initialMode = 'login', verifiedSession } = {}) {
   let mode = initialMode === 'register' ? 'register' : 'login';
   let session = null;
   container.innerHTML = '<section class="card auth-card"><p role="status">Đang kiểm tra phiên đăng nhập…</p></section>';
@@ -84,9 +84,15 @@ export async function mountAuth(container, { initialMode = 'login' } = {}) {
       }
     });
   }
-  try { session = await authRequest('me'); show(); }
-  catch (error) {
-    if (error.status === 401) { const pending=draft('auth-mode').read();if(pending?.route===window.location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload'&&(pending?.mode==='register'||pending?.mode==='login'))mode=pending.mode;if (container.isConnected) show(consumeAuthNotice()); }
+  function showGuest() {
+    const pending=draft('auth-mode').read();if(pending?.route===window.location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload'&&(pending?.mode==='register'||pending?.mode==='login'))mode=pending.mode;if (container.isConnected) show(consumeAuthNotice());
+  }
+  try {
+    session = verifiedSession === undefined ? await authRequest('me') : verifiedSession;
+    if (session) show();
+    else showGuest();
+  } catch (error) {
+    if (error.status === 401) showGuest();
     else {
       if (!container.isConnected) return;
       container.innerHTML = '<section class="card auth-card"><p role="alert"></p><button class="auth-secondary" type="button">Thử lại</button></section>';

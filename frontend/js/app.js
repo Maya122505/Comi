@@ -1,16 +1,16 @@
 import { guestAuthentication } from './guest.js?v=20261130-fridge-labels-v1';
 import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261130-back-navigation-v1';
-import { mountHome } from './home.js?v=20261201-home-weekly-cta';
-import { mountSystemReports } from './system-reports.js?v=20261130-report-status-colors-v1';
-import { mountDishCatalog } from './dish-catalog.js?v=20261130-remove-csv-create-v1';
-import { mountIngredients } from './ingredients.js?v=20261130-remove-csv-create-v1';
-import { mountAuth } from './auth.js?v=20261125-eatout-db-v160';
-import { mountMenus } from './menus.js?v=20261130-recipe-icons-v1';
-import { mountShopping } from './shopping.js?v=20261130-recipe-icons-v1';
-import { mountStatistics } from './statistics.js?v=20261130-stats-batch-name-v1';
-import { mountStudentCatalog } from './student-catalog.js?v=20261130-recipe-icons-v1';
-import { mountModeration } from './moderation.js?v=20261130-remove-csv-create-v1';
-import { mountHeaderNotifications } from './header-notifications.js?v=20261130-proposals-serving-note-v1';
+import { mountHome } from './home.js?v=20261202-navigation-v1';
+import { mountSystemReports } from './system-reports.js?v=20261202-navigation-v1';
+import { mountDishCatalog } from './dish-catalog.js?v=20261202-navigation-v1';
+import { mountIngredients } from './ingredients.js?v=20261202-navigation-v1';
+import { mountAuth } from './auth.js?v=20261202-navigation-v1';
+import { mountMenus } from './menus.js?v=20261202-navigation-v1';
+import { mountShopping } from './shopping.js?v=20261202-navigation-v1';
+import { mountStatistics } from './statistics.js?v=20261202-navigation-v1';
+import { mountStudentCatalog } from './student-catalog.js?v=20261202-navigation-v1';
+import { mountModeration } from './moderation.js?v=20261202-navigation-v1';
+import { mountHeaderNotifications } from './header-notifications.js?v=20261202-navigation-v1';
 import { showProfile } from './profile.js?v=20261130-recipe-icons-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261130-feedback-stars-v1';
@@ -39,7 +39,7 @@ const alert = document.querySelector('#connection-alert');
 const retry = document.querySelector('#retry-connection');
 let initialRender = true;
 let checking = false;
-let clearNotifications = null;
+let headerNotifications = null;
 
 let shellSession = null;
 let renderSequence = 0;
@@ -53,7 +53,15 @@ const adminNavigation = [
 ];
 const studentRoutes = new Set([...navigation.map(x => x.id), 'settings']);
 function setShell(session, pending = false) {
+  const previous = shellSession;
   shellSession = session;
+  if (session && previous && previous.csrfToken === session.csrfToken
+      && ['maTaiKhoan', 'vaiTro', 'hoTen', 'email'].every(key => previous.account[key] === session.account[key])) {
+    document.querySelector('#account-popover').hidden = true;
+    document.querySelector('#account-menu-toggle').setAttribute('aria-expanded', 'false');
+    headerNotifications.onNavigate();
+    return;
+  }
   const admin = session?.account.vaiTro === 'QUAN_TRI_VIEN';
   document.body.dataset.role = pending ? 'pending' : !session ? 'guest' : admin ? 'admin' : 'student';
   nav.hidden = pending || !session;
@@ -64,15 +72,15 @@ function setShell(session, pending = false) {
   document.querySelector('.preview-badge').textContent = admin ? 'Khu vực quản trị' : 'Bản xem trước';
   document.querySelector('.preview-note').hidden = Boolean(session) || pending;
   document.querySelector('#admin-account-link')?.remove();
-  if (clearNotifications) {
-    clearNotifications();
-    clearNotifications = null;
+  if (headerNotifications) {
+    headerNotifications.dispose();
+    headerNotifications = null;
   }
   const studentTools = document.querySelector('#student-account-tools');
   studentTools.replaceChildren();
   if (!session && !pending) studentTools.replaceChildren();
   if (session) {
-    clearNotifications = mountHeaderNotifications(document.querySelector('#header-notifications'), session);
+    headerNotifications = mountHeaderNotifications(document.querySelector('#header-notifications'), session);
     const account = document.createElement('div');
     account.className = 'header-account-menu';
     const trigger = document.createElement('button');
@@ -254,7 +262,7 @@ function display(location, session) {
   if (!session) {
     renderedPage = null;
     content.innerHTML = guestAuthentication();
-    mountAuth(content.querySelector('#authentication'), { initialMode: route === 'register' ? 'register' : 'login' });
+    mountAuth(content.querySelector('#authentication'), { verifiedSession: session, initialMode: route === 'register' ? 'register' : 'login' });
     document.title = route === 'register' ? 'Comi - Đăng ký' : 'Comi - Đăng nhập';
     focusPage(); return;
   }
@@ -266,11 +274,11 @@ function display(location, session) {
     rememberPage(session);
     if (route === 'admin' || route === 'admin/reports') {
       content.innerHTML = '<div id="admin-dashboard"><div id="system-reports"></div></div>';
-      mountSystemReports(content.querySelector('#system-reports'));
+      mountSystemReports(content.querySelector('#system-reports'), session);
       document.title = 'Comi - Báo cáo';
     }
-    else if (route === 'admin/dishes') { content.innerHTML = '<div id="dish-catalog"></div>'; mountDishCatalog(content.querySelector('#dish-catalog')); }
-    else if (route === 'admin/ingredients') { content.innerHTML = '<div id="ingredients"></div>'; mountIngredients(content.querySelector('#ingredients')); }
+    else if (route === 'admin/dishes') { content.innerHTML = '<div id="dish-catalog"></div>'; mountDishCatalog(content.querySelector('#dish-catalog'), session); }
+    else if (route === 'admin/ingredients') { content.innerHTML = '<div id="ingredients"></div>'; mountIngredients(content.querySelector('#ingredients'), session); }
     else if (route === 'admin/feedback') {
       content.innerHTML = `<div class="page-heading"><h1>Góp ý &amp; Đánh giá</h1></div>
         <section class="card feedback-admin">
@@ -284,7 +292,7 @@ function display(location, session) {
     }
     else if (route === 'admin/proposals') {
       content.innerHTML = `<header class="admin-moderation-header"><a class="soft-link admin-back-btn" href="#/admin" aria-label="Quay lại">${icon('arrow')}</a><h1>Duyệt đề xuất món ăn</h1></header><div id="moderation"></div>`;
-      mountModeration(content.querySelector('#moderation'));
+      mountModeration(content.querySelector('#moderation'), session);
     }
     else {
       content.innerHTML = route === 'statistics' ? `
@@ -311,13 +319,13 @@ function display(location, session) {
         mountFeedback(content.querySelector('#app-feedback-form'), session);
       }
       if (route === 'statistics') {
-        mountStatistics(content.querySelector('#statistics'));
+        mountStatistics(content.querySelector('#statistics'), session);
       }
-      if (route === 'menu' || route === 'dishes' || route === 'shopping') { const root = document.createElement('div'); root.id = { menu: 'menus', dishes: 'proposals', shopping: 'shopping' }[route]; content.querySelector('.large-card').replaceWith(root); if (route === 'shopping') mountShopping(root, new URLSearchParams(query)); else if (route === 'dishes') mountStudentCatalog(root, new URLSearchParams(query)); else mountMenus(root, '', '', new URLSearchParams(query)); }
+      if (route === 'menu' || route === 'dishes' || route === 'shopping') { const root = document.createElement('div'); root.id = { menu: 'menus', dishes: 'proposals', shopping: 'shopping' }[route]; content.querySelector('.large-card').replaceWith(root); if (route === 'shopping') mountShopping(root, new URLSearchParams(query), session); else if (route === 'dishes') mountStudentCatalog(root, new URLSearchParams(query), session); else mountMenus(root, '', '', new URLSearchParams(query), session); }
       if (route === 'profile') {
         const authentication = document.createElement('div'); authentication.id = 'authentication'; content.querySelector('.page-heading').after(authentication);
         const editor = content.querySelector('.profile-grid'); editor.className = ''; editor.id = 'profile-editor'; editor.textContent = 'Đang kiểm tra phiên đăng nhập…';
-        authentication.addEventListener('mamplan-session', event => showProfile(editor, event.detail)); mountAuth(authentication);
+        authentication.addEventListener('mamplan-session', event => showProfile(editor, event.detail)); mountAuth(authentication, { verifiedSession: session });
       }
     }
     document.title = `Comi - ${active.label}`;

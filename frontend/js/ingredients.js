@@ -8,7 +8,7 @@ import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-re
 import { persistImage } from './image-upload.js?v=20261201-recipe-media-v2';
 
 function priceText(value){const [whole,fraction]=String(value).split('.');const tail=(fraction||'').replace(/0+$/,'');return new Intl.NumberFormat('vi-VN').format(BigInt(whole))+(tail?','+tail:'');}
-export async function mountIngredients(root) {
+export async function mountIngredients(root, verifiedSession) {
   root.innerHTML = `
     <section class="card catalog-toolbar admin-catalog-toolbar">
       <header class="admin-page-header admin-page-title-wrap">
@@ -278,7 +278,7 @@ export async function mountIngredients(root) {
     },
   });
   try {
-    [meta, session] = await Promise.all([profileRequest('/admin/ingredients/meta'), authRequest('me')]);
+    [meta, session] = await Promise.all([profileRequest('/admin/ingredients/meta'), verifiedSession ?? authRequest('me')]);
     if (!root.isConnected) return;
     options(root.querySelector('[name="group"]'), meta.groups, 'maNhom', 'tenNhom');bindDraft(root.querySelector('#ingredient-search'),'admin-ingredient-search'); await load();const pending=draft('admin-ingredient-editor').read();if(pending&&!editor.querySelector('form'))await edit(pending.meta.id||undefined);
   } catch (e) { status.textContent = e.message; button(root, 'Thử lại', () => mountIngredients(root)); }

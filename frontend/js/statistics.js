@@ -51,11 +51,11 @@ const money = value => {
 const exactVnd = value => `${new Intl.NumberFormat('vi-VN').format(value)} VNĐ`;
 const dateLabel = value => (value ? String(value).split('-').reverse().join('/') : '');
 
-export async function mountStatistics(root) {
+export async function mountStatistics(root, verifiedSession) {
   let sequence = 0;
   root.textContent = 'Đang kiểm tra phiên đăng nhập…';
   try {
-    await authRequest('me');
+    if (!verifiedSession) await authRequest('me');
   } catch (error) {
     if (!root.isConnected) return;
     root.replaceChildren(el('p', error.message));

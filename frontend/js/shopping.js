@@ -45,7 +45,7 @@ const displayBatchName = name => {
   return name.replace(/\s*[·•]\s*/g, ' - ');
 };
 
-export async function mountShopping(root, params = new URLSearchParams()) {
+export async function mountShopping(root, params = new URLSearchParams(), verifiedSession) {
   let session, data, sequence = 0;
   const remindedBatches = new Set();
   let pantryToast;
@@ -61,7 +61,7 @@ export async function mountShopping(root, params = new URLSearchParams()) {
     setTimeout(() => toast.remove(), 6000);
   }
   root.textContent = 'Đang tải danh sách đi chợ…';
-  try { session = await authRequest('me'); }
+  try { session = verifiedSession ?? await authRequest('me'); }
   catch (error) { if (!root.isConnected) return; root.replaceChildren(node('p', error.message, 'auth-copy')); const link = node('a', 'Đăng nhập tại Hồ sơ', 'soft-link'); link.href = '#/profile'; root.append(link); return; }
   if (!root.isConnected) return;
   root.innerHTML = '<section class="card menu-toolbar shopping-topbar"><div class="shopping-week-controls"><label>Chọn tuần<input type="date" id="shopping-week" aria-label="Chọn ngày để xem các đợt đi chợ trong tuần"></label></div><button type="button" class="auth-primary" id="shopping-create">Tạo chuyến đi chợ</button></section><p id="shopping-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="shopping-layout"><aside class="card shopping-batch-sidebar" aria-labelledby="shopping-batches-title" hidden><h2 id="shopping-batches-title">Các chuyến đi chợ</h2><p id="shopping-batch-count" class="auth-copy"></p><div class="shopping-batch-mobile"><span id="shopping-batch-label">Chọn chuyến đi chợ</span><select id="shopping-batch-select" aria-label="Chọn chuyến đi chợ"></select></div><div id="shopping-batches"></div></aside><div id="shopping-body"></div></div>';

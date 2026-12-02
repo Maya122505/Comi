@@ -74,6 +74,11 @@ export async function mountHome(root, session) {
   }
 
   let cachedProfile = null;
+  let profileInFlight;
+  function requestProfile() {
+    profileInFlight ??= profileRequest('/profile').finally(() => { profileInFlight = null; });
+    return profileInFlight;
+  }
   function updateGuideBanner(week) {
     const banner = root.querySelector('#home-guide-banner');
     if (!banner || !cachedProfile) return;
@@ -103,7 +108,7 @@ export async function mountHome(root, session) {
     budget.textContent = 'Đang tải…'; daily.textContent = 'Đang tải…';
     if (budgetStatus) budgetStatus.replaceChildren();
     try {
-      const profile = await profileRequest('/profile'); if (!root.isConnected) return;
+      const profile = await requestProfile(); if (!root.isConnected) return;
       cachedProfile = profile;
       budget.textContent = profile.nganSachTuan == null ? 'Chưa thiết lập' : money(profile.nganSachTuan);
       if (profile.nganSachTuan != null) {
@@ -137,7 +142,7 @@ export async function mountHome(root, session) {
     try {
       const [week, prof] = await Promise.all([
         profileRequest('/menus/week?start=' + today),
-        cachedProfile ? Promise.resolve(cachedProfile) : profileRequest('/profile').catch(() => null),
+        cachedProfile ? Promise.resolve(cachedProfile) : requestProfile().catch(() => null),
       ]);
       if (!root.isConnected) return;
       if (prof) cachedProfile = prof;

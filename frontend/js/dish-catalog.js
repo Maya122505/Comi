@@ -7,7 +7,7 @@ import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-re
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
 import { persistImage } from './image-upload.js?v=20261201-recipe-media-v2';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { parseRecipeInstructions } from './proposals.js?v=20261201-recipe-media-v2';
+import { parseRecipeInstructions } from './proposals.js?v=20261202-navigation-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const dishTypes = {CANH:'Canh',KHO:'Kho',XAO:'Xào',CHIEN_RAN:'Chiên/rán',LUOC_HAP:'Luộc/hấp',MON_NUOC:'Món nước',MON_TINH_BOT:'Cơm/bún/mì',KHAC:'Khác'};
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
@@ -16,7 +16,7 @@ function button(text, action) { const el = n('button', text, 'auth-secondary'); 
 function field(text, tag, name, value = '', required = true) { const label = n('label', text), el = document.createElement(tag); el.name = name; el.required = Boolean(required); el.value = value; if (tag === 'input') el.type = 'text'; label.append(el); return [label, el]; }
 const key = value => (value || '').normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('vi-VN');
 const fold = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/gu, '').replace(/đ/gu, 'd').replace(/Đ/gu, 'D').trim().replace(/\s+/gu, ' ').toLowerCase();
-export async function mountDishCatalog(root) {
+export async function mountDishCatalog(root, verifiedSession) {
   let session, catalog, ticket = 0, dirty = false, ingredientMeta = null;
   root.innerHTML = `
     <section class="card catalog-toolbar admin-catalog-toolbar">
@@ -813,5 +813,5 @@ export async function mountDishCatalog(root) {
       adminToast(res.message || `Đã cập nhật ${res.updated ?? rows.length} món ăn.`);
     },
   });
-  try { session = await authRequest('me');bindDraft(root.querySelector('#dish-search'),'admin-dish-search'); await load();const pending=draft('admin-dish-editor').read();if(pending&&!editor.querySelector('form'))await edit(pending.meta.id||undefined); } catch (error) { status.textContent = error.message; }
+  try { session = verifiedSession ?? await authRequest('me');bindDraft(root.querySelector('#dish-search'),'admin-dish-search'); await load();const pending=draft('admin-dish-editor').read();if(pending&&!editor.querySelector('form'))await edit(pending.meta.id||undefined); } catch (error) { status.textContent = error.message; }
 }

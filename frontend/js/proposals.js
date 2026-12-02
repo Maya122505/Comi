@@ -191,11 +191,11 @@ export function openProposalHistory(root, onChecked, autoExpand = false, targetD
   load();
 }
 
-export async function mountProposals(root, onReady = () => {}) {
+export async function mountProposals(root, onReady = () => {}, verifiedSession) {
   let session, catalog, rows = [], sequence = 0, timer;
   root.textContent = 'Đang tải danh mục nguyên liệu và dụng cụ…';
   try {
-    session = await authRequest('me');
+    session = verifiedSession ?? await authRequest('me');
     catalog = await profileRequest('/proposals/options');
   } catch (error) {
     if (!root.isConnected) return;
