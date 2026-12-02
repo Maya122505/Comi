@@ -1,20 +1,20 @@
 import { guestAuthentication } from './guest.js?v=20261130-fridge-labels-v1';
-import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
-import { mountHome } from './home.js?v=20261202-tab-session-v1';
-import { mountSystemReports } from './system-reports.js?v=20261202-tab-session-v1';
-import { mountDishCatalog } from './dish-catalog.js?v=20261202-tab-session-v1';
-import { mountIngredients } from './ingredients.js?v=20261202-tab-session-v1';
-import { mountAuth } from './auth.js?v=20261202-tab-session-v1';
-import { mountMenus } from './menus.js?v=20261202-tab-session-v1';
-import { mountShopping } from './shopping.js?v=20261202-tab-session-v1';
-import { mountStatistics } from './statistics.js?v=20261202-tab-session-v1';
-import { mountStudentCatalog } from './student-catalog.js?v=20261202-tab-session-v1';
-import { mountModeration } from './moderation.js?v=20261202-tab-session-v1';
-import { mountHeaderNotifications } from './header-notifications.js?v=20261202-tab-session-v1';
-import { showProfile } from './profile.js?v=20261202-tab-session-v1';
-import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261202-tab-session-v1';
-import { navigation, views, initHomeFeatures } from './views.js?v=20261202-tab-session-v1';
+import { getHealth, authRequest, replaceRouteHash } from './api.js?v=20261202-student-data-v1';
+import { mountHome } from './home.js?v=20261202-student-data-v1';
+import { mountSystemReports } from './system-reports.js?v=20261203-report-xaxis-v2';
+import { mountDishCatalog } from './dish-catalog.js?v=20261202-dish-csv-create-v1';
+import { mountIngredients } from './ingredients.js?v=20261202-ing-csv-create-v1';
+import { mountAuth } from './auth.js?v=20261202-student-data-v1';
+import { mountMenus } from './menus.js?v=20261202-day-clean-v24';
+import { mountShopping } from './shopping.js?v=20261203-mobile-shop-align-v1';
+import { mountStatistics } from './statistics.js?v=20261203-statistics-budget-label';
+import { mountStudentCatalog } from './student-catalog.js?v=20261203-mobile-more-v2';
+import { mountModeration } from './moderation.js?v=20261202-moderation-3col-v1';
+import { mountHeaderNotifications } from './header-notifications.js?v=20261203-notif-order-v1';
+import { showProfile } from './profile.js?v=20261202-student-data-v1';
+import { icon } from './icons.js?v=20261203-mobile-more-v2';
+import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261203-feedback-page-v2';
+import { navigation, views, initHomeFeatures } from './views.js?v=20261203-about-page-v5';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
 
@@ -51,7 +51,7 @@ const adminNavigation = [
   { id: 'admin/ingredients', label: 'Nguyên liệu', symbol: 'dishes' },
   { id: 'admin/feedback', label: 'Đánh giá', symbol: 'sparkle' },
 ];
-const studentRoutes = new Set([...navigation.map(x => x.id), 'settings']);
+const studentRoutes = new Set([...navigation.map(x => x.id), 'settings', 'feedback', 'about']);
 function setShell(session, pending = false) {
   const previous = shellSession;
   shellSession = session;
@@ -160,11 +160,83 @@ function setShell(session, pending = false) {
   const items = admin ? adminNavigation : navigation;
   nav.setAttribute('aria-label', admin ? 'Điều hướng quản trị' : 'Điều hướng chính');
   nav.innerHTML = items.map(({ id, label, symbol }) => `<a href="#/${id}" data-route="${id}">${icon(symbol)}<span>${label}</span></a>`).join('');
-  nav.querySelectorAll('a').forEach(link => {
+  document.querySelector('#mobile-more-sheet')?.remove();
+  if (!admin && session) {
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'nav-more-btn';
+    moreBtn.setAttribute('aria-expanded', 'false');
+    moreBtn.setAttribute('aria-controls', 'mobile-more-sheet');
+    moreBtn.innerHTML = `${icon('grid')}<span>Thêm</span>`;
+    nav.append(moreBtn);
+
+    const sheet = document.createElement('div');
+    sheet.id = 'mobile-more-sheet';
+    sheet.className = 'mobile-more-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Tùy chọn thêm');
+    const moreItems = [
+      { id: 'statistics', label: 'Thống kê', symbol: 'chart' },
+      { id: 'dishes', label: 'Món ăn', symbol: 'dishes' },
+      { id: 'dishes?fav=1', label: 'Yêu thích', symbol: 'heart' },
+      { id: 'profile', label: 'Hồ sơ', symbol: 'profile' },
+      { id: 'settings', label: 'Cài đặt', symbol: 'settings' },
+      { id: 'feedback', label: 'Đánh giá', symbol: 'sparkle' },
+    ];
+    sheet.innerHTML = `<div class="mobile-more-grid">${moreItems.map(
+      ({ id, label, symbol }) => `<a href="#/${id}" data-more-route="${id}">${icon(symbol)}<span>${label}</span></a>`
+    ).join('')}</div>`;
+    document.body.append(sheet);
+
+    const closeSheet = () => {
+      sheet.hidden = true;
+      moreBtn.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-more-open');
+    };
+    moreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextOpen = sheet.hidden;
+      sheet.hidden = !nextOpen;
+      moreBtn.setAttribute('aria-expanded', String(nextOpen));
+      nav.classList.toggle('is-more-open', nextOpen);
+    });
+    sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', closeSheet));
+    document.addEventListener('click', (e) => {
+      if (!sheet.hidden && !sheet.contains(e.target) && !moreBtn.contains(e.target)) closeSheet();
+    });
+    window.addEventListener('hashchange', closeSheet);
+  }
+  const syncMoreSheetActive = () => {
+    const full = (window.location.hash || '').slice(2);
+    const [raw] = full.split('?');
+    const moreBtn = nav.querySelector('.nav-more-btn');
+    if (moreBtn) {
+      const inMore = new Set(['statistics', 'dishes', 'profile', 'settings', 'feedback', 'about']).has(raw);
+      if (inMore) moreBtn.setAttribute('aria-current', 'page');
+      else moreBtn.removeAttribute('aria-current');
+    }
+    document.querySelectorAll('#mobile-more-sheet a').forEach(a => {
+      const routeKey = a.dataset.moreRoute;
+      const isMatch = full === routeKey || (routeKey === raw && !full.includes('fav=1'));
+      if (isMatch) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const syncActiveNav = () => {
     const raw = (window.location.hash || '').slice(2).split('?')[0];
     const target = raw === 'admin/reports' ? 'admin' : raw;
-    if (link.dataset.route === target) link.setAttribute('aria-current', 'page');
-  });
+    nav.querySelectorAll('a').forEach(link => {
+      if (link.dataset.route === target) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    syncMoreSheetActive();
+  };
+  syncActiveNav();
+  if (!nav.dataset.moreHashBound) {
+    nav.dataset.moreHashBound = '1';
+    window.addEventListener('hashchange', syncMoreSheetActive);
+  }
 
 }
 function focusPage() {
@@ -205,7 +277,7 @@ function installBackNavigation(session, route) {
   const isRoot = route === rootRoute || (admin && route === 'admin/reports');
   if (!from && isRoot) return;
 
-  const fallback = admin ? '#/admin' : route === 'settings' ? '#/profile' : '#/home';
+  const fallback = admin ? '#/admin' : route === 'settings' ? '#/profile' : (route === 'feedback' || route === 'about') ? '#/settings' : '#/home';
   let link = content.querySelector('.stats-back-btn, .admin-back-btn, .app-page-back');
   if (!link) {
     link = document.createElement('a');
@@ -268,7 +340,9 @@ function display(location, session) {
   }
   const adminRoute = adminNavigation.find(x => x.id === route) || (route === 'admin/reports' ? { id: 'admin', label: 'Báo cáo' } : null);
   const active = admin ? adminRoute : navigation.find(x => x.id === route)
-    ?? (route === 'settings' ? { id: 'settings', label: 'Cài đặt' } : null);
+    ?? (route === 'settings' ? { id: 'settings', label: 'Cài đặt' } : null)
+    ?? (route === 'feedback' ? { id: 'feedback', label: 'Góp ý & Đánh giá' } : null)
+    ?? (route === 'about' ? { id: 'about', label: 'Về Comi' } : null);
   if (!active) { rememberPage(session); content.innerHTML = `<section class="card not-found"><h1>Không tìm thấy trang</h1><a class="soft-link" href="#/${admin ? 'admin' : 'home'}">Về Trang chủ</a></section>`; document.title = 'Comi - Không tìm thấy trang'; }
   else {
     rememberPage(session);
@@ -315,7 +389,7 @@ function display(location, session) {
       if (route === 'pantry') {
         initHomeFeatures(content, session, new URLSearchParams(query));
       }
-      if (route === 'settings') {
+      if (route === 'feedback') {
         mountFeedback(content.querySelector('#app-feedback-form'), session);
       }
       if (route === 'statistics') {

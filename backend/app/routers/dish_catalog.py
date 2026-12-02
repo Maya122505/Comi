@@ -56,6 +56,7 @@ def export_csv(request: Request):
         dv   = metadata.tables["dbo.DonVi"]
         mdc  = metadata.tables["dbo.MonDungCu"]
         dc   = metadata.tables["dbo.DungCu"]
+        bph  = metadata.tables["dbo.BuaPhuHop"]
 
         # Dụng cụ: gộp thành dict maMon -> "Nồi, Chảo, ..."
         dc_rows = (
@@ -74,6 +75,21 @@ def export_csv(request: Request):
         dungcu_map: dict[int, list[str]] = {}
         for r in dc_rows:
             dungcu_map.setdefault(r["maMon"], []).append(r["tenDungCu"])
+
+        # Bữa phù hợp: gộp thành dict maMon -> "TRUA, TOI"
+        bua_rows = (
+            cn.execute(
+                sa.select(pbm.c.maMon, bph.c.loaiBua)
+                .select_from(pbm.join(bph, bph.c.maPhienBan == pbm.c.maPhienBan))
+                .where(pbm.c.trangThaiPhienBan == "HIEU_LUC")
+                .order_by(pbm.c.maMon, bph.c.loaiBua)
+            )
+            .mappings()
+            .all()
+        )
+        bua_map: dict[int, list[str]] = {}
+        for r in bua_rows:
+            bua_map.setdefault(r["maMon"], []).append(r["loaiBua"])
 
         # Nguyên liệu: mỗi dòng 1 nguyên liệu
         rows = (
@@ -114,11 +130,12 @@ def export_csv(request: Request):
     w.writerow([
         "maMon", "tenMon", "loaiMon", "loaiChayMan", "trangThai",
         "moTaNgan", "thoiGianChuanBi", "thoiGianNau", "doKho",
-        "huongDanCheBien", "meoNau", "duongDanAnh", "dungCu",
+        "huongDanCheBien", "meoNau", "duongDanAnh", "dungCu", "buaPhuHop",
         "tenNguyenLieu", "soLuong", "donVi",
     ])
     for r in rows:
         dc_str = ", ".join(dungcu_map.get(r["maMon"], []))
+        bua_str = ", ".join(bua_map.get(r["maMon"], []))
         parsed = fields(r)
         w.writerow([
             r["maMon"],
@@ -134,6 +151,7 @@ def export_csv(request: Request):
             parsed["meoNau"] or "",
             r["duongDanAnh"] or "",
             dc_str,
+            bua_str,
             r["tenNguyenLieu"],
             r["soLuong"],
             r["kyHieu"] or r["tenDonVi"],
@@ -150,7 +168,7 @@ def export_csv(request: Request):
 
 
 class BulkDishRow(Body):
-    maMon: int = Field(gt=0)
+    maMon: int | None = Field(default=None, gt=0)
     tenMon: str | None = Field(default=None, max_length=200)
     loaiMon: (
         Literal["CANH", "KHO", "XAO", "CHIEN_RAN", "LUOC_HAP", "MON_NUOC", "MON_TINH_BOT", "KHAC"]
@@ -164,6 +182,12 @@ class BulkDishRow(Body):
     doKho: Literal["Dễ", "Trung bình", "Cần khéo tay"] | None = None
     huongDanCheBien: str | None = None
     meoNau: str | None = Field(default=None, max_length=500)
+    duongDanAnh: str | None = Field(default=None, max_length=500)
+    dungCu: str | None = None
+    buaPhuHop: str | None = None
+    tenNguyenLieu: str | None = None
+    soLuong: str | None = None
+    donVi: str | None = None
 
 
 class BulkDishImport(Body):

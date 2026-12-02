@@ -3,6 +3,7 @@
 import hashlib
 import json
 import unicodedata
+from decimal import Decimal, InvalidOperation
 
 import sqlalchemy as sa
 
@@ -253,10 +254,212 @@ def availability(cn, identity, token, activate):
     }
 
 
+def _parse_int_opt(value, index, field_name):
+    if value is None or not str(value).strip():
+        return None
+    s = str(value).strip()
+    if not s.isascii() or not s.isdigit() or int(s) > 2147483647:
+        raise auth.AuthError(
+            422, "INVALID_RECIPE_TIME", f"Dòng dữ liệu {index}: {field_name} phải là số phút nguyên không âm."
+        )
+    return int(s)
+
+
+def _bulk_create_groups(cn, indexed_rows):
+    if not indexed_rows:
+        return 0
+
+    existing_names = {
+        r.strip().casefold()
+        for r in cn.execute(
+            sa.select(t("PhienBanMon").c.tenMon)
+            .join(t("MonAn"), t("MonAn").c.maMon == t("PhienBanMon").c.maMon)
+            .where(
+                t("PhienBanMon").c.trangThaiPhienBan == "HIEU_LUC",
+                t("MonAn").c.trangThai.in_(["CONG_KHAI", "NGUNG_PHUC_VU"]),
+            )
+        ).scalars()
+    }
+    nl_by_name = {
+        r["tenNguyenLieu"].strip().casefold(): r["maNguyenLieu"]
+        for r in cn.execute(
+            sa.select(t("NguyenLieu").c.maNguyenLieu, t("NguyenLieu").c.tenNguyenLieu).where(
+                t("NguyenLieu").c.trangThai == "DANG_SU_DUNG"
+            )
+        ).mappings()
+    }
+    dv_map = {}
+    for r in cn.execute(sa.select(t("DonVi").c.maDonVi, t("DonVi").c.kyHieu, t("DonVi").c.tenDonVi)).mappings():
+        if r["kyHieu"]:
+            dv_map[r["kyHieu"].strip().casefold()] = r["maDonVi"]
+        if r["tenDonVi"]:
+            dv_map[r["tenDonVi"].strip().casefold()] = r["maDonVi"]
+    dc_by_name = {
+        r["tenDungCu"].strip().casefold(): r["maDungCu"]
+        for r in cn.execute(
+            sa.select(t("DungCu").c.maDungCu, t("DungCu").c.tenDungCu).where(
+                t("DungCu").c.trangThai == "DANG_SU_DUNG"
+            )
+        ).mappings()
+    }
+
+    meal_aliases = {
+        "sang": "SANG", "sáng": "SANG", "bữa sáng": "SANG",
+        "trua": "TRUA", "trưa": "TRUA", "bữa trưa": "TRUA",
+        "toi": "TOI", "tối": "TOI", "bữa tối": "TOI",
+    }
+
+    groups = {}
+    for index, row in indexed_rows:
+        dish_name = (row.get("tenMon") or "").strip()
+        if not dish_name:
+            raise auth.AuthError(422, "INVALID_RECIPE", f"Dòng dữ liệu {index}: Món mới cần có tên món (tenMon).")
+        groups.setdefault(dish_name.casefold(), []).append((index, dish_name, row))
+
+    created_count = 0
+    for norm_name, items in groups.items():
+        first_idx, dish_name, _ = items[0]
+        if norm_name in existing_names:
+            raise auth.AuthError(
+                409, "DISH_EXISTS", f"Dòng dữ liệu {first_idx}: Món '{dish_name}' đã tồn tại trong kho."
+            )
+
+        def pick(field_name):
+            for _, _, r in items:
+                val = r.get(field_name)
+                if val is not None and str(val).strip():
+                    return str(val).strip()
+            return None
+
+        loai_mon = pick("loaiMon")
+        loai_chay_man = pick("loaiChayMan")
+        huong_dan = pick("huongDanCheBien")
+        if not loai_mon or not loai_chay_man or not huong_dan:
+            raise auth.AuthError(
+                422,
+                "INVALID_RECIPE",
+                f"Món mới '{dish_name}' (dòng {first_idx}): Vui lòng điền đủ loaiMon, loaiChayMan và huongDanCheBien.",
+            )
+
+        raw_tools = pick("dungCu")
+        if not raw_tools:
+            raise auth.AuthError(
+                422,
+                "INVALID_TOOLS",
+                f"Món mới '{dish_name}' (dòng {first_idx}): Thiếu cột dungCu (vd: Nồi, Chảo).",
+            )
+        dung_cu_ids = []
+        for tool_part in raw_tools.split(","):
+            t_key = tool_part.strip().casefold()
+            if not t_key:
+                continue
+            tool_id = dc_by_name.get(t_key)
+            if tool_id is None:
+                raise auth.AuthError(
+                    422, "INVALID_TOOLS", f"Món mới '{dish_name}': Không tìm thấy dụng cụ '{tool_part.strip()}'."
+                )
+            if tool_id not in dung_cu_ids:
+                dung_cu_ids.append(tool_id)
+
+        raw_meals = pick("buaPhuHop")
+        if raw_meals:
+            bua_an = []
+            for m_part in raw_meals.split(","):
+                m_key = m_part.strip().casefold()
+                if not m_key:
+                    continue
+                mapped = meal_aliases.get(m_key, m_part.strip().upper())
+                if mapped not in {"SANG", "TRUA", "TOI"}:
+                    raise auth.AuthError(
+                        422, "INVALID_RECIPE", f"Món mới '{dish_name}': Bữa phù hợp không hợp lệ ('{m_part.strip()}')."
+                    )
+                if mapped not in bua_an:
+                    bua_an.append(mapped)
+        else:
+            bua_an = ["TRUA", "TOI"]
+
+        ingredients = []
+        for idx, _, r in items:
+            ing_name = (r.get("tenNguyenLieu") or "").strip()
+            qty_raw = (r.get("soLuong") or "").strip().replace(",", ".")
+            unit_raw = (r.get("donVi") or "").strip()
+            if not ing_name and not qty_raw and not unit_raw:
+                continue
+            if not ing_name or not qty_raw or not unit_raw:
+                raise auth.AuthError(
+                    422,
+                    "INVALID_RECIPE",
+                    f"Dòng {idx} (món '{dish_name}'): Cần nhập đủ tenNguyenLieu, soLuong và donVi.",
+                )
+            nl_id = nl_by_name.get(ing_name.casefold())
+            if nl_id is None:
+                raise auth.AuthError(
+                    422,
+                    "CATALOG_INGREDIENT_REQUIRED",
+                    f"Dòng {idx} (món '{dish_name}'): Nguyên liệu '{ing_name}' chưa có trong kho.",
+                )
+            dv_id = dv_map.get(unit_raw.casefold())
+            if dv_id is None:
+                raise auth.AuthError(
+                    422,
+                    "INVALID_UNIT",
+                    f"Dòng {idx} (món '{dish_name}'): Không tìm thấy đơn vị '{unit_raw}'.",
+                )
+            try:
+                qty = Decimal(qty_raw)
+            except InvalidOperation:
+                raise auth.AuthError(
+                    422, "INVALID_QUANTITY", f"Dòng {idx} (món '{dish_name}'): Số lượng '{qty_raw}' không hợp lệ."
+                ) from None
+            if qty <= 0:
+                raise auth.AuthError(
+                    422, "INVALID_QUANTITY", f"Dòng {idx} (món '{dish_name}'): Số lượng phải lớn hơn 0."
+                )
+            ingredients.append({"maNguyenLieu": nl_id, "maDonVi": dv_id, "soLuong": qty})
+
+        if not ingredients:
+            raise auth.AuthError(
+                422, "INVALID_RECIPE", f"Món mới '{dish_name}' (dòng {first_idx}): Cần ít nhất 1 dòng nguyên liệu."
+            )
+
+        payload = {
+            "tenMon": dish_name,
+            "loaiMon": loai_mon,
+            "loaiChayMan": loai_chay_man,
+            "moTaNgan": pick("moTaNgan"),
+            "thoiGianChuanBi": _parse_int_opt(pick("thoiGianChuanBi"), first_idx, "thoiGianChuanBi"),
+            "thoiGianNau": _parse_int_opt(pick("thoiGianNau"), first_idx, "thoiGianNau"),
+            "doKho": pick("doKho"),
+            "huongDanCheBien": huong_dan,
+            "meoNau": pick("meoNau"),
+            "duongDanAnh": pick("duongDanAnh"),
+            "dungCu": dung_cu_ids,
+            "buaAn": bua_an,
+            "ingredients": ingredients,
+        }
+        try:
+            created = save(cn, payload, identity=None)
+            state = pick("trangThai")
+            if state == "NGUNG_PHUC_VU":
+                availability(cn, created["maMon"], created["token"], False)
+        except auth.AuthError as error:
+            raise auth.AuthError(
+                error.status, error.code, f"Món mới '{dish_name}' (dòng {first_idx}): {error.message}"
+            ) from error
+
+        existing_names.add(norm_name)
+        created_count += 1
+    return created_count
+
+
 def bulk_update(cn, rows):
     updated = skipped = 0
+    create_rows = []
     for index, row in enumerate(rows, 1):
-        identity = row["maMon"]
+        identity = row.get("maMon")
+        if identity is None:
+            create_rows.append((index, row))
+            continue
         try:
             old = detail(cn, identity, True)
         except auth.AuthError as error:
@@ -277,9 +480,7 @@ def bulk_update(cn, rows):
                 continue
             value = str(value).strip()
             if key in ("thoiGianChuanBi", "thoiGianNau"):
-                if not value.isascii() or not value.isdigit() or int(value) > 2147483647:
-                    raise auth.AuthError(422, "INVALID_RECIPE_TIME", f"Dòng dữ liệu {index}: {key} phải là số phút nguyên không âm.")
-                value = int(value)
+                value = _parse_int_opt(value, index, key)
             if value != old.get(key):
                 changes[key] = value
 
@@ -299,10 +500,19 @@ def bulk_update(cn, rows):
             updated += 1
         else:
             skipped += 1
+
+    created = _bulk_create_groups(cn, create_rows)
+    if created and updated:
+        msg = f"Đã thêm {created} món mới, cập nhật {updated} món ăn (bỏ qua {skipped} dòng)."
+    elif created:
+        msg = f"Đã thêm {created} món ăn mới vào kho."
+    else:
+        msg = f"Đã cập nhật {updated} món ăn (bỏ qua {skipped} dòng)."
     return {
         "updated": updated,
+        "created": created,
         "skipped": skipped,
-        "message": f"Đã cập nhật {updated} món ăn (bỏ qua {skipped} dòng).",
+        "message": msg,
     }
 
 

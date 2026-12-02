@@ -1572,9 +1572,9 @@ body[data-role=admin] .dish-photo-wrap .dish-type {
   z-index: 2 !important;
 }
 body[data-role=admin] .dish-photo-wrap .dish-type.is-chay {
-  background: #f7ecdb !important;
-  color: #6f6053 !important;
-  border: 1px solid #f7ecdb !important;
+  background: var(--avocado, #edf2e1) !important;
+  color: var(--ink, #2d241e) !important;
+  border: 1px solid var(--success, #6f9940) !important;
 }
 body[data-role=admin] .dish-photo-wrap .dish-type.is-man {
   background: var(--card) !important;
@@ -4472,6 +4472,9 @@ body[data-role=admin] .report-vchart-x {
   color: #6f6053 !important;
   white-space: nowrap !important;
 }
+body[data-role=admin] .report-vchart-plot.is-wide .report-vchart-x {
+  font-size: 11px !important;
+}
 body[data-role=admin] .report-charts-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
@@ -4534,31 +4537,34 @@ body[data-role=admin] .report-hbar-val {
 body[data-role=admin] .report-hbar-track {
   height: 8px !important;
   border-radius: 4px !important;
-  background: #f7ecdb !important;
+  background: #efe4d3 !important;
   overflow: hidden !important;
 }
 body[data-role=admin] .report-hbar-track span {
   display: block !important;
   height: 100% !important;
-  background: #f7ecdb !important;
+  background: #cc010a !important;
   border-radius: 4px !important;
 }
 body[data-role=admin] #moderation:not(:has(form)):not(:has(.admin-editor-form)):not(:has(.proposal-form)) {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   gap: 14px !important;
 }
-@media (max-width: 1199px) {
-  body[data-role=admin] #moderation:not(:has(form)):not(:has(.admin-editor-form)):not(:has(.proposal-form)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
+body[data-role=admin] #moderation-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100%;
+  scroll-margin-top: 100px;
 }
 @media (max-width: 900px) {
-  body[data-role=admin] #moderation:not(:has(form)):not(:has(.admin-editor-form)):not(:has(.proposal-form)) {
+  body[data-role=admin] #moderation-list {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 @media (max-width: 560px) {
-  body[data-role=admin] #moderation:not(:has(form)):not(:has(.admin-editor-form)):not(:has(.proposal-form)) {
+  body[data-role=admin] #moderation-list {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
@@ -4601,6 +4607,21 @@ body[data-role=admin] .notification-panel {
   border-radius: 16px !important;
   border: 1px solid #d8cbb8 !important;
   box-shadow: 0 10px 28px rgba(78, 7, 12, 0.12) !important;
+}
+body[data-role=admin] .notification-close {
+  color: #cc010a !important;
+  background: #faf0e4 !important;
+  border: 1px solid #e4cbb0 !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  min-height: 32px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+body[data-role=admin] .notification-close:hover {
+  background: #f3e3d1 !important;
+  border-color: #d6b491 !important;
 }
 body[data-role=admin] .notification-count-chip.unread {
   display: inline-block !important;
@@ -4654,9 +4675,9 @@ body[data-role=admin] .admin-notif-item .notification-state {
   flex-shrink: 0 !important;
 }
 body[data-role=admin] .admin-notif-item .notification-state.is-chay {
-  background: #f7ecdb !important;
-  color: #6f6053 !important;
-  border: 1px solid #f7ecdb !important;
+  background: var(--avocado, #edf2e1) !important;
+  color: var(--ink, #2d241e) !important;
+  border: 1px solid var(--success, #6f9940) !important;
 }
 body[data-role=admin] .admin-notif-item .notification-state.is-man {
   background: var(--card) !important;

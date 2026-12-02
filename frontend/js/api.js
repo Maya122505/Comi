@@ -53,7 +53,10 @@ let sessionGeneration = 0;
 let expiryTimer;
 const authChangeKey = 'comi:auth-change';
 
+const studentReads = new Map();
+
 function rememberSession(session) {
+  studentReads.clear();
   sessionGeneration++;
   sessionCheck = undefined;
   clearTimeout(expiryTimer);
@@ -143,7 +146,79 @@ async function sendAuthRequest(path, { method = 'GET', body, csrf } = {}) {
   } finally { clearTimeout(timer); }
 }
 
-export async function profileRequest(path, { method = 'GET', body, csrf } = {}) {
+// Week endpoints accept any day in the week and default to today in Vietnam.
+function studentReadKey(path) {
+  const match = /^\/(menus|shopping|calendar)\/week(?:\?start=(\d{4}-\d{2}-\d{2}))?$/.exec(path);
+  if (!match) return path;
+  const day = match[2] ?? new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+  const monday = new Date(day + 'T00:00:00Z');
+  if (!Number.isFinite(monday.getTime()) || monday.toISOString().slice(0, 10) !== day) return path;
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  return '/' + match[1] + '/week?start=' + monday.toISOString().slice(0, 10);
+}
+
+const mealData = ['menus', 'meals', 'plans', 'shopping', 'statistics'];
+const changedReads = {
+  favorites: ['favorites'],
+  feedback: ['feedback'],
+  notifications: ['notifications'],
+  profile: ['profile', ...mealData],
+  pantry: ['pantry', ...mealData],
+  proposals: ['proposals', 'catalog', 'meals', 'plans'],
+  shopping: mealData,
+  meals: ['pantry', ...mealData],
+  plans: mealData,
+  planning: mealData,
+  'eat-out': mealData,
+};
+
+function invalidateStudentReads(path) {
+  if (['/planning/preview', '/planning/swap', '/planning/alternatives', '/planning/restore', '/proposals/quote'].includes(path)) return;
+  const affected = changedReads[path.split(/[/?]/)[1]];
+  for (const key of studentReads.keys()) {
+    if (!affected || affected.includes(key.split(/[/?]/)[1])) studentReads.delete(key);
+  }
+}
+
+export async function profileRequest(path, options = {}) {
+  const method = options.method ?? 'GET';
+  if (tabSession?.account?.vaiTro !== 'SINH_VIEN' || path.startsWith('/admin/')) {
+    return requestJson(path, options);
+  }
+  if (Date.parse(tabSession.expiresAt) <= Date.now()) {
+    expireSession();
+    throw new ApiError('Vui lòng đăng nhập lại.', 401);
+  }
+  if (method !== 'GET') {
+    const generation = sessionGeneration;
+    try {
+      const result = await requestJson(path, options);
+      if (generation === sessionGeneration) invalidateStudentReads(path);
+      return result;
+    } catch (error) {
+      // Conflicts and ambiguous transport failures may require fetching committed state.
+      if (generation === sessionGeneration && (error.status === 409 || !error.status || error.status >= 500)) invalidateStudentReads(path);
+      throw error;
+    }
+  }
+
+  const key = studentReadKey(path);
+  let request = studentReads.get(key);
+  if (!request) {
+    request = requestJson(path, options);
+    studentReads.set(key, request);
+  }
+  try {
+    // Callers edit display models locally. Keep the cached JSON independent.
+    const result = await request;
+    return typeof structuredClone === 'function' ? structuredClone(result) : JSON.parse(JSON.stringify(result));
+  } catch (error) {
+    if (studentReads.get(key) === request) studentReads.delete(key);
+    throw error;
+  }
+}
+
+async function requestJson(path, { method = 'GET', body, csrf } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   try {

@@ -1,6 +1,6 @@
-import { profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { profileRequest } from './api.js?v=20261202-student-data-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-tab-session-v1';
+import { openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-student-data-v1';
 
 function parseNotification(text) {
   const isRejected = /từ chối/i.test(text);
@@ -142,7 +142,8 @@ export function mountHeaderNotifications(root, session) {
     }
 
     if (isAdmin) {
-      for (const row of rows) {
+      const sortedRows = [...rows].sort((a, b) => Number(b.maDeXuat || 0) - Number(a.maDeXuat || 0));
+      for (const row of sortedRows) {
         const article = document.createElement('article');
         article.className = 'notification-item admin-notif-item';
         article.dataset.unread = 'true';

@@ -1,11 +1,11 @@
 import { confirmAdmin, adminForm, paginateAdmin, adminPageHeader, adminToast, enhanceSelect } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { openBulkImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
 import { installFieldValidation, validateTrimmedFields } from './form-validation.js';
 import { getIngredientPhoto, getIngredientGroupIcon } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
-import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
+import { persistImage } from './image-upload.js?v=20261202-student-data-v1';
 
 function priceText(value){const [whole,fraction]=String(value).split('.');const tail=(fraction||'').replace(/0+$/,'');return new Intl.NumberFormat('vi-VN').format(BigInt(whole))+(tail?','+tail:'');}
 export async function mountIngredients(root, verifiedSession) {
@@ -227,19 +227,41 @@ export async function mountIngredients(root, verifiedSession) {
   root.querySelector('#ingredient-create').onclick = () => edit();
   root.querySelector('#ingredient-bulk-import').onclick = () => openBulkImportDialog({
     root,
-    title: 'Nhập sửa nguyên liệu',
-    hint: '',
-    mapRow: r => r.maNguyenLieu ? {
-      maNguyenLieu: r.maNguyenLieu,
-      tenNguyenLieu: r.tenNguyenLieu || undefined,
-      maNhom: r.maNhom ? Number(r.maNhom) : undefined,
-      maDonViChuan: r.maDonViChuan ? Number(r.maDonViChuan) : undefined,
-      maDonViTinhGia: r.maDonViTinhGia ? Number(r.maDonViTinhGia) : undefined,
-      giaThamChieu: r.giaThamChieu !== '' ? r.giaThamChieu : undefined,
-      trangThai: r.trangThai || undefined,
-    } : null,
+    title: 'Nhập nguyên liệu từ CSV',
+    hint: 'Có maNguyenLieu: cập nhật nguyên liệu cũ. Để trống maNguyenLieu: thêm nguyên liệu mới (các dòng quy đổi cùng loại để chung tenNguyenLieu).',
+    mapRow: r => {
+      const rawId = String(r.maNguyenLieu || '').trim();
+      if (rawId) {
+        return {
+          maNguyenLieu: rawId,
+          tenNguyenLieu: r.tenNguyenLieu || undefined,
+          maNhom: r.maNhom ? Number(r.maNhom) : undefined,
+          maDonViChuan: r.maDonViChuan ? Number(r.maDonViChuan) : undefined,
+          maDonViTinhGia: r.maDonViTinhGia ? Number(r.maDonViTinhGia) : undefined,
+          giaThamChieu: r.giaThamChieu !== '' ? r.giaThamChieu : undefined,
+          trangThai: r.trangThai || undefined,
+        };
+      }
+      const name = String(r.tenNguyenLieu || '').trim();
+      if (!name) return null;
+      return {
+        maNguyenLieu: null,
+        tenNguyenLieu: name,
+        maNhom: r.maNhom ? Number(r.maNhom) : undefined,
+        tenNhom: r.tenNhom || undefined,
+        maDonViChuan: r.maDonViChuan ? Number(r.maDonViChuan) : undefined,
+        donViChuan: r.donViChuan || undefined,
+        maDonViTinhGia: r.maDonViTinhGia ? Number(r.maDonViTinhGia) : undefined,
+        donViTinhGia: r.donViTinhGia || undefined,
+        giaThamChieu: r.giaThamChieu !== '' ? r.giaThamChieu : undefined,
+        trangThai: r.trangThai || undefined,
+        quyDoi_maDonVi: r.quyDoi_maDonVi ? Number(r.quyDoi_maDonVi) : undefined,
+        quyDoi_kyHieu: r.quyDoi_kyHieu || undefined,
+        quyDoi_heSo: r.quyDoi_heSo !== '' ? r.quyDoi_heSo : undefined,
+      };
+    },
     onSubmit: async rows => {
-      const ids = [...new Set(rows.filter(row => row.trangThai === 'NGUNG_SU_DUNG').map(row => row.maNguyenLieu))];
+      const ids = [...new Set(rows.filter(row => row.maNguyenLieu && row.trangThai === 'NGUNG_SU_DUNG').map(row => row.maNguyenLieu))];
       const impacts = [];
       for (let offset = 0; offset < ids.length; offset += 8) {
         const results = await Promise.all(ids.slice(offset, offset + 8).map(

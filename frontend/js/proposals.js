@@ -1,9 +1,9 @@
 ﻿import { arrangeDialog } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
-import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
+import { persistImage } from './image-upload.js?v=20261202-student-data-v1';
 
 const mealLabels = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 function node(tag, text, cls) {

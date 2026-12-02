@@ -5220,7 +5220,7 @@ body[data-role=student] .planner-preview .preview-dish-body {
 body[data-role=student] .planner-preview .preview-dish-heading > strong {
   grid-column: 1 !important;
   grid-row: 1 / span 2 !important;
-  align-self: center !important;
+  align-self: start !important;
   font-size: 14.5px !important;
   font-weight: 750 !important;
   color: #2d241e !important;
@@ -5258,6 +5258,8 @@ body[data-role=student] .planner-preview .preview-dish-cost {
   grid-column: 2 !important;
   grid-row: 1 !important;
   justify-self: end !important;
+  align-self: start !important;
+  line-height: 1.3 !important;
   white-space: nowrap;
   font-size: 14px !important;
   font-weight: 800 !important;
@@ -12440,14 +12442,14 @@ body[data-role=student] .home-today-heading #home-menu-action {
   border-radius: 8px !important;
 }
 
-/* ─── Today Budget Card: Harmonious 10-Color Hierarchy ─── */
+/* ─── Today Budget Card: Harmonious Warm Palette ─── */
 body[data-role=student] .home-budget-panel .home-budget-primary {
-  background: #fff4e8 !important;
-  border: 1px solid #e8c5ab !important;
+  background: #faf0e4 !important;
+  border: 1px solid #e4cbb0 !important;
 }
 body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) {
-  background: #fffdf9 !important;
-  border: 1px solid #eadfce !important;
+  background: #f7f2ea !important;
+  border: 1px solid #e6dccd !important;
 }
 body[data-role=student] .home-budget-primary {
   display: flex !important;
@@ -12458,7 +12460,7 @@ body[data-role=student] .home-budget-primary {
 }
 body[data-role=student] .home-budget-primary .budget-label,
 body[data-role=student] .home-budget-panel .home-budget-item .budget-label {
-  color: #6f6053 !important;
+  color: #7a6a5c !important;
   margin: 0 !important;
 }
 body[data-role=student] .home-budget-primary .home-budget-value-row {
@@ -12471,34 +12473,36 @@ body[data-role=student] .home-budget-primary .home-budget-value-row {
   margin-left: 0 !important;
 }
 body[data-role=student] .home-budget-primary #home-today-cost {
-  font-size: 16px !important;
-  font-weight: 750 !important;
-  color: #4e070c !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  color: #cc010a !important;
   white-space: nowrap !important;
   line-height: 1.25 !important;
 }
 body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) strong {
   font-size: 14.5px !important;
   font-weight: 700 !important;
-  color: #4e070c !important;
+  color: #2d241e !important;
 }
 body[data-role=student] .home-budget-primary .home-budget-badge {
-  font-size: 11px !important;
-  padding: 2px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
   white-space: normal !important;
   max-width: 100% !important;
   flex: 0 1 auto !important;
   margin: 0 !important;
 }
 body[data-role=student] .home-budget-primary .home-budget-badge.is-safe {
-  background: #eef6e6 !important;
-  color: #3f6212 !important;
-  border: 1px solid #c5dca8 !important;
+  background: #edf2e1 !important;
+  color: #336336 !important;
+  border: 1px solid #d3ddc0 !important;
 }
 body[data-role=student] .home-budget-primary .home-budget-badge.is-warn {
-  background: #fef3c7 !important;
-  color: #92400e !important;
-  border: 1px solid #f5d08a !important;
+  background: #fbeee6 !important;
+  color: #a63a1e !important;
+  border: 1px solid #e8c7b5 !important;
 }
 body[data-role=student] .home-savings-banner {
   display: flex !important;
@@ -12539,24 +12543,25 @@ body[data-role=student] .home-savings-banner > a {
 .stats-week-total,
 .stats-week-budget {
   min-width: 0;
-  border: 1px solid #d8cbb8;
+  border: 1px solid #e6dccd;
   border-radius: 14px;
-  background: var(--card);
-  padding: 12px;
+  background: #f7f2ea;
+  padding: 12px 14px;
 }
 .stats-week-total:first-child {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px 12px;
-  background: #fff4e8;
-  border-color: #e8c5ab;
+  background: #faf0e4;
+  border-color: #e4cbb0;
 }
 .stats-week-total:first-child .stats-week-amount {
   display: contents;
 }
 .stats-week-total:first-child .stats-week-amount strong {
-  color: #4e070c;
+  color: #cc010a;
+  font-weight: 800;
   text-align: right;
   white-space: nowrap;
 }
@@ -12568,7 +12573,7 @@ body[data-role=student] .home-savings-banner > a {
 }
 .stats-week-total dt,
 .stats-week-amount small {
-  color: #6f6053;
+  color: #7a6a5c;
 }
 .stats-week-amount {
   display: grid;
@@ -12577,13 +12582,13 @@ body[data-role=student] .home-savings-banner > a {
   overflow-wrap: anywhere;
 }
 .stats-week-amount strong {
-  color: #4e070c;
+  color: #2d241e;
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
 .stats-week-budget h3 {
   margin: 0;
-  color: #6f6053;
+  color: #7a6a5c;
   font-weight: 700;
 }
 .stats-week-budget p {
@@ -12591,7 +12596,7 @@ body[data-role=student] .home-savings-banner > a {
   color: #6f6053;
 }
 .stats-week-budget p strong {
-  color: #4e070c;
+  color: #2d241e;
 }
 .stats-week-progress {
   width: 100%;
@@ -12599,19 +12604,19 @@ body[data-role=student] .home-savings-banner > a {
   border: 0;
   border-radius: 999px;
   overflow: hidden;
-  background: #f0e7d8;
-  accent-color: #6f9940;
+  background: #e8dfd1;
+  accent-color: #4d7c3f;
 }
 .stats-week-progress::-webkit-progress-bar {
-  background: #f0e7d8;
+  background: #e8dfd1;
   border-radius: 999px;
 }
 .stats-week-progress::-webkit-progress-value {
-  background: #6f9940;
+  background: #4d7c3f;
   border-radius: 999px;
 }
 .stats-week-progress::-moz-progress-bar {
-  background: #6f9940;
+  background: #4d7c3f;
   border-radius: 999px;
 }
 @media (max-width: 767px) {
@@ -12621,10 +12626,10 @@ body[data-role=student] .home-savings-banner > a {
 
 .stats-pending-expenses {
   margin-top: 14px;
-  border: 1px solid #e7a545;
+  border: 1px solid #e6c697;
   border-radius: 14px;
-  background: var(--card);
-  padding: 12px;
+  background: #fcf4e6;
+  padding: 12px 14px;
 }
 .stats-pending-expenses h3,
 .stats-pending-expenses p {
@@ -12909,35 +12914,51 @@ body[data-role=student] #home-today .home-dish-title {
 
 body[data-role=student] #main-content .app-settings-card {
   max-width: 580px;
-  padding: 4px 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.app-settings-card details {
-  border-top: 1px solid var(--line);
+.app-settings-card > * + * {
+  position: relative;
+}
+
+.app-settings-card > * + *::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -5px;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
 }
 
 .app-settings-row {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 8px 4px;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 10px;
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   list-style: none;
+  text-decoration: none;
 }
 
 .app-settings-row::-webkit-details-marker { display: none; }
 .app-settings-row:hover { background: var(--soft); }
-.app-settings-row small { display: block; color: var(--muted); }
+.app-settings-row strong { display: block; line-height: 1.35; }
+.app-settings-row small { display: block; margin-top: 2px; line-height: 1.4; color: var(--muted); }
 .app-settings-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   background: var(--soft);
   color: var(--primary);
 }
@@ -12947,7 +12968,87 @@ body[data-role=student] #main-content .app-settings-card {
   line-height: 1;
 }
 .app-settings-card details[open] .app-settings-chevron { transform: rotate(90deg); }
-.app-settings-card .app-settings-about { margin: 0 12px 12px 52px; color: var(--muted); }
+.app-settings-card .app-settings-about { margin: 4px 12px 10px 66px; color: var(--muted); line-height: 1.5; }
+
+body[data-role=student] #main-content .app-about-card {
+  max-width: 680px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.app-about-card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.app-about-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.app-about-hero p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.app-about-logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.app-about-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-about-steps li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.app-about-step-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.app-about-steps strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+
+.app-about-steps p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 520px) {
+  .app-about-hero {
+    flex-direction: column;
+  }
+}
 
 
 /* ─── Compact Datepicker Trigger & Even Menu Action Buttons (2026-11-28) ─── */
@@ -13337,16 +13438,21 @@ body[data-role=student] .pantry-page-card .pantry-results-head h3 {
 body[data-role=student] .pantry-page-card .pantry-results-close {
   width: auto !important;
   flex: 0 0 auto !important;
-  min-height: 28px !important;
-  padding: 2px 0 !important;
+  min-height: 30px !important;
+  padding: 4px 12px !important;
   margin: 0 !important;
-  border: none !important;
-  background: transparent !important;
+  border: 1px solid #e4cbb0 !important;
+  border-radius: 999px !important;
+  background: #faf0e4 !important;
   box-shadow: none !important;
-  color: #fffaf5 !important;
-  font-size: var(--workspace-secondary) !important;
-  font-weight: 600 !important;
+  color: #cc010a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
   cursor: pointer !important;
+}
+body[data-role=student] .pantry-page-card .pantry-results-close:hover {
+  background: #f3e3d1 !important;
+  border-color: #d6b491 !important;
 }
 body[data-role=student] .pantry-page-card .pantry-saved-chips {
   display: flex !important;
@@ -14411,23 +14517,31 @@ body[data-role=student] #main-content .pantry-page-card .pantry-chip-del:hover {
 }
 body[data-role=student] #main-content .pantry-page-card .pantry-match-head {
   display: grid !important;
-  gap: 0 !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+}
+body[data-role=student] #main-content .pantry-page-card .pantry-match-head .auth-copy {
+  margin-bottom: 0 !important;
 }
 body[data-role=student] #main-content .pantry-page-card #pantry-search {
   width: 100% !important;
-  margin: 0;
+  max-width: none !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
 }
 body[data-role=student] #main-content .pantry-page-card .pantry-results { margin-top: 16px; }
+body[data-role=student] #main-content .pantry-page-card .pantry-results[hidden] { display: none !important; margin-top: 0 !important; }
 body[data-role=student] #main-content .pantry-page-card .pantry-setup-intro,
 body[data-role=student] #main-content .pantry-page-card .pantry-setup-footer { grid-column: 1 / -1; }
 @media (min-width: 600px) {
   body[data-role=student] #main-content .pantry-page-card .pantry-group-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 960px) {
-  body[data-role=student] #main-content .pantry-page-card { grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 18px !important; }
-  body[data-role=student] #main-content .pantry-page-card:not(.is-setup) { grid-template-rows: min-content 1fr; }
+  body[data-role=student] #main-content .pantry-page-card { grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 18px !important; align-items: start; }
+  body[data-role=student] #main-content .pantry-page-card:not(.is-setup) { grid-template-rows: min-content min-content; }
   body[data-role=student] #main-content .pantry-page-card > .pantry-catalog-add,
-  body[data-role=student] #main-content .pantry-page-card > .pantry-suggestions-card { grid-column: 1; }
+  body[data-role=student] #main-content .pantry-page-card > .pantry-suggestions-card { grid-column: 1; align-self: start; }
   body[data-role=student] #main-content .pantry-page-card > .pantry-saved-section { grid-column: 2; grid-row: 1 / span 2; }
   body[data-role=student] #main-content .pantry-page-card.is-setup > .pantry-saved-section { grid-row: 2; }
 }
@@ -14650,4 +14764,530 @@ body[data-role=student] #main-content #shopping .shopping-source strong {
     top: 50%;
     transform: translateY(-50%);
   }
+}
+
+/* Compact circular day picker with status dots (Planning, Preview & Weekly Menu) */
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 6px 4px 8px !important;
+  margin: 10px 0 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #ece3d5 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker)[hidden] {
+  display: none !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 4px 2px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button .day-name {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: #7a6a5c !important;
+  margin: 0 !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button .day-number {
+  width: 32px !important;
+  height: 32px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: #2d241e !important;
+  background: transparent !important;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button:hover:not([aria-pressed=true]) .day-number {
+  background: #f2e9dc !important;
+  color: #cc010a !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button[aria-pressed=true],
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button:focus,
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button:focus-visible {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button:focus-visible .day-number {
+  outline: 2px solid #cc010a !important;
+  outline-offset: 2px !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button[aria-pressed=true] .day-name {
+  color: #cc010a !important;
+  font-weight: 750 !important;
+}
+
+body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-preview .preview-day-picker, #menus .menu-day-picker) > button[aria-pressed=true] .day-number {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  box-shadow: 0 2px 6px rgba(204, 1, 10, 0.28) !important;
+}
+
+body[data-role=student] .planner-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+body[data-role=student] .planner-preview > .preview-header-card,
+body[data-role=student] .planner-preview > .preview-body-card,
+body[data-role=student] .planner-preview > .preview-footer-card {
+  margin: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body[data-role=student] .planner-preview > .preview-body-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+body[data-role=student] .planner-preview > .preview-footer-card {
+  padding: 14px 18px !important;
+}
+
+body[data-role=student] .planner-preview > .preview-footer-card .preview-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+
+body[data-role=student] .planner-preview > .preview-footer-card .preview-actions > button {
+  flex: 1 1 140px !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+}
+
+body[data-role=student] .planner-preview > .preview-footer-card #planning-feedback:not(:empty) + .preview-actions {
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #d8cbb8 !important;
+}
+
+body[data-role=student] .planner-preview > .preview-header-card {
+  border-radius: 18px !important;
+  border: 1px solid #d8cbb8 !important;
+  padding: 16px 20px !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04) !important;
+}
+
+body[data-role=student] .planner-preview > .preview-header-card .preview-heading {
+  margin: 0 0 10px !important;
+}
+
+body[data-role=student] .planner-preview .preview-tabs {
+  margin: 0 !important;
+}
+
+body[data-role=student] .planner-preview .preview-header-card .preview-day-picker {
+  margin: 12px 0 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid #ece3d5 !important;
+  border-bottom: none !important;
+}
+
+body[data-role=student] .planner-preview .preview-body-card > .preview-day-heading:first-of-type {
+  margin-top: 0 !important;
+}
+
+body[data-role=student] #preview-meals.is-week-mode {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 0;
+}
+
+body[data-role=student] .preview-week-day {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] .preview-week-day + .preview-week-day {
+  padding-top: 14px !important;
+  border-top: 1px solid #e4d8c5 !important;
+}
+
+body[data-role=student] .preview-week-day > .preview-day-heading {
+  margin: 0 0 10px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+body[data-role=student] .preview-week-meals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  body[data-role=student] .preview-week-meals {
+    grid-template-columns: 1fr;
+  }
+}
+
+body[data-role=student] #menus .menu-empty-actions:has(> :only-child) {
+  justify-content: center !important;
+}
+
+/* Weekly Menu (Theo ngày & Theo tuần): remove outer card wrapper so header and Sáng/Trưa/Tối or T2..CN cards sit cleanly */
+body[data-role=student] #menus .menu-content-panel.has-plan-cards {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+body[data-role=student] #menus .menu-content-panel.has-plan-cards > .menu-header-card {
+  background: var(--card, #fffdf9);
+  border: 1px solid #d8cbb8;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 16px !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04);
+}
+
+body[data-role=student] #menus .menu-content-panel.has-plan-cards > .menu-header-card > .menu-content-heading {
+  margin-bottom: 0 !important;
+}
+
+body[data-role=student] #menus .menu-content-panel.has-plan-cards > .menu-header-card > .menu-day-picker {
+  margin: 12px 0 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid #ece3d5 !important;
+  border-bottom: none !important;
+}
+
+body[data-role=student] #menus .menu-day-list[data-mode=week] {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+}
+
+body[data-role=student] #menus .menu-day-list[data-mode=week] > .menu-day,
+body[data-role=student] #menus .menu-day-list[data-mode=week] > .menu-day:not(:first-child) {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-role=student] #menus .menu-day-list[data-mode=week] > .menu-day:not(:first-child) {
+  padding-top: 14px !important;
+  border-top: 1px solid #e4d8c5 !important;
+}
+
+body[data-role=student] #menus .menu-day-list[data-mode=week] > .menu-day > .menu-day-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Desktop-only (>=768px) Shopping Batch Summary alignment (mobile <768px untouched) */
+@media (min-width: 768px) {
+  body[data-role=student] #shopping-body > .shopping-detail-summary {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "picker heading"
+      "context context"
+      "estimate estimate" !important;
+    gap: 12px 16px !important;
+    align-items: center !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary:not(:has(> .shopping-batch-mobile:not([hidden]))) {
+    grid-template-areas:
+      "context heading"
+      "estimate estimate" !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary > .shopping-batch-mobile {
+    grid-area: picker !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary > .shopping-detail-heading {
+    grid-area: heading !important;
+    justify-self: end !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary > .shopping-batch-context {
+    grid-area: context !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px 16px !important;
+    margin: 0 !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary > .shopping-extra-estimate {
+    grid-area: estimate !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 6px !important;
+    width: 100% !important;
+    background: #faf4eb !important;
+    border: 1px solid #e6d8c3 !important;
+    border-radius: 14px !important;
+    padding: 14px 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-main {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: baseline !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-split-box {
+    justify-content: flex-start !important;
+    gap: 10px !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body[data-role=student] #main-content #shopping #shopping-body > .shopping-detail-summary > .shopping-extra-estimate,
+  body[data-role=student] #main-content #shopping .shopping-extra-estimate {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    padding: 10px 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-main,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-split-box {
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-main,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub > span,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub > strong,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill > span,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill > strong {
+    font-size: 13px !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-estimate-sub > strong,
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-savings-pill > strong {
+    white-space: nowrap !important;
+    font-weight: 600 !important;
+  }
+
+  body[data-role=student] #shopping-body > .shopping-detail-summary .shopping-copy-split-btn {
+    font-size: 12.5px !important;
+  }
+}
+
+body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day {
+  opacity: 0.48 !important;
+}
+
+/* Mobile bottom nav "Thêm" button & compact 4-icon sheet */
+@media (min-width: 1024px) {
+  body[data-role=student] .main-nav .nav-more-btn,
+  .mobile-more-sheet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  body[data-role=student] .main-nav a[data-route="statistics"],
+  body[data-role=student] .main-nav a[data-route="dishes"],
+  body[data-role=student] .main-nav a[data-route="profile"] {
+    display: none !important;
+  }
+
+  body[data-role=student] .main-nav .nav-more-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    padding: 4px 2px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #6f6053 !important;
+    font: inherit !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+  }
+
+  body[data-role=student] .main-nav .nav-more-btn .icon {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  body[data-role=student] .main-nav .nav-more-btn[aria-current="page"],
+  body[data-role=student] .main-nav.is-more-open .nav-more-btn {
+    background: #cc010a !important;
+    color: #fffaf5 !important;
+    font-weight: 700 !important;
+  }
+
+  body[data-role=student] .main-nav.is-more-open a[aria-current="page"] {
+    background: transparent !important;
+    color: #6f6053 !important;
+    border-color: transparent !important;
+  }
+
+  .mobile-more-sheet[hidden] {
+    display: none !important;
+  }
+
+  .mobile-more-sheet {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 72px !important;
+    z-index: 60 !important;
+    background: var(--card, #fffdf9) !important;
+    border: 1px solid #d8cbb8 !important;
+    border-radius: 18px !important;
+    padding: 10px !important;
+    box-shadow: 0 10px 28px rgba(45, 36, 30, 0.16) !important;
+  }
+
+  .mobile-more-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .mobile-more-grid a {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 10px 4px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    color: #2d241e !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    text-align: center !important;
+  }
+
+  .mobile-more-grid a .icon {
+    width: 22px !important;
+    height: 22px !important;
+    color: #6f6053 !important;
+  }
+
+  .mobile-more-grid a[aria-current="page"],
+  .mobile-more-grid a:hover {
+    background: #faf0e4 !important;
+    color: #cc010a !important;
+  }
+
+  .mobile-more-grid a[aria-current="page"] .icon,
+  .mobile-more-grid a:hover .icon {
+    color: #cc010a !important;
+  }
+}
+
+body[data-role=student] .planner-quick .planning-day-picker > button .day-past-badge {
+  display: none !important;
+}
+
+/* Remove old slash separator injected by earlier menu-day-picker rule */
+body[data-role=student] #menus .menu-day-picker span::after {
+  content: none !important;
 }

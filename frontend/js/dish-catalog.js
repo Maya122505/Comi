@@ -1,13 +1,13 @@
 import { confirmAdmin, adminForm, paginateAdmin, adminPageHeader, adminToast, enhanceSelect } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { openBulkImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
 import { installFieldValidation, validateTrimmedFields, requiredGroup } from './form-validation.js';
 import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
-import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
+import { persistImage } from './image-upload.js?v=20261202-student-data-v1';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { parseRecipeInstructions } from './proposals.js?v=20261202-tab-session-v1';
+import { parseRecipeInstructions } from './proposals.js?v=20261202-student-data-v1';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const dishTypes = {CANH:'Canh',KHO:'Kho',XAO:'Xào',CHIEN_RAN:'Chiên/rán',LUOC_HAP:'Luộc/hấp',MON_NUOC:'Món nước',MON_TINH_BOT:'Cơm/bún/mì',KHAC:'Khác'};
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
@@ -784,14 +784,32 @@ export async function mountDishCatalog(root, verifiedSession) {
   root.querySelector('#dish-create').onclick = () => edit();
   root.querySelector('#dish-bulk-import').onclick = () => openBulkImportDialog({
     root,
-    title: 'Nhập sửa món ăn',
-    hint: '',
+    title: 'Nhập món ăn từ CSV',
+    hint: 'Có maMon: cập nhật món cũ. Để trống maMon: thêm món mới (các dòng nguyên liệu cùng món để chung tenMon).',
     mapRow: r => {
-      const id = Number(r.maMon);
-      if (!Number.isInteger(id) || id <= 0) return null;
+      const rawId = String(r.maMon || '').trim();
+      if (rawId) {
+        const id = Number(rawId);
+        if (!Number.isInteger(id) || id <= 0) return null;
+        return {
+          maMon: id,
+          tenMon: r.tenMon || undefined,
+          loaiMon: r.loaiMon || undefined,
+          loaiChayMan: r.loaiChayMan || undefined,
+          trangThai: r.trangThai || undefined,
+          moTaNgan: r.moTaNgan || undefined,
+          thoiGianChuanBi: r.thoiGianChuanBi || undefined,
+          thoiGianNau: r.thoiGianNau || undefined,
+          doKho: r.doKho || undefined,
+          huongDanCheBien: r.huongDanCheBien || undefined,
+          meoNau: r.meoNau || undefined,
+        };
+      }
+      const name = String(r.tenMon || '').trim();
+      if (!name) return null;
       return {
-        maMon: id,
-        tenMon: r.tenMon || undefined,
+        maMon: null,
+        tenMon: name,
         loaiMon: r.loaiMon || undefined,
         loaiChayMan: r.loaiChayMan || undefined,
         trangThai: r.trangThai || undefined,
@@ -801,6 +819,12 @@ export async function mountDishCatalog(root, verifiedSession) {
         doKho: r.doKho || undefined,
         huongDanCheBien: r.huongDanCheBien || undefined,
         meoNau: r.meoNau || undefined,
+        duongDanAnh: r.duongDanAnh || undefined,
+        dungCu: r.dungCu || undefined,
+        buaPhuHop: r.buaPhuHop || undefined,
+        tenNguyenLieu: r.tenNguyenLieu || undefined,
+        soLuong: r.soLuong || undefined,
+        donVi: r.donVi || undefined,
       };
     },
     onSubmit: async rows => {
@@ -810,7 +834,7 @@ export async function mountDishCatalog(root, verifiedSession) {
         csrf: session.csrfToken,
       });
       await load();
-      adminToast(res.message || `Đã cập nhật ${res.updated ?? rows.length} món ăn.`);
+      adminToast(res.message || `Đã xử lý ${rows.length} dòng.`);
     },
   });
   try { session = verifiedSession ?? await authRequest('me');bindDraft(root.querySelector('#dish-search'),'admin-dish-search'); await load();const pending=draft('admin-dish-editor').read();if(pending&&!editor.querySelector('form'))await edit(pending.meta.id||undefined); } catch (error) { status.textContent = error.message; }

@@ -1,5 +1,5 @@
-﻿import { arrangeDialog } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { profileRequest, showNextStepPrompt } from './api.js?v=20261202-tab-session-v1';
+import { arrangeDialog } from './student-dialog.js?v=20261130-recipe-icons-v1';
+import { profileRequest, showNextStepPrompt } from './api.js?v=20261202-student-data-v1';
 import { draft } from './drafts.js?v=20261125-real-photos-v96';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
@@ -287,7 +287,7 @@ export async function mountPlanning(root, { session, start, onSaved, onCancel, p
       weekday.textContent = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][parsed.getUTCDay()];
       const dayDate = document.createElement('strong');
       dayDate.className = 'day-number';
-      dayDate.textContent = `${day.date.slice(8, 10)}/${day.date.slice(5, 7)}`;
+      dayDate.textContent = day.date.slice(8, 10);
       dayButton.append(weekday, dayDate);
       if (isPast) {
         const pastBadge = document.createElement('span');
@@ -551,6 +551,7 @@ export async function mountPlanning(root, { session, start, onSaved, onCancel, p
           const updateEatOutDraft = () => {
             eatOutDraft.set(key, {active: eatOutCheck.checked, note: eatOutNote.value, cost: eatOutInput.value});
             updateHybridBadges();
+            syncDay();
           };
           const setEatout = (active) => {
             eatOutCheck.checked = active;
@@ -872,9 +873,10 @@ export async function mountPlanning(root, { session, start, onSaved, onCancel, p
     };
     persist();
   }
+  let previewMode = 'day';
   function renderPreview() {
     if (!root.isConnected) return;
-    root.innerHTML = '<section class="card planner planner-preview"><header class="preview-heading"><h2>Xem trước thực đơn</h2><p class="workflow-note"></p></header><div class="preview-day-picker" aria-label="Chọn ngày xem trước"></div><div class="preview-day-heading"><h3 id="preview-day-title"></h3><p id="preview-day-total" role="status"></p></div><div id="preview-meals"></div><dl class="preview-budget"></dl><p id="planning-feedback" role="alert" aria-live="polite"></p><div class="editor-actions preview-actions"><button type="button" class="auth-secondary" id="preview-cancel">Hủy</button><button type="button" class="auth-secondary" id="preview-edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Điều chỉnh</button><button type="button" class="auth-primary" id="preview-save">Lưu thực đơn</button></div></section>';
+    root.innerHTML = '<div class="planner-preview"><section class="card preview-header-card"><header class="preview-heading"><h2>Xem trước thực đơn</h2><p class="workflow-note"></p></header><div class="menu-tabs preview-tabs" role="group" aria-label="Chế độ xem trước"><button type="button" class="auth-secondary" data-preview-mode="day" aria-pressed="true">Theo ngày</button><button type="button" class="auth-secondary" data-preview-mode="week" aria-pressed="false">Theo tuần</button></div><div class="preview-day-picker" aria-label="Chọn ngày xem trước"></div></section><section class="planner preview-body-card"><div class="preview-day-heading"><h3 id="preview-day-title"></h3><p id="preview-day-total" role="status"></p></div><div id="preview-meals"></div></section><section class="card preview-footer-card"><dl class="preview-budget"></dl><p id="planning-feedback" role="alert" aria-live="polite"></p><div class="editor-actions preview-actions"><button type="button" class="auth-secondary" id="preview-cancel">Hủy</button><button type="button" class="auth-secondary" id="preview-edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Điều chỉnh</button><button type="button" class="auth-primary" id="preview-save">Lưu thực đơn</button></div></section></div>';
     root.querySelector('.preview-heading p').textContent = `Thực đơn dành cho ${model.soNguoiAn || 1} người. Chọn từng ngày để xem và đổi món trước khi lưu.`;
     const days = Array.from({length:7},(_,i)=>{const date = new Date(`${model.start}T00:00:00Z`);date.setUTCDate(date.getUTCDate()+i);return date.toISOString().slice(0,10);});
     const eatoutSum = BigInt(String(model.eatOutTotal || '0').split('.')[0]);
@@ -885,31 +887,38 @@ export async function mountPlanning(root, { session, start, onSaved, onCancel, p
     if (!days.includes(previewDay)) previewDay = model.meals[0]?.date || model.start;
     for (const date of days) {
       const button = document.createElement('button'); button.type = 'button'; button.dataset.previewDate = date; button.setAttribute('aria-label',dayName(date));
-      const weekday = document.createElement('span'), number = document.createElement('strong'); weekday.textContent = ['CN','T2','T3','T4','T5','T6','T7'][new Date(`${date}T00:00:00Z`).getUTCDay()]; number.textContent = `${date.slice(8)}/${date.slice(5,7)}`; button.append(weekday,number);
-      button.onclick = () => { previewDay = date; renderDay(); }; root.querySelector('.preview-day-picker').append(button);
+      const weekday = document.createElement('span'); weekday.className = 'day-name';
+      const number = document.createElement('strong'); number.className = 'day-number';
+      weekday.textContent = ['CN','T2','T3','T4','T5','T6','T7'][new Date(`${date}T00:00:00Z`).getUTCDay()];
+      number.textContent = date.slice(8);
+      button.append(weekday, number);
+      button.onclick = () => { previewDay = date; previewMode = 'day'; renderDay(); };
+      root.querySelector('.preview-day-picker').append(button);
     }
-    function renderDay() {
-      root.querySelectorAll('[data-preview-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.previewDate===previewDay)));
-      root.querySelector('#preview-day-title').textContent = dayName(previewDay);
-      const total = model.meals.filter(meal=>meal.date===previewDay).reduce((sum,meal)=>sum+meal.dishes.reduce((cost,dish)=>cost+BigInt(dish.chiPhi.split('.')[0]),0n)+BigInt(meal.rice?.chiPhi?.split('.')[0]||'0'),0n);
-      const eatOut = (model.eatOutMeals || []).filter(meal => meal.ngayAn === previewDay)
+    root.querySelectorAll('[data-preview-mode]').forEach(btn => {
+      btn.onclick = () => { previewMode = btn.dataset.previewMode; renderDay(); };
+    });
+    function calcDayTotal(targetDate) {
+      const total = model.meals.filter(meal=>meal.date===targetDate).reduce((sum,meal)=>sum+meal.dishes.reduce((cost,dish)=>cost+BigInt(dish.chiPhi.split('.')[0]),0n)+BigInt(meal.rice?.chiPhi?.split('.')[0]||'0'),0n);
+      const eatOut = (model.eatOutMeals || []).filter(meal => meal.ngayAn === targetDate)
         .reduce((sum, meal) => sum + BigInt(String(meal.chiPhi).split('.')[0]), 0n);
-      root.querySelector('#preview-day-total').textContent = `Ước tính ${money(String(total + eatOut))} / ${money(model.nganSachNgay)}`;
-      const list = root.querySelector('#preview-meals'); list.replaceChildren();
+      return total + eatOut;
+    }
+    function renderMealsForDate(targetDate, container) {
       for (const [kind,label] of Object.entries(mealNames)) {
-        const mealIndex = model.meals.findIndex(meal=>meal.date===previewDay&&meal.loaiBua===kind), meal = model.meals[mealIndex];
+        const mealIndex = model.meals.findIndex(meal=>meal.date===targetDate&&meal.loaiBua===kind), meal = model.meals[mealIndex];
         const card = document.createElement('section'); card.className = 'meal-card preview-meal'; if(!meal)card.classList.add('preview-meal-empty');
         const head = document.createElement('div'); head.className = 'preview-meal-heading'; const title = document.createElement('h3'); title.textContent = label; head.append(title);
         if (meal) { const count = document.createElement('span'); count.textContent = `${meal.count} món${meal.rice?' + cơm':''}`; head.append(count); }
         card.append(head);
-        const accountEatOut = model.eatOutMeals?.find(e => e.ngayAn === previewDay && e.loaiBua === kind);
+        const accountEatOut = model.eatOutMeals?.find(e => e.ngayAn === targetDate && e.loaiBua === kind);
         if (meal?.maxMinutes != null) {
           const time = document.createElement('p');
           time.textContent = `Thời gian ước tính: ${meal.estimatedMinutes} / ${meal.maxMinutes} phút`;
           card.append(time);
         }
         if (!meal) {
-          const srcRef = batchTargets.get(`${previewDay}:${kind}`);
+          const srcRef = batchTargets.get(`${targetDate}:${kind}`);
           const srcMeal = srcRef ? model.meals.find(m => m.date === srcRef.date && m.loaiBua === srcRef.kind) : null;
           if (srcMeal?.dishes?.length) {
             card.classList.remove('preview-meal-empty');
@@ -980,7 +989,44 @@ export async function mountPlanning(root, { session, start, onSaved, onCancel, p
           top.append(name,cost);
           row.append(top);card.append(row);
         }}
-        list.append(card);
+        container.append(card);
+      }
+    }
+    function renderDay() {
+      root.querySelectorAll('[data-preview-mode]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.previewMode === previewMode)));
+      root.querySelectorAll('[data-preview-date]').forEach(button => button.setAttribute('aria-pressed', String(previewMode === 'day' && button.dataset.previewDate === previewDay)));
+      root.querySelector('.preview-day-picker').hidden = previewMode === 'week';
+      const dayHeading = root.querySelector('.preview-day-heading');
+      const bodyCard = root.querySelector('.preview-body-card');
+      const list = root.querySelector('#preview-meals');
+      bodyCard.classList.toggle('is-week-mode', previewMode === 'week');
+      list.classList.toggle('is-week-mode', previewMode === 'week');
+      list.replaceChildren();
+      if (previewMode === 'week') {
+        dayHeading.hidden = true;
+        for (const d of days) {
+          const dayWrap = document.createElement('section');
+          dayWrap.className = 'preview-week-day';
+          const dh = document.createElement('div');
+          dh.className = 'preview-day-heading';
+          const h3 = document.createElement('h3');
+          h3.textContent = dayName(d);
+          const tot = document.createElement('p');
+          tot.textContent = `Ước tính ${money(String(calcDayTotal(d)))} / ${money(model.nganSachNgay)}`;
+          dh.append(h3, tot);
+          const mealsGrid = document.createElement('div');
+          mealsGrid.className = 'preview-week-meals';
+          renderMealsForDate(d, mealsGrid);
+          dayWrap.append(dh, mealsGrid);
+          list.append(dayWrap);
+        }
+      } else {
+        dayHeading.hidden = false;
+        const previewTitle = root.querySelector('#preview-day-title');
+        previewTitle.textContent = dayName(previewDay);
+        previewTitle.hidden = true;
+        root.querySelector('#preview-day-total').textContent = `Ước tính ${money(String(calcDayTotal(previewDay)))} / ${money(model.nganSachNgay)}`;
+        renderMealsForDate(previewDay, list);
       }
     }
     renderDay();

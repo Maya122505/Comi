@@ -1,5 +1,5 @@
 import { adminPageHeader, adminToast } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 
 const stateMeta = {
   CHO_DUYET: {
@@ -239,7 +239,8 @@ export async function mountSystemReports(root, verifiedSession) {
         const grid = node('div', undefined, 'report-vchart-grid');
         grid.append(node('span'), node('span'), node('span'));
         const bars = node('div', undefined, 'report-vchart-bars');
-        for (const b of chartSeries) {
+        const years = new Set(chartSeries.map(item => String(item.label || '').split('/')[1]).filter(Boolean));
+        for (const [idx, b] of chartSeries.entries()) {
           const gmv = b.gmv || 0;
           const plans = b.plans || 0;
           const barH = gmv > 0 ? Math.max(6, Math.round((gmv / maxGMV) * 136)) : 0;
@@ -253,7 +254,14 @@ export async function mountSystemReports(root, verifiedSession) {
             bar.style.height = `${barH}px`;
             track.append(bar);
           }
-          col.append(track, node('span', b.label, 'report-vchart-x'));
+          const [mPart, yPart] = String(b.label || '').split('/');
+          const prevY = idx > 0 ? String(chartSeries[idx - 1].label || '').split('/')[1] : null;
+          const shortX = chartSeries.length > 6
+            ? (years.size > 1 && yPart && (idx === 0 || yPart !== prevY) ? `${mPart}/${yPart.slice(-2)}` : mPart)
+            : b.label;
+          const xLbl = node('span', shortX, 'report-vchart-x');
+          xLbl.title = b.label;
+          col.append(track, xLbl);
           bars.append(col);
         }
         plot.append(grid, bars);

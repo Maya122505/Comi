@@ -1,4 +1,4 @@
-import { sessionFetch } from './api.js?v=20261202-tab-session-v1';
+import { sessionFetch } from './api.js?v=20261202-student-data-v1';
 const uploaded = new Map();
 
 export async function persistImage(value, csrf) {

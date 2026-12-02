@@ -37,7 +37,7 @@ def pending(cn):
             )
             .join(account, account.c.maTaiKhoan == obj.c.maNguoiGui)
             .where(obj.c.trangThaiDuyet == "CHO_DUYET")
-            .order_by(obj.c.maDeXuat)
+            .order_by(sa.desc(obj.c.maDeXuat))
         )
         .mappings()
         .all()

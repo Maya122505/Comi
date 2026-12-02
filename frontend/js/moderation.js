@@ -1,13 +1,13 @@
-import { confirmAdmin, adminForm, arrangeDialog, adminToast, enhanceSelect } from './admin-ui.js?v=20261201-recipe-media-v2';
-import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { confirmAdmin, adminForm, arrangeDialog, adminToast, enhanceSelect, paginateAdmin } from './admin-ui.js?v=20261201-recipe-media-v2';
+import { sessionFetch, authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { installFieldValidation, validateTrimmedFields, requiredGroup } from './form-validation.js';
 import { getDishPhoto, getIngredientPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { createIngredientPhotoUploader } from './photo-uploader.js?v=20261201-recipe-media-v2';
 import { renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { openExcelImportDialog } from './csv-import.js?v=20261130-remove-csv-create-v1';
-import { parseRecipeInstructions } from './proposals.js?v=20261202-tab-session-v1';
-import { persistImage } from './image-upload.js?v=20261202-tab-session-v1';
+import { parseRecipeInstructions } from './proposals.js?v=20261202-student-data-v1';
+import { persistImage } from './image-upload.js?v=20261202-student-data-v1';
 const mealNames = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
 function n(tag, text, cls) { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (cls) el.className = cls; return el; }
 function button(text, action, primary = false) { const el = n('button', text, primary ? 'auth-primary' : 'auth-secondary'); el.type = 'button'; el.onclick = action; return el; }
@@ -102,31 +102,37 @@ export async function mountModeration(root, verifiedSession) {
       }, true);
       excelToolbar.append(downloadButton, uploadButton);
       root.append(excelToolbar);
-      if (!rows.length) root.append(n('p', 'Không có đề xuất đang chờ duyệt.', 'card shopping-card'));
-      for (const row of rows) {
-        const card = n('section', undefined, 'card catalog-dish admin-proposal-card');
-        const photoWrap = n('div', undefined, 'dish-photo-wrap admin-dish-photo-wrap');
-        const img = document.createElement('img');
-        img.className = 'dish-photo admin-dish-photo';
-        img.src = row.duongDanAnh || getDishPhoto(row.tenMon, row.loaiChayMan || 'MAN', row.loaiMon || '');
-        img.alt = row.tenMon;
-        img.loading = 'lazy';
-        const isChay = row.loaiChayMan === 'CHAY';
-        const typeBadge = n('span', isChay ? 'Chay' : 'Mặn', 'dish-type ' + (isChay ? 'is-chay' : 'is-man'));
-        photoWrap.append(img, typeBadge);
+      if (!rows.length) {
+        root.append(n('p', 'Không có đề xuất đang chờ duyệt.', 'card shopping-card'));
+      } else {
+        const listEl = n('div', undefined, 'moderation-grid');
+        listEl.id = 'moderation-list';
+        root.append(listEl);
+        paginateAdmin(listEl, rows, (row) => {
+          const card = n('section', undefined, 'card catalog-dish admin-proposal-card');
+          const photoWrap = n('div', undefined, 'dish-photo-wrap admin-dish-photo-wrap');
+          const img = document.createElement('img');
+          img.className = 'dish-photo admin-dish-photo';
+          img.src = row.duongDanAnh || getDishPhoto(row.tenMon, row.loaiChayMan || 'MAN', row.loaiMon || '');
+          img.alt = row.tenMon;
+          img.loading = 'lazy';
+          const isChay = row.loaiChayMan === 'CHAY';
+          const typeBadge = n('span', isChay ? 'Chay' : 'Mặn', 'dish-type ' + (isChay ? 'is-chay' : 'is-man'));
+          photoWrap.append(img, typeBadge);
 
-        const body = n('div', undefined, 'dish-card-body admin-dish-info');
-        const titleRow = n('div', undefined, 'dish-title-row');
-        titleRow.append(n('h2', row.tenMon));
+          const body = n('div', undefined, 'dish-card-body admin-dish-info');
+          const titleRow = n('div', undefined, 'dish-title-row');
+          titleRow.append(n('h2', row.tenMon));
 
-        const senderP = n('p', `Người gửi: ${row.nguoiGui}`, 'proposal-sender');
+          const senderP = n('p', `Người gửi: ${row.nguoiGui}`, 'proposal-sender');
 
-        const actionBtn = button('Xem xét đề xuất', () => edit(row.maDeXuat), true);
-        actionBtn.className = 'auth-primary catalog-view-btn';
+          const actionBtn = button('Xem xét đề xuất', () => edit(row.maDeXuat), true);
+          actionBtn.className = 'auth-primary catalog-view-btn';
 
-        body.append(titleRow, senderP, actionBtn);
-        card.append(photoWrap, body);
-        root.append(card);
+          body.append(titleRow, senderP, actionBtn);
+          card.append(photoWrap, body);
+          listEl.append(card);
+        }, 21);
       }
     }
     catch (error) { if (root.isConnected && request === sequence) root.replaceChildren(n('p', error.message), button('Thử lại', () => list())); }

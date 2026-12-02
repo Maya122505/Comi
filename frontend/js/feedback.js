@@ -1,4 +1,4 @@
-import { profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { profileRequest } from './api.js?v=20261202-student-data-v1';
 
 export function mountFeedback(form, session) {
   const fields = form.querySelector('fieldset');
@@ -44,11 +44,16 @@ export function mountFeedback(form, session) {
     }
   };
 
-  form.closest('details').addEventListener('toggle', function init() {
-    if (!this.open) return;
-    this.removeEventListener('toggle', init);
+  const details = form.closest('details');
+  if (details) {
+    details.addEventListener('toggle', function init() {
+      if (!this.open) return;
+      this.removeEventListener('toggle', init);
+      load();
+    });
+  } else {
     load();
-  });
+  }
 }
 
 function renderStars(count) {

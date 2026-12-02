@@ -1,4 +1,4 @@
-import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { enhanceDatePicker, enhanceMonthPicker } from './custom-datepicker.js?v=20261128-ux-audit';
 
@@ -416,7 +416,7 @@ export async function mountStatistics(root, verifiedSession) {
         }
         budgetPanel.append(el(
           'p',
-          remaining < 0n ? `Vượt ${exactVnd(-remaining)}` : `Còn lại ${exactVnd(remaining)}`,
+          remaining < 0n ? `Vượt ${exactVnd(-remaining)}` : `Ngân sách đi chợ còn lại ${exactVnd(remaining)}`,
           `stats-remain-text ${remaining < 0n ? 'is-over' : 'is-under'}`
         ));
       } else {

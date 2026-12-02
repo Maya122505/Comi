@@ -1,7 +1,7 @@
-﻿import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
+import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
+import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-student-data-v1';
 import { bindDraft } from './drafts.js?v=20261125-real-photos-v96';
-import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-tab-session-v1';
+import { mountProposals, openProposalHistory, openProposalInEditor } from './proposals.js?v=20261202-student-data-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 const meals = { SANG: 'Sáng', TRUA: 'Trưa', TOI: 'Tối' };
@@ -32,6 +32,7 @@ export async function mountStudentCatalog(root, params = new URLSearchParams(), 
     if (me?.csrfToken) csrfToken = me.csrfToken;
     if (Array.isArray(favRes?.favorites)) {
       favSet = new Set(favRes.favorites);
+      if (activeType === 'FAVORITE') load();
       root.querySelectorAll('.dish-fav-btn').forEach(btn => {
         const isFav = favSet.has(Number(btn.dataset.dishId));
         btn.classList.toggle('is-fav', isFav);
@@ -40,9 +41,14 @@ export async function mountStudentCatalog(root, params = new URLSearchParams(), 
     }
   });
 
-  let activeType = '';
+  const initialFav = params?.get('fav') === '1' || params?.get('type') === 'FAVORITE';
+  let activeType = initialFav ? 'FAVORITE' : '';
   const typeFilter = root.querySelector('#catalog-dish-type');
   const favoriteFilter = root.querySelector('#catalog-favorite-filter');
+  if (initialFav) {
+    favoriteFilter.setAttribute('aria-pressed', 'true');
+    favoriteFilter.classList.add('is-active');
+  }
   function selectFilter(type) {
     activeType = type;
     const favorites = type === 'FAVORITE';

@@ -1,5 +1,5 @@
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
-import { profileRequest, showNextStepPrompt } from './api.js?v=20261202-tab-session-v1';
+import { profileRequest, showNextStepPrompt } from './api.js?v=20261202-student-data-v1';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
@@ -158,6 +158,59 @@ export function pantryView() {
   </div>`;
 }
 
+function feedbackView() {
+  return `${backHeading('Góp ý & Đánh giá', 'feedback-back')}
+    <section class="card app-feedback-card" aria-label="Góp ý và đánh giá ứng dụng">
+      <form id="app-feedback-form" class="app-feedback-form">
+        <fieldset disabled>
+          <legend>Trải nghiệm của bạn với Comi</legend>
+          <div class="feedback-stars">
+            ${[1, 2, 3, 4, 5].map(value => `<label><input type="radio" name="soSao" value="${value}" required aria-label="${value} sao"><span aria-hidden="true">★</span></label>`).join('')}
+          </div>
+          <label>Góp ý (không bắt buộc)
+            <textarea name="noiDung" rows="3" maxlength="500" placeholder="Comi có thể cải thiện điều gì?"></textarea>
+          </label>
+          <button type="submit" class="auth-primary">Lưu đánh giá</button>
+        </fieldset>
+        <p role="status"></p>
+      </form>
+    </section>`;
+}
+
+function aboutView() {
+  return `${backHeading('Về Comi', 'about-back')}
+    <section class="card app-about-card" aria-label="Giới thiệu hệ thống Comi">
+      <div class="app-about-hero">
+        <span class="app-about-logo"><img src="/assets/brand.svg" width="32" height="32" alt=""></span>
+        <div>
+          <h2>Comi — Trợ lý bữa ăn cho sinh viên</h2>
+          <p>Comi giúp bạn tự động lập thực đơn theo tuần phù hợp với ngân sách, khẩu phần, dụng cụ bếp và chế độ ăn cá nhân, đồng thời tổng hợp danh sách đi chợ và theo dõi chi tiêu ăn uống hằng ngày.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card app-about-card" aria-label="Hướng dẫn sử dụng nhanh">
+      <h2>Cách sử dụng Comi</h2>
+      <ol class="app-about-steps">
+        <li>
+          <span class="app-about-step-num" aria-hidden="true">1</span>
+          <div><strong>Thiết lập Hồ sơ</strong><p>Chọn ngân sách tuần, số người ăn, chế độ ăn, dụng cụ bếp, nguyên liệu cần tránh và đồ đang có sẵn (nếu có) để Comi gợi ý đúng nhu cầu.</p></div>
+        </li>
+        <li>
+          <span class="app-about-step-num" aria-hidden="true">2</span>
+          <div><strong>Cập nhật Tủ lạnh</strong><p>Lưu các nguyên liệu đang có trong <em>Tủ lạnh</em> để xem món nấu được ngay, đổi nhanh cho bữa hôm nay và tự động trừ khi đi chợ.</p></div>
+        </li>
+        <li>
+          <span class="app-about-step-num" aria-hidden="true">3</span>
+          <div><strong>Lập Thực đơn tuần</strong><p>Vào <em>Thực đơn</em>, chọn ngày và các bữa muốn nấu (tích <em>Món dùng nguyên liệu có sẵn</em> nếu muốn ưu tiên đồ trong tủ), đổi món tùy ý rồi lưu.</p></div>
+        </li>
+        <li>
+          <span class="app-about-step-num" aria-hidden="true">4</span>
+          <div><strong>Đi chợ &amp; Xem Thống kê</strong><p>Theo dõi danh sách cần mua ở mục <em>Đi chợ</em>, tích <em>Đã có</em> hoặc <em>Đã mua</em> để cập nhật số tiền, ghi nhận thực chi và xem báo cáo tại <em>Thống kê</em>.</p></div>
+        </li>
+      </ol>
+    </section>`;
+}
+
 function settingsView() {
   return `${backHeading('Cài đặt', 'settings-back')}
     <section class="card app-settings-card" aria-label="Các mục cài đặt">
@@ -166,38 +219,20 @@ function settingsView() {
         <span><strong>Hồ sơ ăn uống</strong><small>Ngân sách, khẩu phần và chế độ ăn</small></span>
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </a>
-      <details>
-        <summary class="app-settings-row">
-          <span class="app-settings-icon">${icon('sparkle')}</span>
-          <strong>Góp ý &amp; Đánh giá</strong>
-          <span class="app-settings-chevron" aria-hidden="true">›</span>
-        </summary>
-        <form id="app-feedback-form" class="app-feedback-form">
-          <fieldset disabled>
-            <legend>Trải nghiệm của bạn với Comi</legend>
-            <div class="feedback-stars">
-              ${[1, 2, 3, 4, 5].map(value => `<label><input type="radio" name="soSao" value="${value}" required aria-label="${value} sao"><span aria-hidden="true">★</span></label>`).join('')}
-            </div>
-            <label>Góp ý (không bắt buộc)
-              <textarea name="noiDung" rows="3" maxlength="500" placeholder="Comi có thể cải thiện điều gì?"></textarea>
-            </label>
-            <button type="submit" class="auth-primary">Lưu đánh giá</button>
-          </fieldset>
-          <p role="status"></p>
-        </form>
-      </details>
-      <details>
-        <summary class="app-settings-row">
-          <span class="app-settings-icon"><img src="/assets/brand.svg" width="22" height="22" alt=""></span>
-          <strong>Về Comi</strong>
-          <span class="app-settings-chevron" aria-hidden="true">›</span>
-        </summary>
-        <p class="app-settings-about">Lập thực đơn và theo dõi chi tiêu ăn uống cho sinh viên.</p>
-      </details>
+      <a class="app-settings-row" href="#/feedback">
+        <span class="app-settings-icon">${icon('sparkle')}</span>
+        <span><strong>Góp ý &amp; Đánh giá</strong><small>Chấm sao và gửi nhận xét về Comi</small></span>
+        <span class="app-settings-chevron" aria-hidden="true">›</span>
+      </a>
+      <a class="app-settings-row" href="#/about">
+        <span class="app-settings-icon"><img src="/assets/brand.svg" width="22" height="22" alt=""></span>
+        <span><strong>Về Comi</strong><small>Giới thiệu hệ thống và hướng dẫn sử dụng</small></span>
+        <span class="app-settings-chevron" aria-hidden="true">›</span>
+      </a>
     </section>`;
 }
 
-export const views = { home: homeView, menu: menuView, pantry: pantryView, dishes: dishesView, shopping: shoppingView, profile: profileView, settings: settingsView };
+export const views = { home: homeView, menu: menuView, pantry: pantryView, dishes: dishesView, shopping: shoppingView, profile: profileView, settings: settingsView, feedback: feedbackView, about: aboutView };
 
 // ─── Dữ liệu Dùng đồ sẵn trong Kho (Đột phá 8) ───
 const PANTRY_KEYWORDS = [
@@ -749,7 +784,7 @@ export function initHomeFeatures(root, session = null, params = new URLSearchPar
         btn.innerHTML = icon('book');
         btn.setAttribute('aria-label', 'Công thức');
         btn.title = 'Công thức';
-        btn.onclick = () => { pantryDialog.close(); openDishRecipe(dish.maMon); };
+        btn.onclick = () => { pantryDialog?.close(); openDishRecipe(dish.maMon); };
         actionsWrap.append(btn);
 
         if (session?.csrfToken) {
@@ -776,7 +811,7 @@ export function initHomeFeatures(root, session = null, params = new URLSearchPar
                 body: { maMon: dish.maMon, availableIngredients: [...selected] },
                 csrf: session.csrfToken,
               });
-              pantryDialog.close();
+              pantryDialog?.close();
               window.dispatchEvent(new HashChangeEvent('hashchange'));
             } catch (err) {
               useBtn.disabled = false;

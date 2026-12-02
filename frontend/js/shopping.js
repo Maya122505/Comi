@@ -1,5 +1,5 @@
-﻿import { arrangeDialog, formatFriendlyQuantity } from './student-dialog.js?v=20261130-recipe-icons-v1';
-import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-tab-session-v1';
+import { arrangeDialog, formatFriendlyQuantity } from './student-dialog.js?v=20261130-recipe-icons-v1';
+import { authRequest, profileRequest, replaceRouteHash } from './api.js?v=20261202-student-data-v1';
 import { draft, bindDraft } from './drafts.js?v=20261125-real-photos-v96';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
@@ -285,10 +285,16 @@ export async function mountShopping(root, params = new URLSearchParams(), verifi
         const needEst = BigInt(String(batch.tongCanChiDuKien || '0').split('.')[0]);
         const availSaved = totalEst > needEst ? totalEst - needEst : 0n;
         const availCount = (batch.ingredients || []).filter(i => i.daCoSan).length;
-        estimateSub.textContent = `Tổng dự toán ${batch.meals.length} bữa: ${money(totalEst.toString())}`;
+        estimateSub.replaceChildren(
+          node('span', `Tổng dự toán ${batch.meals.length} bữa:`),
+          node('strong', money(totalEst.toString()))
+        );
         savingsPill.hidden = availSaved <= 0n && availCount === 0;
         if (!savingsPill.hidden) {
-          savingsPill.textContent = `Tiết kiệm từ tủ lạnh & đồ sẵn: ${money(availSaved.toString())}`;
+          savingsPill.replaceChildren(
+            node('span', 'Tiết kiệm từ tủ lạnh & đồ sẵn:'),
+            node('strong', money(availSaved.toString()))
+          );
         }
         splitBox.replaceChildren();
         const hasActualSpend = batch.tongThucChi !== null && batch.tongThucChi !== undefined;

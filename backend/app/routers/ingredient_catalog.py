@@ -177,17 +177,158 @@ def export_csv(request: Request):
 
 
 class BulkIngredientRow(Body):
-    maNguyenLieu: str = Field(min_length=1, max_length=21)
+    maNguyenLieu: str | None = Field(default=None, max_length=21)
     tenNguyenLieu: str | None = Field(default=None, max_length=200)
     maNhom: int | None = None
+    tenNhom: str | None = None
     maDonViChuan: int | None = None
+    donViChuan: str | None = None
     maDonViTinhGia: int | None = None
+    donViTinhGia: str | None = None
     giaThamChieu: str | int | float | None = None
     trangThai: Literal["DANG_SU_DUNG", "NGUNG_SU_DUNG"] | None = None
+    quyDoi_maDonVi: int | None = None
+    quyDoi_kyHieu: str | None = None
+    quyDoi_heSo: str | int | float | None = None
 
 
 class BulkIngredientImport(Body):
     rows: list[BulkIngredientRow] = Field(min_length=1, max_length=1000)
+
+
+def _bulk_create_ingredients(cn, create_rows):
+    if not create_rows:
+        return 0
+    nhom_by_name = {
+        r["tenNhom"].strip().casefold(): r["maNhom"]
+        for r in cn.execute(
+            sa.select(metadata.tables["dbo.NhomNguyenLieu"].c.maNhom, metadata.tables["dbo.NhomNguyenLieu"].c.tenNhom)
+        ).mappings()
+        if r["tenNhom"]
+    }
+    dv_by_label = {}
+    for r in cn.execute(
+        sa.select(
+            metadata.tables["dbo.DonVi"].c.maDonVi,
+            metadata.tables["dbo.DonVi"].c.kyHieu,
+            metadata.tables["dbo.DonVi"].c.tenDonVi,
+        )
+    ).mappings():
+        if r["kyHieu"]:
+            dv_by_label[r["kyHieu"].strip().casefold()] = r["maDonVi"]
+        if r["tenDonVi"]:
+            dv_by_label[r["tenDonVi"].strip().casefold()] = r["maDonVi"]
+
+    groups = {}
+    for idx, item in create_rows:
+        name = (item.tenNguyenLieu or "").strip()
+        if not name:
+            raise auth.AuthError(422, "INVALID_NAME", f"Dòng {idx}: Nguyên liệu mới cần có tenNguyenLieu.")
+        groups.setdefault(name.casefold(), []).append((idx, name, item))
+
+    created = 0
+    for items in groups.values():
+        first_idx, ing_name, _ = items[0]
+
+        def pick(attr):
+            for _, _, it in items:
+                val = getattr(it, attr, None)
+                if val is not None and str(val).strip() != "":
+                    return val
+            return None
+
+        ma_nhom = pick("maNhom")
+        if ma_nhom is None:
+            ten_nhom = pick("tenNhom")
+            if ten_nhom:
+                ma_nhom = nhom_by_name.get(str(ten_nhom).strip().casefold())
+        if ma_nhom is None:
+            raise auth.AuthError(
+                422, "INVALID_GROUP", f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): Thiếu hoặc sai nhóm (maNhom / tenNhom)."
+            )
+
+        ma_dv_chuan = pick("maDonViChuan")
+        if ma_dv_chuan is None:
+            dv_chuan_name = pick("donViChuan")
+            if dv_chuan_name:
+                ma_dv_chuan = dv_by_label.get(str(dv_chuan_name).strip().casefold())
+        if ma_dv_chuan is None:
+            raise auth.AuthError(
+                422, "INVALID_UNIT", f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): Thiếu hoặc sai đơn vị chuẩn (maDonViChuan / donViChuan)."
+            )
+
+        ma_dv_gia = pick("maDonViTinhGia")
+        if ma_dv_gia is None:
+            dv_gia_name = pick("donViTinhGia")
+            if dv_gia_name:
+                ma_dv_gia = dv_by_label.get(str(dv_gia_name).strip().casefold())
+        if ma_dv_gia is None:
+            ma_dv_gia = ma_dv_chuan
+
+        raw_price = pick("giaThamChieu")
+        if raw_price is None:
+            raise auth.AuthError(
+                422, "INVALID_PRICE", f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): Thiếu giaThamChieu."
+            )
+        try:
+            price = Decimal(str(raw_price).strip().replace(",", ""))
+        except InvalidOperation:
+            raise auth.AuthError(
+                422, "INVALID_PRICE", f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): giaThamChieu không hợp lệ."
+            ) from None
+        if price <= 0:
+            raise auth.AuthError(
+                422, "INVALID_PRICE", f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): giaThamChieu phải lớn hơn 0."
+            )
+
+        factors = []
+        for idx, _, it in items:
+            f_unit = it.quyDoi_maDonVi
+            if f_unit is None and it.quyDoi_kyHieu and it.quyDoi_kyHieu.strip():
+                f_unit = dv_by_label.get(it.quyDoi_kyHieu.strip().casefold())
+                if f_unit is None:
+                    raise auth.AuthError(
+                        422, "INVALID_UNIT", f"Dòng {idx} ('{ing_name}'): Không tìm thấy đơn vị quy đổi '{it.quyDoi_kyHieu.strip()}'."
+                    )
+            if f_unit is None and it.quyDoi_heSo is not None and str(it.quyDoi_heSo).strip() != "":
+                raise auth.AuthError(
+                    422, "INVALID_UNIT", f"Dòng {idx} ('{ing_name}'): Có hệ số quy đổi nhưng thiếu đơn vị quy đổi."
+                )
+            if f_unit is not None:
+                if it.quyDoi_heSo is None or str(it.quyDoi_heSo).strip() == "":
+                    raise auth.AuthError(
+                        422, "INVALID_CONVERSION", f"Dòng {idx} ('{ing_name}'): Thiếu quyDoi_heSo."
+                    )
+                try:
+                    he_so = Decimal(str(it.quyDoi_heSo).strip().replace(",", "."))
+                except InvalidOperation:
+                    raise auth.AuthError(
+                        422, "INVALID_CONVERSION", f"Dòng {idx} ('{ing_name}'): quyDoi_heSo không hợp lệ."
+                    ) from None
+                if he_so <= 0:
+                    raise auth.AuthError(
+                        422, "INVALID_CONVERSION", f"Dòng {idx} ('{ing_name}'): quyDoi_heSo phải lớn hơn 0."
+                    )
+                factors.append({"maDonVi": int(f_unit), "heSoQuyDoi": he_so})
+
+        payload = {
+            "tenNguyenLieu": ing_name,
+            "maNhom": int(ma_nhom),
+            "maDonViChuan": int(ma_dv_chuan),
+            "maDonViTinhGia": int(ma_dv_gia),
+            "giaThamChieu": price,
+            "factors": factors,
+        }
+        try:
+            saved = catalog.save(cn, payload, identity=None)
+            if pick("trangThai") == "NGUNG_SU_DUNG":
+                catalog.stop(cn, saved["maNguyenLieu"], saved["token"])
+        except auth.AuthError as err:
+            raise auth.AuthError(
+                err.status, err.code, f"Nguyên liệu mới '{ing_name}' (dòng {first_idx}): {err.message}"
+            ) from err
+        created += 1
+    return created
 
 
 @router.post("/bulk-import")
@@ -196,7 +337,12 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
         nl = metadata.tables["dbo.NguyenLieu"]
         updated = 0
         skipped = 0
-        for item in body.rows:
+        create_rows = []
+        for idx, item in enumerate(body.rows, 1):
+            ing_id = (item.maNguyenLieu or "").strip()
+            if not ing_id:
+                create_rows.append((idx, item))
+                continue
             vals = {}
             if item.tenNguyenLieu and item.tenNguyenLieu.strip():
                 vals["tenNguyenLieu"] = item.tenNguyenLieu.strip()
@@ -209,9 +355,6 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
                     pass
             if item.trangThai:
                 vals["trangThai"] = item.trangThai
-            if not vals:
-                skipped += 1
-                continue
             if item.maNhom is not None:
                 vals["maNhom"] = item.maNhom
             if item.maDonViChuan is not None:
@@ -222,16 +365,25 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
                 skipped += 1
                 continue
             res = cn.execute(
-                nl.update().where(nl.c.maNguyenLieu == item.maNguyenLieu).values(**vals)
+                nl.update().where(nl.c.maNguyenLieu == ing_id).values(**vals)
             )
             if res.rowcount:
                 updated += 1
             else:
                 skipped += 1
+
+        created = _bulk_create_ingredients(cn, create_rows)
+        if created and updated:
+            msg = f"Đã thêm {created} nguyên liệu mới, cập nhật {updated} nguyên liệu (bỏ qua {skipped} dòng)."
+        elif created:
+            msg = f"Đã thêm {created} nguyên liệu mới vào kho."
+        else:
+            msg = f"Đã cập nhật {updated} nguyên liệu (bỏ qua {skipped} dòng)."
         return {
             "updated": updated,
+            "created": created,
             "skipped": skipped,
-            "message": f"Đã cập nhật {updated} nguyên liệu (bỏ qua {skipped} dòng).",
+            "message": msg,
         }
 
     return run(request, response, True, _apply)

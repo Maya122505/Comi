@@ -1,9 +1,9 @@
-﻿import { authRequest, profileRequest } from './api.js?v=20261202-tab-session-v1';
+import { authRequest, profileRequest } from './api.js?v=20261202-student-data-v1';
 import { draft } from './drafts.js?v=20261125-real-photos-v96';
-import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261202-tab-session-v1';
-import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261202-tab-session-v1';
-import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261202-tab-session-v1';
-import { mountPlanning } from './planning.js?v=20261202-tab-session-v1';
+import { showMealRecipe, mealDiet, inferDayDiet } from './meal-recipe.js?v=20261202-student-data-v1';
+import { showMealSwapModal, showAddMealDishModal } from './meal-swap.js?v=20261202-student-data-v1';
+import { saveEatOutWithConfirm } from './eatout-confirm.js?v=20261202-student-data-v1';
+import { mountPlanning } from './planning.js?v=20261202-day-clean-v22';
 import { getDishPhoto } from './dish-images.js?v=20261125-real-photos-v96';
 import { icon } from './icons.js?v=20261130-recipe-icons-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
@@ -40,7 +40,7 @@ export async function mountMenus(root, initialStart = '', savedNotice = '', para
   const pending=draft('planning').read();
   if(pending?.start&&!initialStart){try{const week=await profileRequest(`/menus/week?start=${encodeURIComponent(pending.start)}`);if(!week.plan){return mountPlanning(root,{session,start:pending.start,onCancel:()=>mountMenus(root,pending.start),onSaved:s=>mountMenus(root,s,'Lưu thực đơn tuần thành công!')});}draft('planning').clear();initialStart=pending.start;}catch{/* Keep draft; regular loader offers retry. */}}
   const previousView=draft('menus-view').read();if(!initialStart)initialStart=previousView?.start||'';if(previousView?.tab==='week')tab='week';day=previousView?.day;
-  root.innerHTML = '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món mới</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Tổng quan tuần</button></div></div><div id="menu-body"></div></section></div>';
+  root.innerHTML = '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món mới</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-header-card"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Theo tuần</button></div></div><div class="menu-day-picker" hidden></div></div><div id="menu-body"></div></section></div>';
 
   const picker = root.querySelector('#menu-week'), body = root.querySelector('#menu-body'), feedback = root.querySelector('#menu-message');
   const createButton = root.querySelector('#menu-create');
@@ -161,8 +161,18 @@ export async function mountMenus(root, initialStart = '', savedNotice = '', para
     if (!data) return;
     draft('menus-view').write({start:data.start,tab,day});
     menuTabs.hidden = !data.plan;
+    const contentPanel = root.querySelector('.menu-content-panel');
+    contentPanel?.classList.toggle('card', !data.plan);
+    contentPanel?.classList.toggle('has-plan-cards', Boolean(data.plan));
+    contentPanel?.classList.toggle('is-week-mode', Boolean(data.plan && tab === 'week'));
+    contentPanel?.classList.toggle('is-day-mode', Boolean(data.plan && tab === 'day'));
     root.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === tab)));
     body.replaceChildren();
+    const days = root.querySelector('.menu-day-picker');
+    if (days) {
+      days.replaceChildren();
+      days.hidden = true;
+    }
     if (!data.plan) {
       body.innerHTML = `<section class="card menu-empty-hero">
         <h2>Chưa có thực đơn tuần này</h2>
@@ -192,13 +202,17 @@ export async function mountMenus(root, initialStart = '', savedNotice = '', para
       return;
     }
 
-    const days = document.createElement('div'); days.className = 'menu-day-picker';
+    days.hidden = tab === 'week';
     for (const one of data.days) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'auth-secondary'; button.dataset.date = one.date; button.setAttribute('aria-pressed', String(one.date === day && tab === 'day')); button.setAttribute('aria-label', dateName(one.date));
-      const weekday = document.createElement('span'), date = document.createElement('strong'), parsed = new Date(`${one.date}T00:00:00Z`); weekday.textContent = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][parsed.getUTCDay()]; date.textContent = `${one.date.slice(8, 10)}/${one.date.slice(5, 7)}`; button.append(weekday, date);
+      const weekday = document.createElement('span'), date = document.createElement('strong'), parsed = new Date(`${one.date}T00:00:00Z`);
+      weekday.className = 'day-name';
+      date.className = 'day-number';
+      weekday.textContent = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][parsed.getUTCDay()];
+      date.textContent = one.date.slice(8, 10);
+      button.append(weekday, date);
       button.onclick = () => { day = one.date; tab = 'day'; render(); }; days.append(button);
     }
-    body.append(days);
     const list = document.createElement('div'); list.className = 'menu-day-list'; list.dataset.mode = tab; body.append(list);
     for (const one of data.days.filter(x => tab === 'week' || x.date === day)) {
       const section = document.createElement('section'); section.className = 'menu-day';
@@ -207,13 +221,17 @@ export async function mountMenus(root, initialStart = '', savedNotice = '', para
       const dayTotal = selfCookCost + eatOutCost;
       const dayHead = document.createElement('div');
       dayHead.className = 'menu-day-heading';
-      const heading = document.createElement('h2'); heading.textContent = dateName(one.date);
       const costBadge = document.createElement('span');
       costBadge.className = 'menu-day-cost';
       costBadge.textContent = eatOutCost > 0
         ? `Ước tính ngày: ${formatVnd(dayTotal)} (tự nấu ${formatVnd(selfCookCost)} + ăn ngoài ${formatVnd(eatOutCost)})`
         : `Ước tính ngày (tự nấu): ${formatVnd(dayTotal)}`;
-      dayHead.append(heading, costBadge);
+      if (tab === 'week') {
+        const heading = document.createElement('h2'); heading.textContent = dateName(one.date);
+        dayHead.append(heading, costBadge);
+      } else {
+        dayHead.append(costBadge);
+      }
       section.append(dayHead);
       for (const [kind, title] of Object.entries(mealNames)) {
         const card = document.createElement('article'); card.className = 'card meal-card'; const meal = one.meals.find(x => x.loaiBua === kind);
@@ -429,10 +447,7 @@ const srcDayObj = targetSrcRef ? data.days.find(d => d.date === targetSrcRef.dat
             batchSel.value = String(curMult >= 1 && curMult <= maxMult ? curMult : 1);
             if (meal.daNau) {
               batchSel.disabled = true;
-              if (!batchNoticeShown) {
-                showMenuToast('Bữa đã nấu nên không thể đổi số bữa nấu gộp.');
-                batchNoticeShown = true;
-              }
+              batchSel.title = 'Bữa đã nấu nên không thể đổi số bữa nấu gộp.';
             }
             batchSel.onchange = async () => {
               const nextMult = Number(batchSel.value);
@@ -465,7 +480,12 @@ const srcDayObj = targetSrcRef ? data.days.find(d => d.date === targetSrcRef.dat
                       await load(targetDate);
                     }
                     if (!root.isConnected || !data) return;
-                    if (!data.plan) {
+                    const days = root.querySelector('.menu-day-picker');
+    if (days) {
+      days.replaceChildren();
+      days.hidden = true;
+    }
+    if (!data.plan) {
                       feedback.textContent = 'Hãy tạo thực đơn cho tuần này để chọn món.';
                       return;
                     }
@@ -483,12 +503,6 @@ const srcDayObj = targetSrcRef ? data.days.find(d => d.date === targetSrcRef.dat
             actionsFooter.append(batchSel);
           }
 
-          if (meal.daMuaNguyenLieu) {
-            const lockedNotice = document.createElement('p');
-            lockedNotice.className = 'meal-purchased-notice';
-            lockedNotice.textContent = 'Một số nguyên liệu của bữa này đã mua, nên tạm khóa đổi/bỏ món để tránh lệch tiền.';
-            card.append(lockedNotice);
-          }
           if (session?.csrfToken) {
             const skipOnlyBtn = document.createElement('button');
             skipOnlyBtn.type = 'button';
