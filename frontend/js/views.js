@@ -1,4 +1,4 @@
-﻿import { icon } from './icons.js?v=20261125-optionA-v12';
+import { icon } from './icons.js?v=20261125-optionA-v12';
 import { profileRequest, showNextStepPrompt } from './api.js';
 import { getDishPhoto } from './dish-images.js?v=20261119-dish-cards-v30';
 import { arrangeDialog, renderRecipeContent } from './student-dialog.js?v=20261130-recipe-icons-v1';
@@ -515,6 +515,30 @@ export function initHomeFeatures(root, session = null, params = new URLSearchPar
     }
   }
 
+  function showPantryReplaceError(message) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'profile-dialog';
+    const title = document.createElement('h2');
+    title.textContent = 'Chưa thể đổi món';
+    const copy = document.createElement('p');
+    copy.className = 'pantry-replace-error';
+    copy.setAttribute('role', 'alert');
+    copy.textContent = message || 'Không đổi được món. Vui lòng thử lại.';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'auth-primary';
+    closeBtn.textContent = 'Đóng';
+    closeBtn.onclick = () => dialog.close();
+    const actions = document.createElement('div');
+    actions.className = 'editor-actions';
+    actions.append(closeBtn);
+    dialog.append(title, copy, actions);
+    arrangeDialog(dialog);
+    document.body.append(dialog);
+    dialog.onclose = () => dialog.remove();
+    dialog.showModal();
+  }
+
   async function openDishRecipe(dishId) {
     const dialog = document.createElement('dialog');
     dialog.className = 'profile-dialog recipe-dialog';
@@ -757,10 +781,10 @@ export function initHomeFeatures(root, session = null, params = new URLSearchPar
             } catch (err) {
               useBtn.disabled = false;
               useBtn.classList.remove('is-loading');
-              useBtn.textContent = err.message || 'Không đổi được';
-              useBtn.classList.add('is-error');
-              useBtn.setAttribute('aria-label', `Không đổi được: ${err.message || 'Vui lòng thử lại.'}`);
-              useBtn.title = err.message || 'Vui lòng thử lại.';
+              useBtn.innerHTML = icon('check');
+              useBtn.setAttribute('aria-label', 'Chọn món');
+              useBtn.title = 'Chọn món';
+              showPantryReplaceError(err.message);
             }
           };
           actionsWrap.append(useBtn);

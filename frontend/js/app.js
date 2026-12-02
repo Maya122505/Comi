@@ -14,7 +14,7 @@ import { mountHeaderNotifications } from './header-notifications.js?v=20261130-p
 import { showProfile } from './profile.js?v=20261130-recipe-icons-v1';
 import { icon } from './icons.js?v=20261128-account-rows';
 import { mountAdminFeedback, mountFeedback } from './feedback.js?v=20261130-feedback-stars-v1';
-import { navigation, views, initHomeFeatures } from './views.js?v=20261130-recipe-icons-v1';
+import { navigation, views, initHomeFeatures } from './views.js?v=20261202-pantry-error-v1';
 import { enhanceSelect } from './custom-select.js?v=20261130-dropdown-label-fix-v1';
 import { enhanceDatePicker } from './custom-datepicker.js?v=20261128-ux-audit';
 
