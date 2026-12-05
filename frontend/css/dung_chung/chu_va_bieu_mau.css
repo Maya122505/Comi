@@ -1,0 +1,523 @@
+/* Cỡ chữ theo vai trò nội dung; không thu nhỏ theo chiều rộng điện thoại.
+   Định nghĩa ở :root trong khung_ung_dung.css để cả Guest dùng được. */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog, .notification-panel) {
+  font-size: var(--workspace-text);
+  line-height: 1.5;
+}
+
+/* 1. Page Title (H1) */
+body:is([data-role=student], [data-role=admin]) #main-content h1,
+body:is([data-role=student], [data-role=admin]) #main-content .page-heading h1,
+body:is([data-role=student], [data-role=admin]) #main-content .home-intro h1,
+body:is([data-role=student], [data-role=admin]) #main-content .home-welcome h1,
+body:is([data-role=student], [data-role=admin]) #main-content .admin-page-header h1 {
+  font-size: var(--workspace-title) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+/* 2. Section / Card Title (H2) */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog, .notification-panel) h2,
+body:is([data-role=student], [data-role=admin]) #main-content .card-heading h2,
+body:is([data-role=student], [data-role=admin]) #main-content .shopping-card > h2,
+body:is([data-role=student], [data-role=admin]) #main-content #menu-body > .card > h2 {
+  font-size: var(--workspace-section) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+/* 3. Group / Meal / Card Item Title (H3, H4, Legend) */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog) :is(h3, h4, legend),
+body:is([data-role=student], [data-role=admin]) #main-content .meal-heading h3,
+body:is([data-role=student], [data-role=admin]) #main-content .dish-title-row :is(h2, h3, strong),
+body:is([data-role=student], [data-role=admin]) #main-content .ingredient-name {
+  font-size: var(--workspace-group) !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
+}
+
+/* 4. Body Text, Lists, Tables, Forms & Controls */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog, .notification-panel) :is(
+  p, li, dt, dd, td, th, label,
+  input:not([type=checkbox], [type=radio]), select, textarea,
+  .workflow-note, .auth-copy, .home-budget-note,
+  .profile-card p, .catalog-dish .dish-type, .calendar-guide,
+  .home-dish, .home-dish > span, .menu-dish strong, .preview-dish > strong,
+  .shopping-ingredient-name strong, .shopping-item-cost,
+  .shopping-savings-pill, .shopping-split-box,
+  .custom-datepicker-label
+) {
+  font-size: var(--workspace-text) !important;
+  line-height: 1.48 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog, .notification-panel) :is(
+  button:not(.student-dialog-close, .catalog-page-arrow, .rice-step, .profile-toast-close, .floating-next-close, .pantry-close, .shopping-to-pantry-btn, .shopping-copy-split-btn, .pantry-chip, .pantry-quick-chip, .shopping-batch-mobile .custom-select-trigger),
+  .auth-primary, .auth-secondary, .soft-link, .meal-more-trigger
+) {
+  font-size: var(--workspace-text) !important;
+  line-height: 1.35 !important;
+}
+
+/* 5. Secondary Text, Badges, Captions & Micro-Labels */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dialog, .notification-panel) :is(
+  small, .budget-label, :not(.stats-month-total) > .kpi-label, .kpi-sub,
+  .notification-state, .notification-summary,
+  .calendar-status, .calendar-day small,
+  .meal-diet, .meal-not-cook-tag, .menu-dish-badge, .menu-diff-badge,
+  .plan-status-pill, .pantry-hero-badge, .shopping-pantry-badge,
+  .shopping-item-quantity, .shopping-extra-estimate small, .shopping-estimate-sub,
+  .admin-state, .field-hint, .shopping-to-pantry-btn,
+  .pantry-chip, .pantry-quick-chip, #pantry-list > button, #pantry-quick-list > button
+) {
+  font-size: var(--workspace-secondary) !important;
+  line-height: 1.35 !important;
+}
+
+/* 6. Consistent KPI / Money Figures */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  #home-today-cost,
+  .pantry-hero-num-row strong,
+  .kpi-val.is-primary
+) {
+  font-size: var(--workspace-kpi) !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .home-budget-item:not(.home-budget-primary) strong,
+  .kpi-val:not(.is-primary),
+  #shopping-extra-amount
+) {
+  font-size: var(--workspace-kpi-sub) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+body[data-role=student] .workflow-note strong { font-size: inherit !important; }
+
+body:is([data-role=student], [data-role=admin]) :is(.floating-next-close, .pantry-close, .profile-toast-close, .admin-toast > button),
+body:is([data-role=student], [data-role=admin]) dialog:not([data-arranged]) .student-dialog-close {
+  font-size: 26px !important;
+  line-height: 1 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close {
+  position: relative;
+  font-size: 0 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::before,
+body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media (max-width: 480px) {
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-header h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-footer {
+    flex-wrap: wrap;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-footer > button {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-role=student] #menus .planner-preview .preview-dish > button,
+  body[data-role=student] #menus .menu-dish > button,
+  body[data-role=student] #home-today .home-dish > button {
+    white-space: normal;
+  }
+  body[data-role=student] .menu-day-picker button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Nội dung cùng cấp dùng chung cỡ chữ trên tất cả màn hình. */
+body:is([data-role=student], [data-role=admin]) .main-nav :is(a, .nav-more-btn) {
+  font-size: var(--workspace-secondary) !important;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35 !important;
+}
+body:is([data-role=student], [data-role=admin]) .main-nav a span {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(input:not([type=checkbox], [type=radio]), select, textarea, .custom-select-label) {
+  font-size: var(--workspace-text) !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .stats-week-amount strong {
+  font-size: var(--workspace-kpi-sub) !important;
+  line-height: 1.4;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .stats-week-total:first-child .stats-week-amount strong {
+  font-size: var(--workspace-kpi) !important;
+}
+body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day {
+  opacity: .75 !important;
+}
+@media (min-width: 1024px) {
+  body:is([data-role=student], [data-role=admin]) .main-nav a {
+    font-size: var(--workspace-text) !important;
+  }
+}
+@media (max-width: 480px) {
+  body:is([data-role=student], [data-role=admin]) .main-nav :is(a, .nav-more-btn) {
+    font-size: .875rem !important;
+  }
+  body[data-role=student] .stats-week-totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-role=student] .home-budget-panel .home-budget-item .budget-label {
+    white-space: normal !important;
+    line-height: 1.45 !important;
+  }
+  body[data-role=admin] #main-content .admin-ingredient-card .ingredient-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+  body[data-role=admin] #main-content .admin-ingredient-card .ingredient-actions > button {
+    flex: 1 1 100% !important;
+    white-space: normal !important;
+    min-width: 0 !important;
+    min-height: 44px;
+  }
+}
+
+/* Cho nhãn dài xuống dòng thay vì cắt chữ sau khi tăng cỡ. */
+body:is([data-role=student], [data-role=admin]) #main-content .custom-select-trigger {
+  height: auto !important;
+  min-height: 44px;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .custom-select-label {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+@media (max-width: 767px) {
+  body[data-role=student] #main-content #shopping .shopping-batch-mobile {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-batch-mobile .custom-select-wrapper,
+  body[data-role=student] #main-content #shopping .shopping-batch-mobile .custom-select-trigger {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding-block: 8px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-batch-context {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    min-width: 0;
+  }
+  body[data-role=student] #main-content #shopping .shopping-item-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-detail-amounts {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-allocation {
+    position: static !important;
+    transform: none !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-item-head,
+  body[data-role=student] #main-content #shopping .shopping-item-meta {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-ingredient-name {
+    width: 100% !important;
+  }
+  body[data-role=student] #main-content .stats-week-total:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-role=student] #main-content .stats-week-total:first-child .stats-week-amount strong {
+    text-align: left;
+  }
+  body[data-role=student] #main-content .stats-vchart {
+    overflow-x: auto !important;
+    padding-bottom: 64px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-plot {
+    flex: 0 0 448px !important;
+    min-width: 448px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-y {
+    flex: 0 0 110px !important;
+    min-width: 110px !important;
+  }
+  body[data-role=admin] #main-content #dish-editor .proposal-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-role=admin] #main-content .mapping-field-wrap {
+    min-width: 0;
+  }
+  body[data-role=admin] #main-content .ingredient-input-thumb-box input {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: 1 1 0 !important;
+  }
+  body[data-role=admin] #main-content .commercial-pipeline-section {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Đồng bộ các thẻ xuất hiện ở Bữa hôm nay, Thực đơn và Đi chợ.
+   Các selector này đặt sau các lớp giao diện cũ để không còn tình trạng
+   cùng một tên món bị hạ xuống cỡ chữ khác nhau giữa các màn hình. */
+body[data-role=student] #home-today :is(.home-dish, .home-dish > span, .home-dish strong),
+body[data-role=student] #menus :is(.meal-card, .menu-day-list) .menu-dish:not(.preview-dish) strong {
+  font-size: var(--workspace-text) !important;
+  line-height: 1.45 !important;
+}
+
+body[data-role=student] #menus .meal-heading h3 {
+  font-size: var(--workspace-group) !important;
+  line-height: 1.35 !important;
+}
+
+body[data-role=student] #menus :is(.meal-heading, .menu-dish) :is(.meal-diet, .menu-dish-badge, .meal-dish-cost) {
+  font-size: var(--workspace-secondary) !important;
+  line-height: 1.35 !important;
+}
+
+body[data-role=student] #shopping .shopping-detail-amounts dt,
+body[data-role=student] #shopping .shopping-purchase-date dt,
+body[data-role=student] #shopping .shopping-estimate-main > span,
+body[data-role=student] #shopping .shopping-estimate-sub,
+body[data-role=student] #shopping .shopping-estimate-sub span,
+body[data-role=student] #shopping .shopping-savings-pill,
+body[data-role=student] #shopping .shopping-split-text {
+  font-size: var(--workspace-secondary) !important;
+  line-height: 1.45 !important;
+}
+
+body[data-role=student] #shopping .shopping-detail-amounts dd,
+body[data-role=student] #shopping .shopping-purchase-date dd {
+  font-size: var(--workspace-text) !important;
+  line-height: 1.4 !important;
+}
+
+body[data-role=student] #shopping .shopping-estimate-main > strong#shopping-extra-amount,
+body[data-role=student] #shopping .shopping-estimate-sub strong,
+body[data-role=student] #shopping .shopping-savings-pill strong {
+  font-size: var(--workspace-kpi-sub) !important;
+  line-height: 1.3 !important;
+}
+
+/* Popup mobile dùng chung: khung nằm gọn trong màn hình, chỉ phần thân cuộn. */
+@media (max-width: 767px) {
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: calc(100svh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] > .student-dialog-frame {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: inherit !important;
+    overflow: hidden !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] .student-dialog-header {
+    min-width: 0 !important;
+    padding: 10px 12px !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] .student-dialog-header h2 {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] .student-dialog-body {
+    min-width: 0 !important;
+    padding: 14px 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] .student-dialog-footer {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+
+  body:is([data-role=student], [data-role=admin]) dialog[data-arranged][open] .student-dialog-footer > button {
+    flex: 1 1 120px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* Dòng nguyên liệu: số tiền dùng cùng cỡ với tên nguyên liệu. */
+body[data-role=student] #main-content #shopping .shopping-item-head > label.shopping-ingredient-name strong,
+body[data-role=student] #main-content #shopping .shopping-item-head > .shopping-item-cost {
+  font-size: var(--workspace-secondary) !important;
+  line-height: 1.35 !important;
+}
+
+/* Đi chợ mobile: tên nguyên liệu và số tiền luôn nằm cùng một dòng. */
+@media (max-width: 767px) {
+  body[data-role=student] #main-content #shopping .shopping-item-head {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-item-head > label.shopping-ingredient-name {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-item-head > .shopping-item-cost {
+    flex: 0 0 auto !important;
+    font-size: var(--workspace-secondary) !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-item-head > label.shopping-ingredient-name strong {
+    font-size: var(--workspace-secondary) !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Ngày mua và nút xem các bữa là một cụm thông tin, không tách thành hai hàng. */
+  body[data-role=student] #main-content #shopping .shopping-batch-context {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-batch-context > .shopping-detail-amounts {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: baseline !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-batch-context .shopping-purchase-date {
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-role=student] #main-content #shopping .shopping-batch-context > .shopping-allocation {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+
+  /* DOM thực tế dùng #shopping-body, nên áp dụng lại cùng quy tắc đúng vùng này. */
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context > .shopping-detail-amounts {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    align-items: baseline !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context .shopping-purchase-date {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context .shopping-purchase-date :is(dt, dd) {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context > .shopping-allocation {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 4px 4px !important;
+    font-size: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary > .shopping-batch-context > .shopping-allocation::before {
+    content: attr(data-mobile-label);
+    display: inline-block;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  body[data-role=student] #main-content #shopping-body > .shopping-detail-summary {
+    padding-inline: 10px !important;
+  }
+}

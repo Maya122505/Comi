@@ -64,7 +64,9 @@ def test_mixed_fraction_is_exact():
 
 
 def test_visible_product_line_is_retained_and_script_is_excluded():
-    page = Page('<script>fake sugar</script><div id="tab-muong"><ul><li>Tôm 200g</li><li class="giavi"><a>Bột ngọt</a></li></ul><input></div>')
+    page = Page(
+        '<script>fake sugar</script><div id="tab-muong"><ul><li>Tôm 200g</li><li class="giavi"><a>Bột ngọt</a></li></ul><input></div>'
+    )
     node = next(n for n in page.root.walk() if n.attrs.get("id") == "tab-muong")
     assert "Bột ngọt" in node.text()
     assert "fake sugar" not in page.root.text()

@@ -7,11 +7,13 @@ from unittest.mock import Mock
 import pytest
 from pydantic import ValidationError
 
-from backend.app.routers.profile import Budget
-from backend.app.services import planning
+from backend.app.sinh_vien.ho_so.dinh_tuyen import Budget
+from backend.app.sinh_vien.lap_thuc_don import dich_vu as planning
 
 
-def context_for(monkeypatch, people, quantity=Decimal("2"), source_unit=None, conversion=None, pantry=()):
+def context_for(
+    monkeypatch, people, quantity=Decimal("2"), source_unit=None, conversion=None, pantry=()
+):
     p = {
         "complete": True,
         "soNguoiAn": people,
@@ -61,21 +63,32 @@ def context_for(monkeypatch, people, quantity=Decimal("2"), source_unit=None, co
             catalog["NguyenLieuDonVi"].append(
                 {"maNguyenLieu": "NL1", "maDonVi": 2, "heSoQuyDoi": Decimal(conversion)}
             )
-    monkeypatch.setattr(planning.profile, "current", lambda *a: p)
-    monkeypatch.setattr(planning, "rows", lambda cn, name: catalog[name])
+    monkeypatch.setattr(planning.ho_so.DichVuHoSo, "lay_hien_tai", lambda *a: p)
+    monkeypatch.setattr(planning.DichVuLapThucDon, "doc_cac_dong", lambda cn, name: catalog[name])
     connection = Mock()
-    connection.execute.return_value.scalars.side_effect = [pantry, []]
-    return planning.context(connection, 1, time.monotonic() + 8)
+
+    def query_result(statement):
+        # Route fixture data by the selected table, not by query execution order.
+        table_name = next(iter(statement.selected_columns)).table.name
+        values = {"DungCu": [], "TuLanhSinhVien": pantry, "MonYeuThich": []}
+        result = Mock()
+        result.scalars.return_value = values[table_name]
+        return result
+
+    connection.execute.side_effect = query_result
+    return planning.DichVuLapThucDon(connection).tao_ngu_canh(1, time.monotonic() + 8)
 
 
 def test_pantry_reduces_estimate_and_invalidates_old_basis(monkeypatch):
     without_pantry = context_for(monkeypatch, 3)
     with_pantry = context_for(monkeypatch, 3, pantry=["NL1"])
     meals = [{"date": "2026-11-30", "versions": [1], "multiplier": 2}]
-    assert planning.daily_costs(without_pantry, meals) == {"2026-11-30": 4}
-    assert planning.daily_costs(with_pantry, meals) == {"2026-11-30": 0}
+    assert planning.DichVuLapThucDon.chi_phi_theo_ngay(without_pantry, meals) == {"2026-11-30": 4}
+    assert planning.DichVuLapThucDon.chi_phi_theo_ngay(with_pantry, meals) == {"2026-11-30": 0}
     assert with_pantry["templates"][1]["leaves"][0]["soLuongChot"] == 6
-    assert planning.basis(without_pantry, meals) != planning.basis(with_pantry, meals)
+    assert planning.DichVuLapThucDon.co_so_tinh(
+        without_pantry, meals
+    ) != planning.DichVuLapThucDon.co_so_tinh(with_pantry, meals)
 
 
 def test_scale_before_rounding_and_do_not_multiply_budget(monkeypatch):
@@ -113,7 +126,8 @@ def test_preserve_source_units_for_group_snapshot(monkeypatch, unit):
     assert leaf["soLuongChot"] == Decimal("1.5")
     assert leaf["kyHieuDonViChot"] == unit
     assert leaf["maDonViSoLuongChot"] == 2
-    assert leaf["thanhTienChot"] == 23  # 1.5*60*.25=22.5, HALF_UP
+    # 1.5*60*.25=22.5, HALF_UP
+    assert leaf["thanhTienChot"] == 23
 
 
 def test_no_guess_when_source_conversion_missing(monkeypatch):

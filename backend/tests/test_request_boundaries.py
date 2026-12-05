@@ -3,10 +3,10 @@ import datetime as dt
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from backend.app.routers.auth import LoginBody
-from backend.app.routers.planning import Generate
-from backend.app.routers.profile import Diet
-from backend.app.routers.proposals import Submit
+from backend.app.khach.xac_thuc.dinh_tuyen import LoginBody
+from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Submit
+from backend.app.sinh_vien.ho_so.dinh_tuyen import Diet
+from backend.app.sinh_vien.lap_thuc_don.dinh_tuyen import Generate
 from backend.app.validation import BIGINT_MAX, Id, calendar_date_input
 
 
@@ -54,7 +54,7 @@ def test_recipe_strings_reject_lone_surrogates(field):
         ingredients=[{"maNguyenLieu": "NL1", "maDonVi": 1, "soLuong": "1"}],
     )
     with pytest.raises(ValidationError):
-        Submit(**(data | {field: "invalid\ud800"}))
+        Submit(**data | {field: "invalid\ud800"})
 
 
 def test_password_surrogate_rejected_without_hashing_or_database():

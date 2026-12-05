@@ -4,7 +4,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from backend.app.services.report_xlsx import workbook
+from backend.app.quan_tri_vien.bao_cao.tap_tin_excel import TapTinBaoCao
 
 
 @pytest.mark.parametrize(
@@ -22,7 +22,7 @@ def test_excel_is_well_formed_and_untrusted_names_are_literal_text(untrusted):
         proposalTotal=4,
         proposals={"CHO_DUYET": 4},
     )
-    with ZipFile(io.BytesIO(workbook(report))) as z:
+    with ZipFile(io.BytesIO(TapTinBaoCao.tao_so_excel(report))) as z:
         assert z.testzip() is None
         for name in z.namelist():
             E.fromstring(z.read(name))

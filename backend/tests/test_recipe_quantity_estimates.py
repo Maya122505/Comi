@@ -7,7 +7,16 @@ import pytest
 from scripts.recipe_quantity_estimates import estimate_quantity
 
 
-@pytest.mark.parametrize("amount,servings,expected", [("1/3", 4, "0.083"), ("5/4", 4, "0.313"), ("1/2", 4, "0.125"), ("300", 4, "75.000"), ("1/3", 3, "0.111")])
+@pytest.mark.parametrize(
+    "amount,servings,expected",
+    [
+        ("1/3", 4, "0.083"),
+        ("5/4", 4, "0.313"),
+        ("1/2", 4, "0.125"),
+        ("300", 4, "75.000"),
+        ("1/3", 3, "0.111"),
+    ],
+)
 def test_known_amount_can_be_approximated(amount, servings, expected):
     assert estimate_quantity(amount, servings)["quantity_for_storage"] == expected
 
@@ -18,7 +27,20 @@ def test_explicit_liquid_volume_factor_applied_once():
     assert q["quantity_for_storage"] == "0.417"
 
 
-@pytest.mark.parametrize("amount", ["một ít", "vừa đủ", "", "0", "-1", "1/0", "0.0001", "999999999999999.9999", "1000000000000000"])
+@pytest.mark.parametrize(
+    "amount",
+    [
+        "một ít",
+        "vừa đủ",
+        "",
+        "0",
+        "-1",
+        "1/0",
+        "0.0001",
+        "999999999999999.9999",
+        "1000000000000000",
+    ],
+)
 def test_missing_zero_or_unstorable_amount_is_never_filled_or_clamped(amount):
     with pytest.raises(ValueError):
         estimate_quantity(amount, 1)

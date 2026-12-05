@@ -15,21 +15,21 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     # Intercept only a synthetic document; real CSS/modules still load from the app.
-    page.route("**/__recipe-note-fixture", lambda route: route.fulfill(content_type="text/html", body='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/student.css?v=20261106-recipe-reference"></head><body data-role="student"></body></html>'))
+    page.route("**/__recipe-note-fixture", lambda route: route.fulfill(content_type="text/html", body='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/dung_chung/khung_ung_dung.css?v=20261204-oop-v1"><link rel="stylesheet" href="/css/sinh_vien/giao_dien.css?v=20261204-oop-v1"></head><body data-role="student"></body></html>'))
     page.goto("http://127.0.0.1:8000/__recipe-note-fixture")
     page.wait_for_function("document.styleSheets.length === 2")
     for width in [320, 390, 768, 1440]:
         page.set_viewport_size({"width": width, "height": 900})
         for size in [3, 80]:
             result = page.evaluate("""async ({size}) => {
-              const {arrangeDialog, renderRecipeContent} = await import('/js/student-dialog.js?v=20261106-recipe-reference');
+              const {sap_xep_hop_thoai, hien_noi_dung_cong_thuc} = await import('/js/dung_chung/hop_thoai/noi_dung.js?v=20261204-oop-v1');
               document.querySelector('dialog')?.remove();
               const d = document.createElement('dialog'); d.className='profile-dialog recipe-dialog';
               d.innerHTML='<h2>Chi tiết công thức</h2><div class="recipe-body"></div><button type="button">Đóng</button>';
-              document.body.append(d); arrangeDialog(d, {size:'wide'});
+              document.body.append(d); sap_xep_hop_thoai(d, {size:'wide'});
               const panel=d.querySelector('.recipe-body');
-              renderRecipeContent(panel, {tenMon:'Công thức kiểm thử giao diện',loaiChayMan:'MAN',ingredients:Array.from({length:size},(_,i)=>({tenNguyenLieu:'Nguyên liệu kiểm thử '+i,soLuong:'0.083',donVi:'muỗng cà phê'})),tools:['Nồi','Bếp'],huongDanCheBien:'Hướng dẫn kiểm thử. '.repeat(size)});
-              renderRecipeContent(panel, {tenMon:'Công thức kiểm thử giao diện',loaiChayMan:'MAN',ingredients:Array.from({length:size},(_,i)=>({tenNguyenLieu:'Nguyên liệu kiểm thử '+i,soLuong:'0.083',donVi:'muỗng cà phê'})),tools:['Nồi','Bếp'],huongDanCheBien:'Hướng dẫn kiểm thử. '.repeat(size)});
+              hien_noi_dung_cong_thuc(panel, {tenMon:'Công thức kiểm thử giao diện',loaiChayMan:'MAN',ingredients:Array.from({length:size},(_,i)=>({tenNguyenLieu:'Nguyên liệu kiểm thử '+i,soLuong:'0.083',donVi:'muỗng cà phê'})),tools:['Nồi','Bếp'],huongDanCheBien:'Hướng dẫn kiểm thử. '.repeat(size)});
+              hien_noi_dung_cong_thuc(panel, {tenMon:'Công thức kiểm thử giao diện',loaiChayMan:'MAN',ingredients:Array.from({length:size},(_,i)=>({tenNguyenLieu:'Nguyên liệu kiểm thử '+i,soLuong:'0.083',donVi:'muỗng cà phê'})),tools:['Nồi','Bếp'],huongDanCheBien:'Hướng dẫn kiểm thử. '.repeat(size)});
               d.showModal(); const body=d.querySelector('.student-dialog-body'); body.scrollTop=body.scrollHeight;
               await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
               const note=panel.querySelector('.recipe-reference-note');const n=note.getBoundingClientRect();const b=body.getBoundingClientRect();

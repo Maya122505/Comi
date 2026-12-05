@@ -1,0 +1,5002 @@
+/* Admin compact presentation: reuse the existing palette, preserve role-specific navigation. */
+body[data-role=admin] { font-size: var(--workspace-text); line-height: 1.5; }
+body[data-role=admin] main { max-width: 1560px; padding: 24px 28px 40px; }
+body[data-role=admin] .card { padding: 20px; border-radius: 18px; min-width: 0; }
+body[data-role=admin] h1 { font-size: 28px; line-height: 1.3; margin: 0 0 16px; }
+body[data-role=admin] h2 { font-size: 18px; line-height: 1.4; margin: 0 0 12px; }
+body[data-role=admin] h3 { font-size: var(--workspace-text); }
+body[data-role=admin] p { overflow-wrap: anywhere; }
+body[data-role=admin] .page-heading { margin-bottom: 20px; }
+body[data-role=admin] .auth-copy, body[data-role=admin] .eyebrow { font-size: var(--workspace-secondary); }
+body[data-role=admin] button, body[data-role=admin] .admin-action-link { font-size: var(--workspace-secondary); min-height: 44px; }
+body[data-role=admin] button { cursor: pointer; }
+body[data-role=admin] button:disabled { cursor: wait; opacity: .65; }
+body[data-role=admin] .main-nav a { font-size: var(--workspace-secondary); line-height: 1.35; }
+body[data-role=admin] .admin-welcome { padding: 20px; margin-bottom: 20px; }
+body[data-role=admin] .admin-welcome h1 { font-size: 28px; margin: 4px 0 8px; }
+body[data-role=admin] .admin-welcome p { margin: 8px 0 0; max-width: 75ch; color: var(--muted); }
+body[data-role=admin] .admin-dashboard-grid { gap: 16px; align-items: stretch; }
+body[data-role=admin] .admin-dashboard-grid > section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+body[data-role=admin] .admin-dashboard-grid p { margin: 0 0 8px; color: var(--muted); font-size: var(--workspace-secondary); }
+body[data-role=admin] .admin-action-link { align-self: start; margin-top: auto; }
+body[data-role=admin] #dish-search, body[data-role=admin] #ingredient-search { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 16px; }
+body[data-role=admin] #dish-search label, body[data-role=admin] #ingredient-search label { display: grid; gap: 6px; flex: 1 1 180px; min-width: 0; font-size: var(--workspace-secondary); }
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]), body[data-role=admin] select, body[data-role=admin] textarea { max-width: 100%; min-width: 0; padding: 10px 12px; min-height: 44px; border: 1px solid var(--muted); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+body[data-role=admin] input[type=checkbox], body[data-role=admin] input[type=radio] { flex: 0 0 auto; width: 18px; height: 18px; accent-color: var(--primary); }
+body[data-role=admin] #dish-list, body[data-role=admin] #ingredient-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+body[data-role=admin] #dish-list > section, body[data-role=admin] #ingredient-list > section { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); min-width: 0; }
+body[data-role=admin] #dish-list h2, body[data-role=admin] #ingredient-list h2 { font-size: var(--workspace-text); overflow-wrap: anywhere; }
+body[data-role=admin] #dish-list p, body[data-role=admin] #ingredient-list p { font-size: var(--workspace-secondary); color: var(--muted); margin: 8px 0 12px; }
+body[data-role=admin] #dish-list button, body[data-role=admin] #ingredient-list button { margin: 0 8px 4px 0; padding: 8px 12px; }
+body[data-role=admin] #dish-editor:not(:empty), body[data-role=admin] #ingredient-editor:not(:empty) { margin-top: 24px; scroll-margin-top: 100px; padding-top: 20px; border-top: 1px solid var(--line); }
+body[data-role=admin] .admin-editor-form { gap: 16px; }
+body[data-role=admin] .admin-editor-form > h2 { grid-column: 1/-1; }
+body[data-role=admin] .admin-editor-form > p { margin: 0; font-size: var(--workspace-secondary); }
+body[data-role=admin] .admin-editor-form label,
+body[data-role=admin] #ingredient-editor form label {
+  font-size: var(--workspace-secondary);
+  gap: 6px;
+  align-self: start !important;
+}
+body[data-role=admin] .admin-editor-form > .proposal-photo-section,
+body[data-role=admin] .admin-editor-form > .ingredient-photo-section,
+body[data-role=admin] #ingredient-editor form > .proposal-photo-section,
+body[data-role=admin] #ingredient-editor form > .ingredient-photo-section {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+body[data-role=admin] #ingredient-editor form label > input:not([type=checkbox]),
+body[data-role=admin] #ingredient-editor form label > select {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] .admin-editor-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+body[data-role=admin] .admin-editor-form legend { padding: 0 6px; font-size: var(--workspace-text); font-weight: 650; }
+body[data-role=admin] .admin-editor-form fieldset > .shopping-check { display: inline-flex; align-items: center; gap: 8px; margin: 8px 20px 8px 0; }
+body[data-role=admin] .proposal-row { gap: 12px; padding: 16px 0; }
+body[data-role=admin] .proposal-row > p { margin: 0; font-size: var(--workspace-secondary); color: var(--muted); }
+body[data-role=admin] .proposal-row > button { justify-self: start; align-self: end; }
+body[data-role=admin] #ingredient-factors { grid-column: 1/-1; display: grid; gap: 12px; }
+body[data-role=admin] .ingredient-factor { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px; }
+body[data-role=admin] .admin-form-actions { position: sticky; bottom: 12px; z-index: 3; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 8px 0 0; grid-column: 1/-1; }
+body[data-role=admin] .admin-form-actions button { margin: 0; }
+body[data-role=admin] [role=alert]:empty, body[data-role=admin] [role=status]:empty { display: none; }
+body[data-role=admin] #dish-status, body[data-role=admin] #ingredient-status { margin: 12px 0; font-size: var(--workspace-secondary); color: var(--muted); }
+body[data-role=admin] #moderation > p:empty { display: none; }
+body[data-role=admin] #moderation > .moderation-excel-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+body[data-role=admin] .moderation-excel-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  font-size: var(--workspace-secondary)!important;
+  line-height: 1.3 !important;
+  text-align: center;
+}
+body[data-role=admin] #moderation > .workflow-note { overflow-wrap: anywhere; }
+body[data-role=admin] dialog.profile-dialog.excel-result-dialog {
+  width: min(720px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+}
+.excel-import-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.excel-result-table {
+  max-height: min(46dvh, 380px);
+  overflow: auto;
+  border: 1px solid #e5d9ca;
+  border-radius: 8px;
+}
+.excel-result-table table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.excel-result-table th,
+.excel-result-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line, #d8cbb8);
+  font-size: var(--workspace-secondary);
+  vertical-align: top;
+}
+.excel-result-table th {
+  position: sticky;
+  top: 0;
+  background: var(--soft, #fde4ce);
+  color: var(--ink, #2d241e);
+  font-weight: 700;
+}
+.excel-result-table tr.is-error td {
+  background: rgba(204, 1, 10, 0.04);
+}
+.excel-result-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--workspace-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.excel-result-badge.is-approved { background: #edf8e8; color: #189e01; }
+.excel-result-badge.is-rejected,
+.excel-result-badge.is-skipped { background: var(--soft, #fde4ce); color: var(--muted, #6f6053); }
+.excel-result-badge.is-error { background: rgba(204, 1, 10, 0.12); color: var(--primary, #cc010a); }
+body[data-role=admin] .moderation-import-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body[data-role=admin] .moderation-stat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--card, #fff7ee);
+  border: 1px solid var(--line, #d8cbb8);
+  font-size: var(--workspace-secondary);
+  font-weight: 600;
+  color: var(--ink, #2d241e);
+}
+body[data-role=admin] .moderation-stat.is-error {
+  color: var(--primary, #cc010a);
+  border-color: rgba(204, 1, 10, 0.35);
+}
+body[data-role=admin] .moderation-import-close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #6f6053);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+body[data-role=admin] .moderation-import-close:hover {
+  background: rgba(78, 7, 12, 0.08);
+  color: var(--ink, #2d241e);
+}
+body[data-role=admin] .moderation-import-errors {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--workspace-secondary);
+  color: var(--ink, #2d241e);
+}
+body[data-role=admin] .moderation-import-ids {
+  color: var(--muted, #6f6053);
+  font-weight: 500;
+}
+body[data-role=admin] .admin-proposal-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 16px; align-items: center; margin-bottom: 12px; }
+body[data-role=admin] .admin-proposal-card h2, body[data-role=admin] .admin-proposal-card p { margin: 0; }
+body[data-role=admin] .admin-proposal-card p { color: var(--muted); font-size: var(--workspace-secondary); }
+body[data-role=admin] .admin-proposal-card button { grid-column: 2; grid-row: 1/3; }
+body[data-role=admin] .report-number { font-size: 28px !important; color: var(--ink) !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+body[data-role=admin] #report-result .admin-dashboard-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 16px 0 24px; }
+body[data-role=admin] #report-result .shopping-card { padding: 16px; margin: 0; background: var(--soft); border-radius: 12px; }
+body[data-role=admin] .admin-report-states { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 24px; max-width: 640px; margin: 0; }
+body[data-role=admin] .admin-report-states dt, body[data-role=admin] .admin-report-states dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+body[data-role=admin] .admin-report-states dd { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (min-width: 1200px) { body[data-role=admin] .admin-dashboard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 767px) {
+  body[data-role=admin] main { padding: 20px 14px 32px; }
+  body[data-role=admin] .card { padding: 16px; }
+  body[data-role=admin] h1, body[data-role=admin] .admin-welcome h1 { font-size: 24px; }
+  body[data-role=admin] #dish-list, body[data-role=admin] #ingredient-list { grid-template-columns: minmax(0,1fr); }
+  body[data-role=admin] #report-result .admin-dashboard-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  body[data-role=admin] .admin-proposal-card { grid-template-columns: minmax(0,1fr); }
+  body[data-role=admin] .admin-proposal-card button { grid-column: 1; grid-row: auto; justify-self: start; }
+  body[data-role=admin] .main-nav a { font-size: var(--workspace-secondary); min-height: 48px; }
+  body[data-role=admin] .main-nav .icon { width: 20px; height: 20px; }
+  body[data-role=admin] .header-tools { font-size: var(--workspace-secondary); }
+  body[data-role=admin] .brand small { font-size: var(--workspace-secondary); }
+  body[data-role=admin] .brand strong { font-size: 30px; }
+}
+
+@media (max-width: 767px) {
+  body[data-role=admin] #moderation > .moderation-excel-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body[data-role=admin] .moderation-excel-toolbar > button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 6px !important;
+  }
+}
+
+/* Student dialogs: one frame, a scrolling body and persistent actions. */
+body[data-role=admin] dialog[data-arranged][open] { display: grid; grid-template-rows: minmax(0,1fr); width: min(640px,calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; overflow: hidden; font-size: var(--workspace-text); }
+body[data-role=admin] dialog[data-size=compact][open] { width: min(480px,calc(100vw - 32px)); }
+body[data-role=admin] dialog[data-size=wide][open] { width: min(760px,calc(100vw - 32px)); }
+body[data-role=admin] dialog.student-dialog-frame[open], body[data-role=admin] .student-dialog-frame { display: grid; grid-template-rows: auto minmax(0,1fr) auto; min-height: 0; max-height: inherit; margin: 0; overflow: hidden; }
+body[data-role=admin] .student-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+body[data-role=admin] .student-dialog-header h2 { margin: 0; font-size: 20px; line-height: 1.35; }
+body[data-role=admin] .student-dialog-close { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--soft); color: var(--muted); font: inherit; font-size: 26px; }
+body[data-role=admin] .student-dialog-close:hover { color: var(--primary); }
+body[data-role=admin] .student-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px; overflow-wrap: anywhere; }
+body[data-role=admin] .student-dialog-footer { display: flex; justify-content: flex-end; gap: 12px; margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--card); }
+body[data-role=admin] .student-dialog-footer button { min-height: 44px; margin: 0; }
+body[data-role=admin] .student-dialog-body label { margin: 0 0 16px; font-size: var(--workspace-text); }
+body[data-role=admin] .student-dialog-body p { line-height: 1.55; }
+body[data-role=admin] .student-dialog-body .editor-error:empty { display: none; }
+body[data-role=admin] .student-dialog-body .editor-fields { display: grid; gap: 12px; }
+body[data-role=admin] .student-dialog-body .editor-fields label { margin: 0; }
+body[data-role=admin] .student-dialog-body .editor-fields[data-kind=tools] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+body[data-role=admin] .student-dialog-body .editor-fields[data-kind=avoid] { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+body[data-role=admin] .student-dialog-body .avoid-group { border: 0; padding: 0; min-width: 0; }
+body[data-role=admin] .student-dialog-body .avoid-group h3 { margin: 0 0 12px; font-size: var(--workspace-text); }
+body[data-role=admin] .student-dialog-body .calendar-days { grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+body[data-role=admin] .student-recipe h3 { margin: 0 0 8px; font-size: 20px; }
+body[data-role=admin] .recipe-meta { margin: 0 0 20px; color: var(--muted); font-size: var(--workspace-secondary); }
+body[data-role=admin] .student-recipe-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 24px; }
+body[data-role=admin] .student-recipe h4 { margin: 0 0 12px; font-size: var(--workspace-text); }
+body[data-role=admin] .student-recipe-facts section + section { margin-top: 20px; }
+body[data-role=admin] .student-recipe ul { margin: 0; padding-left: 20px; }
+body[data-role=admin] .student-recipe li { margin: 8px 0; }
+body[data-role=admin] .recipe-steps { white-space: pre-line; margin: 0; }
+
+body[data-role=admin] dialog[data-arranged][open] { margin: auto; }
+@media (max-width: 600px) {
+ body[data-role=admin] .student-dialog-header, body[data-role=admin] .student-dialog-footer { padding: 12px 16px; }
+ body[data-role=admin] .student-dialog-body { padding: 16px; }
+}
+body[data-role=admin] .admin-pagination { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; font-size: var(--workspace-secondary); color: var(--muted); }
+body[data-role=admin] #dish-list, body[data-role=admin] #ingredient-list { scroll-margin-top: 100px; }
+
+body[data-role=admin] .inline-tool-create { grid-column: 1 / -1; display: flex; align-items: end; flex-wrap: wrap; gap: 10px; padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--line); }
+body[data-role=admin] .inline-tool-create > label { flex: 1 1 220px; margin: 0; }
+body[data-role=admin] .inline-tool-create > p { flex-basis: 100%; margin: 0; font-size: var(--workspace-secondary); }
+
+/* Shared visual language with Student: same measured tokens, typography and spacing. */
+body[data-role=admin] { --radius:18px;font-size: var(--workspace-text);line-height:1.5; }
+body[data-role=admin] main { max-width:1440px; }
+body[data-role=admin] .card { border:1px solid var(--line);border-radius:var(--radius); }
+body[data-role=admin] button,body[data-role=admin] .admin-action-link,body[data-role=admin] .auth-copy,body[data-role=admin] .admin-pagination { font-size: var(--workspace-text); }
+body[data-role=admin] .main-nav a { font-size: var(--workspace-text); }
+body[data-role=admin] .admin-page-header { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px; }
+body[data-role=admin] .admin-page-header > div { min-width:0; }
+body[data-role=admin] .admin-page-header h1 { margin:0;font-size:28px;letter-spacing:-.5px; }
+body[data-role=admin] .admin-page-header p { margin:6px 0 0;line-height:1.5; }
+body[data-role=admin] .admin-page-header > button,body[data-role=admin] .admin-page-header > .editor-actions { margin:0;flex-shrink:0; }
+body[data-role=admin] #dish-search,body[data-role=admin] #ingredient-search { padding:14px;background:var(--soft);border-radius:12px;gap:12px; }
+body[data-role=admin] #dish-search label,body[data-role=admin] #ingredient-search label { font-size: var(--workspace-text);flex:1 1 160px; }
+body[data-role=admin] #dish-search label:first-child,body[data-role=admin] #ingredient-search label:first-child { flex:2 1 280px; }
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]),body[data-role=admin] select,body[data-role=admin] textarea { border-color:var(--muted);font-size: var(--workspace-text);min-height:46px; }
+body[data-role=admin] input:focus-visible,body[data-role=admin] select:focus-visible,body[data-role=admin] textarea:focus-visible { outline:2px solid var(--primary);outline-offset:2px; }
+body[data-role=admin] #dish-list > section,body[data-role=admin] #ingredient-list > section { padding:18px;border-radius:14px; }
+body[data-role=admin] #dish-list h2,body[data-role=admin] #ingredient-list h2 { font-size:18px;line-height:1.5;margin:0 0 8px; }
+body[data-role=admin] #dish-list p,body[data-role=admin] #ingredient-list p,body[data-role=admin] #dish-status,body[data-role=admin] #ingredient-status,body[data-role=admin] .admin-proposal-card p { font-size: var(--workspace-text); }
+body[data-role=admin] .admin-state { display:table;border-radius:6px;padding:4px 9px;background:var(--soft);color:var(--primary)!important; }
+body[data-role=admin] .admin-ingredient-facts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px; }
+body[data-role=admin] .admin-ingredient-facts div { min-width:0; }
+body[data-role=admin] .admin-ingredient-facts dt { font-size: var(--workspace-secondary);color:var(--muted); }
+body[data-role=admin] .admin-ingredient-facts dd { margin:3px 0 0;font-size: var(--workspace-text);overflow-wrap:anywhere; }
+body[data-role=admin] .admin-welcome { padding:20px;margin-bottom:16px;border-left:4px solid var(--primary); }
+body[data-role=admin] .admin-welcome h1 { margin:0 0 6px; }
+body[data-role=admin] .admin-welcome p,body[data-role=admin] .admin-dashboard-grid p { font-size: var(--workspace-text);line-height:1.6; }
+body[data-role=admin] .admin-dashboard-grid { gap:16px; }
+body[data-role=admin] .admin-shortcut-heading { display:flex;align-items:center;gap:12px; }
+body[data-role=admin] .admin-shortcut-heading h2 { margin:0;font-size:19px; }
+body[data-role=admin] .admin-shortcut-icon { display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--soft);color:var(--primary); }
+body[data-role=admin] .admin-shortcut-priority { border-color:var(--primary); }
+body[data-role=admin] .admin-dashboard-grid > section { gap:12px; }
+body[data-role=admin] .admin-editor-form label,body[data-role=admin] .admin-editor-form > p,body[data-role=admin] .proposal-row > p,body[data-role=admin] .student-dialog-body label { font-size: var(--workspace-text); }
+body[data-role=admin] .admin-editor-form fieldset { padding:14px;background:var(--soft);border:0; }
+body[data-role=admin] .admin-editor-form legend { font-size: var(--workspace-text); }
+body[data-role=admin] .admin-editor-form fieldset > .shopping-check { padding:8px 10px;border-radius:8px;background:var(--card);margin:5px 8px 5px 0; }
+body[data-role=admin] .proposal-row { padding:14px;background:var(--page);border-radius:12px;margin:8px 0; }
+body[data-role=admin] .student-dialog-body,body[data-role=admin] dialog[data-arranged][open] { font-size: var(--workspace-text); }
+body[data-role=admin] [role=alert]:not(:empty) { color:#cc010a;line-height:1.6; }
+body[data-role=admin] .admin-toast { position:fixed;bottom:24px;right:24px;z-index:1000;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 32px));padding:14px 16px;border-radius:12px;background:#f7ecdb;color:#6f6053;border:1px solid #f7ecdb;border-left:4px solid #f7ecdb;box-shadow:0 6px 24px rgb(15 23 42 / 12%);font-size: var(--workspace-text); }
+body[data-role=admin] .admin-toast button { flex:0 0 44px;min-height:44px;width:44px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:22px; }
+body[data-role=admin] #report-result .admin-dashboard-grid { gap:12px;margin:16px 0 24px; }
+body[data-role=admin] #report-result .shopping-card { background:var(--soft);padding:18px; }
+body[data-role=admin] .admin-report-states { max-width:760px; }
+@media(max-width:1023px){body[data-role=admin] .admin-toast{bottom:calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));right:16px;}body[data-role=admin] .main-nav a{font-size: var(--workspace-secondary);}}
+@media(max-width:767px){body[data-role=admin] .admin-page-header h1{font-size:24px;}body[data-role=admin] .admin-page-header > button{width:100%;}body[data-role=admin] #dish-search label,body[data-role=admin] #ingredient-search label{flex-basis:100%;}body[data-role=admin] #dish-search button,body[data-role=admin] #ingredient-search button{width:100%;}body[data-role=admin] .admin-page-header > .editor-actions{flex-wrap:wrap;}body[data-role=admin] .admin-ingredient-facts{gap:10px;}body[data-role=admin] .main-nav a{font-size: var(--workspace-secondary);}}
+
+body[data-role=admin] dialog[data-arranged].student-dialog-frame[open] { max-height:calc(100dvh - 48px);grid-template-rows:auto minmax(0,1fr) auto; }
+
+@media(max-width:1023px){
+ body[data-role=admin]{padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom));}
+ body[data-role=admin] .main-nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;display:flex;flex-direction:row;gap:2px;width:auto;min-height:var(--nav-height);padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -6px 24px rgb(30 41 59 / 3%);}
+ body[data-role=admin] .main-nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:4px 2px;text-align:center;font-size: var(--workspace-secondary);line-height:1.3;}
+ body[data-role=admin] .main-nav a[href="#/profile"]{display:none;}
+ body[data-role=admin] .admin-form-actions{bottom:calc(var(--nav-height) + 8px);}
+}
+
+body[data-role=admin] .ingredient-equation { display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) minmax(22px,auto);gap:10px;padding:12px;background:var(--soft);border-radius:12px; }
+body[data-role=admin] .ingredient-equation .ingredient-factor-base { max-width:100px;overflow-wrap:anywhere;font-weight:600; }
+body[data-role=admin] .ingredient-equation input,body[data-role=admin] .ingredient-equation select { width:100%;min-width:0; }
+body[data-role=admin] #ingredient-editor label > small { color:var(--muted);font-size: var(--workspace-secondary);line-height:1.5; }
+@media (max-width: 480px) {
+  body[data-role=admin] .ingredient-equation {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+    gap: 8px;
+    padding: 10px;
+  }
+  body[data-role=admin] .ingredient-equation > .custom-select-wrapper {
+    grid-column: 2 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-role=admin] .ingredient-equation .ingredient-factor-base { max-width: 70px; }
+}
+
+@media (max-height: 480px) {
+  body[data-role=admin] dialog[data-arranged][open] {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  body[data-role=admin] dialog[data-arranged] :is(.student-dialog-header, .student-dialog-footer) {
+    padding-block: 6px;
+  }
+}
+body[data-role=admin] #admin-pending-count strong { font-size: 1.65rem; color: var(--primary); }
+body[data-role=admin] .admin-report-table { width: 100%; max-width: 760px; border-collapse: collapse; }
+body[data-role=admin] .admin-report-table th,
+body[data-role=admin] .admin-report-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
+body[data-role=admin] .admin-report-table thead { background: var(--soft); }
+body[data-role=admin] .admin-report-table td,
+body[data-role=admin] .admin-report-table thead th:last-child { text-align: right; }
+body[data-role=admin] .admin-dashboard-grid > .admin-shortcut-priority {
+  background: var(--soft);
+  border-color: var(--line);
+  border-inline-start: 3px solid var(--primary);
+}
+body[data-role=admin] .admin-shortcut-priority .admin-shortcut-icon { background: var(--card); }
+body[data-role=admin] .admin-proposal-card h2 { overflow-wrap: anywhere; }
+body[data-role=admin] .admin-moderation-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+body[data-role=admin] .admin-moderation-header h1 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.25;
+}
+body[data-role=admin] .admin-moderation-header .admin-back-btn,
+body[data-role=admin] .admin-moderation-header .soft-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  border: 1px solid #f7ecdb !important;
+  color: #cc010a !important;
+  box-shadow: 0 1px 3px rgba(78, 7, 12, 0.05) !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .admin-moderation-header .admin-back-btn:hover,
+body[data-role=admin] .admin-moderation-header .soft-link:hover {
+  background: var(--card) !important;
+  border-color: #cc010a !important;
+  color: #cc010a !important;
+  transform: translateX(-2px) !important;
+}
+body[data-role=admin] .admin-moderation-header .icon {
+  width: 20px !important;
+  height: 20px !important;
+  transform: rotate(180deg) !important;
+}
+body[data-role=admin] .admin-title-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+body[data-role=admin] .admin-title-row .admin-back-btn svg,
+body[data-role=admin] .admin-title-row .admin-back-btn .icon {
+  transform: rotate(180deg) !important;
+}
+body[data-role=admin] .admin-auto-mapped-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #6f6053 !important;
+  background: #f7ecdb !important;
+  border: 1px solid #f7ecdb !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  margin-left: 6px !important;
+  vertical-align: middle !important;
+}
+body[data-role=admin] .admin-report-table tbody tr:nth-child(even) { background: var(--page); }
+body[data-role=admin] .report-status-chart {
+  max-width: 760px;
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+body[data-role=admin] .report-status-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--workspace-secondary);
+}
+body[data-role=admin] .report-status-track {
+  height: 10px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+body[data-role=admin] .report-status-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+body[data-role=admin] #admin-dashboard .admin-shortcut-priority {
+  background: var(--soft);
+  border-inline-start-color: var(--primary);
+}
+body[data-role=admin] #admin-dashboard .admin-shortcut-heading h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+body[data-role=admin] #admin-dashboard .admin-shortcut-priority > p {
+  margin: 0;
+}
+body[data-role=admin] #admin-pending-count strong { font-size: clamp(1.65rem, 4vw, 2.5rem); }
+body[data-role=admin] :is(#dish-catalog, #ingredients, #system-reports) .admin-page-header {
+  border-block-end: 1px solid var(--surface-edge);
+  padding-block-end: 14px;
+}
+body[data-role=admin] #report-result .admin-dashboard-grid > section {
+  border: 1px solid var(--surface-edge);
+  border-radius: 14px;
+}
+body[data-role=admin] #report-export:not(:disabled) {
+  background: var(--primary);
+  color: var(--card);
+}
+body[data-role=admin] #report-reload { background: var(--soft); color: var(--primary); box-shadow: none; }
+body[data-role=admin] .admin-toast { font-weight: 650; }
+body[data-role=admin] .admin-proposal-card { padding-block: 14px; margin-block-end: 8px; }
+body[data-role=admin] #profile-editor > .card { max-width: 720px; }
+body[data-role=admin] :is(#moderation, #dish-editor) :is(form.proposal-form, .admin-editor-form) {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  gap: 20px !important;
+}
+body[data-role=admin] :is(#moderation, #dish-editor) :is(form.proposal-form, .admin-editor-form) > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  grid-column: 1 / -1 !important;
+}
+body[data-role=admin] :is(#moderation, #dish-editor) :is(.moderation-section, .moderation-facts) {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+body[data-role=admin] :is(#moderation, #dish-editor) .moderation-section {
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--surface-edge, var(--line));
+  border-radius: 12px;
+}
+body[data-role=admin] :is(#moderation, #dish-editor) .moderation-section > :is(h3, p, fieldset) { margin: 0; }
+body[data-role=admin] :is(#moderation, #dish-editor) .moderation-section > h3 {
+  font-size: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+body[data-role=admin] :is(#moderation, #dish-editor) .moderation-section fieldset { background: var(--page); }
+body[data-role=admin] :is(#moderation, #dish-editor) :is(#admin-quote, #dish-quote) {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  body[data-role=admin] :is(#moderation, #dish-editor) .moderation-facts {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+}
+/* Cohesive Admin Ingredient Cards (Clean Human Design matching Comi Admin) */
+body[data-role=admin] #ingredient-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+body[data-role=admin] .admin-ingredient-card {
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid #d8cbb8 !important;
+  background: var(--card) !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+body[data-role=admin] .admin-ingredient-card:hover {
+  border-color: #6f6053 !important;
+  box-shadow: 0 10px 24px rgba(78, 7, 12, 0.09) !important;
+  transform: translateY(-3px) !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-photo-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: 165px !important;
+  overflow: hidden !important;
+  background: #6f6053 !important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-ingredient-card img.ingredient-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body[data-role=admin] .admin-ingredient-card:hover img.ingredient-photo {
+  transform: scale(1.05) !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.is-active,
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.state-active {
+  background: #aad15f !important;
+  color: #2d241e !important;
+  border: 1px solid #189e01 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.is-stopped,
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.state-stopped {
+  background: #fde4ce !important;
+  color: #cc010a !important;
+  border: 1px solid #cc010a !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-card-body {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 14px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-title-row {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-name {
+  font-size: var(--workspace-text)!important;
+  font-weight: 750 !important;
+  color: #2d241e !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-code {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  color: #6f6053 !important;
+  flex-shrink: 0 !important;
+  letter-spacing: 0.2px !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-meta-row {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-meta-row strong,
+body[data-role=admin] .admin-ingredient-card .ingredient-group-badge {
+  color: #2d241e !important;
+  font-weight: 600 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .meta-sep {
+  margin: 0 4px !important;
+  color: #6f6053 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-price-row {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  line-height: 1.4 !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-fact-value.price {
+  font-size: var(--workspace-text)!important;
+  font-weight: 750 !important;
+  color: #cc010a !important;
+  margin-left: 2px !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-actions {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 6px !important;
+}
+
+body[data-role=admin] .admin-ingredient-card .ingredient-actions button {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-height: 34px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+  body[data-role=admin] #ingredient-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* Clean full-width report result */
+body[data-role=admin] #report-result {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-role=admin] #report-feedback:empty {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: none !important;
+}
+@media (min-width: 1200px) {
+  body[data-role=admin] #admin-dashboard .admin-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-role=admin] #admin-dashboard .admin-shortcut-priority {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  body[data-role=admin] #admin-dashboard .admin-shortcut-priority > a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ==========================================================================
+   Admin Harmonized Culinary Palette — MămPlan
+   Synced with Header & Student: Warm Oatmeal, Paprika & Natural Sand
+   ========================================================================== */
+
+body[data-role=admin] {
+  background-color: var(--card);
+  color: #2d241e;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body[data-role=admin] input,
+body[data-role=admin] select,
+body[data-role=admin] textarea,
+body[data-role=admin] button,
+body[data-role=admin] table,
+body[data-role=admin] h1,
+body[data-role=admin] h2,
+body[data-role=admin] h3,
+body[data-role=admin] h4,
+body[data-role=admin] dl,
+body[data-role=admin] dt,
+body[data-role=admin] dd,
+body[data-role=admin] p,
+body[data-role=admin] span,
+body[data-role=admin] a,
+body[data-role=admin] label {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Card surfaces: Clean Warm #fffaf5 with natural sand border */
+body[data-role=admin] .card {
+  background-color: var(--card);
+  border: 1px solid #d8cbb8;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03);
+}
+
+/* Admin Welcome Banner */
+body[data-role=admin] .admin-welcome {
+  background-color: var(--card);
+  border: 1px solid #d8cbb8;
+  border-left: 4px solid #d8cbb8;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03);
+}
+body[data-role=admin] .admin-welcome h1 {
+  color: #2d241e;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+body[data-role=admin] .admin-welcome p {
+  color: #6f6053;
+}
+
+/* Dashboard Pending Shortcut */
+body[data-role=admin] .admin-dashboard-grid > .admin-shortcut-priority,
+body[data-role=admin] #admin-dashboard .admin-shortcut-priority {
+  background: var(--card);
+  border: 1px solid #f7ecdb;
+  border-inline-start: 4px solid #cc010a;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(210, 39, 1, 0.06);
+}
+body[data-role=admin] .admin-shortcut-priority .admin-shortcut-icon {
+  background: var(--card);
+  color: #cc010a;
+  border: 1px solid #f7ecdb;
+  border-radius: 12px;
+}
+body[data-role=admin] #admin-pending-count strong {
+  color: #cc010a;
+  font-weight: 800;
+}
+
+/* Search Bars */
+body[data-role=admin] #dish-search,
+body[data-role=admin] #ingredient-search {
+  background: var(--card);
+  border: 1.5px solid #d8cbb8;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.02);
+}
+body[data-role=admin] #dish-search label,
+body[data-role=admin] #ingredient-search label {
+  color: #2d241e;
+  font-weight: 600;
+}
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]),
+body[data-role=admin] select,
+body[data-role=admin] textarea {
+  border: 1px solid #d8cbb8;
+  border-radius: 10px;
+  background-color: var(--card);
+  color: #2d241e;
+}
+body[data-role=admin] input:focus,
+body[data-role=admin] select:focus,
+body[data-role=admin] textarea:focus {
+  border-color: #cc010a;
+  background-color: var(--card);
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.15);
+}
+
+/* Dish & Ingredient Catalog Lists */
+body[data-role=admin] #dish-list > section,
+body[data-role=admin] #ingredient-list > section {
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.02);
+  transition: all 0.18s ease;
+}
+body[data-role=admin] #dish-list > section:hover,
+body[data-role=admin] #ingredient-list > section:hover {
+  transform: translateY(-2px);
+  border-color: #6f6053;
+  box-shadow: 0 8px 18px -2px rgba(78, 7, 12, 0.06);
+}
+body[data-role=admin] #dish-list h2,
+body[data-role=admin] #ingredient-list h2 {
+  color: #2d241e;
+  font-weight: 750;
+}
+body[data-role=admin] .admin-state {
+  background: var(--card);
+  color: #cc010a !important;
+  border: 1px solid #f7ecdb;
+  font-weight: 650;
+  border-radius: 9999px;
+  padding: 3px 10px;
+}
+
+/* Buttons */
+body[data-role=admin] .auth-primary,
+body[data-role=admin] .admin-form-actions .auth-primary {
+  background: #cc010a;
+  color: #fffaf5;
+  border: none;
+  border-radius: 10px;
+  font-weight: 650;
+  transition: all 0.18s ease;
+}
+body[data-role=admin] .auth-primary:hover:not(:disabled) {
+  background: #cc010a;
+  box-shadow: 0 4px 12px rgba(210, 39, 1, 0.28);
+}
+body[data-role=admin] .auth-secondary,
+body[data-role=admin] .soft-link {
+  background: var(--card);
+  color: #cc010a;
+  border: 1px solid #f7ecdb;
+  border-radius: 10px;
+  font-weight: 650;
+  transition: all 0.18s ease;
+}
+body[data-role=admin] .auth-secondary:hover:not(:disabled),
+body[data-role=admin] .soft-link:hover {
+  background: #f7ecdb;
+  color: #cc010a;
+  border-color: #cc010a;
+}
+
+/* Admin Sidebar Desktop & Bottom bar Mobile */
+@media (min-width: 1024px) {
+  body[data-role=admin] .main-nav {
+    background: var(--card) !important;
+    border-right: 1px solid #d8cbb8 !important;
+    box-shadow: 1px 0 6px rgba(78, 7, 12, 0.02) !important;
+    width: 260px !important;
+    padding: 24px 16px !important;
+    gap: 8px !important;
+  }
+  body[data-role=admin] .main-nav a {
+    color: #6f6053 !important;
+    border-radius: 14px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    min-height: 54px !important;
+    padding: 14px 18px !important;
+    gap: 14px !important;
+    transition: all 0.15s ease !important;
+  }
+  body[data-role=admin] .main-nav a span {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  body[data-role=admin] .main-nav a svg,
+  body[data-role=admin] .main-nav a .icon {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+  body[data-role=admin] .main-nav a:hover {
+    background: var(--card) !important;
+    color: #cc010a !important;
+  }
+  body[data-role=admin] .main-nav a[aria-current="page"] {
+    background: var(--card) !important;
+    color: #cc010a !important;
+    box-shadow: inset 0 0 0 1.5px #f7ecdb !important;
+    font-weight: 800 !important;
+  }
+  body[data-role=admin] :is(#moderation, #dish-editor) :is(form.proposal-form, .admin-editor-form) {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-role=admin] :is(#moderation, #dish-editor) :is(form.proposal-form, .admin-editor-form) > * {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+}
+@media (max-width: 1023px) {
+  body[data-role=admin] .main-nav {
+    background: var(--card) !important;
+    border-top: 1px solid #d8cbb8 !important;
+    box-shadow: 0 -4px 16px rgba(78, 7, 12, 0.04) !important;
+  }
+  body[data-role=admin] .main-nav a {
+    font-size: var(--workspace-secondary)!important;
+    font-weight: 700 !important;
+  }
+  body[data-role=admin] .main-nav a span {
+    font-size: var(--workspace-secondary)!important;
+    font-weight: 700 !important;
+  }
+  body[data-role=admin] .main-nav a[aria-current="page"] {
+    background: var(--card) !important;
+    color: #cc010a !important;
+    box-shadow: inset 0 0 0 1px #f7ecdb !important;
+  }
+}
+
+/* Admin Moderation & Forms */
+body[data-role=admin] :is(#moderation, #dish-editor) .moderation-section {
+  border-color: #d8cbb8;
+  background: var(--card);
+  border-radius: 16px;
+}
+body[data-role=admin] :is(#moderation, #dish-editor) :is(#admin-quote, #dish-quote) {
+  background: var(--card);
+  border: 1px solid #f7ecdb;
+  color: #cc010a;
+}
+body[data-role=admin] .admin-form-actions {
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+  border-radius: 14px;
+  box-shadow: 0 -4px 16px rgba(78, 7, 12, 0.04);
+}
+
+/* Reports */
+body[data-role=admin] #report-result .shopping-card {
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.02);
+}
+body[data-role=admin] .report-number {
+  color: #cc010a !important;
+}
+body[data-role=admin] .admin-report-table thead {
+  background: var(--card);
+}
+body[data-role=admin] .admin-report-table th,
+body[data-role=admin] .admin-report-table td {
+  border-bottom: 1px solid #d8cbb8;
+}
+body[data-role=admin] .report-status-track {
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+}
+body[data-role=admin] .report-status-track span {
+  background: #cc010a;
+}
+
+/* Dialogs */
+body[data-role=admin] dialog[data-arranged][open] {
+  border: 1.5px solid #d8cbb8;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px -10px rgba(78, 7, 12, 0.18);
+  background: var(--card);
+}
+body[data-role=admin] dialog[data-arranged][open]::backdrop {
+  background: rgba(30, 20, 10, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Dish & Proposal Catalog Cards — Unified with Student Catalog */
+body[data-role=admin] #dish-list,
+body[data-role=admin] #moderation {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 16px 0 !important;
+}
+@media (max-width: 960px) {
+  body[data-role=admin] #dish-list,
+  body[data-role=admin] #moderation {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  body[data-role=admin] #dish-list,
+  body[data-role=admin] #moderation {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Moderation Proposal Form — Full width & clean layout */
+body[data-role=admin] #moderation:has(form),
+body[data-role=admin] #moderation:has(.admin-editor-form),
+body[data-role=admin] #moderation:has(.proposal-form) {
+  display: block !important;
+  width: 100% !important;
+}
+
+body[data-role=admin] :is(#moderation, #dish-editor) > form.proposal-form,
+body[data-role=admin] :is(#moderation, #dish-editor) > .admin-editor-form,
+body[data-role=admin] :is(#moderation, #dish-editor) form.proposal-form,
+body[data-role=admin] :is(#moderation, #dish-editor) .admin-editor-form {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  gap: 20px !important;
+}
+
+body[data-role=admin] :is(#moderation, #dish-editor) form.proposal-form > *,
+body[data-role=admin] :is(#moderation, #dish-editor) .admin-editor-form > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  grid-column: 1 / -1 !important;
+}
+
+body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 12px 16px !important;
+  margin-top: 20px !important;
+}
+
+body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions button {
+  min-height: 42px !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 767px) {
+  body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    bottom: calc(var(--nav-height, 60px) + 8px) !important;
+  }
+  body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions button {
+    width: 100% !important;
+    min-height: 44px !important;
+    font-size: var(--workspace-secondary)!important;
+    padding: 8px !important;
+    text-align: center !important;
+  }
+  body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions button:nth-child(3),
+  body[data-role=admin] :is(#moderation, #dish-editor) .admin-form-actions button:nth-child(4) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+body[data-role=admin] #dish-editor .proposal-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr) auto !important;
+  align-items: end !important;
+  gap: 12px !important;
+  padding: 14px 16px !important;
+  background: var(--page, #fffaf5) !important;
+  border: 1px solid var(--surface-edge, #d8cbb8) !important;
+  border-radius: 12px !important;
+  margin: 10px 0 !important;
+}
+body[data-role=admin] #dish-editor .proposal-row > * {
+  min-width: 0 !important;
+}
+body[data-role=admin] #dish-editor .proposal-row .proposal-remove-btn {
+  height: 44px !important;
+  min-height: 44px !important;
+  white-space: nowrap !important;
+  color: #cc010a !important;
+  border-color: #cc010a !important;
+}
+body[data-role=admin] #dish-editor .proposal-row .proposal-remove-btn:hover {
+  background: #cc010a !important;
+  border-color: #cc010a !important;
+}
+@media (max-width: 900px) {
+  body[data-role=admin] #dish-editor .proposal-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body[data-role=admin] #dish-editor .proposal-row > :first-child {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-role=admin] #dish-editor .proposal-row > button {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+}
+
+body[data-role=admin] .proposal-fieldset {
+  border: 1px solid var(--surface-edge, #d8cbb8) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px 16px !important;
+  background: var(--page, #fffaf5) !important;
+  margin: 8px 0 !important;
+}
+body[data-role=admin] .proposal-fieldset legend {
+  font-size: var(--workspace-text)!important;
+  font-weight: 650 !important;
+  color: #2d241e !important;
+  padding: 0 6px !important;
+}
+
+body[data-role=admin] .proposal-ingredient-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  margin: 12px 0 !important;
+}
+
+/* Admin Proposal Review Hero & Chips (Unified with Student) */
+body[data-role=admin] .admin-proposal-hero {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 18px !important;
+  margin-bottom: 20px !important;
+  padding: 16px 20px !important;
+  background: var(--page, #fffaf5) !important;
+  border: 1px solid var(--surface-edge, #d8cbb8) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 4px rgba(78, 7, 12, 0.03) !important;
+}
+body[data-role=admin] .admin-proposal-hero .recipe-hero-image-wrap {
+  flex: 0 0 88px !important;
+  width: 88px !important;
+  height: 88px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.08) !important;
+  border: 1px solid #d8cbb8 !important;
+  background: var(--card) !important;
+}
+body[data-role=admin] .admin-proposal-hero .recipe-hero-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+body[data-role=admin] .admin-proposal-hero .recipe-hero-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+body[data-role=admin] .admin-proposal-hero .recipe-title-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-bottom: 6px !important;
+}
+body[data-role=admin] .admin-proposal-hero .recipe-title-row h2 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #2d241e !important;
+  line-height: 1.3 !important;
+}
+body[data-role=admin] .admin-proposal-hero .proposal-sender-info {
+  margin: 0 !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  line-height: 1.4 !important;
+}
+body[data-role=admin] .admin-proposal-summary-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+body[data-role=admin] .admin-proposal-summary-pills .summary-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  border: 1px solid #d8cbb8 !important;
+}
+
+/* Chips in Admin */
+body[data-role=admin] .proposal-chips-group {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+  margin-top: 8px !important;
+}
+body[data-role=admin] .proposal-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  min-height: 40px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  color: #2d241e !important;
+  font-size: var(--workspace-secondary)!important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .proposal-chip:hover {
+  background: var(--card) !important;
+  border-color: #cc010a !important;
+  color: #cc010a !important;
+}
+body[data-role=admin] .proposal-chip:has(input:checked) {
+  background: var(--card) !important;
+  border-color: #d8cbb8 !important;
+  color: #cc010a !important;
+  font-weight: 650 !important;
+  box-shadow: 0 1px 4px rgba(210, 39, 1, 0.15) !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 4px !important;
+  display: grid !important;
+  place-content: center !important;
+  margin: 0 !important;
+  background: var(--card) !important;
+  cursor: pointer !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox]::before {
+  content: "" !important;
+  width: 8px !important;
+  height: 8px !important;
+  transform: scale(0) !important;
+  background-color: #cc010a !important;
+  border-radius: 1.5px !important;
+  transition: transform 0.15s ease !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox]:hover {
+  border-color: #cc010a !important;
+  background: var(--card) !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox]:checked {
+  border-color: #d8cbb8 !important;
+  background-color: var(--card) !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox]:checked::before {
+  transform: scale(1) !important;
+}
+body[data-role=admin] .proposal-chip input[type=checkbox]:checked::after {
+  content: none !important;
+}
+
+/* Cooking Meta Grid (3 items) */
+body[data-role=admin] .proposal-cooking-meta {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 8px 0 !important;
+}
+@media (max-width: 600px) {
+  body[data-role=admin] .proposal-cooking-meta {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body[data-role=admin] .proposal-cooking-meta > :last-child {
+    grid-column: 1 / -1 !important;
+  }
+  body[data-role=admin] .admin-proposal-hero {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+  }
+  body[data-role=admin] .admin-proposal-hero .recipe-hero-image-wrap {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    height: 72px !important;
+  }
+  body[data-role=admin] .admin-proposal-hero .recipe-title-row h2 {
+    font-size: var(--workspace-text)!important;
+  }
+  body[data-role=admin] .admin-proposal-hero .proposal-sender-info {
+    font-size: var(--workspace-secondary)!important;
+  }
+}
+
+/* Quick Add Ingredient Component */
+body[data-role=admin] .proposal-quick-add-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  border: 1.5px dashed #d8cbb8 !important;
+  color: #cc010a !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  cursor: pointer !important;
+  margin-top: 8px !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .proposal-quick-add-btn:hover {
+  background: #f7ecdb !important;
+  border-color: #cc010a !important;
+  transform: translateY(-1px) !important;
+}
+body[data-role=admin] .quick-ingredient-form {
+  display: grid !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+
+/* Searchable Ingredient Mapping in Admin Moderation */
+body[data-role=admin] .admin-visually-hidden-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+}
+body[data-role=admin] .mapping-input {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  background-color: var(--card) !important;
+  color: #2d241e !important;
+  padding: 10px 12px !important;
+  min-height: 44px !important;
+  font: inherit !important;
+  font-size: var(--workspace-text)!important;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s !important;
+}
+body[data-role=admin] .mapping-input:focus {
+  border-color: #cc010a !important;
+  background-color: var(--card) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.12) !important;
+}
+
+/* Synchronized Custom Select & Datepicker in Admin */
+body[data-role=admin] .custom-select-wrapper {
+  width: 100% !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] .admin-toolbar-controls .custom-select-wrapper {
+  width: auto !important;
+  display: inline-block !important;
+}
+body[data-role=admin] .custom-select-trigger {
+  width: 100% !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  font-size: var(--workspace-text)!important;
+  font-weight: 400 !important;
+  font-family: inherit !important;
+  background-color: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  color: #2d241e !important;
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .custom-select-label {
+  font-weight: 400 !important;
+}
+body[data-role=admin] .custom-select-trigger:hover {
+  border-color: #cc010a !important;
+  background-color: var(--card) !important;
+}
+body[data-role=admin] .custom-select-wrapper.open .custom-select-trigger {
+  border-color: #cc010a !important;
+  background-color: var(--card) !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.12) !important;
+}
+body[data-role=admin] .custom-select-menu {
+  z-index: 99999 !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(78, 7, 12, 0.14), 0 2px 6px rgba(78, 7, 12, 0.05) !important;
+  max-height: 260px !important;
+  overflow-y: auto !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] .custom-select-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 400 !important;
+  padding: 9px 14px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  color: #2d241e !important;
+  transition: all 0.12s ease !important;
+}
+body[data-role=admin] .custom-select-item:hover {
+  background: var(--card) !important;
+  color: #cc010a !important;
+}
+body[data-role=admin] .custom-select-item.selected {
+  background: #f7ecdb !important;
+  color: #cc010a !important;
+  font-weight: 700 !important;
+}
+body[data-role=admin] .custom-datepicker-wrapper {
+  width: 100% !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] .custom-datepicker-trigger {
+  width: 100% !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  font-size: var(--workspace-text)!important;
+  font-family: inherit !important;
+  background-color: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  color: #2d241e !important;
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+body[data-role=admin] .custom-datepicker-trigger:hover {
+  border-color: #cc010a !important;
+  background-color: var(--card) !important;
+}
+body[data-role=admin] .custom-datepicker-wrapper.open .custom-datepicker-trigger {
+  border-color: #cc010a !important;
+  background-color: var(--card) !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.12) !important;
+}
+
+body[data-role=admin] .catalog-dish,
+body[data-role=admin] #dish-list > section,
+body[data-role=admin] .admin-dish-card,
+body[data-role=admin] .admin-proposal-card {
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid #d8cbb8 !important;
+  background: var(--card) !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+body[data-role=admin] .catalog-dish:hover,
+body[data-role=admin] #dish-list > section:hover,
+body[data-role=admin] .admin-dish-card:hover,
+body[data-role=admin] .admin-proposal-card:hover {
+  border-color: #6f6053 !important;
+  box-shadow: 0 10px 24px rgba(78, 7, 12, 0.09) !important;
+  transform: translateY(-3px) !important;
+}
+body[data-role=admin] .dish-photo-wrap,
+body[data-role=admin] .admin-dish-photo-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: 180px !important;
+  overflow: hidden !important;
+  background: #6f6053 !important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] img.dish-photo,
+body[data-role=admin] img.admin-dish-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+body[data-role=admin] .catalog-dish:hover img.dish-photo,
+body[data-role=admin] .catalog-dish:hover img.admin-dish-photo {
+  transform: scale(1.05) !important;
+}
+body[data-role=admin] .dish-photo-wrap .dish-type {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  z-index: 2 !important;
+}
+body[data-role=admin] .dish-photo-wrap .dish-type.is-chay {
+  background: var(--avocado, #edf2e1) !important;
+  color: var(--ink, #2d241e) !important;
+  border: 1px solid var(--success, #6f9940) !important;
+}
+body[data-role=admin] .dish-photo-wrap .dish-type.is-man {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1px solid #f7ecdb !important;
+}
+body[data-role=admin] .dish-card-body,
+body[data-role=admin] .admin-dish-info {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 10px 12px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+}
+body[data-role=admin] .dish-title-row h2,
+body[data-role=admin] .admin-dish-info h2 {
+  font-size: var(--workspace-text)!important;
+  font-weight: 750 !important;
+  color: #2d241e !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere !important;
+}
+body[data-role=admin] .proposal-sender {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .admin-state {
+  display: inline-flex !important;
+  align-self: flex-start !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .admin-state.state-active {
+  background: #aad15f !important;
+  color: #2d241e !important;
+  border: 1px solid #189e01 !important;
+}
+body[data-role=admin] .admin-state.state-stopped {
+  background: #fde4ce !important;
+  color: #cc010a !important;
+  border: 1px solid #cc010a !important;
+}
+body[data-role=admin] .catalog-view-btn,
+body[data-role=admin] .admin-dish-view-btn {
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-weight: 650 !important;
+  font-size: var(--workspace-secondary)!important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1.5px solid #f7ecdb !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .catalog-view-btn:hover,
+body[data-role=admin] .admin-dish-view-btn:hover {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border-color: #cc010a !important;
+  box-shadow: 0 4px 12px rgba(210, 39, 1, 0.28) !important;
+  transform: translateY(-1px) !important;
+}
+body[data-role=admin] .catalog-view-btn.auth-primary {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border-color: #cc010a !important;
+}
+body[data-role=admin] .catalog-view-btn.auth-primary:hover {
+  background: #cc010a !important;
+}
+body[data-role=admin] .recipe-btn-icon {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+  display: block !important;
+}
+body[data-role=admin] .admin-card-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body[data-role=admin] .admin-card-actions button {
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+}
+
+/* Modern Admin Catalog Search Bar */
+body[data-role=admin] .admin-catalog-search {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 20px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body[data-role=admin] .admin-catalog-search .search-input-box {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  padding: 4px 5px 4px 16px !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  gap: 8px !important;
+}
+body[data-role=admin] .admin-filter-wrap {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body[data-role=admin] .admin-state-select {
+  flex: 0 0 auto !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px !important;
+  padding: 0 38px 0 16px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #2d241e !important;
+  cursor: pointer !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+body[data-role=admin] .admin-state-select:focus-visible {
+  border-color: #cc010a !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.14) !important;
+}
+body[data-role=admin] .admin-catalog-search .search-input-box {
+  display: flex !important;
+  align-items: center !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  padding: 4px 5px 4px 16px !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  gap: 8px;
+}
+body[data-role=admin] .admin-catalog-search .search-input-box:focus-within {
+  border-color: #cc010a !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.14), 0 2px 8px rgba(78, 7, 12, 0.06) !important;
+}
+body[data-role=admin] .admin-catalog-search .search-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: #6f6053 !important;
+  flex: 0 0 auto !important;
+}
+body[data-role=admin] .admin-catalog-search input[name=q] {
+  flex: 1 1 auto !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: var(--workspace-secondary)!important;
+  padding: 8px 6px !important;
+  color: #2d241e !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+body[data-role=admin] .admin-catalog-search input[name=q]::placeholder {
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+}
+body[data-role=admin] .admin-state-select {
+  flex: 0 0 auto !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  padding: 6px 12px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #2d241e !important;
+  min-height: 34px !important;
+  height: 34px !important;
+}
+body[data-role=admin] .admin-catalog-search .catalog-search-btn {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(210, 39, 1, 0.25) !important;
+  transition: all 0.18s ease !important;
+  line-height: 1.2 !important;
+  min-height: 36px !important;
+}
+body[data-role=admin] .admin-catalog-search .catalog-search-btn:hover {
+  background: #cc010a !important;
+  box-shadow: 0 4px 12px rgba(210, 39, 1, 0.35) !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 640px) {
+  body[data-role=admin] .admin-catalog-search .search-input-box {
+    border-radius: 999px !important;
+  }
+  body[data-role=admin] .admin-state-select {
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-catalog-search .catalog-search-btn {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+/* Recipe Details in Admin Dialog */
+body[data-role=admin] .recipe-dialog {
+  max-width: min(840px, calc(100vw - 32px));
+  border-radius: 20px;
+  border: 1.5px solid #f7ecdb;
+}
+body[data-role=admin] .student-recipe {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+body[data-role=admin] .recipe-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid #f7ecdb;
+  border-radius: 16px;
+}
+body[data-role=admin] .hero-photo-wrap,
+body[data-role=admin] .recipe-hero-image-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid #f7ecdb;
+}
+body[data-role=admin] .hero-photo,
+body[data-role=admin] .recipe-hero-image,
+body[data-role=admin] .recipe-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body[data-role=admin] .recipe-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+body[data-role=admin] .recipe-heading,
+body[data-role=admin] .recipe-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+body[data-role=admin] .recipe-heading h3,
+body[data-role=admin] .recipe-title-row h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #2d241e;
+}
+body[data-role=admin] .recipe-diet {
+  font-size: var(--workspace-secondary);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+body[data-role=admin] .recipe-diet.diet-chay {
+  background: #f7ecdb;
+  color: #6f6053;
+}
+body[data-role=admin] .recipe-diet.diet-man {
+  background: #f7ecdb;
+  color: #cc010a;
+}
+body[data-role=admin] .recipe-meta {
+  margin: 0;
+  font-size: var(--workspace-secondary);
+  color: #6f6053;
+  font-weight: 500;
+}
+body[data-role=admin] .student-recipe-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+@media (max-width: 680px) {
+  body[data-role=admin] .student-recipe-columns {
+    grid-template-columns: 1fr;
+  }
+}
+body[data-role=admin] .student-recipe-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+body[data-role=admin] .recipe-section-ingredients h4,
+body[data-role=admin] .recipe-section-tools h4,
+body[data-role=admin] .student-recipe-method h4 {
+  font-size: var(--workspace-text);
+  font-weight: 750;
+  color: #6f6053;
+  margin: 0 0 8px;
+}
+body[data-role=admin] .recipe-section-ingredients,
+body[data-role=admin] .student-recipe .recipe-section-ingredients { min-height: 0; display: flex; flex-direction: column; }
+body[data-role=admin] .recipe-ingredients-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #6f6053 transparent;
+}
+body[data-role=admin] .recipe-ingredients-list::-webkit-scrollbar {
+  width: 5px;
+}
+body[data-role=admin] .recipe-ingredients-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+body[data-role=admin] .recipe-ingredients-list::-webkit-scrollbar-thumb {
+  background: #f7ecdb;
+  border-radius: 999px;
+}
+body[data-role=admin] .recipe-ingredient {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 10px;
+  background: var(--card);
+  border-radius: 8px;
+  font-size: var(--workspace-secondary);
+}
+body[data-role=admin] .recipe-quantity {
+  font-weight: 700;
+  color: #cc010a;
+}
+body[data-role=admin] .recipe-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body[data-role=admin] .recipe-tools span {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+  font-size: var(--workspace-secondary);
+  font-weight: 600;
+  color: #6f6053;
+}
+body[data-role=admin] .proposal-recipe-tip {
+  margin: 2px 0 12px;
+  padding: 10px 14px;
+  background: #fde4ce;
+  border-left: 3px solid #e7a545;
+  border-radius: 0 8px 8px 0;
+  font-size: var(--workspace-secondary);
+  color: #4e070c;
+  line-height: 1.5;
+}
+body[data-role=admin] .proposal-recipe-tip strong {
+  color: #4e070c;
+  font-weight: 700;
+  margin-right: 4px;
+}
+body[data-role=admin] .student-recipe-method { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+body[data-role=admin] .recipe-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #6f6053 transparent;
+}
+body[data-role=admin] .recipe-steps::-webkit-scrollbar {
+  width: 5px;
+}
+body[data-role=admin] .recipe-steps::-webkit-scrollbar-track {
+  background: transparent;
+}
+body[data-role=admin] .recipe-steps::-webkit-scrollbar-thumb {
+  background: #f7ecdb;
+  border-radius: 999px;
+}
+body[data-role=admin] .recipe-step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid #d8cbb8;
+  border-radius: 10px;
+}
+body[data-role=admin] .step-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: var(--workspace-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cc010a;
+  background: #f7ecdb;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+body[data-role=admin] .step-text {
+  margin: 0;
+  font-size: var(--workspace-secondary);
+  line-height: 1.6;
+  color: #2d241e;
+  overflow-wrap: anywhere;
+}
+body[data-role=admin] .recipe-reference-note {
+  font-size: var(--workspace-secondary);
+  color: #6f6053;
+  font-style: italic;
+  margin: 6px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #d8cbb8;
+}
+
+
+/* Admin Dish Title Row with State Badge inline */
+body[data-role=admin] .dish-title-row {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .dish-title-row h2 {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  color: #2d241e !important;
+  line-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body[data-role=admin] .dish-title-row .admin-state {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  padding: 2px 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  line-height: 1.4 !important;
+}
+body[data-role=admin] .dish-title-row .admin-state.state-active {
+  background: #aad15f !important;
+  color: #2d241e !important;
+  border: 1px solid #189e01 !important;
+}
+body[data-role=admin] .dish-title-row .admin-state.state-stopped {
+  background: #fde4ce !important;
+  color: #cc010a !important;
+  border: 1px solid #cc010a !important;
+}
+
+/* Admin Numbered Pagination matching Student */
+body[data-role=admin] .admin-pagination {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 24px 0 10px !important;
+}
+body[data-role=admin] .catalog-page-arrow,
+body[data-role=admin] .catalog-page-num,
+body[data-role=admin] .catalog-page-current {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+  padding: 0 !important;
+}
+body[data-role=admin] .catalog-page-current {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: 1.5px solid #d8cbb8 !important;
+  box-shadow: 0 2px 6px rgba(210, 39, 1, 0.25) !important;
+  cursor: default !important;
+}
+body[data-role=admin] .catalog-page-num {
+  background: var(--card) !important;
+  color: #2d241e !important;
+  border: 1.5px solid #d8cbb8 !important;
+  box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03) !important;
+  cursor: pointer !important;
+}
+body[data-role=admin] .catalog-page-num:hover {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border-color: #6f6053 !important;
+  transform: translateY(-1px) !important;
+}
+body[data-role=admin] .catalog-page-arrow {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1.5px solid #d8cbb8 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+body[data-role=admin] .catalog-page-arrow:hover:not(:disabled) {
+  background: var(--card) !important;
+  border-color: #6f6053 !important;
+  transform: translateY(-1px) !important;
+}
+body[data-role=admin] .catalog-page-arrow:disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  border-color: #d8cbb8 !important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .catalog-page-ellipsis {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+}
+
+/* Unified Single-Row Toolbar for Admin Header & Search */
+body[data-role=admin] .admin-toolbar-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px 18px !important;
+  margin: 0 0 16px !important;
+  width: 100% !important;
+  border-block-end: 1px solid var(--surface-edge);
+  padding-block-end: 14px;
+}
+
+body[data-role=admin] .admin-toolbar-title {
+  margin: 0 !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 380px !important;
+  max-width: 660px !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .search-input-box {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 240px !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  padding: 3px 5px 3px 14px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  gap: 8px !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .search-input-box:focus-within {
+  border-color: #cc010a !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.14), 0 2px 6px rgba(78, 7, 12, 0.06) !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .search-icon {
+  width: 17px !important;
+  height: 17px !important;
+  color: #6f6053 !important;
+  flex: 0 0 auto !important;
+}
+
+body[data-role=admin] .admin-toolbar-row input[name=q] {
+  flex: 1 1 auto !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: var(--workspace-secondary)!important;
+  padding: 6px 4px !important;
+  color: #2d241e !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+body[data-role=admin] .admin-toolbar-row input[name=q]::placeholder {
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+}
+
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 7px 16px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+  line-height: 1.2 !important;
+  min-height: 34px !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn:hover {
+  background: #cc010a !important;
+  transform: translateY(-1px);
+}
+
+body[data-role=admin] .admin-toolbar-row .admin-filter-wrap {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+body[data-role=admin] .admin-toolbar-row .admin-state-select {
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 15px !important;
+  padding: 0 34px 0 14px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #2d241e !important;
+  cursor: pointer !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03) !important;
+  transition: border-color 0.18s ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+body[data-role=admin] .admin-toolbar-row #dish-create,
+body[data-role=admin] .admin-toolbar-row #ingredient-create {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  min-height: 40px !important;
+  padding: 8px 18px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 900px) {
+  body[data-role=admin] .admin-toolbar-row {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    gap: 12px !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-toolbar-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  body[data-role=admin] .admin-toolbar-row #dish-create,
+  body[data-role=admin] .admin-toolbar-row #ingredient-create {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 540px) {
+  body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+    flex-wrap: wrap !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .search-input-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-filter-wrap {
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-state-select {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 540px) {
+  body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+    flex-wrap: wrap !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .search-input-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-filter-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-state-select {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body[data-role=admin] .admin-toolbar-row input[name=q] {
+    min-width: 0 !important;
+    width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+}
+
+/* Responsive grid fix for admin-toolbar-row */
+body[data-role=admin] .admin-toolbar-row {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+  body[data-role=admin] .admin-toolbar-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-toolbar-title {
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-catalog-search {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .search-input-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-filter-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  body[data-role=admin] .admin-toolbar-row .admin-state-select {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body[data-role=admin] .admin-toolbar-row #dish-create,
+  body[data-role=admin] .admin-toolbar-row #ingredient-create {
+    align-self: flex-start !important;
+  }
+}
+
+/* Guarantee search button text never breaks into two lines */
+body[data-role=admin] .catalog-search-btn,
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn,
+body[data-role=admin] .admin-catalog-search .catalog-search-btn,
+.catalog-search-btn {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+body[data-role=admin] .catalog-search-btn span,
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn span,
+body[data-role=admin] .admin-catalog-search .catalog-search-btn span,
+.catalog-search-btn span {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  display: inline-block !important;
+}
+
+/* Admin Dish Catalog: Title alone on row 1, Search + Filter + Add Button on row 2 */
+body[data-role=admin] .admin-page-title-wrap {
+  margin: 0 0 16px !important;
+}
+
+body[data-role=admin] .admin-page-title-wrap h1 {
+  margin: 0 !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 14px !important;
+  margin: 0 0 16px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .admin-catalog-search,
+body[data-role=admin] .admin-catalog-search {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  width: auto !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .search-input-box,
+body[data-role=admin] .admin-catalog-search .search-input-box {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  padding: 4px 6px 4px 16px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  gap: 8px !important;
+  min-width: 180px !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .search-input-box:focus-within {
+  border-color: #cc010a !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.14), 0 2px 6px rgba(78, 7, 12, 0.06) !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls input[name=q] {
+  flex: 1 1 auto !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: var(--workspace-secondary)!important;
+  padding: 6px 4px !important;
+  color: #2d241e !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  line-height: 1.2 !important;
+  min-height: 36px !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn span {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  display: inline-block !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .admin-filter-wrap {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls .admin-state-select {
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 999px !important;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 15px !important;
+  padding: 0 34px 0 16px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #2d241e !important;
+  cursor: pointer !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.03) !important;
+  transition: border-color 0.18s ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-toolbar-controls :is(#dish-create, #ingredient-create) {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  min-height: 42px !important;
+  padding: 9px 20px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 768px) {
+  body[data-role=admin] .admin-toolbar-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls .admin-catalog-search {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls :is(#dish-create, #ingredient-create) {
+    align-self: flex-start !important;
+  }
+}
+
+@media (max-width: 540px) {
+  body[data-role=admin] .admin-toolbar-controls .admin-catalog-search {
+    flex-wrap: wrap !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls .search-input-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls .admin-filter-wrap {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls .admin-state-select {
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-toolbar-controls :is(#dish-create, #ingredient-create) {
+    width: 100% !important;
+  }
+}
+
+/* Strict guarantee for single row title and non-breaking search button */
+body[data-role=admin] header.admin-page-title-wrap {
+  margin: 0 0 16px !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+body[data-role=admin] header.admin-page-title-wrap h1 {
+  margin: 0 !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px !important;
+  color: #2d241e !important;
+  line-height: 1.2 !important;
+}
+
+body[data-role=admin] .catalog-search-btn,
+body[data-role=admin] .catalog-search-btn *,
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn,
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn *,
+.catalog-search-btn,
+.catalog-search-btn * {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+body[data-role=admin] .catalog-search-btn,
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn,
+.catalog-search-btn {
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+}
+
+/* ==========================================================================
+   Human-Crafted Executive System Reports Page (Báo cáo hệ thống)
+   ========================================================================== */
+body[data-role=admin] .admin-report-card {
+  padding: 24px !important;
+  border-radius: 20px !important;
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-report-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 18px !important;
+  border-bottom: 1.5px solid #d8cbb8 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-report-header .admin-page-title-wrap h1 {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+  margin: 0 0 4px !important;
+  line-height: 1.25 !important;
+}
+
+body[data-role=admin] .admin-page-subtitle {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+body[data-role=admin] .admin-report-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+body[data-role=admin] .admin-report-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+body[data-role=admin] .report-btn-reload {
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .report-btn-reload:hover:not(:disabled) {
+  background: #f7ecdb !important;
+  border-color: #6f6053 !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .report-btn-export {
+  background: #cc010a !important;
+  border: 1px solid #d8cbb8 !important;
+  color: #fffaf5 !important;
+  box-shadow: 0 2px 6px rgba(210, 39, 1, 0.2) !important;
+}
+
+body[data-role=admin] .report-btn-export:hover:not(:disabled) {
+  background: #cc010a !important;
+  box-shadow: 0 4px 10px rgba(210, 39, 1, 0.3) !important;
+}
+
+body[data-role=admin] .admin-report-actions .btn-icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Metadata Strip */
+body[data-role=admin] .report-meta-strip {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px 14px !important;
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  margin: 0 0 20px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .report-meta-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+body[data-role=admin] .report-meta-label {
+  color: #6f6053 !important;
+  font-weight: 500 !important;
+}
+
+body[data-role=admin] .report-meta-val {
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .report-meta-dot {
+  color: #6f6053 !important;
+  user-select: none !important;
+}
+
+body[data-role=admin] .report-sync-status {
+  margin-left: auto !important;
+  color: #6f6053 !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+body[data-role=admin] .sync-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #f7ecdb !important;
+}
+
+/* Action Center / Pending Alert & Shortcuts (Merged Admin Home) */
+body[data-role=admin] .admin-action-center {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px 18px !important;
+  background: var(--card) !important;
+  border: 1.5px solid #f7ecdb !important;
+  border-radius: 16px !important;
+  padding: 14px 18px !important;
+  margin: 0 0 20px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-action-center.is-clean {
+  background: #6f6053 !important;
+  border-color: #cc010a !important;
+}
+
+body[data-role=admin] .admin-pending-badge-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+body[data-role=admin] .admin-pending-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  color: #cc010a !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+body[data-role=admin] .admin-action-center.is-clean .admin-pending-icon {
+  background: #aad15f !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .admin-pending-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+body[data-role=admin] .admin-pending-heading {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 750 !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] #admin-pending-count {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] #admin-pending-count strong {
+  color: #cc010a !important;
+  font-weight: 800 !important;
+}
+
+body[data-role=admin] .admin-quick-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+body[data-role=admin] .pending-primary-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+body[data-role=admin] .admin-quick-link-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #6f6053 !important;
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+}
+
+body[data-role=admin] .admin-quick-link-pill:hover {
+  background: var(--card) !important;
+  border-color: #6f6053 !important;
+  color: #2d241e !important;
+}
+
+/* 3 Primary Metric Overview Cards */
+body[data-role=admin] .stats-reports-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 0 20px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .admin-metric-tile {
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.02) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.15s ease !important;
+}
+
+body[data-role=admin] .admin-metric-tile:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(78, 7, 12, 0.05) !important;
+  border-color: #cc010a !important;
+}
+
+body[data-role=admin] .metric-tile-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 10px !important;
+}
+
+body[data-role=admin] .metric-tile-icon-box {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  color: #cc010a !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body[data-role=admin] .metric-tile-icon-box svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+body[data-role=admin] .metric-tile-tag {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  color: #cc010a !important;
+  background: var(--card) !important;
+  border: 1px solid #f7ecdb !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+}
+
+body[data-role=admin] .metric-tile-tag.tag-money {
+  color: #2d241e !important;
+  background: #aad15f !important;
+  border-color: #189e01 !important;
+}
+
+body[data-role=admin] .metric-tile-tag.tag-spend {
+  color: #4e070c !important;
+  background: #fde4ce !important;
+  border-color: #e7a545 !important;
+}
+
+body[data-role=admin] .metric-tile-tag.tag-scale {
+  color: #fffaf5 !important;
+  background: #883a61 !important;
+  border-color: #883a61 !important;
+}
+
+body[data-role=admin] .commercial-card-highlight {
+  margin-top: 8px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  background: var(--card) !important;
+  border: 1px dashed #d8cbb8 !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 650 !important;
+  color: #6f6053 !important;
+  line-height: 1.35 !important;
+}
+
+/* Commercial Opportunities Section */
+body[data-role=admin] .commercial-opportunities-card {
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 18px !important;
+  padding: 22px 24px !important;
+  margin: 0 0 20px !important;
+  box-shadow: 0 4px 16px rgba(210, 39, 1, 0.03) !important;
+}
+
+body[data-role=admin] .opp-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-bottom: 18px !important;
+}
+
+body[data-role=admin] .opp-badge {
+  display: inline-block !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 800 !important;
+  color: #cc010a !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  margin-bottom: 4px !important;
+}
+
+body[data-role=admin] .opp-title {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .opp-note {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+
+body[data-role=admin] .opp-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+body[data-role=admin] .opp-item {
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  transition: all 0.15s ease !important;
+}
+
+body[data-role=admin] .opp-item:hover {
+  border-color: #cc010a !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(78, 7, 12, 0.04) !important;
+}
+
+body[data-role=admin] .opp-item-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+body[data-role=admin] .icon-affiliate {
+  background: #aad15f !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .icon-subscription {
+  background: #fde4ce !important;
+  color: #cc010a !important;
+}
+
+body[data-role=admin] .icon-b2b {
+  background: #883a61 !important;
+  color: #fffaf5 !important;
+}
+
+body[data-role=admin] .opp-item-content h3 {
+  font-size: var(--workspace-text)!important;
+  font-weight: 750 !important;
+  color: #2d241e !important;
+  margin: 0 0 6px !important;
+}
+
+body[data-role=admin] .opp-item-content p {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 0 10px !important;
+  line-height: 1.4 !important;
+}
+
+body[data-role=admin] .opp-meta-pill {
+  display: inline-block !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  color: #6f6053 !important;
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+}
+
+/* Top Demand Ingredients Card */
+body[data-role=admin] .commercial-demand-card {
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 18px !important;
+  padding: 20px 24px !important;
+  margin: 0 0 20px !important;
+}
+
+body[data-role=admin] .demand-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+}
+
+body[data-role=admin] .demand-title {
+  font-size: var(--workspace-text)!important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+  margin: 0 0 4px !important;
+}
+
+body[data-role=admin] .demand-sub {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .demand-table-wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+}
+
+body[data-role=admin] .commercial-demand-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .commercial-demand-table th {
+  background: var(--card) !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #6f6053 !important;
+  letter-spacing: 0.5px !important;
+  padding: 10px 14px !important;
+  border-bottom: 1.5px solid #d8cbb8 !important;
+  text-align: left !important;
+}
+
+body[data-role=admin] .commercial-demand-table td {
+  padding: 12px 14px !important;
+  font-size: var(--workspace-secondary)!important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  vertical-align: middle !important;
+}
+
+body[data-role=admin] .demand-qty-pill {
+  display: inline-block !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  color: #6f6053 !important;
+  background: #f7ecdb !important;
+  border: 1px solid #f7ecdb !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+}
+
+body[data-role=admin] .demand-tip-tag {
+  display: inline-block !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #cc010a !important;
+  background: var(--card) !important;
+  border: 1px solid #f7ecdb !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+/* Action button inside Proposals table */
+body[data-role=admin] .table-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 12px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  border-radius: 999px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+body[data-role=admin] .metric-tile-val-wrap {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+}
+
+body[data-role=admin] .admin-metric-tile .report-number {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .metric-tile-unit {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  color: #6f6053 !important;
+}
+
+body[data-role=admin] .metric-tile-title {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  color: #2d241e !important;
+  margin: 0 0 2px !important;
+  line-height: 1.3 !important;
+}
+
+body[data-role=admin] .metric-tile-desc {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+/* Status Breakdown Master Card */
+body[data-role=admin] .admin-report-section {
+  background: var(--card) !important;
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 18px !important;
+  padding: 20px 22px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body[data-role=admin] .report-section-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+body[data-role=admin] .report-section-title {
+  font-size: var(--workspace-text)!important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+  margin: 0 0 3px !important;
+}
+
+body[data-role=admin] .report-section-desc {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .report-total-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #cc010a !important;
+  background: var(--card) !important;
+  border: 1px solid #f7ecdb !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+}
+
+body[data-role=admin] .report-total-badge strong {
+  color: #cc010a !important;
+  font-weight: 750 !important;
+}
+
+/* Multi-Segment Distribution Bar */
+body[data-role=admin] .report-distribution-bar {
+  display: flex !important;
+  height: 10px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  overflow: hidden !important;
+  margin: 0 0 18px !important;
+  width: 100% !important;
+  gap: 2px !important;
+}
+
+body[data-role=admin] .report-segment {
+  height: 100% !important;
+  border-radius: 999px !important;
+  transition: width 0.3s ease !important;
+}
+
+/* Detailed Master Table */
+body[data-role=admin] .admin-report-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+}
+
+body[data-role=admin] .admin-report-table thead th {
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 10px 14px !important;
+  border-bottom: 1.5px solid #d8cbb8 !important;
+  border-top: 1px solid #d8cbb8 !important;
+  text-align: left !important;
+}
+
+body[data-role=admin] .admin-report-table thead th.col-pct,
+body[data-role=admin] .admin-report-table thead th.col-count {
+  text-align: right !important;
+}
+
+body[data-role=admin] .admin-report-table tbody th,
+body[data-role=admin] .admin-report-table tbody td {
+  padding: 12px 14px !important;
+  font-size: var(--workspace-secondary)!important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  vertical-align: middle !important;
+  text-align: left !important;
+}
+
+body[data-role=admin] .admin-report-table tbody tr:last-child th,
+body[data-role=admin] .admin-report-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+body[data-role=admin] .admin-report-table tbody tr:hover td,
+body[data-role=admin] .admin-report-table tbody tr:hover th {
+  background: var(--card) !important;
+}
+
+/* Badge in table */
+body[data-role=admin] .report-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  border: 1px solid !important;
+  white-space: nowrap !important;
+}
+
+body[data-role=admin] .badge-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+}
+
+/* Visual track inside table */
+body[data-role=admin] .report-status-track {
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  overflow: hidden !important;
+  width: 140px !important;
+  max-width: 100% !important;
+}
+
+body[data-role=admin] .report-status-track span {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  transition: width 0.3s ease !important;
+}
+
+body[data-role=admin] .cell-pct {
+  text-align: right !important;
+  font-weight: 650 !important;
+  color: #6f6053 !important;
+  font-size: var(--workspace-secondary)!important;
+  white-space: nowrap !important;
+}
+
+body[data-role=admin] .cell-count {
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+body[data-role=admin] .cell-count strong {
+  font-size: var(--workspace-text)!important;
+  font-weight: 800 !important;
+  color: #2d241e !important;
+}
+
+body[data-role=admin] .cell-count .unit {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 550 !important;
+  color: #6f6053 !important;
+}
+
+body[data-role=admin] .cell-desc {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  line-height: 1.35 !important;
+}
+
+/* ==========================================================================
+   Photo Uploader Component for Admin (Ingredients & Dishes)
+   ========================================================================== */
+body[data-role=admin] .proposal-photo-section,
+body[data-role=admin] .ingredient-photo-section {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  width: 100%;
+}
+
+body[data-role=admin] .ingredient-input-thumb-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+body[data-role=admin] .row-ingredient-thumb {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+  border: 1.5px solid #d8cbb8 !important;
+  background: #e7a545 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+
+body[data-role=admin] .ingredient-input-thumb-box input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+body[data-role=admin] .proposal-photo-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 2px;
+}
+
+body[data-role=admin] .proposal-photo-label .field-label-text {
+  font-size: var(--workspace-text);
+  font-weight: 700;
+  color: #2d241e;
+}
+
+body[data-role=admin] .proposal-photo-sub {
+  font-size: var(--workspace-secondary);
+  color: #6f6053;
+  line-height: 1.4;
+}
+
+body[data-role=admin] .proposal-dropzone {
+  position: relative;
+  width: 100%;
+  min-height: 140px;
+  border: 2px dashed #d8cbb8;
+  border-radius: 16px;
+  background: #6f6053;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+body[data-role=admin] .proposal-dropzone:hover {
+  border-color: #cc010a;
+  background: var(--card);
+}
+
+body[data-role=admin] .proposal-dropzone.is-dragover {
+  border-color: #d8cbb8;
+  background: #f7ecdb;
+  border-style: solid;
+}
+
+body[data-role=admin] .dropzone-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+body[data-role=admin] .dropzone-icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--card);
+  color: #cc010a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f7ecdb;
+  transition: transform 0.2s ease;
+}
+
+body[data-role=admin] .proposal-dropzone:hover .dropzone-icon-circle {
+  transform: scale(1.08);
+}
+
+body[data-role=admin] .dropzone-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body[data-role=admin] .dropzone-primary-text {
+  font-size: var(--workspace-secondary);
+  font-weight: 600;
+  color: #cc010a;
+}
+
+body[data-role=admin] .dropzone-muted-text {
+  color: #6f6053;
+  font-weight: 500;
+}
+
+body[data-role=admin] .dropzone-sub-text {
+  font-size: var(--workspace-secondary);
+  color: #6f6053;
+}
+
+body[data-role=admin] .dropzone-preview-state {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+body[data-role=admin] .ingredient-photo-section.is-compact .proposal-dropzone {
+  min-height: 120px;
+}
+
+body[data-role=admin] .ingredient-photo-section.is-compact .dropzone-preview-state {
+  height: 160px;
+}
+
+body[data-role=admin] .ingredient-photo-section.is-compact .dropzone-empty-state {
+  padding: 16px 12px;
+}
+
+body[data-role=admin] .dropzone-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body[data-role=admin] .dropzone-preview-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-role=admin] .dropzone-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: var(--workspace-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+}
+
+body[data-role=admin] .dropzone-action-btn svg {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+body[data-role=admin] .dropzone-action-btn.change-btn {
+  background: rgba(255, 255, 255, 0.95);
+  color: #2d241e;
+  border: 1px solid #d8cbb8;
+}
+
+body[data-role=admin] .dropzone-action-btn.change-btn:hover {
+  background: var(--card);
+  color: #cc010a;
+}
+
+body[data-role=admin] .dropzone-action-btn.remove-btn {
+  background: rgba(239, 68, 68, 0.92);
+  color: #fffaf5;
+  border: none;
+}
+
+body[data-role=admin] .dropzone-action-btn.remove-btn:hover {
+  background: #cc010a;
+}
+
+@media (max-width: 900px) {
+  body[data-role=admin] .stats-reports-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body[data-role=admin] .opp-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body[data-role=admin] .cell-desc,
+  body[data-role=admin] .col-desc {
+    display: none !important;
+  }
+  body[data-role=admin] .report-status-track {
+    width: 90px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body[data-role=admin] .admin-report-card {
+    padding: 12px 10px !important;
+  }
+  body[data-role=admin] .commercial-opportunities-card,
+  body[data-role=admin] .commercial-demand-card {
+    padding: 14px 12px !important;
+  }
+  body[data-role=admin] .admin-report-section {
+    padding: 14px 10px !important;
+  }
+  body[data-role=admin] .cell-bar,
+  body[data-role=admin] .col-bar,
+  body[data-role=admin] .cell-desc,
+  body[data-role=admin] .col-desc,
+  body[data-role=admin] .cell-action,
+  body[data-role=admin] .col-action {
+    display: none !important;
+  }
+  body[data-role=admin] .admin-report-table th,
+  body[data-role=admin] .admin-report-table td {
+    padding: 8px 6px !important;
+    font-size: var(--workspace-secondary)!important;
+  }
+  body[data-role=admin] .report-meta-strip {
+    padding: 8px 10px !important;
+    font-size: var(--workspace-secondary)!important;
+  }
+  body[data-role=admin] .report-total-badge {
+    padding: 3px 8px !important;
+    font-size: var(--workspace-secondary)!important;
+  }
+}
+
+/* ========================================================
+   UNIFIED CULINARY DESIGN SYSTEM (Admin Role)
+   Inspired by Little Caesars & Modern Food App Design System
+   ======================================================== */
+body[data-role=admin] {
+  background-color: var(--card) !important;
+  color: #2d241e !important;
+}
+
+/* Admin Cards: warm ivory elevation */
+body[data-role=admin] .card,
+body[data-role=admin] .admin-welcome,
+body[data-role=admin] .admin-report-card,
+body[data-role=admin] .commercial-opportunities-card,
+body[data-role=admin] .commercial-demand-card {
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 25px -4px rgba(78, 7, 12, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02) !important;
+  background: var(--card) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Admin Section items (Dish list & Ingredient list items) */
+body[data-role=admin] #dish-list > section,
+body[data-role=admin] #ingredient-list > section {
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 14px rgba(78, 7, 12, 0.03) !important;
+  background: var(--card) !important;
+  transition: all 0.18s ease !important;
+}
+body[data-role=admin] #dish-list > section:hover,
+body[data-role=admin] #ingredient-list > section:hover {
+  border-color: #6f6053 !important;
+  box-shadow: 0 8px 24px rgba(210, 39, 1, 0.08) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Admin Buttons: warm vibrant gradient primary & cream secondary */
+body[data-role=admin] .auth-primary,
+body[data-role=admin] button.primary,
+body[data-role=admin] .admin-action-link,
+body[data-role=admin] #admin-reports-export {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 2px 8px rgba(210, 39, 1, 0.22) !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .auth-primary:hover,
+body[data-role=admin] .admin-action-link:hover,
+body[data-role=admin] #admin-reports-export:hover {
+  background: #cc010a !important;
+  box-shadow: 0 4px 12px rgba(210, 39, 1, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+body[data-role=admin] .auth-secondary,
+body[data-role=admin] .soft-link {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1.5px solid #f7ecdb !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] .auth-secondary:hover,
+body[data-role=admin] .soft-link:hover {
+  background: #f7ecdb !important;
+  border-color: #cc010a !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Admin Inputs & Selects */
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]),
+body[data-role=admin] select,
+body[data-role=admin] textarea {
+  border: 1.5px solid #d8cbb8 !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  color: #2d241e !important;
+  transition: all 0.15s ease !important;
+}
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]):focus,
+body[data-role=admin] select:focus,
+body[data-role=admin] textarea:focus {
+  border-color: #cc010a !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(210, 39, 1, 0.15) !important;
+}
+
+/* Custom rounded checkbox in admin */
+body[data-role=admin] input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f7ecdb;
+  border-radius: 7px;
+  background: var(--card);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin: 0;
+}
+body[data-role=admin] input[type=checkbox]:hover {
+  border-color: #cc010a;
+  background: var(--card);
+}
+body[data-role=admin] input[type=checkbox]:checked {
+  background: #cc010a;
+  border-color: #d8cbb8;
+  box-shadow: 0 2px 6px rgba(210, 39, 1, 0.3);
+}
+body[data-role=admin] input[type=checkbox]:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid #fffaf5;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* Admin Navigation (Mobile & Desktop) */
+body[data-role=admin] .main-nav a[aria-current="page"] {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  font-weight: 800 !important;
+  border-radius: 16px !important;
+}
+
+/* Responsive perfection across 320px, 390px, 768px, 1024px, 1440px */
+@media (max-width: 600px) {
+  body[data-role=admin] main {
+    padding: 16px 14px calc(var(--nav-height) + 24px) !important;
+  }
+  body[data-role=admin] .card {
+    border-radius: 18px !important;
+    padding: 16px 14px !important;
+  }
+}
+
+/* 3 Core Colors in Admin Dashboard */
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(1) {
+  border-top: 4px solid #d8cbb8 !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(2) {
+  border-top: 4px solid #2d241e !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(3) {
+  border-top: 4px solid #f7ecdb !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(1) strong {
+  color: #cc010a !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(2) strong {
+  color: #cc010a !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(3) strong {
+  color: #6f6053 !important;
+}
+
+
+
+
+/* Global Human-Craft Polish across all admin screens */
+body[data-role=admin] .admin-state,
+body[data-role=admin] .ingredient-status-badge,
+body[data-role=admin] .admin-state-select {
+  border-radius: 6px !important;
+  font-weight: 650 !important;
+}
+body[data-role=admin] .admin-state.is-approved,
+body[data-role=admin] .ingredient-status-badge.is-active {
+  background: rgba(35, 123, 59, 0.08) !important;
+  color: #6f6053 !important;
+  border: 1px solid rgba(35, 123, 59, 0.2) !important;
+}
+body[data-role=admin] .admin-state.is-pending {
+  background: rgba(194, 101, 0, 0.08) !important;
+  color: #2d241e !important;
+  border: 1px solid rgba(194, 101, 0, 0.2) !important;
+}
+body[data-role=admin] .admin-state.is-rejected {
+  background: rgba(220, 38, 38, 0.08) !important;
+  color: #cc010a !important;
+  border: 1px solid rgba(220, 38, 38, 0.2) !important;
+}
+body[data-role=admin] .topbar {
+  background: #cc010a !important;
+}
+
+/* Minimalist & Elegant De-Nesting for Admin */
+body[data-role=admin] .admin-proposal-card {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
+}
+body[data-role=admin] .admin-proposal-card .admin-proposal-detail {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .admin-ingredient-card {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
+}
+body[data-role=admin] .admin-dashboard-card {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
+}
+
+/* ─── Đồng bộ Admin UI/UX theo hệ thống (không faux-bold, không neon, không template AI) ─── */
+body[data-role=admin] .topbar .header-tools button,
+body[data-role=admin] .topbar .account-avatar,
+body[data-role=admin] .topbar #shell-logout,
+body[data-role=admin] .topbar #logout-button {
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .topbar .header-tools button:hover:not(:disabled),
+body[data-role=admin] .topbar .account-avatar:hover,
+body[data-role=admin] .topbar #shell-logout:hover:not(:disabled),
+body[data-role=admin] .topbar #logout-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.20) !important;
+  color: #fffaf5 !important;
+}
+body[data-role=admin] h1,
+body[data-role=admin] h2,
+body[data-role=admin] h3,
+body[data-role=admin] .metric-tile-val,
+body[data-role=admin] .admin-kpi-value,
+body[data-role=admin] .admin-proposal-title {
+  font-weight: 700 !important;
+}
+body[data-role=admin] .eyebrow {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+body[data-role=admin] .admin-metric-tile:hover {
+  transform: none !important;
+  box-shadow: 0 2px 6px rgba(78, 7, 12, 0.04) !important;
+  border-color: #cc010a !important;
+}
+body[data-role=admin] .metric-tile-val,
+body[data-role=admin] .admin-kpi-value,
+body[data-role=admin] .ingredient-fact-value.price {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ─── Đồng bộ toàn bộ màn hình Quản trị viên với Sinh viên (ấm dịu, không neon, không template AI) ─── */
+body[data-role=admin] {
+  background-color: var(--card) !important;
+  color: #2d241e !important;
+}
+body[data-role=admin] .card,
+body[data-role=admin] .admin-welcome,
+body[data-role=admin] .admin-report-card,
+body[data-role=admin] .admin-report-section,
+body[data-role=admin] .commercial-opportunities-card,
+body[data-role=admin] .commercial-demand-card,
+body[data-role=admin] .admin-metric-tile,
+body[data-role=admin] .admin-proposal-card,
+body[data-role=admin] .admin-ingredient-card,
+body[data-role=admin] .admin-dashboard-card,
+body[data-role=admin] #dish-list > section,
+body[data-role=admin] #ingredient-list > section,
+body[data-role=admin] .opp-item {
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 4px rgba(78, 7, 12, 0.03) !important;
+  transform: none !important;
+}
+body[data-role=admin] #dish-list > section:hover,
+body[data-role=admin] #ingredient-list > section:hover,
+body[data-role=admin] .opp-item:hover,
+body[data-role=admin] .admin-metric-tile:hover {
+  border-color: #6f6053 !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.05) !important;
+  transform: none !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(1),
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(2),
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(3) {
+  border-top: 1px solid #d8cbb8 !important;
+}
+body[data-role=admin] .admin-dashboard-grid > section:nth-child(2) strong {
+  color: #2d241e !important;
+}
+body[data-role=admin] .admin-action-center,
+body[data-role=admin] .admin-action-center.is-clean {
+  background: var(--card) !important;
+  border: 1px solid #e7a545 !important;
+  border-radius: 16px !important;
+}
+body[data-role=admin] .admin-action-center.is-clean .admin-pending-icon {
+  background: var(--card) !important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .auth-primary,
+body[data-role=admin] button.primary,
+body[data-role=admin] .admin-action-link,
+body[data-role=admin] #admin-reports-export {
+  background: #cc010a !important;
+  color: #fffaf5 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-role=admin] .auth-primary:hover,
+body[data-role=admin] button.primary:hover,
+body[data-role=admin] .admin-action-link:hover,
+body[data-role=admin] #admin-reports-export:hover {
+  background: #cc010a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-role=admin] .auth-secondary,
+body[data-role=admin] .soft-link {
+  background: var(--card) !important;
+  color: #2d241e !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-role=admin] .auth-secondary:hover,
+body[data-role=admin] .soft-link:hover {
+  background: #fde4ce !important;
+  border-color: #6f6053 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]):not([name="q"]),
+body[data-role=admin] select,
+body[data-role=admin] textarea {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+}
+body[data-role=admin] input:not([type=checkbox]):not([type=radio]):not([name="q"]):focus,
+body[data-role=admin] select:focus,
+body[data-role=admin] textarea:focus {
+  border-color: #cc010a !important;
+  box-shadow: 0 0 0 2px rgba(210, 39, 1, 0.12) !important;
+}
+body[data-role=admin] .search-input-box input[name=q],
+body[data-role=admin] .search-input-box input[name=q]:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body[data-role=admin] .main-nav a[aria-current="page"] {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .metric-tile-tag,
+body[data-role=admin] .opp-badge,
+body[data-role=admin] .admin-report-table thead th {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .metric-tile-tag.tag-scale,
+body[data-role=admin] .icon-b2b {
+  color: #6f6053 !important;
+  background: var(--card) !important;
+  border-color: #cc010a !important;
+}
+body[data-role=admin] .opp-title,
+body[data-role=admin] .report-section-title,
+body[data-role=admin] .cell-count strong,
+body[data-role=admin] .admin-metric-tile .report-number,
+body[data-role=admin] #admin-pending-count strong,
+body[data-role=admin] .report-total-badge strong {
+  font-weight: 700 !important;
+}
+body[data-role=admin] .report-total-badge {
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  border-color: #d8cbb8 !important;
+}
+
+/* ─── Trang Món ăn & Nguyên liệu: bỏ bọc tròn (999px) & bỏ neon/hover AI ─── */
+body[data-role=admin] .admin-catalog-search .search-input-box,
+body[data-role=admin] .admin-toolbar-row .search-input-box,
+body[data-role=admin] .admin-toolbar-controls .search-input-box {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 8px !important;
+  background: var(--card) !important;
+  box-shadow: none !important;
+  padding: 4px 6px 4px 12px !important;
+}
+body[data-role=admin] .admin-catalog-search .search-input-box:focus-within,
+body[data-role=admin] .admin-toolbar-row .search-input-box:focus-within,
+body[data-role=admin] .admin-toolbar-controls .search-input-box:focus-within {
+  border-color: #cc010a !important;
+  background: var(--card) !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .admin-catalog-search .catalog-search-btn,
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn,
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .admin-catalog-search .catalog-search-btn:hover,
+body[data-role=admin] .admin-toolbar-row .catalog-search-btn:hover,
+body[data-role=admin] .admin-toolbar-controls .catalog-search-btn:hover {
+  background: #cc010a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-role=admin] .admin-state-select,
+body[data-role=admin] .admin-toolbar-row .admin-state-select,
+body[data-role=admin] .admin-toolbar-controls .admin-state-select {
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 8px !important;
+  background-color: var(--card) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .admin-state-select:focus-visible,
+body[data-role=admin] .admin-toolbar-row .admin-state-select:focus-visible,
+body[data-role=admin] .admin-toolbar-controls .admin-state-select:focus-visible {
+  border-color: #cc010a !important;
+  box-shadow: 0 0 0 2px rgba(210, 39, 1, 0.12) !important;
+}
+body[data-role=admin] .admin-report-actions button,
+body[data-role=admin] .pending-primary-btn,
+body[data-role=admin] .admin-quick-link-pill {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge,
+body[data-role=admin] .dish-photo-wrap .dish-type,
+body[data-role=admin] .admin-state,
+body[data-role=admin] .proposal-chip,
+body[data-role=admin] .report-badge,
+body[data-role=admin] .metric-tile-tag,
+body[data-role=admin] .report-total-badge {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .dish-photo-wrap .dish-type.is-man {
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  border: 1px solid #e7a545 !important;
+}
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.is-stopped,
+body[data-role=admin] .admin-ingredient-card .ingredient-status-badge.state-stopped,
+body[data-role=admin] .admin-state.state-stopped {
+  color: #cc010a !important;
+}
+body[data-role=admin] .catalog-dish:hover,
+body[data-role=admin] .admin-dish-card:hover,
+body[data-role=admin] .admin-proposal-card:hover,
+body[data-role=admin] .admin-ingredient-card:hover {
+  border-color: #6f6053 !important;
+  box-shadow: 0 2px 8px rgba(78, 7, 12, 0.05) !important;
+  transform: none !important;
+}
+body[data-role=admin] .catalog-dish:hover img.dish-photo,
+body[data-role=admin] .catalog-dish:hover img.admin-dish-photo,
+body[data-role=admin] .admin-ingredient-card:hover img.ingredient-photo {
+  transform: none !important;
+}
+body[data-role=admin] .dish-title-row h2,
+body[data-role=admin] .admin-dish-info h2 {
+  font-weight: 700 !important;
+}
+body[data-role=admin] .catalog-page-current {
+  border: 1px solid #d8cbb8 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .catalog-page-num,
+body[data-role=admin] .catalog-page-arrow {
+  border: 1px solid #d8cbb8 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .catalog-page-num:hover,
+body[data-role=admin] .catalog-page-arrow:hover {
+  background: var(--card) !important;
+  border-color: #6f6053 !important;
+  transform: none !important;
+}
+
+/* ─── Báo cáo Quản trị viên: KPI 4 cột gọn giống Thống kê Sinh viên ─── */
+body[data-role=admin] .report-meta-strip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px 16px !important;
+  padding: 10px 14px !important;
+  margin: 0 0 16px !important;
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .stats-reports-grid.commercial-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 18px !important;
+}
+@media (max-width: 1023px) {
+  body[data-role=admin] .stats-reports-grid.commercial-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 639px) {
+  body[data-role=admin] .stats-reports-grid.commercial-kpi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 16px !important;
+  border-radius: 14px !important;
+  background: var(--card) !important;
+  border: 1px solid #d8cbb8 !important;
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile:nth-child(1) .report-number {
+  color: #cc010a !important;
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile:nth-child(1) .metric-tile-desc {
+  color: #6f6053 !important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile .metric-tile-title {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 500 !important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile .report-number {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #2d241e !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .commercial-kpi-grid .admin-metric-tile .metric-tile-desc {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .commercial-demand-card {
+  padding: 18px 20px !important;
+  margin: 0 0 18px !important;
+}
+body[data-role=admin] .demand-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+body[data-role=admin] .demand-title {
+  font-size: var(--workspace-text)!important;
+  font-weight: 700 !important;
+  margin: 0 0 2px !important;
+}
+body[data-role=admin] .demand-sub {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  margin: 0 !important;
+}
+body[data-role=admin] .commercial-demand-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: var(--workspace-secondary)!important;
+}
+body[data-role=admin] .commercial-demand-table th {
+  text-align: left !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: #6f6053 !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  background: var(--card) !important;
+}
+body[data-role=admin] .commercial-demand-table td {
+  padding: 10px 12px !important;
+  border-bottom: 1px solid #d8cbb8 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #2d241e !important;
+}
+body[data-role=admin] .commercial-demand-table .col-num {
+  text-align: right !important;
+}
+body[data-role=admin] .demand-action-btn {
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  font-size: var(--workspace-secondary)!important;
+  border-radius: 8px !important;
+}
+body[data-role=admin] .admin-report-actions {
+  flex-wrap: wrap !important;
+}
+body[data-role=admin] .report-filter-field {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+body[data-role=admin] .report-filter-field select {
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #d8cbb8 !important;
+  background: var(--card) !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  color: #2d241e !important;
+}
+body[data-role=admin] .admin-report-table th {
+  white-space: nowrap !important;
+}
+body[data-role=admin] .admin-report-table th.col-action,
+body[data-role=admin] .admin-report-table td.cell-action {
+  text-align: right !important;
+}
+body[data-role=admin] .admin-report-table .cell-count {
+  font-weight: 600 !important;
+  color: #2d241e !important;
+  font-variant-numeric: tabular-nums !important;
+}
+body[data-role=admin] .admin-report-table .table-action-btn {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .admin-report-section .report-total-badge {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .admin-report-section .report-badge {
+  border-radius: 6px !important;
+  padding: 3px 10px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .report-chart-legend {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .report-chart-legend span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body[data-role=admin] .report-chart-legend .legend-dot {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 3px !important;
+  display: inline-block !important;
+}
+body[data-role=admin] .report-chart-legend .legend-dot.is-gmv {
+  background: #f7ecdb !important;
+}
+body[data-role=admin] .report-chart-legend .legend-dot.is-eat {
+  background: #cc010a !important;
+}
+body[data-role=admin] .report-vchart {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding-top: 20px !important;
+  overflow-x: auto !important;
+}
+body[data-role=admin] .report-vchart-y {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 160px !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+body[data-role=admin] .report-vchart-plot {
+  position: relative !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 160px !important;
+  margin-bottom: 32px !important;
+}
+@media (max-width: 767px) {
+  body[data-role=admin] .report-vchart-plot.is-wide {
+    min-width: 440px !important;
+  }
+}
+body[data-role=admin] .report-vchart-grid {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  pointer-events: none !important;
+}
+body[data-role=admin] .report-vchart-grid span {
+  display: block !important;
+  width: 100% !important;
+  border-top: 1px dashed #d8cbb8 !important;
+}
+body[data-role=admin] .report-vchart-bars {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-around !important;
+  gap: 8px !important;
+  height: 100% !important;
+}
+body[data-role=admin] .report-vchart-col {
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  position: relative !important;
+}
+body[data-role=admin] .report-vchart-track {
+  width: 100% !important;
+  max-width: 34px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+}
+body[data-role=admin] .report-vchart-x {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+  white-space: nowrap !important;
+}
+body[data-role=admin] .report-vchart-plot.is-wide .report-vchart-x {
+  font-size: var(--workspace-secondary)!important;
+}
+body[data-role=admin] .report-charts-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+  gap: 16px !important;
+  margin: 0 0 18px !important;
+  align-items: stretch !important;
+}
+body[data-role=admin] .report-charts-grid .report-chart-card {
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+@media (max-width: 1200px) {
+  body[data-role=admin] .report-charts-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+body[data-role=admin] .report-chart-note {
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+body[data-role=admin] .report-vchart-track .vbar-count {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  color: #6f6053 !important;
+  text-align: center !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+body[data-role=admin] .report-vchart-track .vbar-count.is-zero {
+  color: #cc010a !important;
+  font-weight: 500 !important;
+}
+body[data-role=admin] .report-vchart-track .vbar-gmv {
+  display: block !important;
+  width: 100% !important;
+  background: #cc010a !important;
+  border-radius: 5px 5px 0 0 !important;
+}
+body[data-role=admin] .report-hbar-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+body[data-role=admin] .report-hbar-meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  margin-bottom: 5px !important;
+}
+body[data-role=admin] .report-hbar-name {
+  color: #2d241e !important;
+  font-weight: 500 !important;
+}
+body[data-role=admin] .report-hbar-val {
+  color: #6f6053 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+}
+body[data-role=admin] .report-hbar-track {
+  height: 8px !important;
+  border-radius: 4px !important;
+  background: #efe4d3 !important;
+  overflow: hidden !important;
+}
+body[data-role=admin] .report-hbar-track span {
+  display: block !important;
+  height: 100% !important;
+  background: #cc010a !important;
+  border-radius: 4px !important;
+}
+body[data-role=admin] #moderation:not(:has(form)):not(:has(.admin-editor-form)):not(:has(.proposal-form)) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+}
+body[data-role=admin] #moderation-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  width: 100%;
+  scroll-margin-top: 100px;
+}
+@media (max-width: 900px) {
+  body[data-role=admin] #moderation-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  body[data-role=admin] #moderation-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+body[data-role=admin] .admin-proposal-card .dish-photo-wrap,
+body[data-role=admin] .admin-proposal-card .admin-dish-photo-wrap {
+  height: 150px !important;
+}
+body[data-role=admin] .admin-proposal-card .dish-card-body,
+body[data-role=admin] .admin-proposal-card .admin-dish-info {
+  padding: 12px !important;
+  gap: 6px !important;
+  flex: 1 1 auto !important;
+}
+body[data-role=admin] .admin-proposal-card .catalog-view-btn {
+  margin-top: auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  border-radius: 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] .admin-dish-card .catalog-view-btn,
+body[data-role=admin] .admin-dish-card .admin-card-actions button,
+body[data-role=admin] .admin-ingredient-card .ingredient-actions button {
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .admin-dish-card .catalog-view-btn:hover,
+body[data-role=admin] .admin-dish-card .admin-card-actions button:hover,
+body[data-role=admin] .admin-ingredient-card .ingredient-actions button:hover {
+  background: var(--card) !important;
+  border-color: #cc010a !important;
+  color: #cc010a !important;
+}
+body[data-role=admin] .notification-panel {
+  border-radius: 16px !important;
+  border: 1px solid #d8cbb8 !important;
+  box-shadow: 0 10px 28px rgba(78, 7, 12, 0.12) !important;
+}
+body[data-role=admin] .notification-close {
+  color: #cc010a !important;
+  background: #faf0e4 !important;
+  border: 1px solid #e4cbb0 !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  min-height: 32px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+body[data-role=admin] .notification-close:hover {
+  background: #f3e3d1 !important;
+  border-color: #d6b491 !important;
+}
+body[data-role=admin] .notification-count-chip.unread {
+  display: inline-block !important;
+  background: var(--card) !important;
+  color: #cc010a !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+}
+body[data-role=admin] #notifications-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 4px 0 !important;
+}
+body[data-role=admin] .admin-notif-item {
+  padding: 10px 12px !important;
+  border: 1px solid #d8cbb8 !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+body[data-role=admin] .admin-notif-item:hover {
+  background: var(--card) !important;
+  border-color: #cc010a !important;
+}
+body[data-role=admin] .admin-notif-item .notif-main-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+body[data-role=admin] .admin-notif-item .notif-header-line {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+body[data-role=admin] .admin-notif-item .notif-dish-name {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  color: #2d241e !important;
+}
+body[data-role=admin] .admin-notif-item .notification-state {
+  font-size: var(--workspace-secondary)!important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+}
+body[data-role=admin] .admin-notif-item .notification-state.is-chay {
+  background: var(--avocado, #edf2e1) !important;
+  color: var(--ink, #2d241e) !important;
+  border: 1px solid var(--success, #6f9940) !important;
+}
+body[data-role=admin] .admin-notif-item .notification-state.is-man {
+  background: var(--card) !important;
+  color: #6f6053 !important;
+  border: 1px solid #e7a545 !important;
+}
+body[data-role=admin] .admin-notif-item .notif-reason-text {
+  margin: 0 !important;
+  font-size: var(--workspace-secondary)!important;
+  color: #6f6053 !important;
+}
+
+/* ===== Phase 3: Admin Student-Segment Insights ===== */
+.insight-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed #d8cbb8;
+  font-size: var(--workspace-secondary);
+}
+.insight-kv-row:last-child {
+  border-bottom: none;
+}
+.insight-pantry-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f7ecdb;
+  color: #6f6053;
+  border: 1px solid #f7ecdb;
+  font-size: var(--workspace-secondary);
+}
+.admin-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 767px) {
+  .admin-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.insight-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.insight-subcard {
+  padding: 14px;
+}
+.insight-subcard-title {
+  margin: 0 0 8px;
+  font-size: var(--workspace-secondary);
+}
+.insight-bar-item {
+  margin-bottom: 8px;
+}
+progress.insight-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #6f6053;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+progress.insight-progress::-webkit-progress-bar {
+  background-color: #6f6053;
+  border-radius: 999px;
+}
+progress.insight-progress::-webkit-progress-value {
+  background-color: #cc010a;
+  border-radius: 999px;
+}
+progress.insight-progress::-moz-progress-bar {
+  background-color: #cc010a;
+  border-radius: 999px;
+}
+
+/* ─── Admin Warm 3-Color & Mobile-First Alignment ─── */
+body[data-role=admin] {
+  background: var(--page) !important;
+  color: var(--ink) !important;
+}
+body[data-role=admin] .card,
+body[data-role=admin] .commercial-kpi-card,
+body[data-role=admin] .commercial-demand-card,
+body[data-role=admin] .admin-report-section {
+  background: var(--card) !important;
+  border-color: #d8cbb8 !important;
+  border-radius: 18px !important;
+}
+body[data-role=admin] .main-nav {
+  background: var(--nav-surface) !important;
+  border-color: #d8cbb8 !important;
+}
+body[data-role=admin] .main-nav a[aria-current="page"] {
+  background: var(--primary) !important;
+  color: #fffaf5 !important;
+  border-color: var(--primary) !important;
+}
+body[data-role=admin] .insight-pantry-pill {
+  background: #f7ecdb !important;
+  color: #6f6053 !important;
+  border-color: #d8cbb8 !important;
+}
+body[data-role=admin] .auth-primary {
+  background: #cc010a !important;
+  border-color: #cc010a !important;
+  color: #fffaf5 !important;
+}
+@media (max-width: 767px) {
+  body[data-role=admin] main {
+    padding: 14px 12px 92px !important;
+  }
+  body[data-role=admin] .demand-header,
+  body[data-role=admin] .report-section-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  body[data-role=admin] .admin-insights-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body[data-role=admin] .report-vchart,
+  body[data-role=admin] .report-vchart-bars,
+  body[data-role=admin] .report-vchart-plot,
+  body[data-role=admin] .report-vchart-plot.is-wide {
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 4px !important;
+  }
+  body[data-role=admin] .report-vchart-col {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+  }
+  body[data-role=admin] .vbar-count,
+  body[data-role=admin] .vbar-gmv,
+  body[data-role=admin] .report-vchart-x {
+    font-size: var(--workspace-secondary)!important;
+  }
+}
+
+/* Bulk CSV Export / Import Toolbar & Dialog */
+body[data-role=admin] .admin-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+body[data-role=admin] .admin-bulk-bar a.auth-secondary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body[data-role=admin] :is(.admin-bulk-bar, .moderation-excel-toolbar) > .auth-secondary {
+  min-height: 44px;
+  background: var(--nav-surface, #fffaf5) !important;
+  color: var(--primary-dark, #4e070c) !important;
+  border-color: var(--line, #d8cbb8) !important;
+}
+body[data-role=admin] :is(.admin-bulk-bar > button.auth-secondary, .moderation-excel-toolbar > button.auth-primary) {
+  background: var(--primary, #cc010a) !important;
+  color: #fffaf5 !important;
+  border-color: var(--primary, #cc010a) !important;
+}
+body[data-role=admin] :is(.admin-bulk-bar > button.auth-secondary, .moderation-excel-toolbar > button.auth-primary):hover {
+  background: var(--primary-hover, #d22701) !important;
+  border-color: var(--primary-hover, #d22701) !important;
+}
+.bulk-import-dialog .bulk-import-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+.bulk-import-dialog .bulk-import-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1.5px dashed #d8cbb8;
+  border-radius: 12px;
+  background: var(--card);
+  font-weight: 600;
+}
+.bulk-import-dialog .bulk-import-preview,
+.bulk-import-dialog .bulk-import-error {
+  margin: 0;
+}
+.bulk-import-dialog .bulk-import-form > :empty {
+  display: none;
+}
+.bulk-import-dialog .editor-actions {
+  padding-top: 4px;
+}
+.bulk-import-dialog .bulk-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Removed obsolete catalog-review-dialog / catalog-review-table rules */
+
+/* ─── Mobile Typography & Compact Scale Only (max-width: 767px) ─── */
+@media (max-width: 767px) {
+  body[data-role=admin] {
+    font-size: var(--workspace-secondary)!important;
+    line-height: 1.45 !important;
+  }
+  body[data-role=admin] h1,
+  body[data-role=admin] .page-heading h1,
+  body[data-role=admin] .admin-page-header h1 {
+    font-size: var(--workspace-text)!important;
+    line-height: 1.3 !important;
+  }
+  body[data-role=admin] h2 {
+    font-size: var(--workspace-text)!important;
+    line-height: 1.35 !important;
+  }
+  body[data-role=admin] .card {
+    padding: 14px !important;
+  }
+  body[data-role=admin] p,
+  body[data-role=admin] label,
+  body[data-role=admin] button,
+  body[data-role=admin] input,
+  body[data-role=admin] select,
+  body[data-role=admin] textarea {
+    font-size: var(--workspace-secondary)!important;
+  }
+}
+
+/* Proposal report: neutral rows, restrained status colors, explicit interaction states. */
+body[data-role=admin] .commercial-pipeline-section {
+  --report-hover: color-mix(in srgb, var(--line) 24%, var(--card));
+  --report-pressed: color-mix(in srgb, var(--line) 42%, var(--card));
+}
+body[data-role=admin] .commercial-pipeline-section .admin-report-table thead th {
+  background: color-mix(in srgb, var(--line) 18%, var(--card)) !important;
+  color: var(--muted) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .admin-report-table tbody tr > :is(th, td) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  transition: background-color .15s ease;
+}
+body[data-role=admin] .commercial-pipeline-section .admin-report-table tbody tr:is(:hover, :focus-within) > :is(th, td) {
+  background: var(--report-hover) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .admin-report-table tbody tr:active > :is(th, td) {
+  background: var(--report-pressed) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-badge {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  cursor: default;
+}
+body[data-role=admin] .commercial-pipeline-section .report-badge.state-pending {
+  background: color-mix(in srgb, var(--accent) 22%, var(--card)) !important;
+  color: color-mix(in srgb, var(--accent) 25%, var(--ink)) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-badge.state-active {
+  background: color-mix(in srgb, var(--success) 11%, var(--card)) !important;
+  color: color-mix(in srgb, var(--success) 48%, var(--ink)) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-badge.state-rejected {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card)) !important;
+  color: var(--primary-dark) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-badge.state-stopped {
+  background: color-mix(in srgb, var(--muted) 11%, var(--card)) !important;
+  color: var(--muted) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-status-track {
+  background: color-mix(in srgb, var(--line) 40%, var(--card)) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-role=admin] .commercial-pipeline-section .report-status-fill.state-pending { background: var(--accent) !important; }
+body[data-role=admin] .commercial-pipeline-section .report-status-fill.state-active { background: color-mix(in srgb, var(--success) 75%, var(--ink)) !important; }
+body[data-role=admin] .commercial-pipeline-section .report-status-fill.state-rejected { background: var(--primary) !important; }
+body[data-role=admin] .commercial-pipeline-section .report-status-fill.state-stopped { background: var(--muted) !important; }
+body[data-role=admin] .commercial-pipeline-section .table-action-btn {
+  box-shadow: none !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-secondary:hover {
+  background: var(--report-hover) !important;
+  border-color: var(--muted) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-secondary:active {
+  background: var(--report-pressed) !important;
+  color: var(--ink) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--card) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-primary:hover,
+body[data-role=admin] .commercial-pipeline-section .table-action-btn.auth-primary:active {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: var(--card) !important;
+}
+body[data-role=admin] .commercial-pipeline-section .table-action-btn:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 3px;
+}

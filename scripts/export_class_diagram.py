@@ -1,6 +1,7 @@
 """Export an editable Draw.io class diagram from current ORM metadata/services."""
 
 import ast
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -17,7 +18,14 @@ SCHEMA_DOC = ROOT / "docs" / "database-design.md"
 ENTITY_PAGES = [
     (
         "01 Tài khoản và hồ sơ",
-        ["TaiKhoan", "PhienDangNhap", "HoSoAnUong", "NgayAnChay", "HoSoDungCu", "NguyenLieuCanTranh"],
+        [
+            "TaiKhoan",
+            "PhienDangNhap",
+            "HoSoAnUong",
+            "NgayAnChay",
+            "HoSoDungCu",
+            "NguyenLieuCanTranh",
+        ],
         ["DungCu", "NguyenLieu"],
     ),
     (
@@ -54,7 +62,10 @@ ENTITY_PAGES = [
     ),
 ]
 SERVICE_PAGES = [
-    ("06 Dịch vụ: tài khoản, kế hoạch", ["auth", "profile", "planning", "menus", "shopping", "statistics"]),
+    (
+        "06 Dịch vụ: tài khoản, kế hoạch",
+        ["auth", "profile", "planning", "menus", "shopping", "statistics"],
+    ),
     (
         "07 Dịch vụ: danh mục, đề xuất, báo cáo",
         [
@@ -69,7 +80,9 @@ SERVICE_PAGES = [
         ],
     ),
 ]
-SERVICE_DIR = ROOT / "backend" / "app" / "services"
+SOURCE_MAP = json.loads(
+    Path(__file__).with_name("ban_do_ma_nguon.json").read_text(encoding="utf-8")
+)
 
 
 def cell(parent, identity, value="", style="", vertex=False, edge=False):
@@ -169,7 +182,9 @@ def clean_type(column):
 
 def entity_html(table, primary=False):
     rows = []
-    columns = table.columns if primary else [column for column in table.columns if column.primary_key]
+    columns = (
+        table.columns if primary else [column for column in table.columns if column.primary_key]
+    )
     for column in columns:
         markers = []
         if column.primary_key:
@@ -201,8 +216,7 @@ def add_fk_edges(root, tables, nodes, prefix):
             if table.name not in nodes or target_name not in nodes:
                 continue
             refs = ", ".join(
-                f"{element.parent.name} → {element.column.name}"
-                for element in constraint.elements
+                f"{element.parent.name} → {element.column.name}" for element in constraint.elements
             )
             edge = cell(
                 root,
@@ -255,7 +269,9 @@ def add_entity_page(mxfile, page_index, page_spec):
             add_box(
                 root,
                 identity,
-                f"<i>«entity»</i> {table_name}" if is_primary else f"<i>«tham chiếu»</i> {table_name}",
+                f"<i>«entity»</i> {table_name}"
+                if is_primary
+                else f"<i>«tham chiếu»</i> {table_name}",
                 body,
                 x,
                 y,
@@ -267,22 +283,31 @@ def add_entity_page(mxfile, page_index, page_spec):
             nodes[table_name] = identity
             y += height + 24
     add_fk_edges(root, [tables[name] for name in primary_names], nodes, f"page-{page_index}")
-    page_height = max(
-        sum(node_height(entity_html(tables[name], name in primary_names), 18, 58, 104) + 24 for name in col)
-        for col in columns
-    ) + 170
+    page_height = (
+        max(
+            sum(
+                node_height(entity_html(tables[name], name in primary_names), 18, 58, 104) + 24
+                for name in col
+            )
+            for col in columns
+        )
+        + 170
+    )
     mxfile.find(f"./diagram[@id='page-{page_index}']/mxGraphModel").set(
         "pageHeight", str(max(1100, page_height))
     )
 
 
 def service_methods(module):
-    source = (SERVICE_DIR / f"{module}.py").read_text(encoding="utf-8")
+    source = (ROOT / SOURCE_MAP["services"][module]).read_text(encoding="utf-8")
     tree = ast.parse(source)
     return [
         item.name
-        for item in tree.body
-        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and not item.name.startswith("_")
+        for owner in tree.body
+        if isinstance(owner, ast.ClassDef)
+        for item in owner.body
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and not item.name.startswith("_")
     ]
 
 
@@ -292,7 +317,7 @@ def add_service_page(mxfile, page_index, spec):
     add_title(
         root,
         name.split(" ", 1)[1],
-        "Các module dịch vụ và hàm public đọc trực tiếp từ backend/app/services. "
+        "Các class dịch vụ và method public đọc từ thư mục vai trò/chức năng. "
         "Các thao tác nghiệp vụ nằm ở service, không gắn giả làm method của entity.",
         1600,
     )
@@ -311,7 +336,7 @@ def add_service_page(mxfile, page_index, spec):
         add_box(
             root,
             identity,
-            f"<i>«service»</i> {module}.py",
+            f"<i>«service»</i> {SOURCE_MAP['classes'][module]}",
             body,
             left + col * (col_width + gap),
             y,
@@ -394,7 +419,7 @@ def add_overview(mxfile, entity_count, column_count, fk_count, revision):
         "<br>Thực thể tham chiếu màu xám chỉ rút gọn để nối quan hệ giữa các trang."
         "<br>Đường có nhãn FK đi từ lớp chứa FK đến lớp được tham chiếu."
         "<br><br>Source: backend/app/models/schema.py và các delta đang áp dụng; "
-        "service signatures đọc từ backend/app/services."
+        "service signatures đọc từ class trong thư mục vai trò/chức năng."
         "<br><br>Đây là UML domain/application view, không phải ERD vật lý để tạo DB. "
         "Không gồm technical Alembic/sysdiagrams.",
         60,

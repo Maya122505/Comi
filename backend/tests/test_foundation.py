@@ -34,7 +34,15 @@ def test_frontend_is_same_origin_and_has_security_headers(client):
     assert "script-src 'self'" in response.headers["content-security-policy"]
 
 
-@pytest.mark.parametrize("path", ["/css/app.css", "/js/app.js", "/js/api.js", "/assets/brand.svg"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/css/dung_chung/khung_ung_dung.css",
+        "/js/ung_dung.js",
+        "/js/dung_chung/ket_noi/yeu_cau_api.js",
+        "/assets/brand.svg",
+    ],
+)
 def test_static_assets(client, path):
     response = client.get(path)
     assert response.status_code == 200

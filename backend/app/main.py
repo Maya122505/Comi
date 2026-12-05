@@ -13,24 +13,27 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from backend.app.config import Settings
-from backend.app.routers.auth import router as auth_router
-from backend.app.routers.dish_catalog import router as dish_catalog_router
-from backend.app.routers.feedback import router as feedback_router
-from backend.app.routers.health import router as health_router
-from backend.app.routers.images import router as images_router
-from backend.app.routers.ingredient_catalog import router as ingredient_catalog_router
-from backend.app.routers.menus import router as menus_router
-from backend.app.routers.moderation import router as moderation_router
-from backend.app.routers.notifications import router as notifications_router
-from backend.app.routers.pantry import router as pantry_router
-from backend.app.routers.planning import router as planning_router
-from backend.app.routers.profile import router as profile_router
-from backend.app.routers.proposals import router as proposals_router
-from backend.app.routers.shopping import router as shopping_router
-from backend.app.routers.statistics import router as statistics_router
-from backend.app.routers.student_catalog import router as student_catalog_router
-from backend.app.routers.system_reports import router as system_reports_router
-from backend.app.services.auth import AuthError
+from backend.app.dung_chung.hinh_anh.dinh_tuyen import router as images_router
+from backend.app.dung_chung.suc_khoe.dinh_tuyen import router as health_router
+from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
+from backend.app.khach.xac_thuc.dinh_tuyen import router as auth_router
+from backend.app.quan_tri_vien.bao_cao.dinh_tuyen import router as system_reports_router
+from backend.app.quan_tri_vien.danh_gia.dinh_tuyen import router as admin_feedback_router
+from backend.app.quan_tri_vien.duyet_de_xuat.dinh_tuyen import router as moderation_router
+from backend.app.quan_tri_vien.quan_ly_mon_an.dinh_tuyen import router as dish_catalog_router
+from backend.app.quan_tri_vien.quan_ly_nguyen_lieu.dinh_tuyen import (
+    router as ingredient_catalog_router,
+)
+from backend.app.sinh_vien.danh_gia.dinh_tuyen import router as feedback_router
+from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import router as proposals_router
+from backend.app.sinh_vien.di_cho.dinh_tuyen import router as shopping_router
+from backend.app.sinh_vien.ho_so.dinh_tuyen import router as profile_router
+from backend.app.sinh_vien.kho_mon_an.dinh_tuyen import router as student_catalog_router
+from backend.app.sinh_vien.kho_nguyen_lieu.dinh_tuyen import router as pantry_router
+from backend.app.sinh_vien.lap_thuc_don.dinh_tuyen import router as planning_router
+from backend.app.sinh_vien.thong_bao.dinh_tuyen import router as notifications_router
+from backend.app.sinh_vien.thong_ke.dinh_tuyen import router as statistics_router
+from backend.app.sinh_vien.thuc_don.dinh_tuyen import router as menus_router
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 logger = logging.getLogger("mamplan")
@@ -71,11 +74,11 @@ def create_app():
         elif request.url.path == "/":
             response.headers["Cache-Control"] = "no-cache"
             response.headers["Content-Security-Policy"] = (
-                "default-src 'self'; script-src 'self'; style-src 'self'; "
-                "img-src 'self' data:; connect-src 'self'; font-src 'self'; "
-                "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+                "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
             )
-        elif response.status_code == 200 and request.url.path.startswith(("/css/", "/js/", "/assets/")):
+        elif response.status_code == 200 and request.url.path.startswith(
+            ("/css/", "/js/", "/assets/")
+        ):
             if request.query_params.get("v"):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.url.path.startswith("/assets/"):
@@ -154,6 +157,7 @@ def create_app():
     app.include_router(dish_catalog_router)
     app.include_router(notifications_router)
     app.include_router(feedback_router)
+    app.include_router(admin_feedback_router)
     app.include_router(pantry_router)
     app.include_router(menus_router)
     app.include_router(planning_router)

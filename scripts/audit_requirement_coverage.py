@@ -7,6 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "20261102T060531_712135Z"
+SOURCE_MAP = json.loads(
+    Path(__file__).with_name("ban_do_ma_nguon.json").read_text(encoding="utf-8")
+)
 # UC, SRS block, module, frontend, principal tables. Not an exhaustive SQL access list.
 MAPPING = [
     ("1", "0185", "auth", "auth", "TaiKhoan, PhienDangNhap, HoSoAnUong"),
@@ -103,9 +106,9 @@ def main():
     for index, (uc, block, module, frontend, tables) in enumerate(MAPPING, 1):
         test_module = "menu" if module == "menus" else module
         paths = [
-            f"backend/app/routers/{module}.py",
-            f"backend/app/services/{module}.py",
-            f"frontend/js/{frontend}.js",
+            SOURCE_MAP["routers"][module],
+            SOURCE_MAP["services"][module],
+            SOURCE_MAP["frontend"][frontend],
             f"scripts/test_{test_module}_api.py",
             f"scripts/test_{test_module}_browser.py",
         ]

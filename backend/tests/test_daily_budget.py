@@ -6,7 +6,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from backend.app.services import auth, planning
+from backend.app.dung_chung.xac_thuc import dich_vu as auth
+from backend.app.sinh_vien.lap_thuc_don import dich_vu as planning
 
 
 def context(budget=700, prices=(40, 120)):
@@ -31,9 +32,9 @@ def context(budget=700, prices=(40, 120)):
 
 
 def prepare(monkeypatch, ctx):
-    monkeypatch.setattr(planning, "context", lambda *a: ctx)
-    monkeypatch.setattr(planning.menus, "lock_account", lambda *a: None)
-    monkeypatch.setattr(planning, "check_start", lambda start: start)
+    monkeypatch.setattr(planning.DichVuLapThucDon, "tao_ngu_canh", lambda *a: ctx)
+    monkeypatch.setattr(planning.menus.DichVuThucDon, "khoa_tai_khoan", lambda *a: None)
+    monkeypatch.setattr(planning.DichVuLapThucDon, "kiem_tra_ngay_bat_dau", lambda start: start)
 
 
 @pytest.mark.parametrize(("own_cost", "expected"), [(90, 2), (101, 1)])
@@ -44,9 +45,7 @@ def test_preview_prefers_own_recipe_only_if_it_fits_daily_budget(monkeypatch, ow
     prepare(monkeypatch, ctx)
     start = dt.date(2026, 11, 9)
     requested = [{"date": start, "loaiBua": "TRUA", "count": 1}]
-
-    result = planning.preview(None, 1, start, requested)
-
+    result = planning.DichVuLapThucDon(None).xem_truoc(1, start, requested)
     assert result["meals"][0]["dishes"][0]["maMon"] == expected
 
 
@@ -62,7 +61,7 @@ def test_preview_prefers_own_recipe_only_if_it_fits_daily_budget(monkeypatch, ow
     ],
 )
 def test_floor_daily(weekly, daily):
-    assert planning.daily_budget(weekly) == daily
+    assert planning.DichVuLapThucDon.ngan_sach_ngay(weekly) == daily
 
 
 @pytest.mark.parametrize(("candidate_cost", "expected"), [(55, 3), (65, 2)])
@@ -75,7 +74,7 @@ def test_reuse_lunch_ingredients_only_within_budget(candidate_cost, expected):
         {"date": "2026-11-09", "loaiBua": "TRUA", "count": 1, "versions": [1]},
         {"date": "2026-11-09", "loaiBua": "TOI", "count": 1, "versions": [2]},
     ]
-    planning.prefer_lunch_ingredients(
+    planning.DichVuLapThucDon.uu_tien_nguyen_lieu_bua_trua(
         ctx, meals, [[], [ctx["templates"][3]]], float("inf")
     )
     assert meals[0]["versions"] == [1]
@@ -85,8 +84,8 @@ def test_reuse_lunch_ingredients_only_within_budget(candidate_cost, expected):
 def test_daily_sum_all_meals_no_transfers():
     ctx = context()
     meals = [{"date": "2026-11-09", "versions": [1, 1]}, {"date": "2026-11-09", "versions": [1]}]
-    assert not planning.within_daily_budget(ctx, meals)
-    assert planning.within_daily_budget(
+    assert not planning.DichVuLapThucDon.trong_ngan_sach_ngay(ctx, meals)
+    assert planning.DichVuLapThucDon.trong_ngan_sach_ngay(
         ctx, [{"date": "2026-11-09", "versions": [1]}, {"date": "2026-11-10", "versions": [1]}]
     )
 
@@ -94,25 +93,22 @@ def test_daily_sum_all_meals_no_transfers():
 def test_account_eatout_does_not_change_other_cooked_meals(monkeypatch):
     ctx = context(prices=(300,))
     ctx["profile"]["soNguoiAn"] = 3
-    ctx["templates"][1]["leaves"] = [{
-        "maNguyenLieu": "ingredient",
-        "soLuongChot": Decimal(3),
-        "heSoNguon": Decimal(1),
-        "donGiaChot": Decimal(100),
-        "heSoQuyDoiChot": Decimal(1),
-        "thanhTienChot": Decimal(300),
-    }]
-    ctx["eatOutMeals"] = [{
-        "ngayAn": "2026-11-09",
-        "loaiBua": "TRUA",
-        "chiPhi": 500,
-    }]
+    ctx["templates"][1]["leaves"] = [
+        {
+            "maNguyenLieu": "ingredient",
+            "soLuongChot": Decimal(3),
+            "heSoNguon": Decimal(1),
+            "donGiaChot": Decimal(100),
+            "heSoQuyDoiChot": Decimal(1),
+            "thanhTienChot": Decimal(300),
+        }
+    ]
+    ctx["eatOutMeals"] = [{"ngayAn": "2026-11-09", "loaiBua": "TRUA", "chiPhi": 500}]
     meal = {"date": "2026-11-09", "loaiBua": "TOI", "count": 1, "versions": [1]}
-    monkeypatch.setattr(planning.rice_side, "cost", lambda *_: Decimal(0))
-
+    monkeypatch.setattr(planning.rice_side.ComKem, "chi_phi", lambda *_: Decimal(0))
     assert ctx["templates"][1]["cost"] == 300
-    assert planning.daily_costs(ctx, [meal]) == {"2026-11-09": Decimal(300)}
-    preview = planning.public_preview(ctx, 1, dt.date(2026, 11, 9), [meal])
+    assert planning.DichVuLapThucDon.chi_phi_theo_ngay(ctx, [meal]) == {"2026-11-09": Decimal(300)}
+    preview = planning.DichVuLapThucDon.du_lieu_xem_truoc(ctx, 1, dt.date(2026, 11, 9), [meal])
     assert preview["meals"][0]["dishes"][0]["chiPhi"] == "300"
 
 
@@ -123,7 +119,7 @@ def test_preview_falls_back_when_unique_week_breaks_daily_cap(monkeypatch):
         {"date": dt.date(2026, 11, 9), "loaiBua": "SANG", "count": 1},
         {"date": dt.date(2026, 11, 10), "loaiBua": "SANG", "count": 1},
     ]
-    result = planning.preview(None, 1, dt.date(2026, 11, 9), requested)
+    result = planning.DichVuLapThucDon(None).xem_truoc(1, dt.date(2026, 11, 9), requested)
     assert result["nganSachNgay"] == "100"
     assert result["duToanTheoNgay"] == {"2026-11-09": "40", "2026-11-10": "40"}
 
@@ -132,11 +128,8 @@ def test_daily_infeasible_even_when_week_suffices(monkeypatch):
     ctx = context(prices=(60, 70))
     prepare(monkeypatch, ctx)
     with pytest.raises(auth.AuthError) as error:
-        planning.preview(
-            None,
-            1,
-            dt.date(2026, 11, 9),
-            [{"date": dt.date(2026, 11, 9), "loaiBua": "SANG", "count": 2}],
+        planning.DichVuLapThucDon(None).xem_truoc(
+            1, dt.date(2026, 11, 9), [{"date": dt.date(2026, 11, 9), "loaiBua": "SANG", "count": 2}]
         )
     assert error.value.code == "DAILY_BUDGET_EXCEEDED"
     assert "09/11/2026" in error.value.message
@@ -153,8 +146,7 @@ def test_reserve_future_meals_in_same_day(monkeypatch):
     ctx["templates"][2]["meals"] = {"TRUA"}
     ctx["templates"][3]["meals"] = {"TRUA"}
     ctx["templates"][4]["meals"] = {"TOI"}
-    result = planning.preview(
-        None,
+    result = planning.DichVuLapThucDon(None).xem_truoc(
         1,
         dt.date(2026, 11, 9),
         [
@@ -171,33 +163,39 @@ def test_swap_filters_daily_over_budget(monkeypatch):
         {"date": "2026-11-09", "loaiBua": "SANG", "count": 1, "versions": [1]},
         {"date": "2026-11-09", "loaiBua": "TRUA", "count": 1, "versions": [1]},
     ]
-    monkeypatch.setattr(planning, "validated", lambda *a: (ctx, dt.date(2026, 11, 9), meals))
-    assert planning.alternatives(None, 1, "proof", 0, 0)[3] == []
+    monkeypatch.setattr(
+        planning.DichVuLapThucDon,
+        "kiem_tra_ban_chon",
+        lambda *a: (ctx, dt.date(2026, 11, 9), meals),
+    )
+    assert planning.DichVuLapThucDon(None).mon_thay_the(1, "proof", 0, 0)[3] == []
     with pytest.raises(auth.AuthError):
-        planning.swap(None, 1, "proof", 0, 0, 2)
+        planning.DichVuLapThucDon(None).doi_mon(1, "proof", 0, 0, 2)
 
 
 def test_signed_preview_over_daily_cap_cannot_confirm(monkeypatch):
     ctx = context()
     prepare(monkeypatch, ctx)
     meals = [{"date": "2026-11-09", "loaiBua": "SANG", "count": 1, "versions": [2]}]
-    proof = planning.encode(
-        {"account": 1, "start": "2026-11-09", "meals": meals, "basis": planning.basis(ctx, meals)}
+    proof = planning.DichVuLapThucDon.ma_hoa(
+        {
+            "account": 1,
+            "start": "2026-11-09",
+            "meals": meals,
+            "basis": planning.DichVuLapThucDon.co_so_tinh(ctx, meals),
+        }
     )
     cn = Mock()
     with pytest.raises(auth.AuthError):
-        planning.confirm(cn, 1, proof)
+        planning.DichVuLapThucDon(cn).xac_nhan(1, proof)
     cn.execute.assert_not_called()
 
 
 def test_daily_boundary_is_accepted(monkeypatch):
     ctx = context(prices=(100,))
     prepare(monkeypatch, ctx)
-    result = planning.preview(
-        None,
-        1,
-        dt.date(2026, 11, 9),
-        [{"date": dt.date(2026, 11, 9), "loaiBua": "TOI", "count": 1}],
+    result = planning.DichVuLapThucDon(None).xem_truoc(
+        1, dt.date(2026, 11, 9), [{"date": dt.date(2026, 11, 9), "loaiBua": "TOI", "count": 1}]
     )
     assert result["duToanTheoNgay"] == {"2026-11-09": "100"}
 
@@ -207,12 +205,12 @@ def test_eatout_spends_only_the_budget_of_its_date(monkeypatch):
     ctx["budget"] = Decimal(660000)
     ctx["eatOutTotal"] = Decimal(40000)
     ctx["eatOutMeals"] = [{"ngayAn": "2026-11-09", "chiPhi": 40000}]
-    monkeypatch.setattr(planning.rice_side, "cost", lambda *_: Decimal(0))
+    monkeypatch.setattr(planning.rice_side.ComKem, "chi_phi", lambda *_: Decimal(0))
     meal = {"date": "2026-11-09", "versions": [1]}
-    assert planning.combined_day_limit(ctx) == 100000
-    assert planning.remaining_day_budget(ctx, "2026-11-09") == 60000
-    assert not planning.within_daily_budget(ctx, [meal])
-    assert planning.within_daily_budget(ctx, [meal | {"date": "2026-11-10"}])
+    assert planning.DichVuLapThucDon.gioi_han_tong_ngay(ctx) == 100000
+    assert planning.DichVuLapThucDon.ngan_sach_ngay_con_lai(ctx, "2026-11-09") == 60000
+    assert not planning.DichVuLapThucDon.trong_ngan_sach_ngay(ctx, [meal])
+    assert planning.DichVuLapThucDon.trong_ngan_sach_ngay(ctx, [meal | {"date": "2026-11-10"}])
 
 
 def test_daily_cap_applies_even_on_a_day_with_only_eatout():
@@ -221,7 +219,7 @@ def test_daily_cap_applies_even_on_a_day_with_only_eatout():
         "eatOutTotal": Decimal(100001),
         "eatOutMeals": [{"ngayAn": "2026-11-09", "chiPhi": 100001}],
     }
-    assert not planning.within_daily_budget(ctx, [])
+    assert not planning.DichVuLapThucDon.trong_ngan_sach_ngay(ctx, [])
 
 
 def test_preview_reserves_eatout_on_its_date_only(monkeypatch):
@@ -229,13 +227,14 @@ def test_preview_reserves_eatout_on_its_date_only(monkeypatch):
     next_day = start + dt.timedelta(days=1)
     entries = [{"ngayAn": start.isoformat(), "loaiBua": "SANG", "chiPhi": 50, "ghiChu": None}]
     prepare(monkeypatch, context(prices=(70,)))
-    monkeypatch.setattr(planning, "draft_eatout", lambda *_: (entries, []))
+    monkeypatch.setattr(planning.DichVuLapThucDon, "nhap_an_ngoai", lambda *_: (entries, []))
     meal = {"date": start, "loaiBua": "TOI", "count": 1}
     with pytest.raises(auth.AuthError, match="DAILY_BUDGET_EXCEEDED"):
-        planning.preview(None, 1, start, [meal], eat_out_meals=entries)
-
+        planning.DichVuLapThucDon(None).xem_truoc(1, start, [meal], eat_out_meals=entries)
     prepare(monkeypatch, context(prices=(70,)))
-    preview = planning.preview(None, 1, start, [meal | {"date": next_day}], eat_out_meals=entries)
+    preview = planning.DichVuLapThucDon(None).xem_truoc(
+        1, start, [meal | {"date": next_day}], eat_out_meals=entries
+    )
     assert preview["nganSach"] == "650"
     assert preview["nganSachNgay"] == "100"
     assert preview["duToanTheoNgay"] == {next_day.isoformat(): "70"}
