@@ -79,13 +79,13 @@ class ConsumeMealBody(RequestBody):
 
 @router.post("/api/pantry/consume-meal")
 def post_consume_meal(request: Request, body: ConsumeMealBody):
-    with lay_bo_ket_noi(request).begin() as cn:
-        session = lay_phien(cn, request, True)
-        if session["vaiTro"] != auth.STUDENT:
-            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
-        return pantry.DichVuKhoNguyenLieu(cn).tru_kho_theo_bua(
-            session["maTaiKhoan"], body.dishIds, body.servings
-        )
+    """Legacy endpoint; disable it because dish IDs do not identify a week."""
+    del request, body
+    raise auth.AuthError(
+        410,
+        "LEGACY_ENDPOINT_DISABLED",
+        "Đường dẫn cũ đã bị khóa. Hãy dùng thao tác nấu và trừ kho từ một bữa ăn cụ thể.",
+    )
 
 
 class EmptyPantryItemsBody(RequestBody):

@@ -8,6 +8,10 @@ from pydantic import ValidationError
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 from backend.app.quan_tri_vien.bao_cao.dich_vu import _tien_nguyen
 from backend.app.sinh_vien.di_cho.dich_vu import DichVuDiCho
+from backend.app.sinh_vien.kho_nguyen_lieu.dinh_tuyen import (
+    ConsumeMealBody,
+    post_consume_meal,
+)
 from backend.app.sinh_vien.lap_thuc_don.dich_vu import DichVuLapThucDon
 from backend.app.sinh_vien.lap_thuc_don.dinh_tuyen import Generate
 from backend.app.sinh_vien.thuc_don.dich_vu import (
@@ -89,6 +93,12 @@ def test_shopping_history_never_reprices_zero_snapshot_from_current_catalog():
     }
     current_ingredients = {7: {"giaThamChieu": Decimal("999999")}}
     assert DichVuDiCho._gia_goc_nguon(source, current_ingredients, {"kg": 1}, {}) == Decimal(0)
+
+
+def test_legacy_consume_meal_endpoint_is_disabled():
+    with pytest.raises(AuthError) as error:
+        post_consume_meal(Mock(), ConsumeMealBody(dishIds=[101]))
+    assert error.value.code == "LEGACY_ENDPOINT_DISABLED"
 
 
 def test_reports_keep_large_money_exact_without_float_conversion():
