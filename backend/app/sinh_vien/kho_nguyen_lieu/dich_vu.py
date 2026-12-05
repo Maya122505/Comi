@@ -331,6 +331,18 @@ class DichVuKhoNguyenLieu:
     def danh_dau_nguyen_lieu_het(self, ma_tai_khoan, ma_bua_an, ingredient_codes):
         ket_noi = self.ket_noi
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, True)
+        bua_an, thuc_don = (
+            DichVuKhoNguyenLieu.lay_bang("BuaAn"),
+            DichVuKhoNguyenLieu.lay_bang("ThucDon"),
+        )
+        meal = ket_noi.execute(
+            sa.select(bua_an.c.ngayAn)
+            .join(thuc_don, thuc_don.c.maThucDon == bua_an.c.maThucDon)
+            .where(bua_an.c.maBuaAn == ma_bua_an, thuc_don.c.maTaiKhoan == ma_tai_khoan)
+        ).first()
+        if meal is None:
+            raise auth.AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(meal["ngayAn"])
         duoc_phep = {
             muc["maNguyenLieu"]
             for muc in self.nguyen_lieu_trong_kho_cua_bua(ma_tai_khoan, ma_bua_an)
@@ -375,7 +387,7 @@ class DichVuKhoNguyenLieu:
             DichVuKhoNguyenLieu.lay_bang(ten) for ten in ("BuaAn", "ThucDon", "NguyenLieuKeHoach")
         )
         da_luu = ket_noi.execute(
-            sa.select(bua_an.c.daNau)
+            sa.select(bua_an.c.daNau, bua_an.c.ngayAn)
             .join(thuc_don, thuc_don.c.maThucDon == bua_an.c.maThucDon)
             .where(bua_an.c.maBuaAn == ma_bua_an, thuc_don.c.maTaiKhoan == ma_tai_khoan)
         ).first()
@@ -383,6 +395,7 @@ class DichVuKhoNguyenLieu:
             raise auth.AuthError(
                 404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn."
             )
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(da_luu["ngayAn"])
         if da_luu.daNau:
             return {
                 "consumedCount": 0,

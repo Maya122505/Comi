@@ -32,6 +32,18 @@ const formatVnd = (v) => {
   const da_lam_tron_len = n > 0 ? Math.ceil(n / 1000) * 1000 : 0;
   return `${new Intl.NumberFormat('vi-VN').format(da_lam_tron_len)} VNĐ`;
 };
+const dau_tuan_viet_nam = () => {
+  const hom_nay = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  const ngay = new Date(`${hom_nay}T00:00:00Z`);
+  ngay.setUTCDate(ngay.getUTCDate() - ((ngay.getUTCDay() + 6) % 7));
+  return ngay.toISOString().slice(0, 10);
+};
+const tuan_da_khoa = (start) => Boolean(start && start < dau_tuan_viet_nam());
 let thuc_don_thong_bao_noi_bo_hen_gio;
 function hien_thuc_don_thong_bao_noi(thong_bao) {
   clearTimeout(thuc_don_thong_bao_noi_bo_hen_gio);
@@ -68,6 +80,7 @@ export class TrangThucDon {
     trang.ngay = undefined;
     trang.thu_tu = 0;
     trang.batchNoticeShown = false;
+    trang.tuan_da_khoa = false;
     trang.vung_chua.innerHTML = '<p role="status">Đang tải thực đơn…</p>';
     try {
       trang.phien = trang.phien_da_xac_minh ?? (await yeu_cau_xac_thuc('me'));
@@ -241,10 +254,14 @@ export class TrangThucDon {
       if (Array.isArray(yeu_thich_phan_hoi?.favorites))
         trang.yeu_thich_tap = new Set(yeu_thich_phan_hoi.favorites);
       trang.du_lieu = tiep_theo;
+      trang.tuan_da_khoa = tuan_da_khoa(trang.du_lieu.start);
       trang.bo_chon.value = trang.du_lieu.start;
-      trang.tao_nut.disabled = Boolean(trang.du_lieu.plan);
+      trang.tao_nut.disabled = Boolean(trang.du_lieu.plan) || trang.tuan_da_khoa;
       trang.vung_chua.querySelector('#menu-period').textContent =
-        `Tuần ${trang.du_lieu.start.split('-').reverse().join('/')} – ${trang.du_lieu.end.split('-').reverse().join('/')}`;
+        `Tuần ${trang.du_lieu.start.split('-').reverse().join('/')} – ${trang.du_lieu.end.split('-').reverse().join('/')}${trang.tuan_da_khoa ? ' · Đã khóa' : ''}`;
+      trang.danh_gia.textContent = trang.tuan_da_khoa
+        ? 'Tuần đã kết thúc và đang ở chế độ chỉ xem.'
+        : '';
       trang.vung_chua.querySelectorAll('[data-tab]').forEach((tao_nut) => {
         tao_nut.disabled = false;
       });
@@ -324,6 +341,9 @@ export class TrangThucDon {
           copyBtn.id = 'menu-copy-prev';
           copyBtn.className = 'auth-secondary menu-empty-btn';
           copyBtn.textContent = 'Dùng lại lịch tuần trước';
+          copyBtn.disabled = trang.tuan_da_khoa;
+          if (trang.tuan_da_khoa)
+            copyBtn.title = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
           copyBtn.onclick = () => {
             ++trang.thu_tu;
             khoi_tao_lap_thuc_don(trang.vung_chua, {
@@ -981,6 +1001,16 @@ export class TrangThucDon {
         phan.append(the);
       }
       danh_sach.append(phan);
+    }
+    if (trang.tuan_da_khoa) {
+      trang.noi_dung
+        .querySelectorAll(
+          '.meal-cooked-undo, .meal-add-dish-btn, .meal-eatout-check, .home-eatout-edit-link, .meal-eatout-note, .meal-eatout-input, .home-eatout-save, .meal-batch-inline-select, .meal-skip-link, .meal-consume-btn, .meal-swap-btn, .meal-remove-btn',
+        )
+        .forEach((nut) => {
+          nut.disabled = true;
+          nut.title = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
+        });
     }
   };
 }

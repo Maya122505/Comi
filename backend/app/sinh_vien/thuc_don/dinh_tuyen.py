@@ -1,11 +1,10 @@
 """UC3.3 endpoints; generation/confirmation await OQ-05."""
 
 import datetime as dt
-from decimal import Decimal
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Request, Response
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator
 
 from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
@@ -83,7 +82,7 @@ class EatOutBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ngayAn: dt.date
     loaiBua: Literal["SANG", "TRUA", "TOI"]
-    chiPhi: Annotated[Decimal, Field(ge=0)]
+    chiPhi: Annotated[StrictInt, Field(ge=0, le=999999999999999999)]
     ghiChu: str | None = None
     xacNhanVuotNganSach: StrictBool = True
 

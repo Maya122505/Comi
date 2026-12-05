@@ -9,8 +9,8 @@ import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261204-oo
 import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261204-oop-v1';
 import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261204-oop-v1';
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261204-oop-v1';
-import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261204-swap-close-fix-v1';
-import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261204-shopping-inline-err-v1';
+import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261206-week-lock-v1';
+import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261206-week-lock-v1';
 import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261204-stats-inline-actual-v2';
 import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261204-fav-type-filter-v1';
 import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261204-oop-v1';
@@ -57,6 +57,12 @@ let dau_cac_thong_bao = null;
 let shellSession = null;
 let hien_thi_thu_tu = 0;
 let renderedPage = null;
+function dat_bo_giao_dien_theo_vai_tro(vai_tro) {
+  const studentStyle = document.querySelector('#student-role-style');
+  const adminStyle = document.querySelector('#admin-role-style');
+  if (studentStyle) studentStyle.media = vai_tro === 'student' ? 'all' : 'not all';
+  if (adminStyle) adminStyle.media = vai_tro === 'admin' ? 'all' : 'not all';
+}
 const quan_tri_dieu_huong = [
   {
     id: 'admin',
@@ -93,6 +99,14 @@ const sinh_vien_cac_tuyen = new Set([
 function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
   const truoc_do = shellSession;
   shellSession = phien;
+  const vai_tro = dang_cho
+    ? 'pending'
+    : phien?.account.vaiTro === 'QUAN_TRI_VIEN'
+      ? 'admin'
+      : phien
+        ? 'student'
+        : 'guest';
+  dat_bo_giao_dien_theo_vai_tro(vai_tro);
   if (
     phien &&
     truoc_do &&

@@ -5,7 +5,6 @@ from decimal import Decimal
 
 import sqlalchemy as sa
 
-from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.sinh_vien.ho_so.dich_vu import DichVuHoSo
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
@@ -81,7 +80,7 @@ class DichVuDiCho:
         thuc_don = DichVuHoSo.lay_bang("ThucDon")
         dong = (
             ket_noi.execute(
-                sa.select(obj)
+                sa.select(obj, thuc_don.c.ngayBatDauTuan)
                 .join(thuc_don, thuc_don.c.maThucDon == obj.c.maThucDon)
                 .where(obj.c.maDotMua == ma_dot_mua, thuc_don.c.maTaiKhoan == ma_tai_khoan)
             )
@@ -275,6 +274,7 @@ class DichVuDiCho:
         ket_noi = self.ket_noi
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, True)
         thuc_don = self.thuc_don_cua_tai_khoan(ma_tai_khoan, ma_thuc_don)
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(thuc_don["ngayBatDauTuan"])
         if ten is None:
             ngay_bat_dau = thuc_don["ngayBatDauTuan"]
             ngay_ket_thuc = ngay_bat_dau + dt.timedelta(days=6)
@@ -327,63 +327,11 @@ class DichVuDiCho:
             )
         return {"maDotMua": dot_mua, "message": "Tạo đợt mua thành công!"}
 
-    def _bang_gia_tham_chieu(self, ma_cac_nguyen_lieu):
-        if not ma_cac_nguyen_lieu:
-            return {}, {}, {}
-        ket_noi = self.ket_noi
-        ing_tbl = DichVuHoSo.lay_bang("NguyenLieu")
-        unit_tbl = DichVuHoSo.lay_bang("DonVi")
-        conv_tbl = DichVuHoSo.lay_bang("NguyenLieuDonVi")
-        ings = {
-            r["maNguyenLieu"]: r
-            for r in ket_noi.execute(
-                sa.select(
-                    ing_tbl.c.maNguyenLieu,
-                    ing_tbl.c.giaThamChieu,
-                    ing_tbl.c.maDonViTinhGia,
-                ).where(ing_tbl.c.maNguyenLieu.in_(ma_cac_nguyen_lieu))
-            )
-            .mappings()
-            .all()
-        }
-        units = {
-            r["kyHieu"]: r["maDonVi"]
-            for r in ket_noi.execute(sa.select(unit_tbl.c.maDonVi, unit_tbl.c.kyHieu))
-            .mappings()
-            .all()
-        }
-        factors = {
-            (r["maNguyenLieu"], r["maDonVi"]): r["heSoQuyDoi"]
-            for r in ket_noi.execute(
-                sa.select(
-                    conv_tbl.c.maNguyenLieu,
-                    conv_tbl.c.maDonVi,
-                    conv_tbl.c.heSoQuyDoi,
-                ).where(conv_tbl.c.maNguyenLieu.in_(ma_cac_nguyen_lieu))
-            )
-            .mappings()
-            .all()
-        }
-        return ings, units, factors
-
     @staticmethod
     def _gia_goc_nguon(nguon, ings, units, factors):
-        da_chot = nguon["thanhTienChot"]
-        if da_chot > 0:
-            return da_chot
-        ing = ings.get(nguon["maNguyenLieu"])
-        source_unit = units.get(nguon["kyHieuDonViChot"])
-        if not ing or source_unit is None:
-            return Decimal(0)
-        source_factor = factors.get((nguon["maNguyenLieu"], source_unit))
-        price_factor = factors.get((nguon["maNguyenLieu"], ing["maDonViTinhGia"]))
-        if not source_factor or not price_factor or source_factor <= 0 or price_factor <= 0:
-            return Decimal(0)
-        return QuyTacCongThuc.tinh_tien_dong_da_chot(
-            nguon["soLuongChot"] * source_factor,
-            ing["giaThamChieu"],
-            price_factor,
-        )
+        """Return only the frozen amount; never reprice a historical source row."""
+        del ings, units, factors
+        return Decimal(nguon["thanhTienChot"] or 0)
 
     def _tap_tu_lanh(self, ma_tai_khoan):
         tu_lanh_tbl = DichVuHoSo.lay_bang("TuLanhSinhVien")
@@ -413,13 +361,7 @@ class DichVuDiCho:
             raise auth.AuthError(
                 409, "SHOPPING_HISTORY_MISMATCH", "Checklist không khớp nguồn nguyên liệu đã chốt."
             )
-        zero_ids = {
-            r["maNguyenLieu"]
-            for cac_dong in cac_nhom.values()
-            for r in cac_dong
-            if r["thanhTienChot"] == 0
-        }
-        ings, units, factors = self._bang_gia_tham_chieu(zero_ids)
+        ings = units = factors = {}
         du_lieu = {
             "maDotMua": ma_dot_mua,
             "tenDot": dong["tenDot"],
@@ -519,7 +461,8 @@ class DichVuDiCho:
                 422, "INVALID_STATE", "Nguyên liệu không thể vừa Đã có vừa Đã mua."
             )
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, True)
-        self.dot_mua_cua_tai_khoan(ma_tai_khoan, ma_dot_mua)
+        dot_mua = self.dot_mua_cua_tai_khoan(ma_tai_khoan, ma_dot_mua)
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(dot_mua["ngayBatDauTuan"])
         obj = DichVuHoSo.lay_bang("NguyenLieuDot")
         ket_qua = ket_noi.execute(
             obj.update()
@@ -536,7 +479,8 @@ class DichVuDiCho:
         ket_noi = self.ket_noi
         ngay = DichVuDiCho.kiem_tra_ngay_mua(ngay, thuc_te=True)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, True)
-        self.dot_mua_cua_tai_khoan(ma_tai_khoan, ma_dot_mua)
+        dot_mua = self.dot_mua_cua_tai_khoan(ma_tai_khoan, ma_dot_mua)
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(dot_mua["ngayBatDauTuan"])
         ket_noi.execute(
             DichVuHoSo.lay_bang("DotMua")
             .update()

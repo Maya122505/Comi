@@ -67,7 +67,7 @@ class Generate(StrictBody):
     __module__ = "backend.app.routers.planning"
     start: dt.date
     meals: list[Meal] = Field(min_length=1)
-    eatOutTotal: Annotated[Decimal, Field(ge=0)] = Decimal(0)
+    eatOutTotal: Annotated[StrictInt, Field(ge=0, le=999999999999999999)] = 0
     eatOutMeals: list[PlannedEatOut] | None = Field(default=None, max_length=21)
     preferPantry: bool = True
     preferFavorites: bool = True

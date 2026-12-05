@@ -55,6 +55,7 @@ def _setup_sqlite():
 
 def test_blocks_when_dot_mua_has_purchased_ingredient(monkeypatch):
     engine, md = _setup_sqlite()
+    current_week = menus.DichVuThucDon.dau_tuan()
     monkeypatch.setattr(menus.DichVuThucDon, "lay_bang", lambda name: md.tables[name])
     monkeypatch.setattr(menus.DichVuThucDon, "khoa_tai_khoan", lambda *a, **kw: None)
     with engine.begin() as cn:
@@ -66,7 +67,7 @@ def test_blocks_when_dot_mua_has_purchased_ingredient(monkeypatch):
                 maBuaAn=100,
                 maThucDon=1,
                 maDotMua=50,
-                ngayAn="2026-11-23",
+                ngayAn=current_week,
                 loaiBua="TRUA",
                 daNau=False,
                 heSoNauGop=1,
@@ -121,6 +122,7 @@ def test_allows_check_when_no_purchased_ingredient_for_meal(monkeypatch):
 
 def test_cannot_skip_a_cooked_meal(monkeypatch):
     engine, md = _setup_sqlite()
+    current_week = menus.DichVuThucDon.dau_tuan()
     monkeypatch.setattr(menus.DichVuThucDon, "lay_bang", lambda name: md.tables[name])
     monkeypatch.setattr(menus.DichVuThucDon, "khoa_tai_khoan", lambda *a, **kw: None)
     with engine.begin() as cn:
@@ -131,7 +133,7 @@ def test_cannot_skip_a_cooked_meal(monkeypatch):
             .values(
                 maBuaAn=100,
                 maThucDon=1,
-                ngayAn="2026-11-23",
+                ngayAn=current_week,
                 loaiBua="TRUA",
                 daNau=True,
                 heSoNauGop=1,
@@ -150,7 +152,7 @@ def test_batch_retry_does_not_apply_the_multiplier_again(monkeypatch):
     connection = Mock()
     connection.execute.return_value.mappings.return_value.one_or_none.return_value = {
         "maThucDon": 1,
-        "ngayAn": date(2026, 11, 23),
+        "ngayAn": menus.DichVuThucDon.dau_tuan(),
         "loaiBua": "TRUA",
         "heSoNauGop": 2,
     }
@@ -172,7 +174,7 @@ def test_can_reduce_batch_after_purchase_until_cooked(monkeypatch):
     monkeypatch.setattr(menus.DichVuThucDon, "_kiem_tra_bua_chua_mua", purchase_guard)
     connection = Mock()
     row = {
-        "ngayAn": date(2026, 11, 23),
+        "ngayAn": menus.DichVuThucDon.dau_tuan(),
         "loaiBua": "TRUA",
         "heSoNauGop": 2,
         "maDotMua": 50,

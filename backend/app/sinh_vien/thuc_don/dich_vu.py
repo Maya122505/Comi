@@ -10,6 +10,8 @@ from backend.app.dung_chung.cong_thuc.noi_dung import NoiDungCongThuc
 from backend.app.dung_chung.xac_thuc.dich_vu import ACCOUNT, AuthError
 from backend.app.models import metadata
 
+MAX_EAT_OUT_AMOUNT = Decimal("999999999999999999")
+
 
 class DichVuThucDon:
     """Xử lý DichVuThucDon.
@@ -46,6 +48,25 @@ class DichVuThucDon:
         except OverflowError:
             raise AuthError(422, "DATE_RANGE", "Tuần vượt miền ngày được hỗ trợ.") from None
         return monday
+
+    @staticmethod
+    def kiem_tra_tuan_chua_khoa(ngay):
+        """Block writes to a week after the Vietnam calendar moves to the next week."""
+        if isinstance(ngay, str):
+            try:
+                ngay = dt.date.fromisoformat(ngay)
+            except ValueError:
+                raise AuthError(422, "DATE_RANGE", "Ngày không hợp lệ.") from None
+        elif isinstance(ngay, dt.datetime):
+            ngay = ngay.date()
+        if not isinstance(ngay, dt.date):
+            raise AuthError(422, "DATE_RANGE", "Ngày không hợp lệ.")
+        if DichVuThucDon.dau_tuan(ngay) < DichVuThucDon.dau_tuan():
+            raise AuthError(
+                409,
+                "WEEK_LOCKED",
+                "Tuần này đã kết thúc và được khóa. Không thể sửa dữ liệu lịch sử.",
+            )
 
     def doc_tuan(self, ma_tai_khoan, ngay_bat_dau):
         ket_noi = self.ket_noi
@@ -345,12 +366,13 @@ class DichVuThucDon:
         self.khoa_tai_khoan(ma_tai_khoan, True)
         bua_an, thuc_don = (DichVuThucDon.lay_bang("BuaAn"), DichVuThucDon.lay_bang("ThucDon"))
         own = ket_noi.execute(
-            sa.select(bua_an.c.maBuaAn)
+            sa.select(bua_an.c.maBuaAn, bua_an.c.ngayAn)
             .join(thuc_don, thuc_don.c.maThucDon == bua_an.c.maThucDon)
             .where(bua_an.c.maBuaAn == ma_bua_an, thuc_don.c.maTaiKhoan == ma_tai_khoan)
         ).first()
         if own is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(own["ngayAn"])
         ket_noi.execute(bua_an.update().where(bua_an.c.maBuaAn == ma_bua_an).values(daNau=gia_tri))
         return {"maBuaAn": ma_bua_an, "daNau": gia_tri}
 
@@ -497,6 +519,7 @@ class DichVuThucDon:
         )
         if dong is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(dong["ngayAn"])
         if dong["daNau"]:
             raise AuthError(409, "MEAL_ALREADY_COOKED", "Bữa ăn đã hoàn thành nấu, không thể hủy.")
         self._kiem_tra_bua_chua_mua(dong, "hủy bữa")
@@ -539,10 +562,12 @@ class DichVuThucDon:
         )
         if dong is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(dong["ngayAn"])
         self._kiem_tra_bua_chua_mua(dong, "đổi món")
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
             ma_tai_khoan, time.monotonic() + 5
         )
+        ngu_canh["budget"] = self._ngan_sach_da_chot(ma_tai_khoan, dong["maThucDon"])
         tpl = next((v for v in ngu_canh["templates"].values() if v["maMon"] == ma_mon_an), None)
         if tpl is None:
             raise AuthError(
@@ -614,6 +639,7 @@ class DichVuThucDon:
         )
         if dong is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(dong["ngayAn"])
         if dong["loaiBua"] not in ("SANG", "TRUA", "TOI"):
             raise AuthError(422, "INVALID_MEAL_KIND", "Loại bữa ăn không hợp lệ để nấu gộp.")
         if dong["loaiBua"] == "SANG" and he_so > 3:
@@ -754,7 +780,7 @@ class DichVuThucDon:
                 )
             )
         self._kiem_tra_ngan_sach_thuc_don(
-            ma_tai_khoan, dong["ngayAn"], self._ngan_sach_tuan_hien_tai(ma_tai_khoan)
+            ma_tai_khoan, dong["ngayAn"], self._ngan_sach_da_chot(ma_tai_khoan, dong["maThucDon"])
         )
         for ma_dot_mua in sorted(affected_batches):
             self._dong_bo_dot_mua(ma_dot_mua)
@@ -764,14 +790,31 @@ class DichVuThucDon:
         self, ma_tai_khoan, ngay_an, loai_bua, chi_phi, ghi_chu=None, confirm_over_budget=True
     ):
         ket_noi = self.ket_noi
-        from decimal import Decimal
+
+        try:
+            chi_phi = Decimal(str(chi_phi))
+        except (TypeError, ValueError):
+            raise AuthError(422, "INVALID_EATOUT_AMOUNT", "Tiền ăn ngoài phải là số nguyên hợp lệ.") from None
+        if (
+            not chi_phi.is_finite()
+            or chi_phi < 0
+            or chi_phi != chi_phi.to_integral_value()
+            or chi_phi > MAX_EAT_OUT_AMOUNT
+        ):
+            raise AuthError(
+                422,
+                "INVALID_EATOUT_AMOUNT",
+                "Tiền ăn ngoài phải là số nguyên từ 0 đến 999.999.999.999.999.999 VNĐ.",
+            )
+        chi_phi = chi_phi.to_integral_value()
 
         self.khoa_tai_khoan(ma_tai_khoan, True)
+        self.kiem_tra_tuan_chua_khoa(ngay_an)
         tbl = DichVuThucDon.lay_bang("BuaAnNgoai")
         if not confirm_over_budget and chi_phi > 0:
             from backend.app.sinh_vien.lap_thuc_don.dich_vu import DichVuLapThucDon
 
-            ngan_sach_tuan = self._ngan_sach_tuan_hien_tai(ma_tai_khoan)
+            ngan_sach_tuan = self._ngan_sach_cho_ngay(ma_tai_khoan, ngay_an)
             if ngan_sach_tuan is not None:
                 day_limit = DichVuLapThucDon.ngan_sach_ngay(ngan_sach_tuan)
                 day_total, week_total = self._tong_ngan_sach_thuc_don(
@@ -826,6 +869,7 @@ class DichVuThucDon:
     def xoa_an_ngoai(self, ma_tai_khoan, ngay_an, loai_bua):
         ket_noi = self.ket_noi
         self.khoa_tai_khoan(ma_tai_khoan, True)
+        self.kiem_tra_tuan_chua_khoa(ngay_an)
         tbl = DichVuThucDon.lay_bang("BuaAnNgoai")
         ket_noi.execute(
             tbl.delete().where(
@@ -897,6 +941,32 @@ class DichVuThucDon:
             sa.select(household.c.nganSachTuan).where(household.c.maTaiKhoan == ma_tai_khoan)
         )
         return Decimal(gia_tri) if gia_tri is not None else None
+
+    def _ngan_sach_da_chot(self, ma_tai_khoan, ma_thuc_don):
+        plan_tbl = DichVuThucDon.lay_bang("ThucDon")
+        gia_tri = self.ket_noi.scalar(
+            sa.select(plan_tbl.c.nganSachChot).where(
+                plan_tbl.c.maThucDon == ma_thuc_don,
+                plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+            )
+        )
+        if gia_tri is None:
+            raise AuthError(404, "PLAN_NOT_FOUND", "Không tìm thấy thực đơn.")
+        return Decimal(gia_tri)
+
+    def _ngan_sach_cho_ngay(self, ma_tai_khoan, ngay):
+        plan_tbl = DichVuThucDon.lay_bang("ThucDon")
+        gia_tri = self.ket_noi.scalar(
+            sa.select(plan_tbl.c.nganSachChot).where(
+                plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+                plan_tbl.c.ngayBatDauTuan == DichVuThucDon.dau_tuan(ngay),
+            )
+        )
+        return (
+            Decimal(gia_tri)
+            if gia_tri is not None
+            else self._ngan_sach_tuan_hien_tai(ma_tai_khoan)
+        )
 
     def _kiem_tra_ngan_sach_thuc_don(self, ma_tai_khoan, ngay, ngan_sach_tuan):
         from backend.app.sinh_vien.lap_thuc_don.dich_vu import DichVuLapThucDon
@@ -973,6 +1043,7 @@ class DichVuThucDon:
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
             ma_tai_khoan, time.monotonic() + 5
         )
+        ngu_canh["budget"] = self._ngan_sach_da_chot(ma_tai_khoan, dong["maThucDon"])
         is_veg = ho_so.DichVuHoSo.la_ngay_an_chay(ngu_canh["profile"], dong["ngayAn"])
         ngan_sach_tuan = ngu_canh["budget"]
         daily_limit = planning.DichVuLapThucDon.ngan_sach_ngay(ngan_sach_tuan)
@@ -1214,6 +1285,7 @@ class DichVuThucDon:
         )
         if dong is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(dong["ngayAn"])
         if dong["daNau"]:
             raise AuthError(
                 409, "MEAL_ALREADY_COOKED", "Bữa ăn đã hoàn thành nấu, không thể đổi món."
@@ -1233,6 +1305,7 @@ class DichVuThucDon:
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
             ma_tai_khoan, time.monotonic() + 5
         )
+        ngu_canh["budget"] = self._ngan_sach_da_chot(ma_tai_khoan, dong["maThucDon"])
         tpl = ngu_canh["templates"].get(ma_phien_ban_moi)
         if tpl is None:
             raise AuthError(
@@ -1306,6 +1379,7 @@ class DichVuThucDon:
         )
         if dong is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
+        self.kiem_tra_tuan_chua_khoa(dong["ngayAn"])
         if dong["daNau"]:
             raise AuthError(
                 409, "MEAL_ALREADY_COOKED", "Bữa ăn đã hoàn thành nấu, không thể bỏ món."
@@ -1347,7 +1421,7 @@ class DichVuThucDon:
 
         plan_tbl = DichVuThucDon.lay_bang("ThucDon")
         thuc_don = ket_noi.execute(
-            sa.select(plan_tbl.c.maThucDon).where(
+            sa.select(plan_tbl.c.maThucDon, plan_tbl.c.nganSachChot).where(
                 plan_tbl.c.maThucDon == ma_thuc_don, plan_tbl.c.maTaiKhoan == ma_tai_khoan
             )
         ).first()
@@ -1356,6 +1430,7 @@ class DichVuThucDon:
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
             ma_tai_khoan, time.monotonic() + 5
         )
+        ngu_canh["budget"] = Decimal(thuc_don["nganSachChot"])
         is_veg = (
             ho_so.DichVuHoSo.la_ngay_an_chay(ngu_canh["profile"], ngay_an) if ngay_an else False
         )
@@ -1466,11 +1541,13 @@ class DichVuThucDon:
         if thuc_don is None:
             raise AuthError(404, "PLAN_NOT_FOUND", "Không tìm thấy thực đơn.")
         w_start = thuc_don["ngayBatDauTuan"]
+        self.kiem_tra_tuan_chua_khoa(w_start)
         if ngay_an < w_start or ngay_an > w_start + dt.timedelta(days=6):
             raise AuthError(422, "DATE_OUT_OF_PLAN", "Ngày không nằm trong tuần của thực đơn.")
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
             ma_tai_khoan, time.monotonic() + 5
         )
+        ngu_canh["budget"] = self._ngan_sach_da_chot(ma_tai_khoan, ma_thuc_don)
         tpl = ngu_canh["templates"].get(ma_phien_ban)
         if tpl is None:
             raise AuthError(

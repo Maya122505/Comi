@@ -80,6 +80,12 @@ const vietnamToday = () =>
     month: '2-digit',
     day: '2-digit',
   }).format(new Date());
+const dau_tuan_viet_nam = () => {
+  const ngay = new Date(`${vietnamToday()}T00:00:00Z`);
+  ngay.setUTCDate(ngay.getUTCDate() - ((ngay.getUTCDay() + 6) % 7));
+  return ngay.toISOString().slice(0, 10);
+};
+const tuan_da_khoa = (start) => Boolean(start && start < dau_tuan_viet_nam());
 const chi_tieu_pham_vi = (dot_ma) => `shopping-actual-${dot_ma}`;
 const displayBatchName = (ten) => {
   if (!ten) return '';
@@ -103,6 +109,7 @@ const displayBatchName = (ten) => {
     trang.du_lieu = undefined;
     trang.thu_tu = 0;
     trang.remindedBatches = new Set();
+    trang.tuan_da_khoa = false;
     trang.kho_nguyen_lieu_thong_bao_noi = undefined;
     trang.vung_chua.textContent = 'Đang tải danh sách đi chợ…';
     try {
@@ -211,7 +218,10 @@ const displayBatchName = (ten) => {
       );
       if (!trang.vung_chua.isConnected || yeu_cau !== trang.thu_tu) return;
       trang.du_lieu = tiep_theo;
+      trang.tuan_da_khoa = tuan_da_khoa(trang.du_lieu.start);
       trang.bo_chon.value = trang.du_lieu.start;
+      if (trang.tuan_da_khoa)
+        trang.thong_bao.textContent = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
       const tuan_an_ngoai = BigInt(String(trang.du_lieu.eatOutTotal || '0').split('.')[0]);
       if (tuan_an_ngoai > 0n) {
         const lien_ket = tao_phan_tu('a', 'Xem');
@@ -243,6 +253,7 @@ const displayBatchName = (ten) => {
       const dang_cho = ban_nhap('shopping-create').read();
       if (
         trang.du_lieu.plan &&
+        !trang.tuan_da_khoa &&
         dang_cho?.meta &&
         dang_cho.meta.plan === trang.du_lieu.plan.maThucDon &&
         dang_cho.meta.start === trang.du_lieu.start &&
@@ -262,7 +273,8 @@ const displayBatchName = (ten) => {
     const danh_sach = trang.vung_chua.querySelector('#shopping-batches');
     trang.dot_bo_chon.insertBefore(trang.mobileBatchPicker, danh_sach);
     trang.noi_dung.replaceChildren();
-    trang.tao.disabled = !trang.du_lieu.plan || !trang.du_lieu.unallocatedMeals.length;
+    trang.tao.disabled =
+      trang.tuan_da_khoa || !trang.du_lieu.plan || !trang.du_lieu.unallocatedMeals.length;
     danh_sach.replaceChildren();
     const tao_lua_chon = trang.vung_chua.querySelector('#shopping-batch-select');
     tao_lua_chon.replaceChildren();
@@ -526,7 +538,8 @@ const displayBatchName = (ten) => {
     );
     const yeu_cau = ++trang.thu_tu;
     trang.noi_dung.textContent = 'Đang tải đợt mua…';
-    trang.tao.disabled = !trang.du_lieu?.plan || !trang.du_lieu.unallocatedMeals.length;
+    trang.tao.disabled =
+      trang.tuan_da_khoa || !trang.du_lieu?.plan || !trang.du_lieu.unallocatedMeals.length;
     const la_tat_ca = ma === 'ALL';
     try {
       const dot = la_tat_ca
@@ -558,6 +571,11 @@ const displayBatchName = (ten) => {
           dot.tongThucChi === null ? 'Ghi tiền đã chi' : 'Cập nhật chi tiêu',
           () => trang.thuc_te_hop_thoai(dot),
         );
+        chi_tieu_thao_tac.classList.add('shopping-actual-btn');
+        if (trang.tuan_da_khoa) {
+          chi_tieu_thao_tac.disabled = true;
+          chi_tieu_thao_tac.title = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
+        }
         tieu_de_muc.append(chi_tieu_thao_tac);
         tom_tat.append(tieu_de_muc);
       }
@@ -972,6 +990,15 @@ const displayBatchName = (ten) => {
         };
       }
       ap_dung_loc();
+      if (trang.tuan_da_khoa) {
+        trang.noi_dung
+          .querySelectorAll('.shopping-ingredient-state, .shopping-to-pantry-btn')
+          .forEach((nut) => {
+            nut.disabled = true;
+            nut.title = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
+          });
+        trang.thong_bao.textContent = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
+      }
       if (!recordExpense) trang.nhac_kho_nguyen_lieu(dot);
       if (!la_tat_ca) {
         const legacyDraft = ban_nhap('shopping-actual');

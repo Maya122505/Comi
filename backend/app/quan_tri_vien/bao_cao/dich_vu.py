@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import json
 import secrets
+from decimal import ROUND_HALF_UP, Decimal
 
 import sqlalchemy as sa
 
@@ -15,6 +16,13 @@ from backend.app.sinh_vien.ho_so.dich_vu import DichVuHoSo
 
 # Process-local, independent from planning/auth secrets.
 KEY = secrets.token_bytes(32)
+
+
+def _tien_nguyen(value):
+    """Convert a database money value to an exact integer VNĐ amount."""
+    if value is None:
+        return 0
+    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 class DichVuBaoCao:
@@ -81,22 +89,22 @@ class DichVuBaoCao:
             for r in plan_rows:
                 d = r["ngayBatDauTuan"]
                 idx = min(3, (d.day - 1) // 7)
-                buckets[idx]["gmv"] += int(float(r["nganSachChot"] or 0))
+                buckets[idx]["gmv"] += _tien_nguyen(r["nganSachChot"])
                 buckets[idx]["plans"] += 1
             for r in eat_rows:
                 d = r["ngayAn"]
                 idx = min(3, (d.day - 1) // 7)
-                buckets[idx]["eatOut"] += int(float(r["chiPhi"] or 0))
+                buckets[idx]["eatOut"] += _tien_nguyen(r["chiPhi"])
             return buckets
         if period == "year":
             buckets = [dict(key=m, label=f"T{m}", gmv=0, eatOut=0, plans=0) for m in range(1, 13)]
             for r in plan_rows:
                 m = r["ngayBatDauTuan"].month
-                buckets[m - 1]["gmv"] += int(float(r["nganSachChot"] or 0))
+                buckets[m - 1]["gmv"] += _tien_nguyen(r["nganSachChot"])
                 buckets[m - 1]["plans"] += 1
             for r in eat_rows:
                 m = r["ngayAn"].month
-                buckets[m - 1]["eatOut"] += int(float(r["chiPhi"] or 0))
+                buckets[m - 1]["eatOut"] += _tien_nguyen(r["chiPhi"])
             return buckets
         # period == "all": group chronologically by YYYY-MM (up to last 12 months with data)
         by_ym = {}
@@ -104,13 +112,13 @@ class DichVuBaoCao:
             d = r["ngayBatDauTuan"]
             ym = (d.year, d.month)
             b = by_ym.setdefault(ym, dict(label=f"T{d.month}/{d.year}", gmv=0, eatOut=0, plans=0))
-            b["gmv"] += int(float(r["nganSachChot"] or 0))
+            b["gmv"] += _tien_nguyen(r["nganSachChot"])
             b["plans"] += 1
         for r in eat_rows:
             d = r["ngayAn"]
             ym = (d.year, d.month)
             b = by_ym.setdefault(ym, dict(label=f"T{d.month}/{d.year}", gmv=0, eatOut=0, plans=0))
-            b["eatOut"] += int(float(r["chiPhi"] or 0))
+            b["eatOut"] += _tien_nguyen(r["chiPhi"])
         return [by_ym[k] for k in sorted(by_ym)[-12:]]
 
     def _chi_tieu_theo_nhom(self, plan_ing, meal_tbl, meal_filters):
@@ -133,9 +141,9 @@ class DichVuBaoCao:
             .order_by(sa.desc("totalMoney"))
         )
         return [
-            dict(name=str(r["tenNhom"]), amount=int(float(r["totalMoney"] or 0)))
+            dict(name=str(r["tenNhom"]), amount=_tien_nguyen(r["totalMoney"]))
             for r in ket_noi.execute(stmt).mappings()
-            if int(float(r["totalMoney"] or 0)) > 0
+            if _tien_nguyen(r["totalMoney"]) > 0
         ]
 
     def tao_bao_cao(
@@ -181,7 +189,7 @@ class DichVuBaoCao:
             end_dt = dt.datetime.combine(end_d, dt.time.min)
             student_filters.extend([student.c.ngayTao >= start_dt, student.c.ngayTao < end_dt])
         # Real commercial & platform growth metrics computed directly from database
-        total_gmv = float(
+        total_gmv = _tien_nguyen(
             ket_noi.scalar(
                 sa.select(sa.func.coalesce(sa.func.sum(thuc_don.c.nganSachChot), 0))
                 .select_from(thuc_don)
@@ -190,7 +198,7 @@ class DichVuBaoCao:
             or 0
         )
         if start_d is not None:
-            avg_budget = float(
+            avg_budget = _tien_nguyen(
                 ket_noi.scalar(
                     sa.select(sa.func.coalesce(sa.func.avg(thuc_don.c.nganSachChot), 0))
                     .select_from(thuc_don)
@@ -199,7 +207,7 @@ class DichVuBaoCao:
                 or 0
             )
         else:
-            avg_budget = float(
+            avg_budget = _tien_nguyen(
                 ket_noi.scalar(
                     sa.select(
                         sa.func.coalesce(
@@ -227,7 +235,7 @@ class DichVuBaoCao:
             )
             or 0
         )
-        eat_out_gmv = float(
+        eat_out_gmv = _tien_nguyen(
             ket_noi.scalar(
                 sa.select(sa.func.coalesce(sa.func.sum(eat_out_tbl.c.chiPhi), 0))
                 .select_from(eat_out_tbl)
@@ -272,7 +280,7 @@ class DichVuBaoCao:
                 name=str(r["tenNguyenLieuChot"]),
                 unit=str(r["kyHieuDonViChot"]),
                 quantity=round(float(r["totalQty"] or 0), 2),
-                amount=int(float(r["totalMoney"] or 0)),
+                amount=_tien_nguyen(r["totalMoney"]),
             )
             for r in ket_noi.execute(
                 ing_stmt.group_by(plan_ing.c.tenNguyenLieuChot, plan_ing.c.kyHieuDonViChot)
@@ -398,25 +406,21 @@ class DichVuBaoCao:
             )
             or 0
         )
-        pantry_savings_total = int(
-            round(
-                float(
-                    ket_noi.scalar(
-                        sa.select(sa.func.coalesce(sa.func.sum(nlk.c.thanhTienChot), 0))
-                        .select_from(
-                            nld.join(ba, ba.c.maDotMua == nld.c.maDotMua).join(
-                                nlk,
-                                sa.and_(
-                                    nlk.c.maBuaAn == ba.c.maBuaAn,
-                                    nlk.c.maNguyenLieu == nld.c.maNguyenLieu,
-                                ),
-                            )
-                        )
-                        .where(nld.c.daCoSan == sa.true())
+        pantry_savings_total = _tien_nguyen(
+            ket_noi.scalar(
+                sa.select(sa.func.coalesce(sa.func.sum(nlk.c.thanhTienChot), 0))
+                .select_from(
+                    nld.join(ba, ba.c.maDotMua == nld.c.maDotMua).join(
+                        nlk,
+                        sa.and_(
+                            nlk.c.maBuaAn == ba.c.maBuaAn,
+                            nlk.c.maNguyenLieu == nld.c.maNguyenLieu,
+                        ),
                     )
-                    or 0
                 )
+                .where(nld.c.daCoSan == sa.true())
             )
+            or 0
         )
         report = dict(
             scope=scope,

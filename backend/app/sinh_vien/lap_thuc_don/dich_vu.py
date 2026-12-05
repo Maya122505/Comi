@@ -47,6 +47,25 @@ class DichVuLapThucDon:
         return f"{gia_tri:,.0f}".replace(",", ".") + "đ"
 
     @staticmethod
+    def tong_tien_an_ngoai(cac_bua_an_ngoai):
+        """Derive the summary strictly from detailed eat-out rows."""
+        return sum(
+            (Decimal(dong["chiPhi"]) for dong in (cac_bua_an_ngoai or [])), Decimal(0)
+        )
+
+    @staticmethod
+    def xac_nhan_tong_tien_an_ngoai(tong_client, cac_bua_an_ngoai):
+        """Reject a summary that is not exactly backed by detail rows."""
+        tong_chi_tiet = DichVuLapThucDon.tong_tien_an_ngoai(cac_bua_an_ngoai)
+        if Decimal(str(tong_client)) != tong_chi_tiet:
+            raise auth.AuthError(
+                409,
+                "STALE_PREVIEW",
+                "Tổng tiền ăn ngoài không khớp các bữa chi tiết. Vui lòng tạo lại bản xem trước.",
+            )
+        return tong_chi_tiet
+
+    @staticmethod
     def nhan_bua(bua_an):
         ngay = dt.date.fromisoformat(str(bua_an["date"]))
         return f"Bữa {MEAL_LABELS[bua_an['loaiBua']]} ngày {ngay:%d/%m/%Y}"
@@ -871,10 +890,9 @@ class DichVuLapThucDon:
             ngu_canh.update(
                 eatOutMeals=effective, eatOutDraft=draft_entries, eatOutExisting=hien_co
             )
-            dated_total = sum((dong["chiPhi"] for dong in effective))
-            eat_out_total = (
-                dated_total if eat_out_meals is not None else max(dated_total, eat_out_total or 0)
-            )
+            dated_total = self.tong_tien_an_ngoai(effective)
+            # The total is derived only from detail rows; never trust a stale client summary.
+            eat_out_total = dated_total
         eat_out_total = Decimal(eat_out_total or 0)
         if eat_out_total > 0:
             if eat_out_total >= ngu_canh["budget"]:
@@ -1112,7 +1130,8 @@ class DichVuLapThucDon:
         )
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, write)
         ngu_canh = self.tao_ngu_canh(ma_tai_khoan, han_xu_ly)
-        eat_out_total = Decimal(claims.get("eatOutTotal", "0"))
+        claimed_eat_out_total = Decimal(claims.get("eatOutTotal", "0"))
+        eat_out_total = Decimal(0)
         if "eatOutDraft" in claims:
             effective, hien_co = self.nhap_an_ngoai(
                 ma_tai_khoan, ngay_bat_dau, claims["meals"], claims["eatOutDraft"]
@@ -1126,6 +1145,9 @@ class DichVuLapThucDon:
             ngu_canh.update(
                 eatOutMeals=effective, eatOutDraft=claims["eatOutDraft"], eatOutExisting=hien_co
             )
+            eat_out_total = self.xac_nhan_tong_tien_an_ngoai(claimed_eat_out_total, effective)
+        if "eatOutDraft" not in claims:
+            eat_out_total = self.xac_nhan_tong_tien_an_ngoai(claimed_eat_out_total, [])
         if eat_out_total < 0 or eat_out_total >= ngu_canh["budget"]:
             raise auth.AuthError(
                 409,
