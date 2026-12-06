@@ -82,7 +82,7 @@ def create_app():
             if request.query_params.get("v"):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.url.path.startswith("/assets/"):
-                response.headers["Cache-Control"] = "public, max-age=86400"
+                response.headers["Cache-Control"] = "no-cache"
         return response
 
     @app.exception_handler(HTTPException)
