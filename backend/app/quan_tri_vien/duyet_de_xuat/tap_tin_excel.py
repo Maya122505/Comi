@@ -3,6 +3,7 @@
 import io
 import posixpath
 import re
+import unicodedata
 from xml.etree import ElementTree as E
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
@@ -55,9 +56,35 @@ HEADERS = {
         "Tên dụng cụ nguồn",
         "Mã dụng cụ trong kho",
     ),
-    "Danh mục": ("Loại", "Mã", "Tên", "Mã đơn vị", "Đơn vị"),
+    "Danh mục": ("Loại", "Mã", "Tên", "Mã đơn vị", "Đơn vị", "Chọn nguyên liệu", "Chọn đơn vị"),
     "Hướng dẫn": ("Bước", "Cách làm"),
 }
+SINGLE_SHEET = "Duyệt đề xuất"
+SINGLE_HEADERS = (
+    "Mã đề xuất",
+    "Quyết định (DUYET/BO_QUA/TU_CHOI)",
+    "Lý do từ chối",
+    "Tên món",
+    "Chay/mặn (CHAY/MAN)",
+    "Loại món (mã)",
+    "Bữa ăn (SANG,TRUA,TOI)",
+    "Dòng nguồn",
+    "Nguyên liệu đề xuất",
+    "Lượng gốc",
+    "Đơn vị gốc",
+    "Nguyên liệu chuẩn (chọn dropdown)",
+    "Lượng cuối",
+    "Đơn vị chuẩn (chọn dropdown)",
+    "Dụng cụ (mã hoặc tên)",
+    "Cách chế biến",
+    "Ảnh URL",
+    "Người gửi",
+    "Mô tả",
+    "Chuẩn bị (phút)",
+    "Nấu (phút)",
+    "Độ khó",
+    "Mẹo nấu",
+)
 IMPORT_SHEETS = ("Đề xuất", "Nguyên liệu nguồn", "Công thức chuẩn", "Dụng cụ")
 
 
@@ -124,8 +151,48 @@ class TapTinDuyetDeXuat:
         return E.tostring(root, encoding="utf-8", xml_declaration=True)
 
     @staticmethod
-    def tao_so_excel(cac_trang_tinh):
+    def _norm_text(gia_tri):
+        s = (gia_tri or "").strip().lower().replace("đ", "d")
+        s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]+", " ", s)).strip()
+
+    @staticmethod
+    def _fuzzy_match_ingredient(ten_de_xuat, ingredients):
+        q = TapTinDuyetDeXuat._norm_text(ten_de_xuat)
+        if not q:
+            return None
+        q_tokens = set(q.split())
+        best = None
+        best_score = 0.0
+        for ing in ingredients:
+            name_norm = TapTinDuyetDeXuat._norm_text(ing.get("tenNguyenLieu"))
+            if not name_norm:
+                continue
+            if name_norm == q:
+                return ing
+            i_tokens = set(name_norm.split())
+            if not i_tokens:
+                continue
+            overlap = len(q_tokens & i_tokens)
+            ratio = overlap / max(len(q_tokens), len(i_tokens))
+            if q in name_norm or name_norm in q:
+                ratio = max(ratio, 0.8)
+            if ratio >= 0.65 and ratio > best_score:
+                best_score = ratio
+                best = ing
+        return best
+
+    @staticmethod
+    def _extract_bracket_id(gia_tri):
+        text = str(gia_tri or "").strip()
+        m = re.search(r"\[([^\[\]]+)\]\s*$", text)
+        return m.group(1).strip() if m else text
+
+    @staticmethod
+    def tao_so_excel(cac_trang_tinh, *, hidden_sheets=None, validations=None):
         """Create an XLSX with literal text cells and no formulas or macros."""
+        hidden_sheets = set(hidden_sheets or ())
+        validations = validations or {}
         sheet_root = E.Element("workbook", xmlns=MAIN_NS)
         sheet_list = E.SubElement(sheet_root, f"{{{MAIN_NS}}}sheets")
         rel_root = E.Element("Relationships", xmlns=PKG_REL_NS)
@@ -151,6 +218,8 @@ class TapTinDuyetDeXuat:
             trang_tinh = E.SubElement(
                 sheet_list, f"{{{MAIN_NS}}}sheet", name=ten, sheetId=str(vi_tri)
             )
+            if ten in hidden_sheets:
+                trang_tinh.set("state", "hidden")
             trang_tinh.set(f"{{{DOC_REL_NS}}}id", relation_id)
             E.SubElement(
                 rel_root,
@@ -176,6 +245,23 @@ class TapTinDuyetDeXuat:
                         {"{http://www.w3.org/XML/1998/namespace}space": "preserve"},
                     )
                     van_ban.text = TapTinDuyetDeXuat._van_ban_an_toan(gia_tri)
+            if ten in validations and validations[ten]:
+                dv_list = E.SubElement(
+                    sheet_xml,
+                    f"{{{MAIN_NS}}}dataValidations",
+                    count=str(len(validations[ten])),
+                )
+                for sqref, formula1 in validations[ten]:
+                    dv = E.SubElement(
+                        dv_list,
+                        f"{{{MAIN_NS}}}dataValidation",
+                        type="list",
+                        allowBlank="1",
+                        showDropDown="0",
+                        sqref=sqref,
+                    )
+                    f1 = E.SubElement(dv, f"{{{MAIN_NS}}}formula1")
+                    f1.text = formula1
             sheet_path = f"xl/worksheets/sheet{vi_tri}.xml"
             cac_phan[sheet_path] = TapTinDuyetDeXuat._ma_hoa_xml(sheet_xml)
             E.SubElement(
@@ -215,100 +301,135 @@ class TapTinDuyetDeXuat:
             )
             if match:
                 return match
+        unit_norm = TapTinDuyetDeXuat._norm_text(nguon.get("donViDeXuat"))
         return next(
-            (don_vi for don_vi in san_co if don_vi["kyHieu"] == nguon.get("donViDeXuat")), None
+            (
+                don_vi
+                for don_vi in san_co
+                if don_vi["kyHieu"] == nguon.get("donViDeXuat")
+                or TapTinDuyetDeXuat._norm_text(don_vi.get("kyHieu")) == unit_norm
+                or TapTinDuyetDeXuat._norm_text(don_vi.get("tenDonVi")) == unit_norm
+            ),
+            None,
         )
 
     @staticmethod
     def xuat_cho_duyet(cac_dong, details, options):
-        ingredients_by_id = {
-            str(muc["maNguyenLieu"]): muc for muc in options.get("ingredients", [])
-        }
+        all_ingredients = options.get("ingredients", [])
+        ingredients_by_id = {str(muc["maNguyenLieu"]): muc for muc in all_ingredients}
         tools_by_id = {str(muc["maDungCu"]): muc for muc in options.get("tools", [])}
         tools_by_name = {
             muc["tenDungCu"].strip().casefold(): str(muc["maDungCu"])
             for muc in options.get("tools", [])
         }
-        proposal_rows = [HEADERS["Đề xuất"]]
-        source_rows = [HEADERS["Nguyên liệu nguồn"]]
-        recipe_rows = [HEADERS["Công thức chuẩn"]]
-        tool_rows = [HEADERS["Dụng cụ"]]
+        main_rows = [SINGLE_HEADERS]
         lookup_rows = [HEADERS["Danh mục"]]
+
+        ing_labels = []
+        seen_units = {}
+        for nguyen_lieu in all_ingredients:
+            ing_labels.append(f"{nguyen_lieu['tenNguyenLieu']} [{nguyen_lieu['maNguyenLieu']}]")
+            for don_vi in nguyen_lieu.get("units") or []:
+                uid = str(don_vi["maDonVi"])
+                if uid not in seen_units:
+                    seen_units[uid] = f"{don_vi['kyHieu']} [{uid}]"
+        unit_labels = list(seen_units.values())
+
         for dong in cac_dong:
             identity = dong["maDeXuat"]
             detail = details[identity]
-            proposal_rows.append(
-                [
-                    identity,
-                    "DUYET",
-                    "",
-                    detail["tenMon"],
-                    detail["loaiChayMan"],
-                    detail.get("loaiMon") or "",
-                    ",".join(detail["buaAn"]),
-                    detail["huongDanCheBien"],
-                    detail.get("duongDanAnh") or "",
-                    dong["nguoiGui"],
-                    detail.get("moTaNgan") or "",
-                    detail.get("thoiGianChuanBi")
-                    if detail.get("thoiGianChuanBi") is not None
-                    else "",
-                    detail.get("thoiGianNau") if detail.get("thoiGianNau") is not None else "",
-                    detail.get("doKho") or "",
-                    detail.get("meoNau") or "",
-                ]
-            )
-            grouped = {}
+            resolved_tools = []
+            unmapped_tool = False
+            for tool_id in detail["dungCu"]:
+                sid = str(tool_id)
+                dc = tools_by_id.get(sid)
+                resolved_tools.append(f"{dc['tenDungCu']} [{sid}]" if dc else sid)
+            for proposed_name in detail.get("dungCuMoi", []):
+                tid = tools_by_name.get((proposed_name or "").strip().casefold())
+                if tid:
+                    dc = tools_by_id.get(tid)
+                    resolved_tools.append(f"{dc['tenDungCu']} [{tid}]" if dc else tid)
+                else:
+                    unmapped_tool = True
+                    resolved_tools.append(f"MOI:{proposed_name}")
+            tools_str = ", ".join(resolved_tools)
+
+            ing_entries = []
+            all_matched = not unmapped_tool
             for nguon in detail["ingredients"]:
                 target_id = nguon.get("maNguyenLieuGoiY")
-                source_rows.append(
-                    [
-                        identity,
-                        nguon["soDong"],
-                        nguon["tenNguyenLieuDeXuat"],
-                        nguon["soLuong"],
-                        nguon["donViDeXuat"],
-                        target_id or "",
-                    ]
-                )
-                if target_id:
-                    grouped.setdefault(str(target_id), []).append(nguon)
-            for target_id, cac_nguon in grouped.items():
-                nguyen_lieu = ingredients_by_id.get(target_id)
+                matched_ing = ingredients_by_id.get(str(target_id)) if target_id else None
+                if not matched_ing:
+                    matched_ing = TapTinDuyetDeXuat._fuzzy_match_ingredient(
+                        nguon.get("tenNguyenLieuDeXuat"), all_ingredients
+                    )
+                    if matched_ing:
+                        target_id = matched_ing["maNguyenLieu"]
                 don_vi = (
-                    TapTinDuyetDeXuat._don_vi_ban_dau(cac_nguon[0], nguyen_lieu or {})
-                    if len(cac_nguon) == 1
+                    TapTinDuyetDeXuat._don_vi_ban_dau(nguon, matched_ing)
+                    if matched_ing
                     else None
                 )
-                recipe_rows.append(
+                if not (target_id and don_vi):
+                    all_matched = False
+                ing_entries.append((nguon, target_id, matched_ing, don_vi))
+
+            default_decision = "DUYET" if (all_matched and ing_entries) else "BO_QUA"
+            if not ing_entries:
+                ing_entries = [(None, None, None, None)]
+
+            for idx, (nguon, target_id, matched_ing, don_vi) in enumerate(ing_entries):
+                ing_label = (
+                    f"{matched_ing['tenNguyenLieu']} [{target_id}]"
+                    if matched_ing and target_id
+                    else (target_id or "")
+                )
+                unit_label = f"{don_vi['kyHieu']} [{don_vi['maDonVi']}]" if don_vi else ""
+                main_rows.append(
                     [
                         identity,
-                        target_id,
-                        nguyen_lieu["tenNguyenLieu"] if nguyen_lieu else "",
-                        cac_nguon[0]["soLuong"] if len(cac_nguon) == 1 else "",
-                        don_vi["maDonVi"] if don_vi else "",
-                        don_vi["kyHieu"] if don_vi else "",
+                        default_decision,
+                        "",
+                        detail["tenMon"],
+                        detail["loaiChayMan"],
+                        detail.get("loaiMon") or "",
+                        ",".join(detail["buaAn"]),
+                        nguon["soDong"] if nguon else "",
+                        nguon["tenNguyenLieuDeXuat"] if nguon else "",
+                        nguon["soLuong"] if nguon else "",
+                        nguon["donViDeXuat"] if nguon else "",
+                        ing_label,
+                        nguon["soLuong"] if nguon else "",
+                        unit_label,
+                        tools_str if idx == 0 else "",
+                        detail["huongDanCheBien"] if idx == 0 else "",
+                        (detail.get("duongDanAnh") or "") if idx == 0 else "",
+                        dong["nguoiGui"] if idx == 0 else "",
+                        (detail.get("moTaNgan") or "") if idx == 0 else "",
+                        (
+                            detail.get("thoiGianChuanBi")
+                            if detail.get("thoiGianChuanBi") is not None
+                            else ""
+                        )
+                        if idx == 0
+                        else "",
+                        (
+                            detail.get("thoiGianNau")
+                            if detail.get("thoiGianNau") is not None
+                            else ""
+                        )
+                        if idx == 0
+                        else "",
+                        (detail.get("doKho") or "") if idx == 0 else "",
+                        (detail.get("meoNau") or "") if idx == 0 else "",
                     ]
                 )
-            for tool_id in detail["dungCu"]:
-                source_tool = str(tool_id)
-                dung_cu = tools_by_id.get(source_tool)
-                tool_rows.append(
-                    [
-                        identity,
-                        "DANH_MUC",
-                        source_tool,
-                        dung_cu["tenDungCu"] if dung_cu else "",
-                        source_tool,
-                    ]
-                )
-            for proposed_name in detail.get("dungCuMoi", []):
-                match_id = tools_by_name.get(proposed_name.strip().casefold(), "")
-                tool_rows.append([identity, "MOI", proposed_name, proposed_name, match_id])
-        for nguyen_lieu in options.get("ingredients", []):
+
+        cat_rows = []
+        for nguyen_lieu in all_ingredients:
             cac_don_vi = nguyen_lieu.get("units") or []
             if not cac_don_vi:
-                lookup_rows.append(
+                cat_rows.append(
                     [
                         "NGUYEN_LIEU",
                         nguyen_lieu["maNguyenLieu"],
@@ -318,7 +439,7 @@ class TapTinDuyetDeXuat:
                     ]
                 )
             for don_vi in cac_don_vi:
-                lookup_rows.append(
+                cat_rows.append(
                     [
                         "NGUYEN_LIEU",
                         nguyen_lieu["maNguyenLieu"],
@@ -328,55 +449,32 @@ class TapTinDuyetDeXuat:
                     ]
                 )
         for dung_cu in options.get("tools", []):
-            lookup_rows.append(["DUNG_CU", dung_cu["maDungCu"], dung_cu["tenDungCu"], "", ""])
-        guide_rows = [
-            HEADERS["Hướng dẫn"],
-            [
-                "1",
-                "Mỗi dòng trong sheet Đề xuất là một món. Quyết định mặc định là DUYET; dùng BO_QUA để giữ món ở trạng thái chờ.",
-            ],
-            [
-                "2",
-                "Dùng TU_CHOI để từ chối món và bắt buộc ghi Lý do từ chối ngay trong sheet Đề xuất.",
-            ],
-            [
-                "3",
-                "Chỉ sửa các ô dữ liệu; không đổi tiêu đề cột, mã đề xuất, dòng nguồn hoặc loại nguồn.",
-            ],
-            [
-                "4",
-                "Trong sheet Nguyên liệu nguồn, điền Mã nguyên liệu chuẩn bằng mã ở sheet Danh mục.",
-            ],
-            [
-                "5",
-                "Trong sheet Công thức chuẩn, mỗi nguyên liệu chuẩn cần một dòng với lượng cuối và mã đơn vị hợp lệ.",
-            ],
-            [
-                "6",
-                "Trong sheet Dụng cụ, điền Mã dụng cụ trong kho cho từng dụng cụ; mã có sẵn ở sheet Danh mục.",
-            ],
-            [
-                "7",
-                "Bữa ăn dùng mã SANG,TRUA,TOI; chay/mặn dùng CHAY hoặc MAN; loại món dùng mã như CANH, KHO, XAO.",
-            ],
-            [
-                "8",
-                "Tải file đã sửa lên trang Quản trị viên. Mỗi món được xử lý độc lập; món lỗi sẽ kèm thông báo.",
-            ],
-            [
-                "9",
-                "Không sửa ảnh thì để nguyên URL. Không sửa một món thì đặt Quyết định thành BO_QUA.",
-            ],
+            cat_rows.append(["DUNG_CU", dung_cu["maDungCu"], dung_cu["tenDungCu"], "", ""])
+
+        total_cat = max(len(cat_rows), len(ing_labels), len(unit_labels))
+        for i in range(total_cat):
+            base = cat_rows[i] if i < len(cat_rows) else ["", "", "", "", ""]
+            f_val = ing_labels[i] if i < len(ing_labels) else ""
+            g_val = unit_labels[i] if i < len(unit_labels) else ""
+            lookup_rows.append([*base, f_val, g_val])
+
+        last_row = max(2, len(main_rows))
+        dv_rules = [
+            (f"B2:B{last_row}", '"DUYET,BO_QUA,TU_CHOI"'),
+            (f"E2:E{last_row}", '"CHAY,MAN"'),
         ]
+        if ing_labels:
+            dv_rules.append((f"L2:L{last_row}", f"'Danh mục'!$F$2:$F${len(ing_labels) + 1}"))
+        if unit_labels:
+            dv_rules.append((f"N2:N{last_row}", f"'Danh mục'!$G$2:$G${len(unit_labels) + 1}"))
+
         return TapTinDuyetDeXuat.tao_so_excel(
             {
-                "Hướng dẫn": guide_rows,
-                "Đề xuất": proposal_rows,
-                "Nguyên liệu nguồn": source_rows,
-                "Công thức chuẩn": recipe_rows,
-                "Dụng cụ": tool_rows,
+                SINGLE_SHEET: main_rows,
                 "Danh mục": lookup_rows,
-            }
+            },
+            hidden_sheets={"Danh mục"},
+            validations={SINGLE_SHEET: dv_rules},
         )
 
     @staticmethod
@@ -409,6 +507,100 @@ class TapTinDuyetDeXuat:
         if loai == "b":
             return "TRUE" if gia_tri.text == "1" else "FALSE"
         return gia_tri.text
+
+    @staticmethod
+    def _chuyen_sheet_don(cac_dong):
+        proposals = {}
+        sources = []
+        recipes = []
+        tools = []
+        seen_recipe_keys = set()
+        for row in cac_dong:
+            ma = str(row.get("Mã đề xuất") or "").strip()
+            if not ma:
+                raise WorkbookError("Có dòng thiếu Mã đề xuất.")
+            if ma not in proposals:
+                proposals[ma] = {
+                    "Mã đề xuất": ma,
+                    "Quyết định (DUYET/BO_QUA/TU_CHOI)": row.get(
+                        "Quyết định (DUYET/BO_QUA/TU_CHOI)", ""
+                    ),
+                    "Lý do từ chối": row.get("Lý do từ chối", ""),
+                    "Tên món": row.get("Tên món", ""),
+                    "Chay/mặn (CHAY/MAN)": row.get("Chay/mặn (CHAY/MAN)", ""),
+                    "Loại món (mã)": row.get("Loại món (mã)", ""),
+                    "Bữa ăn (SANG,TRUA,TOI)": row.get("Bữa ăn (SANG,TRUA,TOI)", ""),
+                    "Cách chế biến": row.get("Cách chế biến", ""),
+                    "Ảnh URL": row.get("Ảnh URL", ""),
+                    "Người gửi": row.get("Người gửi", ""),
+                    "Mô tả": row.get("Mô tả", ""),
+                    "Chuẩn bị (phút)": row.get("Chuẩn bị (phút)", ""),
+                    "Nấu (phút)": row.get("Nấu (phút)", ""),
+                    "Độ khó": row.get("Độ khó", ""),
+                    "Mẹo nấu": row.get("Mẹo nấu", ""),
+                }
+                tools_raw = str(row.get("Dụng cụ (mã hoặc tên)") or "").strip()
+                if tools_raw:
+                    for part in tools_raw.split(","):
+                        tok = part.strip()
+                        if not tok:
+                            continue
+                        if tok.upper().startswith("MOI:"):
+                            name_new = tok[4:].strip()
+                            tools.append(
+                                {
+                                    "Mã đề xuất": ma,
+                                    "Loại nguồn (DANH_MUC/MOI)": "MOI",
+                                    "Dữ liệu nguồn": name_new,
+                                    "Tên dụng cụ nguồn": name_new,
+                                    "Mã dụng cụ trong kho": "",
+                                }
+                            )
+                        else:
+                            tid = TapTinDuyetDeXuat._extract_bracket_id(tok)
+                            tools.append(
+                                {
+                                    "Mã đề xuất": ma,
+                                    "Loại nguồn (DANH_MUC/MOI)": "DANH_MUC",
+                                    "Dữ liệu nguồn": tid,
+                                    "Tên dụng cụ nguồn": tok,
+                                    "Mã dụng cụ trong kho": tid,
+                                }
+                            )
+            dong_nguon = str(row.get("Dòng nguồn") or "").strip()
+            if dong_nguon:
+                ing_raw = row.get("Nguyên liệu chuẩn (chọn dropdown)", "")
+                unit_raw = row.get("Đơn vị chuẩn (chọn dropdown)", "")
+                sources.append(
+                    {
+                        "Mã đề xuất": ma,
+                        "Dòng nguồn": dong_nguon,
+                        "Nguyên liệu đề xuất": row.get("Nguyên liệu đề xuất", ""),
+                        "Lượng gốc": row.get("Lượng gốc", ""),
+                        "Đơn vị gốc": row.get("Đơn vị gốc", ""),
+                        "Mã nguyên liệu chuẩn": ing_raw,
+                    }
+                )
+                ing_id = TapTinDuyetDeXuat._extract_bracket_id(ing_raw)
+                r_key = (ma, ing_id or dong_nguon)
+                if r_key not in seen_recipe_keys:
+                    seen_recipe_keys.add(r_key)
+                    recipes.append(
+                        {
+                            "Mã đề xuất": ma,
+                            "Mã nguyên liệu": ing_raw,
+                            "Tên nguyên liệu": ing_raw,
+                            "Lượng cuối": row.get("Lượng cuối", ""),
+                            "Mã đơn vị": unit_raw,
+                            "Ký hiệu đơn vị": unit_raw,
+                        }
+                    )
+        return {
+            "Đề xuất": list(proposals.values()),
+            "Nguyên liệu nguồn": sources,
+            "Công thức chuẩn": recipes,
+            "Dụng cụ": tools,
+        }
 
     @staticmethod
     def _doc_trang_tinh(du_lieu, shared):
@@ -479,10 +671,17 @@ class TapTinDuyetDeXuat:
                     if path not in names:
                         raise WorkbookError("File Excel thiếu dữ liệu của một sheet.")
                     sheet_files[ten] = path
+                shared = TapTinDuyetDeXuat._chuoi_dung_chung(archive)
+                if SINGLE_SHEET in sheet_files:
+                    cac_dong, headers = TapTinDuyetDeXuat._doc_trang_tinh(
+                        archive.read(sheet_files[SINGLE_SHEET]), shared
+                    )
+                    if headers != SINGLE_HEADERS:
+                        raise WorkbookError(f"Sheet “{SINGLE_SHEET}” bị đổi hoặc thiếu tiêu đề cột.")
+                    return TapTinDuyetDeXuat._chuyen_sheet_don(cac_dong)
                 missing_sheets = [ten for ten in IMPORT_SHEETS if ten not in sheet_files]
                 if missing_sheets:
                     raise WorkbookError("File thiếu các sheet: " + ", ".join(missing_sheets) + ".")
-                shared = TapTinDuyetDeXuat._chuoi_dung_chung(archive)
                 parsed = {}
                 for ten in IMPORT_SHEETS:
                     cac_dong, headers = TapTinDuyetDeXuat._doc_trang_tinh(

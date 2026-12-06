@@ -105,8 +105,8 @@ def test_export_pending_includes_source_and_normalized_catalog_mappings():
     parsed = moderation_xlsx.TapTinDuyetDeXuat.doc_tep_tai_len(
         moderation_xlsx.TapTinDuyetDeXuat.xuat_cho_duyet(rows, details, options)
     )
-    assert parsed["Nguyên liệu nguồn"][0]["Mã nguyên liệu chuẩn"] == "NL15"
-    assert parsed["Công thức chuẩn"][0]["Mã đơn vị"] == "3"
+    assert parsed["Nguyên liệu nguồn"][0]["Mã nguyên liệu chuẩn"] == "Rau [NL15]"
+    assert parsed["Công thức chuẩn"][0]["Mã đơn vị"] == "kg [3]"
     assert parsed["Dụng cụ"][0]["Mã dụng cụ trong kho"] == "7"
     assert parsed["Dụng cụ"][1]["Mã dụng cụ trong kho"] == "9"
     assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "DUYET"
@@ -114,6 +114,78 @@ def test_export_pending_includes_source_and_normalized_catalog_mappings():
     assert parsed["Đề xuất"][0]["Mô tả"] == "Canh [rau]"
     assert parsed["Đề xuất"][0]["Chuẩn bị (phút)"] == "0"
     assert parsed["Đề xuất"][0]["Nấu (phút)"] == "10"
+    payload = _approval_payload(
+        parsed["Đề xuất"][0],
+        parsed["Nguyên liệu nguồn"],
+        parsed["Công thức chuẩn"],
+        parsed["Dụng cụ"],
+    )
+    assert payload["ingredients"][0]["maNguyenLieu"] == "NL15"
+    assert payload["ingredients"][0]["maDonVi"] == 3
+
+
+def test_export_unmatched_defaults_to_bo_qua_and_fuzzy_matches():
+    rows = [
+        {"maDeXuat": 10, "nguoiGui": "An"},
+        {"maDeXuat": 11, "nguoiGui": "Bình"},
+    ]
+    details = {
+        10: {
+            "tenMon": "Thịt kho",
+            "loaiChayMan": "MAN",
+            "loaiMon": "KHO",
+            "buaAn": ["TRUA"],
+            "huongDanCheBien": "Kho",
+            "ingredients": [
+                {
+                    "soDong": 1,
+                    "tenNguyenLieuDeXuat": "thit ba chi",
+                    "soLuong": "200",
+                    "donViDeXuat": "g",
+                    "maNguyenLieuGoiY": None,
+                    "maDonViGoiY": None,
+                }
+            ],
+            "dungCu": [],
+            "dungCuMoi": [],
+        },
+        11: {
+            "tenMon": "Món lạ",
+            "loaiChayMan": "CHAY",
+            "loaiMon": "XAO",
+            "buaAn": ["TOI"],
+            "huongDanCheBien": "Xào",
+            "ingredients": [
+                {
+                    "soDong": 1,
+                    "tenNguyenLieuDeXuat": "Gia vị bí mật xyz",
+                    "soLuong": "10",
+                    "donViDeXuat": "g",
+                    "maNguyenLieuGoiY": None,
+                    "maDonViGoiY": None,
+                }
+            ],
+            "dungCu": [],
+            "dungCuMoi": [],
+        },
+    }
+    options = {
+        "ingredients": [
+            {
+                "maNguyenLieu": "NL12",
+                "tenNguyenLieu": "Thịt ba chỉ",
+                "units": [{"maDonVi": 1, "kyHieu": "g"}],
+            }
+        ],
+        "tools": [],
+    }
+    parsed = moderation_xlsx.TapTinDuyetDeXuat.doc_tep_tai_len(
+        moderation_xlsx.TapTinDuyetDeXuat.xuat_cho_duyet(rows, details, options)
+    )
+    assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "DUYET"
+    assert parsed["Nguyên liệu nguồn"][0]["Mã nguyên liệu chuẩn"] == "Thịt ba chỉ [NL12]"
+    assert parsed["Đề xuất"][1]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "BO_QUA"
+    assert parsed["Nguyên liệu nguồn"][1]["Mã nguyên liệu chuẩn"] == ""
 
 
 def test_import_rejects_formula_cells():

@@ -71,14 +71,14 @@ def export_excel(request: Request, response: Response):
 
 
 def _identity(value):
-    text = str(value).strip()
+    text = moderation_xlsx.TapTinDuyetDeXuat._extract_bracket_id(value)
     if not re.fullmatch("[1-9]\\d*", text):
         raise moderation_xlsx.WorkbookError("Mã đề xuất hoặc mã danh mục không hợp lệ.")
     return int(text)
 
 
 def _ingredient_identity(value):
-    text = str(value).strip()
+    text = moderation_xlsx.TapTinDuyetDeXuat._extract_bracket_id(value)
     if not re.fullmatch("NL[1-9]\\d{0,18}", text):
         raise moderation_xlsx.WorkbookError("Mã nguyên liệu phải có dạng NL123.")
     return text
