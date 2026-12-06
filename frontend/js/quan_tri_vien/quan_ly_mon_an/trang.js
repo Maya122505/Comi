@@ -296,12 +296,7 @@ const fold = (gia_tri) =>
           dong.trangThai === 'CONG_KHAI' ? 'Công khai' : 'Ngừng phục vụ',
           'admin-state ' + (dong.trangThai === 'CONG_KHAI' ? 'state-active' : 'state-stopped'),
         );
-        const versionShim = tao_phan_tu(
-          'span',
-          `Phiên bản ${dong.soPhienBan || dong.maPhienBan || 1}`,
-          'sr-only',
-        );
-        tieu_de_dong.append(tieu_de_phan_tu, trang_thai_nhan, versionShim);
+        tieu_de_dong.append(tieu_de_phan_tu, trang_thai_nhan);
         const giao_dien = tao_phan_tu(
           'button',
           undefined,
