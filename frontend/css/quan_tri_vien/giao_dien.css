@@ -1682,6 +1682,7 @@ body[data-role=admin] .admin-card-actions button {
   padding: 0 8px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
+  white-space: nowrap !important;
   border-radius: 8px !important;
   margin: 0 !important;
 }
