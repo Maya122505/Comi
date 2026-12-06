@@ -4317,13 +4317,28 @@ body[data-role=admin] .demand-action-btn {
   font-size: var(--workspace-secondary)!important;
   border-radius: 8px !important;
 }
+body[data-role=admin] .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
 body[data-role=admin] .admin-report-actions {
   flex-wrap: wrap !important;
+  max-width: 100% !important;
 }
 body[data-role=admin] .report-filter-field {
   margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
+}
+body[data-role=admin] .report-filter-field[hidden] {
+  display: none !important;
 }
 body[data-role=admin] .report-filter-field select {
   height: 38px !important;
