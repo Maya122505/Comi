@@ -12417,10 +12417,16 @@ body[data-role=student] #shopping .custom-select-wrapper {
   body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) {
     height: 100% !important;
     align-self: stretch !important;
+    min-width: 0 !important;
   }
   body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) .budget-label {
     font-size: var(--workspace-secondary)!important;
-    white-space: nowrap !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) strong {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
   }
   body[data-role=student] .home-budget-panel .home-budget-actions {
     justify-content: stretch !important;
@@ -13336,13 +13342,18 @@ body[data-role=student] #menus .menu-dish-head .meal-dish-cost {
   font-weight: 600 !important;
   color: #6f6053 !important;
 }
+body[data-role=student] :is(#home-today, #menus) :is(.home-dish, .menu-dish, .home-dish-info, .menu-dish-body) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions {
   display: flex !important;
-  flex-wrap: nowrap !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
   gap: 8px !important;
   margin-top: 4px !important;
+  max-width: 100% !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-icon-action,
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .dish-fav-inline {
@@ -14497,21 +14508,6 @@ body[data-role=student] #main-content .pantry-page-card .pantry-saved-chip {
   display: flex !important;
   justify-content: space-between;
   gap: 8px !important;
-  min-width: 0;
-  min-height: 38px !important;
-  margin: 0;
-  padding: 4px 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--ink) !important;
-  font-size: var(--workspace-secondary)!important;
-  font-weight: 400;
-  white-space: normal;
-}
-body[data-role=student] #main-content .pantry-page-card .pantry-saved-chip > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 body[data-role=student] #main-content .pantry-page-card .pantry-chip-del {
   flex: 0 0 32px;
@@ -15303,4 +15299,20 @@ body[data-role=student] .planner-quick .planning-day-picker > button .day-past-b
 /* Remove old slash separator injected by earlier menu-day-picker rule */
 body[data-role=student] #menus .menu-day-picker span::after {
   content: none !important;
+}
+
+/* Prevent meal-skip-link ("Không nấu") from clipping inside narrow tablet cards */
+body[data-role=student] #menus .meal-card-footer .meal-more-menu:not([open]) .meal-more-panel {
+  display: none !important;
+}
+body[data-role=student] #menus .meal-card-actions {
+  flex-wrap: wrap !important;
+}
+body[data-role=student] #menus .meal-card-actions .meal-skip-link,
+body[data-role=student] #menus .meal-heading > button.meal-skip-link {
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
 }
