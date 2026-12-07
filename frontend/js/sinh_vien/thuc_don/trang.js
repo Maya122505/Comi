@@ -11,7 +11,7 @@ import {
 import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261204-swap-close-fix-v1';
 import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261204-oop-v1';
 import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261204-oop-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261204-oop-v1';
 import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
@@ -489,9 +489,12 @@ export class TrangThucDon {
               dong.className = 'menu-dish';
               const anh = document.createElement('img');
               anh.className = 'menu-dish-photo';
-              anh.src =
-                mon_an.duongDanAnh ||
-                lay_anh_mon(mon_an.tenMon, mon_an.loaiChayMan, mon_an.loaiMon);
+              anh.src = lay_anh_mon(
+                mon_an.tenMon,
+                mon_an.loaiChayMan,
+                mon_an.loaiMon,
+                mon_an.duongDanAnh || '',
+              );
               anh.alt = mon_an.tenMon;
               anh.loading = 'lazy';
               const ten = document.createElement('strong');
@@ -872,8 +875,12 @@ export class TrangThucDon {
             dong.className = 'menu-dish';
             const anh = document.createElement('img');
             anh.className = 'menu-dish-photo';
-            anh.src =
-              mon_an.duongDanAnh || lay_anh_mon(mon_an.tenMon, mon_an.loaiChayMan, mon_an.loaiMon);
+            anh.src = lay_anh_mon(
+              mon_an.tenMon,
+              mon_an.loaiChayMan,
+              mon_an.loaiMon,
+              mon_an.duongDanAnh || '',
+            );
             anh.alt = mon_an.tenMon;
             anh.loading = 'lazy';
             const bodyCol = document.createElement('div');

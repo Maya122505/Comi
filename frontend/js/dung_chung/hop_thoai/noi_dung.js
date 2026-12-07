@@ -1,4 +1,4 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 let tiep_theo_hop_thoai_ma = 0;
 
@@ -144,9 +144,12 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
   bang_noi_dung.replaceChildren();
   bang_noi_dung.classList.add('student-recipe');
   const hero = n('div', '', 'recipe-hero');
-  const anh_dia_chi =
-    du_lieu.duongDanAnh ||
-    lay_anh_mon(du_lieu.tenMon || '', du_lieu.loaiChayMan || 'MAN', du_lieu.loaiMon || '');
+  const anh_dia_chi = lay_anh_mon(
+    du_lieu.tenMon || '',
+    du_lieu.loaiChayMan || 'MAN',
+    du_lieu.loaiMon || '',
+    du_lieu.duongDanAnh || '',
+  );
   if (anh_dia_chi) {
     const anh_khung = n('div', '', 'recipe-hero-image-wrap');
     const anh = document.createElement('img');

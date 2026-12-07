@@ -88,17 +88,20 @@ const CATEGORY_FALLBACKS = {
   LUOC_HAP: '/assets/dishes/bap-cai-luoc.jpg',
   DEFAULT_MAN: '/assets/dishes/default-dish.jpg',
 };
-const DISH_PHOTO_VERSION = '20261206-v2';
-function withDishPhotoVersion(url) {
+const PHOTO_VERSION = '20261207-photos-v3';
+function withPhotoVersion(url) {
   if (!url || typeof url !== 'string') return url;
   const trimmed = url.trim();
-  if (trimmed.startsWith('/assets/dishes/') && !trimmed.includes('?')) {
-    return `${trimmed}?v=${DISH_PHOTO_VERSION}`;
+  if (
+    (trimmed.startsWith('/assets/dishes/') || trimmed.startsWith('/assets/ingredients/')) &&
+    !trimmed.includes('?')
+  ) {
+    return `${trimmed}?v=${PHOTO_VERSION}`;
   }
   return trimmed;
 }
 function lay_anh_mon(mon_an_ten = '', loaiChayMan = 'MAN', loaiMon = '', dbUrl = '') {
-  return withDishPhotoVersion(_lay_anh_mon_raw(mon_an_ten, loaiChayMan, loaiMon, dbUrl));
+  return withPhotoVersion(_lay_anh_mon_raw(mon_an_ten, loaiChayMan, loaiMon, dbUrl));
 }
 function _lay_anh_mon_raw(mon_an_ten = '', loaiChayMan = 'MAN', loaiMon = '', dbUrl = '') {
   if (dbUrl && typeof dbUrl === 'string' && dbUrl.trim()) {
@@ -167,6 +170,9 @@ function lay_anh_nguyen_lieu_rieng(ten_hoac_ma = '') {
 }
 export { lay_anh_nguyen_lieu_rieng };
 function lay_anh_nguyen_lieu(ten = '', nhom_ten = '', dbUrl = '') {
+  return withPhotoVersion(_lay_anh_nguyen_lieu_raw(ten, nhom_ten, dbUrl));
+}
+function _lay_anh_nguyen_lieu_raw(ten = '', nhom_ten = '', dbUrl = '') {
   if (dbUrl && typeof dbUrl === 'string' && dbUrl.trim()) {
     return dbUrl.trim();
   }

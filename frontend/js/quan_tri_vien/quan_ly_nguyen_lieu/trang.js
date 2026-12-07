@@ -19,7 +19,7 @@ import {
 import {
   lay_anh_nguyen_lieu,
   lay_bieu_tuong_nhom,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261204-oop-v1';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261204-oop-v1';
 function gia_van_ban(gia_tri) {
@@ -299,7 +299,11 @@ function gia_van_ban(gia_tri) {
         the.className = 'card catalog-dish admin-dish-card admin-ingredient-card';
         const groupObj = trang.thong_tin.groups.find((g) => g.maNhom === dong.maNhom);
         const nhom_ten = groupObj?.tenNhom ?? 'Nguyên liệu';
-        const anh_dia_chi = dong.duongDanAnh || lay_anh_nguyen_lieu(dong.tenNguyenLieu, nhom_ten);
+        const anh_dia_chi = lay_anh_nguyen_lieu(
+          dong.tenNguyenLieu,
+          nhom_ten,
+          dong.duongDanAnh || '',
+        );
         const don_vi = (ma) => trang.thong_tin.units.find((u) => u.maDonVi === ma)?.kyHieu ?? '';
         const chuan_don_vi = don_vi(dong.maDonViChuan) || 'g';
         const tinh_gia_don_vi = don_vi(dong.maDonViTinhGia) || chuan_don_vi;

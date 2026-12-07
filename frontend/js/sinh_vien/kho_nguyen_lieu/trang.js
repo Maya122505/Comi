@@ -2,7 +2,7 @@ import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-o
 import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261204-oop-v1';
 import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 const kho_nguyen_lieu_cac_tu_khoa = [
@@ -757,8 +757,12 @@ class TrangKhoNguyenLieu {
         the.className = 'pantry-recipe-item pantry-recipe-match pantry-dish-row';
         const anh = document.createElement('img');
         anh.className = 'pantry-dish-thumb';
-        anh.src =
-          mon_an.duongDanAnh || lay_anh_mon(mon_an.tenMon, mon_an.loaiChayMan, mon_an.loaiMon);
+        anh.src = lay_anh_mon(
+          mon_an.tenMon,
+          mon_an.loaiChayMan,
+          mon_an.loaiMon,
+          mon_an.duongDanAnh || '',
+        );
         anh.alt = mon_an.tenMon;
         const thong_tin = document.createElement('div');
         thong_tin.className = 'pantry-dish-info';

@@ -4,7 +4,7 @@ import {
   hien_goi_y,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261204-oop-v1';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 const mon_an_cac_loai = {
@@ -1494,9 +1494,12 @@ export class TrangLapThucDon {
               main.className = 'preview-dish-main';
               const anh = document.createElement('img');
               anh.className = 'menu-dish-photo';
-              anh.src =
-                mon_an.duongDanAnh ||
-                lay_anh_mon(mon_an.tenMon, mon_an.loaiChayMan, mon_an.loaiMon);
+              anh.src = lay_anh_mon(
+                mon_an.tenMon,
+                mon_an.loaiChayMan,
+                mon_an.loaiMon,
+                mon_an.duongDanAnh || '',
+              );
               anh.alt = mon_an.tenMon;
               anh.loading = 'lazy';
               const noi_dung = document.createElement('div');
@@ -1529,8 +1532,12 @@ export class TrangLapThucDon {
             main.className = 'preview-dish-main';
             const anh = document.createElement('img');
             anh.className = 'menu-dish-photo';
-            anh.src =
-              mon_an.duongDanAnh || lay_anh_mon(mon_an.tenMon, mon_an.loaiChayMan, mon_an.loaiMon);
+            anh.src = lay_anh_mon(
+              mon_an.tenMon,
+              mon_an.loaiChayMan,
+              mon_an.loaiMon,
+              mon_an.duongDanAnh || '',
+            );
             anh.alt = mon_an.tenMon;
             anh.loading = 'lazy';
             const noi_dung = document.createElement('div');

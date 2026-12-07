@@ -13,7 +13,7 @@ import {
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
 } from '../de_xuat_mon/trang.js?v=20261204-oop-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 const cac_bua_an = {
   SANG: 'Sáng',
@@ -276,7 +276,12 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         const anh_khung = tao_phan_tu('div', undefined, 'dish-photo-wrap');
         const anh = document.createElement('img');
         anh.className = 'dish-photo';
-        anh.src = dong.duongDanAnh || lay_anh_mon(dong.tenMon, dong.loaiChayMan, dong.loaiMon);
+        anh.src = lay_anh_mon(
+          dong.tenMon,
+          dong.loaiChayMan,
+          dong.loaiMon,
+          dong.duongDanAnh || '',
+        );
         anh.alt = dong.tenMon;
         anh.loading = 'lazy';
         const isChay = dong.loaiChayMan === 'CHAY';

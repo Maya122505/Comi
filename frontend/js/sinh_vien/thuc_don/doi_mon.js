@@ -1,5 +1,5 @@
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 const formatVnd = (v) => {
   const n = Math.round(Number(v || 0));
   return `${new Intl.NumberFormat('vi-VN').format(n > 0 ? n : 0)} VNĐ`;
@@ -103,7 +103,7 @@ async function mo_mon_an_bo_chon_hop_thoai(
       dong.className = 'meal-swap-item';
       const anh = document.createElement('img');
       anh.className = 'menu-dish-photo';
-      anh.src = alt.duongDanAnh || lay_anh_mon(alt.tenMon, alt.loaiChayMan, alt.loaiMon);
+      anh.src = lay_anh_mon(alt.tenMon, alt.loaiChayMan, alt.loaiMon, alt.duongDanAnh || '');
       anh.alt = alt.tenMon;
       anh.loading = 'lazy';
       const thong_tin = document.createElement('div');

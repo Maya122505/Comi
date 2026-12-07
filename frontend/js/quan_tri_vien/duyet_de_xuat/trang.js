@@ -20,7 +20,7 @@ import {
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261204-oop-v1';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261204-oop-v1';
 import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
 import { mo_nhap_excel } from '../dung_chung/nhap_tep.js?v=20261204-oop-v1';
@@ -213,9 +213,12 @@ export { dinh_dang_luong_goc };
             );
             const anh = document.createElement('img');
             anh.className = 'dish-photo admin-dish-photo';
-            anh.src =
-              dong.duongDanAnh ||
-              lay_anh_mon(dong.tenMon, dong.loaiChayMan || 'MAN', dong.loaiMon || '');
+            anh.src = lay_anh_mon(
+              dong.tenMon,
+              dong.loaiChayMan || 'MAN',
+              dong.loaiMon || '',
+              dong.duongDanAnh || '',
+            );
             anh.alt = dong.tenMon;
             anh.loading = 'lazy';
             const isChay = dong.loaiChayMan === 'CHAY';
