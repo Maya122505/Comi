@@ -178,6 +178,9 @@ const fold = (gia_tri) =>
               duongDanAnh: r.duongDanAnh || undefined,
               dungCu: r.dungCu || undefined,
               buaPhuHop: r.buaPhuHop || undefined,
+              tenNguyenLieu: r.tenNguyenLieu || undefined,
+              soLuong: r.soLuong || undefined,
+              donVi: r.donVi || undefined,
             };
           }
           const ten = String(r.tenMon || '').trim();
@@ -203,25 +206,30 @@ const fold = (gia_tri) =>
           };
         },
         onSubmit: async (cac_dong, cap_nhat_tien_do) => {
-          const cap_nhat_map = new Map();
+          const cap_nhat_groups = new Map();
           const them_moi = [];
           for (const dong of cac_dong) {
-            if (dong.maMon != null) cap_nhat_map.set(dong.maMon, dong);
-            else them_moi.push(dong);
+            if (dong.maMon != null) {
+              if (!cap_nhat_groups.has(dong.maMon)) cap_nhat_groups.set(dong.maMon, []);
+              cap_nhat_groups.get(dong.maMon).push(dong);
+            } else {
+              them_moi.push(dong);
+            }
           }
-          const cap_nhat = [...cap_nhat_map.values()];
+          const dishGroups = [...cap_nhat_groups.values()];
           let totalUpdated = 0;
           let totalCreated = 0;
           let totalSkipped = 0;
           const batchSize = 5;
-          for (let i = 0; i < cap_nhat.length; i += batchSize) {
-            const batch = cap_nhat.slice(i, i + batchSize);
+          for (let i = 0; i < dishGroups.length; i += batchSize) {
+            const batchGroups = dishGroups.slice(i, i + batchSize);
+            const batchRows = batchGroups.flat();
             cap_nhat_tien_do?.(
-              `Đang cập nhật ${Math.min(i + batch.length, cap_nhat.length)} / ${cap_nhat.length} món…`,
+              `Đang kiểm tra & cập nhật ${Math.min(i + batchGroups.length, dishGroups.length)} / ${dishGroups.length} món…`,
             );
             const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
               method: 'POST',
-              body: { rows: batch },
+              body: { rows: batchRows },
               csrf: trang.phien.csrfToken,
             });
             totalUpdated += phan_hoi.updated || 0;

@@ -556,6 +556,39 @@ class DichVuMonAn:
             .where(ver_tbl.c.trangThaiPhienBan == "HIEU_LUC")
         ).mappings():
             meals_by_mon.setdefault(r["maMon"], set()).add(r["loaiBua"])
+        ctnl_tbl = DichVuHoSo.lay_bang("CongThucNguyenLieu")
+        nl_tbl = DichVuHoSo.lay_bang("NguyenLieu")
+        dv_tbl = DichVuHoSo.lay_bang("DonVi")
+        nl_by_name = {
+            r["tenNguyenLieu"].strip().casefold(): r["maNguyenLieu"]
+            for r in self.ket_noi.execute(
+                sa.select(nl_tbl.c.maNguyenLieu, nl_tbl.c.tenNguyenLieu).where(
+                    nl_tbl.c.trangThai == "DANG_SU_DUNG"
+                )
+            ).mappings()
+        }
+        dv_map = {}
+        for r in self.ket_noi.execute(
+            sa.select(dv_tbl.c.maDonVi, dv_tbl.c.tenDonVi, dv_tbl.c.kyHieu)
+        ).mappings():
+            if r["kyHieu"]:
+                dv_map[r["kyHieu"].strip().casefold()] = r["maDonVi"]
+            if r["tenDonVi"]:
+                dv_map[r["tenDonVi"].strip().casefold()] = r["maDonVi"]
+        ings_by_mon: dict[int, set[tuple[str, int, Decimal]]] = {}
+        for r in self.ket_noi.execute(
+            sa.select(
+                ver_tbl.c.maMon,
+                ctnl_tbl.c.maNguyenLieu,
+                ctnl_tbl.c.maDonVi,
+                ctnl_tbl.c.soLuong,
+            )
+            .select_from(ver_tbl.join(ctnl_tbl, ctnl_tbl.c.maPhienBan == ver_tbl.c.maPhienBan))
+            .where(ver_tbl.c.trangThaiPhienBan == "HIEU_LUC")
+        ).mappings():
+            ings_by_mon.setdefault(r["maMon"], set()).add(
+                (r["maNguyenLieu"], int(r["maDonVi"]), Decimal(str(r["soLuong"])).normalize())
+            )
         current_dishes = {}
         for r in self.ket_noi.execute(
             sa.select(
@@ -591,18 +624,23 @@ class DichVuMonAn:
                 "duongDanAnh": (r["duongDanAnh"] or "").strip(),
                 "dungCu": tools_by_mon.get(r["maMon"], set()),
                 "buaAn": meals_by_mon.get(r["maMon"], set()),
+                "ingredients": ings_by_mon.get(r["maMon"], set()),
                 **parsed,
             }
         updated = skipped = 0
         create_rows = []
+        existing_groups: dict[int, list[tuple[int, dict]]] = {}
         for vi_tri, dong in enumerate(cac_dong, 1):
             identity = dong.get("maMon")
             if identity is None:
                 create_rows.append((vi_tri, dong))
                 continue
+            existing_groups.setdefault(identity, []).append((vi_tri, dong))
+        for identity, group_rows in existing_groups.items():
+            vi_tri, dong = group_rows[0]
             cur = current_dishes.get(identity)
             if cur is None:
-                skipped += 1
+                skipped += len(group_rows)
                 continue
             cac_thay_doi = {
                 khoa: gia_tri
@@ -680,6 +718,59 @@ class DichVuMonAn:
                         new_meals.append(mapped)
                 if new_meals and set(new_meals) != cur.get("buaAn", set()):
                     cac_thay_doi["buaAn"] = new_meals
+            has_ing_cols = any(
+                (r.get("tenNguyenLieu") or "").strip()
+                or (r.get("soLuong") or "").strip()
+                or (r.get("donVi") or "").strip()
+                for _, r in group_rows
+            )
+            if has_ing_cols:
+                new_ings = []
+                new_ing_set = set()
+                for r_idx, r in group_rows:
+                    ing_name = (r.get("tenNguyenLieu") or "").strip()
+                    qty_raw = str(r.get("soLuong") or "").strip().replace(",", ".")
+                    unit_raw = (r.get("donVi") or "").strip()
+                    if not ing_name and not qty_raw and not unit_raw:
+                        continue
+                    if not ing_name or not qty_raw or not unit_raw:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_RECIPE",
+                            f"Dòng dữ liệu {r_idx} (món {identity}): Cần nhập đủ Nguyên liệu, Số lượng và Đơn vị.",
+                        )
+                    nl_id = nl_by_name.get(ing_name.casefold())
+                    if nl_id is None:
+                        raise auth.AuthError(
+                            422,
+                            "CATALOG_INGREDIENT_REQUIRED",
+                            f"Dòng dữ liệu {r_idx} (món {identity}): Nguyên liệu '{ing_name}' chưa có trong kho.",
+                        )
+                    dv_id = dv_map.get(unit_raw.casefold())
+                    if dv_id is None:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_UNIT",
+                            f"Dòng dữ liệu {r_idx} (món {identity}): Không tìm thấy đơn vị '{unit_raw}'.",
+                        )
+                    try:
+                        qty = Decimal(qty_raw)
+                    except InvalidOperation:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_QUANTITY",
+                            f"Dòng dữ liệu {r_idx} (món {identity}): Số lượng '{qty_raw}' không hợp lệ.",
+                        ) from None
+                    if qty <= 0:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_QUANTITY",
+                            f"Dòng dữ liệu {r_idx} (món {identity}): Số lượng phải lớn hơn 0.",
+                        )
+                    new_ings.append({"maNguyenLieu": nl_id, "maDonVi": dv_id, "soLuong": qty})
+                    new_ing_set.add((nl_id, int(dv_id), qty.normalize()))
+                if new_ings and new_ing_set != cur.get("ingredients", set()):
+                    cac_thay_doi["ingredients"] = new_ings
             state = dong.get("trangThai")
             change_state = state is not None and state != cur.get("trangThai")
             if not cac_thay_doi and not change_state:

@@ -431,6 +431,21 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
 
     def _apply(cn):
         nl = metadata.tables["dbo.NguyenLieu"]
+        nhom_tbl = metadata.tables["dbo.NhomNguyenLieu"]
+        dv_tbl = metadata.tables["dbo.DonVi"]
+        nldv_tbl = metadata.tables["dbo.NguyenLieuDonVi"]
+        nhom_by_name = {
+            r["tenNhom"].strip().casefold(): r["maNhom"]
+            for r in cn.execute(sa.select(nhom_tbl.c.maNhom, nhom_tbl.c.tenNhom)).mappings()
+        }
+        dv_by_name = {}
+        for r in cn.execute(
+            sa.select(dv_tbl.c.maDonVi, dv_tbl.c.tenDonVi, dv_tbl.c.kyHieu)
+        ).mappings():
+            if r["kyHieu"]:
+                dv_by_name[r["kyHieu"].strip().casefold()] = r["maDonVi"]
+            if r["tenDonVi"]:
+                dv_by_name[r["tenDonVi"].strip().casefold()] = r["maDonVi"]
         existing = {
             r["maNguyenLieu"]: dict(r)
             for r in cn.execute(
@@ -445,14 +460,25 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
                 )
             ).mappings()
         }
+        existing_factors: dict[str, dict[int, Decimal]] = {}
+        for r in cn.execute(
+            sa.select(nldv_tbl.c.maNguyenLieu, nldv_tbl.c.maDonVi, nldv_tbl.c.heSoQuyDoi)
+        ).mappings():
+            existing_factors.setdefault(r["maNguyenLieu"], {})[int(r["maDonVi"])] = Decimal(
+                str(r["heSoQuyDoi"])
+            ).normalize()
         updated = 0
         skipped = 0
         create_rows = []
+        existing_groups: dict[str, list[tuple[int, BulkIngredientRow]]] = {}
         for idx, item in enumerate(body.rows, 1):
             ing_id = (item.maNguyenLieu or "").strip()
             if not ing_id:
                 create_rows.append((idx, item))
                 continue
+            existing_groups.setdefault(ing_id, []).append((idx, item))
+        for ing_id, group_items in existing_groups.items():
+            idx, item = group_items[0]
             cur = existing.get(ing_id)
             if cur is None:
                 skipped += 1
@@ -469,22 +495,67 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
                     pass
             if item.trangThai:
                 vals["trangThai"] = item.trangThai
-            if item.maNhom is not None:
+            if item.tenNhom and item.tenNhom.strip():
+                mapped_nhom = nhom_by_name.get(item.tenNhom.strip().casefold())
+                if mapped_nhom is not None:
+                    vals["maNhom"] = mapped_nhom
+            elif item.maNhom is not None:
                 vals["maNhom"] = item.maNhom
-            if item.maDonViChuan is not None:
+            if item.donViChuan and item.donViChuan.strip():
+                mapped_dvc = dv_by_name.get(item.donViChuan.strip().casefold())
+                if mapped_dvc is not None:
+                    vals["maDonViChuan"] = mapped_dvc
+            elif item.maDonViChuan is not None:
                 vals["maDonViChuan"] = item.maDonViChuan
-            if item.maDonViTinhGia is not None:
+            if item.donViTinhGia and item.donViTinhGia.strip():
+                mapped_dvg = dv_by_name.get(item.donViTinhGia.strip().casefold())
+                if mapped_dvg is not None:
+                    vals["maDonViTinhGia"] = mapped_dvg
+            elif item.maDonViTinhGia is not None:
                 vals["maDonViTinhGia"] = item.maDonViTinhGia
             diff = {k: v for k, v in vals.items() if cur.get(k) != v}
-            if not diff:
+            new_factors: dict[int, Decimal] = {}
+            has_factor_data = False
+            for r_idx, f_item in group_items:
+                f_unit_id = f_item.quyDoi_maDonVi
+                if f_unit_id is None and f_item.quyDoi_kyHieu and f_item.quyDoi_kyHieu.strip():
+                    f_unit_id = dv_by_name.get(f_item.quyDoi_kyHieu.strip().casefold())
+                f_val_raw = str(f_item.quyDoi_heSo or "").strip().replace(",", ".")
+                if f_unit_id is not None and f_val_raw:
+                    has_factor_data = True
+                    try:
+                        f_dec = Decimal(f_val_raw)
+                    except InvalidOperation:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_FACTOR",
+                            f"Dòng {r_idx} ({ing_id}): Hệ số quy đổi '{f_val_raw}' không hợp lệ.",
+                        ) from None
+                    if f_dec <= 0:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_FACTOR",
+                            f"Dòng {r_idx} ({ing_id}): Hệ số quy đổi phải lớn hơn 0.",
+                        )
+                    new_factors[int(f_unit_id)] = f_dec.normalize()
+            cur_factors = existing_factors.get(ing_id, {})
+            factors_changed = has_factor_data and new_factors != cur_factors
+            if not diff and not factors_changed:
                 skipped += 1
                 continue
-            res = cn.execute(nl.update().where(nl.c.maNguyenLieu == ing_id).values(**diff))
-            if res.rowcount:
+            if diff:
+                cn.execute(nl.update().where(nl.c.maNguyenLieu == ing_id).values(**diff))
                 cur.update(diff)
-                updated += 1
-            else:
-                skipped += 1
+            if factors_changed:
+                cn.execute(nldv_tbl.delete().where(nldv_tbl.c.maNguyenLieu == ing_id))
+                for dv_id, he_so in new_factors.items():
+                    cn.execute(
+                        nldv_tbl.insert().values(
+                            maNguyenLieu=ing_id, maDonVi=dv_id, heSoQuyDoi=he_so
+                        )
+                    )
+                existing_factors[ing_id] = new_factors
+            updated += 1
         created = _bulk_create_ingredients(cn, create_rows)
         if created and updated:
             msg = f"Đã thêm {created} nguyên liệu mới, cập nhật {updated} nguyên liệu (bỏ qua {skipped} dòng)."
