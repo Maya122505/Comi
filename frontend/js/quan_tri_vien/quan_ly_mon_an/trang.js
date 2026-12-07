@@ -128,7 +128,7 @@ const fold = (gia_tri) =>
         <button type="button" id="dish-create" class="auth-primary">Thêm món ăn</button>
       </div>
       <div class="admin-bulk-bar">
-        <a id="dish-export" class="auth-secondary" href="/api/admin/dishes/export" title="Tải danh sách món ăn dạng CSV" download="mon-an-comi.csv">Xuất món ăn</a>
+        <a id="dish-export" class="auth-secondary" href="/api/admin/dishes/export" title="Tải danh sách món ăn dạng Excel" download="mon-an-comi.xlsx">Xuất món ăn</a>
         <button type="button" id="dish-bulk-import" class="auth-secondary">Nhập bản cập nhật</button>
       </div>
       <p id="dish-status" role="status"></p>

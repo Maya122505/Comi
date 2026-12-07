@@ -300,6 +300,28 @@ class TapTinDuyetDeXuat:
         return "3"
 
     @staticmethod
+    def gop_o_theo_nhom(cac_dong, cot_nhom, cac_cot_gop, *, dong_bat_dau=2):
+        """Blank duplicate group values on rows 2..k and return Excel vertical merge refs."""
+        merge_refs = []
+        idx = 0
+        while idx < len(cac_dong):
+            group_val = cac_dong[idx][cot_nhom]
+            end = idx
+            while end + 1 < len(cac_dong) and cac_dong[end + 1][cot_nhom] == group_val:
+                end += 1
+            if end > idx:
+                start_excel = idx + dong_bat_dau
+                end_excel = end + dong_bat_dau
+                for col_1based in cac_cot_gop:
+                    col_letter = TapTinDuyetDeXuat._ten_cot(col_1based)
+                    merge_refs.append(f"{col_letter}{start_excel}:{col_letter}{end_excel}")
+                for dup_idx in range(idx + 1, end + 1):
+                    for col_1based in cac_cot_gop:
+                        cac_dong[dup_idx][col_1based - 1] = ""
+            idx = end + 1
+        return merge_refs
+
+    @staticmethod
     def tao_so_excel(
         cac_trang_tinh,
         *,
@@ -692,12 +714,19 @@ class TapTinDuyetDeXuat:
         if all_unit_labels:
             dv_rules.append((f"P2:P{last_row}", f"'Danh mục'!$I$2:$I${len(all_unit_labels) + 1}"))
 
+        proposal_data_rows = main_rows[1:]
+        merge_refs = TapTinDuyetDeXuat.gop_o_theo_nhom(
+            proposal_data_rows,
+            0,
+            (*range(1, 8), *range(18, 27)),
+        )
         return TapTinDuyetDeXuat.tao_so_excel(
             {
-                SINGLE_SHEET: main_rows,
+                SINGLE_SHEET: [main_rows[0], *proposal_data_rows],
                 "Danh mục": lookup_rows,
             },
             hidden_sheets={"Danh mục"},
+            merge_ranges={SINGLE_SHEET: merge_refs},
             validations={SINGLE_SHEET: dv_rules},
         )
 

@@ -69,7 +69,7 @@ function gia_van_ban(gia_tri) {
         <button type="button" id="ingredient-create" class="auth-primary">Thêm nguyên liệu</button>
       </div>
       <div class="admin-bulk-bar">
-        <a id="ingredient-export" class="auth-secondary" href="/api/admin/ingredients/export" title="Tải danh sách nguyên liệu dạng CSV" download="nguyen-lieu-comi.csv">Xuất nguyên liệu</a>
+        <a id="ingredient-export" class="auth-secondary" href="/api/admin/ingredients/export" title="Tải danh sách nguyên liệu dạng Excel" download="nguyen-lieu-comi.xlsx">Xuất nguyên liệu</a>
         <button type="button" id="ingredient-bulk-import" class="auth-secondary">Nhập bản cập nhật</button>
       </div>
       <p role="status" id="ingredient-status"></p>

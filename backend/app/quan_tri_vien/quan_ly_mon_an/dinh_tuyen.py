@@ -209,23 +209,7 @@ def export_csv(request: Request, format: str = "xlsx"):
         "Đơn vị",
     ]
     last_row = max(2, len(data_rows) + 1)
-    merge_refs = []
-    idx = 0
-    while idx < len(data_rows):
-        dish_id = data_rows[idx][0]
-        end = idx
-        while end + 1 < len(data_rows) and data_rows[end + 1][0] == dish_id:
-            end += 1
-        if end > idx:
-            start_excel = idx + 2
-            end_excel = end + 2
-            for col_idx in range(1, 15):
-                col_letter = TapTinDuyetDeXuat._ten_cot(col_idx)
-                merge_refs.append(f"{col_letter}{start_excel}:{col_letter}{end_excel}")
-            for dup_idx in range(idx + 1, end + 1):
-                for col_idx in range(14):
-                    data_rows[dup_idx][col_idx] = ""
-        idx = end + 1
+    merge_refs = TapTinDuyetDeXuat.gop_o_theo_nhom(data_rows, 0, range(1, 15))
     xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
         {"Món ăn": [xlsx_headers, *data_rows]},
         freeze_sheets={"Món ăn"},

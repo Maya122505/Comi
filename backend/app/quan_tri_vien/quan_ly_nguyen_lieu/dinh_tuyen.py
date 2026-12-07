@@ -228,11 +228,13 @@ def export_csv(request: Request, format: str = "xlsx"):
         "Đơn vị quy đổi",
         "Hệ số quy đổi",
     ]
+    merge_refs = TapTinDuyetDeXuat.gop_o_theo_nhom(data_rows, 0, range(1, 11))
     xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
         {"Nguyên liệu": [xlsx_headers, *data_rows], "Danh mục": lookup_rows},
         hidden_sheets={"Danh mục"},
         freeze_sheets={"Nguyên liệu"},
         status_cols={"Nguyên liệu": 10},
+        merge_ranges={"Nguyên liệu": merge_refs},
         validations={"Nguyên liệu": dv_rules},
     )
     return Response(
