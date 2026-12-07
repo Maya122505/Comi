@@ -30,7 +30,7 @@ const danh_muc_dieu_huong = [
   },
   {
     id: 'dishes',
-    label: 'Món ăn',
+    label: 'Đề xuất món',
     symbol: 'dishes',
   },
   {

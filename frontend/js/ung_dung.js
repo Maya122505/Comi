@@ -22,7 +22,7 @@ import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261207-v4';
 import {
   danh_muc_dieu_huong,
   cac_giao_dien,
-} from './dung_chung/khung_trang/giao_dien.js?v=20261207-v4';
+} from './dung_chung/khung_trang/giao_dien.js?v=20261207-nav-label-v1';
 import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261207-v4';
 import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261207-v4';
 import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
