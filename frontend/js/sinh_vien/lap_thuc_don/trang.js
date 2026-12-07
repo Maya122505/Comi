@@ -1672,10 +1672,10 @@ export class TrangLapThucDon {
     async function tai_cac_lua_chon() {
       const bang_noi_dung = hop_thoai.querySelector('.replacement-choices');
       try {
-        const du_lieu = await yeu_cau_du_lieu('/planning/alternatives', {
+        const ket_qua = await yeu_cau_du_lieu('/planning/alternatives', {
           method: 'POST',
           body: {
-            proof: du_lieu.proof,
+            proof: trang.du_lieu.proof,
             mealIndex: bua_an_vi_tri,
             slotIndex,
           },
@@ -1683,9 +1683,9 @@ export class TrangLapThucDon {
         });
         if (!hop_thoai.isConnected) return;
         bang_noi_dung.replaceChildren();
-        if (!du_lieu.choices.length)
+        if (!ket_qua.choices.length)
           bang_noi_dung.textContent = 'Chưa có món thay thế đáp ứng các điều kiện của kế hoạch.';
-        for (const mon_an of du_lieu.choices) {
+        for (const mon_an of ket_qua.choices) {
           const tao_nut = document.createElement('button');
           tao_nut.type = 'button';
           tao_nut.className = 'auth-secondary';
@@ -1702,10 +1702,10 @@ export class TrangLapThucDon {
               x.disabled = true;
             });
             try {
-              du_lieu = await yeu_cau_du_lieu('/planning/swap', {
+              trang.du_lieu = await yeu_cau_du_lieu('/planning/swap', {
                 method: 'POST',
                 body: {
-                  proof: du_lieu.proof,
+                  proof: trang.du_lieu.proof,
                   mealIndex: bua_an_vi_tri,
                   slotIndex,
                   maPhienBan: mon_an.maPhienBan,
