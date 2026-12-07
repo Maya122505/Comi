@@ -139,7 +139,14 @@ const fold = (gia_tri) =>
     trang.trang_thai = trang.vung_chua.querySelector('#dish-status');
     trang.danh_sach = trang.vung_chua.querySelector('#dish-list');
     trang.bo_soan_thao = trang.vung_chua.querySelector('#dish-editor');
-    cai_dat_lua_chon(trang.vung_chua.querySelector('select[name=state]'));
+    const o_loc_trang_thai = trang.vung_chua.querySelector('select[name=state]');
+    const tham_so_tuyen = new URLSearchParams(
+      (window.location.hash.split('?')[1] || '').split('#')[0],
+    );
+    const trang_thai_tu_tuyen = tham_so_tuyen.get('state');
+    if (['CONG_KHAI', 'NGUNG_PHUC_VU'].includes(trang_thai_tu_tuyen))
+      o_loc_trang_thai.value = trang_thai_tu_tuyen;
+    cai_dat_lua_chon(o_loc_trang_thai);
     trang.api = (duong_dan, phuong_thuc = 'GET', noi_dung) =>
       yeu_cau_du_lieu('/admin/dishes' + duong_dan, {
         method: phuong_thuc,

@@ -9,11 +9,13 @@ const trang_thai_thong_tin = {
     label: 'Chờ duyệt',
     class: 'state-pending',
     actionText: 'Duyệt ngay',
+    actionHref: '#/admin/proposals',
   },
   CONG_KHAI: {
     label: 'Công khai',
     class: 'state-active',
     actionText: 'Xem kho món',
+    actionHref: '#/admin/dishes?state=CONG_KHAI',
   },
   TU_CHOI: {
     label: 'Từ chối',
@@ -24,6 +26,7 @@ const trang_thai_thong_tin = {
     label: 'Ngừng phục vụ',
     class: 'state-stopped',
     actionText: 'Kích hoạt lại',
+    actionHref: '#/admin/dishes?state=NGUNG_PHUC_VU',
   },
 };
 function dinh_dang_tien_dong(gia_tri) {
@@ -580,15 +583,24 @@ export class TrangBaoCao {
             `${muc.meta.actionText} (${muc.count})`,
             'auth-primary table-action-btn',
           );
-          nut.href = '#/admin/proposals';
+          nut.href = muc.meta.actionHref;
           tdAction.append(nut);
-        } else if (muc.state === 'CONG_KHAI') {
+        } else if (muc.state === 'CONG_KHAI' || muc.state === 'NGUNG_PHUC_VU') {
           const nut = tao_phan_tu('a', muc.meta.actionText, 'auth-secondary table-action-btn');
-          nut.href = '#/admin/dishes';
+          nut.href = muc.meta.actionHref;
+          tdAction.append(nut);
+        } else if (muc.state === 'TU_CHOI') {
+          // Báo cáo hiện chỉ có số lượng; API quản trị chưa có màn hình lịch sử
+          // để lấy chi tiết/lý do của các đề xuất đã từ chối.
+          const nut = tao_phan_tu('button', muc.meta.actionText, 'auth-secondary table-action-btn');
+          nut.type = 'button';
+          nut.disabled = true;
+          nut.title = 'Chưa có màn hình quản trị xem lịch sử lý do từ chối.';
+          nut.setAttribute('aria-label', 'Chưa có màn hình xem lý do từ chối');
           tdAction.append(nut);
         } else {
           const nut = tao_phan_tu('a', muc.meta.actionText, 'auth-secondary table-action-btn');
-          nut.href = '#/admin/proposals';
+          nut.href = muc.meta.actionHref;
           tdAction.append(nut);
         }
         dong.append(tdState, tdCount, tdPct, tdBar, tdAction);
