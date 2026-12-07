@@ -189,6 +189,7 @@ class DichVuXacThuc:
         thoi_diem_hien_tai = DichVuXacThuc.gio_utc()
         loi = None
         ket_qua = None
+        email_chuan_hoa = DichVuXacThuc.chuan_hoa_email(email)
         # Serialize password counter updates for the same account; do not revoke other sessions.
         with engine.begin() as ket_noi:
             if ma_phien_hien_tai:
@@ -199,11 +200,14 @@ class DichVuXacThuc:
                 except AuthError:
                     pass
                 else:
-                    return (hien_tai, None)
+                    # Reuse is valid only when the explicit login targets the same account.
+                    # A different email must be authenticated so one browser can switch accounts.
+                    if hien_tai["email"] == email_chuan_hoa:
+                        return (hien_tai, None)
             dong = (
                 ket_noi.execute(
                     sa.select(ACCOUNT)
-                    .where(ACCOUNT.c.email == DichVuXacThuc.chuan_hoa_email(email))
+                    .where(ACCOUNT.c.email == email_chuan_hoa)
                     .with_hint(ACCOUNT, "WITH (UPDLOCK, HOLDLOCK)", dialect_name="mssql")
                 )
                 .mappings()
