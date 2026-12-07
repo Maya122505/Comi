@@ -365,11 +365,15 @@ class DichVuThucDon:
         ket_noi = self.ket_noi
         self.khoa_tai_khoan(ma_tai_khoan, True)
         bua_an, thuc_don = (DichVuThucDon.lay_bang("BuaAn"), DichVuThucDon.lay_bang("ThucDon"))
-        own = ket_noi.execute(
-            sa.select(bua_an.c.maBuaAn, bua_an.c.ngayAn)
-            .join(thuc_don, thuc_don.c.maThucDon == bua_an.c.maThucDon)
-            .where(bua_an.c.maBuaAn == ma_bua_an, thuc_don.c.maTaiKhoan == ma_tai_khoan)
-        ).first()
+        own = (
+            ket_noi.execute(
+                sa.select(bua_an.c.maBuaAn, bua_an.c.ngayAn)
+                .join(thuc_don, thuc_don.c.maThucDon == bua_an.c.maThucDon)
+                .where(bua_an.c.maBuaAn == ma_bua_an, thuc_don.c.maTaiKhoan == ma_tai_khoan)
+            )
+            .mappings()
+            .first()
+        )
         if own is None:
             raise AuthError(404, "MEAL_NOT_FOUND", "Không tìm thấy bữa ăn trong thực đơn của bạn.")
         self.kiem_tra_tuan_chua_khoa(own["ngayAn"])
@@ -1420,11 +1424,15 @@ class DichVuThucDon:
         from backend.app.sinh_vien.lap_thuc_don import dich_vu as planning
 
         plan_tbl = DichVuThucDon.lay_bang("ThucDon")
-        thuc_don = ket_noi.execute(
-            sa.select(plan_tbl.c.maThucDon, plan_tbl.c.nganSachChot).where(
-                plan_tbl.c.maThucDon == ma_thuc_don, plan_tbl.c.maTaiKhoan == ma_tai_khoan
+        thuc_don = (
+            ket_noi.execute(
+                sa.select(plan_tbl.c.maThucDon, plan_tbl.c.nganSachChot).where(
+                    plan_tbl.c.maThucDon == ma_thuc_don, plan_tbl.c.maTaiKhoan == ma_tai_khoan
+                )
             )
-        ).first()
+            .mappings()
+            .first()
+        )
         if thuc_don is None:
             raise AuthError(404, "PLAN_NOT_FOUND", "Không tìm thấy thực đơn.")
         ngu_canh = planning.DichVuLapThucDon(ket_noi).tao_ngu_canh(
