@@ -641,7 +641,9 @@ export class TrangThongKe {
         total: di_cho_tong + an_tong,
       });
     }
-    trang.noi_dung.append(trang.tao_bieu_do_cot_chong('Chi tiêu theo ngày', tuan_cac_cot));
+    trang.noi_dung.append(
+      trang.tao_bieu_do_cot_chong('Khoản đã ghi nhận theo ngày', tuan_cac_cot),
+    );
 
     // Unified Ledger Card (2 clean columns inside 1 card)
     const ledgerCard = trang.tao_the_chi_tieu(du_lieu.batches, an_ngoai_cac_bua_an);
