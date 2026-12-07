@@ -10,7 +10,7 @@ import {
   gui_kem_phien,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-chunk-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
 import {
   cai_dat_kiem_tra_truong,
@@ -137,8 +137,10 @@ export { dinh_dang_luong_goc };
             },
           });
           if (!phan_hoi.ok) {
-            const du_lieu = await phan_hoi.json();
-            throw new Error(du_lieu?.error?.message || 'Chưa thể tải file Excel.');
+            const du_lieu = await phan_hoi.json().catch(() => null);
+            throw new Error(
+              du_lieu?.error?.message || `Chưa thể tải file Excel (HTTP ${phan_hoi.status}).`,
+            );
           }
           const dia_chi = URL.createObjectURL(await phan_hoi.blob());
           const lien_ket = document.createElement('a');
@@ -172,9 +174,11 @@ export { dinh_dang_luong_goc };
                 },
                 body: tep,
               });
-              const du_lieu = await phan_hoi.json();
+              const du_lieu = await phan_hoi.json().catch(() => null);
               if (!phan_hoi.ok)
-                throw new Error(du_lieu?.error?.message || 'Chưa thể xử lý file Excel.');
+                throw new Error(
+                  du_lieu?.error?.message || `Chưa thể xử lý file Excel (HTTP ${phan_hoi.status}).`,
+                );
               await trang.danh_sach();
               if (!(du_lieu.failed > 0)) {
                 thong_bao_quan_tri(
