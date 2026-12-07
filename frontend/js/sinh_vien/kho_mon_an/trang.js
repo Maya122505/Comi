@@ -12,7 +12,7 @@ import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261207-v4';
+} from '../de_xuat_mon/trang.js?v=20261207-v5';
 import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
 const cac_bua_an = {

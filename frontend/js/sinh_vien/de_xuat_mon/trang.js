@@ -1,5 +1,6 @@
 import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
 import {
+  hien_goi_y,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
@@ -1432,24 +1433,19 @@ export class TrangDeXuatMon {
         trang.mo.disabled = false;
         trang.thanh_cong.replaceChildren();
         if (ket_qua.privateReady) {
-          trang.thanh_cong.append(
-            document.createTextNode(
-              'Bạn đã có thể dùng riêng món này. Comi vẫn đang chờ duyệt để chia sẻ món với mọi người. ',
-            ),
-            (() => {
-              const a = tao_phan_tu('a', 'Xem trong Kho món ăn', 'soft-link');
-              a.href = '#/dishes';
-              return a;
-            })(),
-            document.createTextNode(' · '),
-            (() => {
-              const a = tao_phan_tu('a', 'Lập thực đơn ngay', 'soft-link');
-              a.href = '#/menu';
-              return a;
-            })(),
-          );
+          hien_goi_y({
+            title: 'Đã gửi đề xuất món ăn',
+            body: 'Bạn đã có thể dùng riêng món này. Comi vẫn đang chờ duyệt để chia sẻ món với mọi người.',
+            actions: [
+              { label: 'Xem trong Kho món ăn', href: '#/dishes' },
+              { label: 'Lập thực đơn ngay', href: '#/menu', primary: true },
+            ],
+          });
         } else {
-          trang.thanh_cong.textContent = ket_qua.message;
+          hien_goi_y({
+            title: 'Đã gửi đề xuất món ăn',
+            body: ket_qua.message || 'Đề xuất của bạn đã được gửi chờ duyệt.',
+          });
         }
       } catch (loi) {
         uncertain = !loi.status || loi.status >= 500;
