@@ -257,10 +257,13 @@ async function yeu_cau_du_lieu(duong_dan, tuy_chon = {}) {
 export { yeu_cau_du_lieu };
 async function yeu_cau_json(
   duong_dan,
-  { method: phuong_thuc = 'GET', body: noi_dung, csrf: ma_csrf } = {},
+  { method: phuong_thuc = 'GET', body: noi_dung, csrf: ma_csrf, timeoutMs: thoi_gian_cho } = {},
 ) {
   const controller = new AbortController();
-  const bo_hen_gio = setTimeout(() => controller.abort(), 15000);
+  const han_cho =
+    thoi_gian_cho ??
+    (duong_dan.includes('/bulk-import') || duong_dan.includes('/excel') ? 120000 : 15000);
+  const bo_hen_gio = setTimeout(() => controller.abort(), han_cho);
   try {
     const headers = {
       Accept: 'application/json',

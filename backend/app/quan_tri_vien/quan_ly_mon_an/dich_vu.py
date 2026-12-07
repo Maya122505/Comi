@@ -517,6 +517,41 @@ class DichVuMonAn:
         return created_count
 
     def cap_nhat_hang_loat(self, cac_dong):
+        ma_tbl = DichVuHoSo.lay_bang("MonAn")
+        ver_tbl = DichVuHoSo.lay_bang("PhienBanMon")
+        current_dishes = {}
+        for r in self.ket_noi.execute(
+            sa.select(
+                ma_tbl.c.maMon,
+                ma_tbl.c.trangThai,
+                ver_tbl.c.tenMon,
+                ver_tbl.c.loaiMon,
+                ver_tbl.c.loaiChayMan,
+                ver_tbl.c.huongDanCheBien,
+                ver_tbl.c.moTaNgan,
+                ver_tbl.c.thoiGianChuanBi,
+                ver_tbl.c.thoiGianNau,
+                ver_tbl.c.doKho,
+                ver_tbl.c.meoNau,
+            )
+            .select_from(
+                ma_tbl.join(
+                    ver_tbl,
+                    sa.and_(
+                        ver_tbl.c.maMon == ma_tbl.c.maMon,
+                        ver_tbl.c.trangThaiPhienBan == "HIEU_LUC",
+                    ),
+                )
+            )
+        ).mappings():
+            parsed = NoiDungCongThuc.cac_truong(r)
+            current_dishes[r["maMon"]] = {
+                "tenMon": r["tenMon"],
+                "loaiMon": r["loaiMon"],
+                "loaiChayMan": r["loaiChayMan"],
+                "trangThai": r["trangThai"],
+                **parsed,
+            }
         updated = skipped = 0
         create_rows = []
         for vi_tri, dong in enumerate(cac_dong, 1):
@@ -524,17 +559,14 @@ class DichVuMonAn:
             if identity is None:
                 create_rows.append((vi_tri, dong))
                 continue
-            try:
-                old = self.lay_chi_tiet(identity, True)
-            except auth.AuthError as loi:
-                if loi.code not in {"DISH_NOT_FOUND", "DISH_VERSION_MISSING"}:
-                    raise
+            cur = current_dishes.get(identity)
+            if cur is None:
                 skipped += 1
                 continue
             cac_thay_doi = {
                 khoa: gia_tri
                 for khoa in ("tenMon", "loaiMon", "loaiChayMan")
-                if (gia_tri := (dong.get(khoa) or "").strip()) and gia_tri != old[khoa]
+                if (gia_tri := (dong.get(khoa) or "").strip()) and gia_tri != cur.get(khoa)
             }
             for khoa in (
                 "moTaNgan",
@@ -550,11 +582,15 @@ class DichVuMonAn:
                 gia_tri = str(gia_tri).strip()
                 if khoa in ("thoiGianChuanBi", "thoiGianNau"):
                     gia_tri = DichVuMonAn._doc_so_nguyen_tuy_chon(gia_tri, vi_tri, khoa)
-                if gia_tri != old.get(khoa):
+                if gia_tri != cur.get(khoa):
                     cac_thay_doi[khoa] = gia_tri
             state = dong.get("trangThai")
-            change_state = state is not None and state != old["trangThai"]
+            change_state = state is not None and state != cur.get("trangThai")
+            if not cac_thay_doi and not change_state:
+                skipped += 1
+                continue
             try:
+                old = self.lay_chi_tiet(identity, True)
                 if cac_thay_doi:
                     old = self.luu(old | cac_thay_doi | {"expectedToken": old["token"]}, identity)
                 if change_state:
@@ -563,10 +599,10 @@ class DichVuMonAn:
                 raise auth.AuthError(
                     loi.status, loi.code, f"Dòng dữ liệu {vi_tri} (món {identity}): {loi.message}"
                 ) from loi
-            if cac_thay_doi or change_state:
-                updated += 1
-            else:
-                skipped += 1
+            cur.update(cac_thay_doi)
+            if change_state:
+                cur["trangThai"] = state
+            updated += 1
         created = self._them_cac_nhom(create_rows)
         if created and updated:
             msg = f"Đã thêm {created} món mới, cập nhật {updated} món ăn (bỏ qua {skipped} dòng)."

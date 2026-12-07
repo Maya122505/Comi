@@ -9,7 +9,7 @@ import {
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-fast-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
 import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-csrf-v1';
 import {

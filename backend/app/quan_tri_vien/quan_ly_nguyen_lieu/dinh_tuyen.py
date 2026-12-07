@@ -431,6 +431,20 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
 
     def _apply(cn):
         nl = metadata.tables["dbo.NguyenLieu"]
+        existing = {
+            r["maNguyenLieu"]: dict(r)
+            for r in cn.execute(
+                sa.select(
+                    nl.c.maNguyenLieu,
+                    nl.c.tenNguyenLieu,
+                    nl.c.giaThamChieu,
+                    nl.c.trangThai,
+                    nl.c.maNhom,
+                    nl.c.maDonViChuan,
+                    nl.c.maDonViTinhGia,
+                )
+            ).mappings()
+        }
         updated = 0
         skipped = 0
         create_rows = []
@@ -438,6 +452,10 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
             ing_id = (item.maNguyenLieu or "").strip()
             if not ing_id:
                 create_rows.append((idx, item))
+                continue
+            cur = existing.get(ing_id)
+            if cur is None:
+                skipped += 1
                 continue
             vals = {}
             if item.tenNguyenLieu and item.tenNguyenLieu.strip():
@@ -457,11 +475,13 @@ def bulk_import(body: BulkIngredientImport, request: Request, response: Response
                 vals["maDonViChuan"] = item.maDonViChuan
             if item.maDonViTinhGia is not None:
                 vals["maDonViTinhGia"] = item.maDonViTinhGia
-            if not vals:
+            diff = {k: v for k, v in vals.items() if cur.get(k) != v}
+            if not diff:
                 skipped += 1
                 continue
-            res = cn.execute(nl.update().where(nl.c.maNguyenLieu == ing_id).values(**vals))
+            res = cn.execute(nl.update().where(nl.c.maNguyenLieu == ing_id).values(**diff))
             if res.rowcount:
+                cur.update(diff)
                 updated += 1
             else:
                 skipped += 1
