@@ -2,8 +2,10 @@
 
 import re
 from collections import Counter, defaultdict
+from decimal import Decimal, InvalidOperation
 from typing import Literal
 
+import sqlalchemy as sa
 from fastapi import APIRouter, Request, Response
 from pydantic import Field, ValidationError
 
@@ -11,8 +13,10 @@ from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
 from backend.app.quan_tri_vien.duyet_de_xuat import dich_vu as moderation
 from backend.app.quan_tri_vien.duyet_de_xuat import tap_tin_excel as moderation_xlsx
+from backend.app.quan_tri_vien.quan_ly_nguyen_lieu import dich_vu as ingredient_catalog
 from backend.app.sinh_vien.de_xuat_mon import dich_vu as proposals
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, Id, ProposalRoute, Submit
+from backend.app.sinh_vien.ho_so.dich_vu import DichVuHoSo
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.validation import PathId
 
@@ -60,7 +64,10 @@ def export_excel(request: Request, response: Response):
             for row in rows
         }
         data = moderation_xlsx.TapTinDuyetDeXuat.xuat_cho_duyet(
-            rows, details, proposals.DichVuDeXuatMon(cn).danh_muc_lua_chon()
+            rows,
+            details,
+            proposals.DichVuDeXuatMon(cn).danh_muc_lua_chon(),
+            ingredient_meta=ingredient_catalog.DichVuNguyenLieu(cn).lay_danh_muc(),
         )
     response.headers["Cache-Control"] = "no-store"
     return Response(
@@ -207,6 +214,115 @@ async def _read_xlsx_body(request):
     return bytes(data)
 
 
+def _resolve_and_create_ingredients(cn, src_list, rec_list):
+    nl_tbl = DichVuHoSo.lay_bang("NguyenLieu")
+    nh_tbl = DichVuHoSo.lay_bang("NhomNguyenLieu")
+    dv_tbl = DichVuHoSo.lay_bang("DonVi")
+    norm = moderation_xlsx.TapTinDuyetDeXuat._norm_text
+    extract = moderation_xlsx.TapTinDuyetDeXuat._extract_bracket_id
+
+    existing_ing = {
+        norm(r.tenNguyenLieu): r.maNguyenLieu
+        for r in cn.execute(
+            sa.select(nl_tbl.c.maNguyenLieu, nl_tbl.c.tenNguyenLieu).where(
+                nl_tbl.c.maDeXuatNguon.is_(None)
+            )
+        ).all()
+    }
+    groups_by_norm = {
+        norm(r.tenNhom): r.maNhom
+        for r in cn.execute(sa.select(nh_tbl.c.maNhom, nh_tbl.c.tenNhom)).all()
+    }
+    units_by_norm = {}
+    for r in cn.execute(sa.select(dv_tbl.c.maDonVi, dv_tbl.c.kyHieu, dv_tbl.c.tenDonVi)).all():
+        units_by_norm[norm(r.kyHieu)] = r.maDonVi
+        units_by_norm[norm(r.tenDonVi)] = r.maDonVi
+
+    rec_by_line = {str(r.get("_source_line") or ""): r for r in rec_list if r.get("_source_line")}
+
+    for src in src_list:
+        line_key = str(src.get("Dòng nguồn") or "").strip()
+        rec = rec_by_line.get(line_key)
+        raw_ing = str(src.get("Mã nguyên liệu chuẩn") or "").strip()
+        extracted_ing = extract(raw_ing)
+
+        # Resolve plain ingredient name if admin typed a name instead of NL123
+        if extracted_ing and not re.fullmatch("NL[1-9]\\d{0,18}", extracted_ing):
+            found = existing_ing.get(norm(raw_ing))
+            if found:
+                src["Mã nguyên liệu chuẩn"] = found
+                if rec is not None:
+                    rec["Mã nguyên liệu"] = found
+                extracted_ing = found
+
+        # Auto-create new ingredient if Mã nguyên liệu chuẩn is empty and quick-create fields are filled
+        if not extracted_ing:
+            grp_raw = str(src.get("Nhóm nếu tạo mới (dropdown)") or "").strip()
+            unit_raw = str(src.get("Đơn vị chuẩn nếu tạo mới (dropdown)") or "").strip()
+            price_raw = str(src.get("Giá tham chiếu nếu tạo mới") or "").strip()
+            if grp_raw or price_raw:
+                if not grp_raw or not unit_raw or not price_raw:
+                    raise moderation_xlsx.WorkbookError(
+                        f"Dòng '{src.get('Nguyên liệu đề xuất', '')}': để tạo mới nguyên liệu cần điền đủ Nhóm, Đơn vị chuẩn và Giá tham chiếu."
+                    )
+                proposed_name = str(src.get("Nguyên liệu đề xuất") or "").strip()
+                if not proposed_name:
+                    raise moderation_xlsx.WorkbookError("Thiếu tên nguyên liệu đề xuất để tạo mới.")
+                new_id = existing_ing.get(norm(proposed_name))
+                grp_id_str = extract(grp_raw)
+                grp_id = (
+                    int(grp_id_str)
+                    if re.fullmatch("[1-9]\\d*", grp_id_str)
+                    else groups_by_norm.get(norm(grp_raw))
+                )
+                unit_id_str = extract(unit_raw)
+                unit_id = (
+                    int(unit_id_str)
+                    if re.fullmatch("[1-9]\\d*", unit_id_str)
+                    else units_by_norm.get(norm(unit_raw))
+                )
+                if not grp_id:
+                    raise moderation_xlsx.WorkbookError(f"Nhóm nguyên liệu không hợp lệ: {grp_raw}")
+                if not unit_id:
+                    raise moderation_xlsx.WorkbookError(f"Đơn vị chuẩn không hợp lệ: {unit_raw}")
+                try:
+                    price_val = Decimal(price_raw.replace(",", ""))
+                except InvalidOperation:
+                    raise moderation_xlsx.WorkbookError(
+                        f"Giá tham chiếu không hợp lệ: {price_raw}"
+                    ) from None
+                if price_val <= 0:
+                    raise moderation_xlsx.WorkbookError("Giá tham chiếu phải lớn hơn 0.")
+                if not new_id:
+                    created = ingredient_catalog.DichVuNguyenLieu(cn).luu(
+                        {
+                            "tenNguyenLieu": proposed_name,
+                            "maNhom": grp_id,
+                            "maDonViChuan": unit_id,
+                            "maDonViTinhGia": unit_id,
+                            "giaThamChieu": price_val,
+                            "duongDanAnh": None,
+                            "factors": [],
+                        }
+                    )
+                    new_id = created["maNguyenLieu"]
+                    existing_ing[norm(proposed_name)] = new_id
+                src["Mã nguyên liệu chuẩn"] = new_id
+                if rec is not None:
+                    rec["Mã nguyên liệu"] = new_id
+                    if not str(rec.get("Mã đơn vị") or "").strip():
+                        rec["Mã đơn vị"] = str(unit_id)
+
+        # Resolve plain unit symbol on recipe row if needed
+        if rec is not None:
+            raw_u = str(rec.get("Mã đơn vị") or "").strip()
+            ext_u = extract(raw_u)
+            if ext_u and not re.fullmatch("[1-9]\\d*", ext_u):
+                uid = units_by_norm.get(norm(raw_u))
+                if uid:
+                    rec["Mã đơn vị"] = str(uid)
+
+
 @router.post("/proposals/excel")
 async def import_excel(request: Request, response: Response):
     engine = lay_bo_ket_noi(request)
@@ -258,19 +374,18 @@ async def import_excel(request: Request, response: Response):
             )
             continue
         try:
-            payload = Approval.model_validate(
-                _approval_payload(
-                    row,
-                    sources.get(identity, []),
-                    recipes.get(identity, []),
-                    tools.get(identity, []),
-                )
-            ).model_dump()
+            src_rows = sources.get(identity, [])
+            rec_rows = recipes.get(identity, [])
+            tl_rows = tools.get(identity, [])
             with engine.begin() as cn:
                 session = lay_phien(cn, request, True, role=auth.ADMIN)
+                _resolve_and_create_ingredients(cn, src_rows, rec_rows)
+                payload = Approval.model_validate(
+                    _approval_payload(row, src_rows, rec_rows, tl_rows)
+                ).model_dump()
                 detail = moderation.DichVuDuyetDeXuat(cn).lay_chi_tiet(identity)
-                _validate_sources(detail, sources.get(identity, []))
-                _validate_tools(detail, tools.get(identity, []))
+                _validate_sources(detail, src_rows)
+                _validate_tools(detail, tl_rows)
                 result = moderation.DichVuDuyetDeXuat(cn).duyet(
                     session["maTaiKhoan"], identity, payload
                 )

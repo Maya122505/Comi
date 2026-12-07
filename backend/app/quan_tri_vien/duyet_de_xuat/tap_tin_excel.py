@@ -56,7 +56,17 @@ HEADERS = {
         "Tên dụng cụ nguồn",
         "Mã dụng cụ trong kho",
     ),
-    "Danh mục": ("Loại", "Mã", "Tên", "Mã đơn vị", "Đơn vị", "Chọn nguyên liệu", "Chọn đơn vị"),
+    "Danh mục": (
+        "Loại",
+        "Mã",
+        "Tên",
+        "Mã đơn vị",
+        "Đơn vị",
+        "Chọn nguyên liệu",
+        "Chọn đơn vị",
+        "Chọn nhóm (tạo mới)",
+        "Chọn đơn vị (tạo mới)",
+    ),
     "Hướng dẫn": ("Bước", "Cách làm"),
 }
 SINGLE_SHEET = "Duyệt đề xuất"
@@ -75,6 +85,9 @@ SINGLE_HEADERS = (
     "Nguyên liệu chuẩn (chọn dropdown)",
     "Lượng cuối",
     "Đơn vị chuẩn (chọn dropdown)",
+    "Nhóm nếu tạo mới (dropdown)",
+    "Đơn vị chuẩn nếu tạo mới (dropdown)",
+    "Giá tham chiếu nếu tạo mới",
     "Dụng cụ (mã hoặc tên)",
     "Cách chế biến",
     "Ảnh URL",
@@ -314,7 +327,7 @@ class TapTinDuyetDeXuat:
         )
 
     @staticmethod
-    def xuat_cho_duyet(cac_dong, details, options):
+    def xuat_cho_duyet(cac_dong, details, options, ingredient_meta=None):
         all_ingredients = options.get("ingredients", [])
         ingredients_by_id = {str(muc["maNguyenLieu"]): muc for muc in all_ingredients}
         tools_by_id = {str(muc["maDungCu"]): muc for muc in options.get("tools", [])}
@@ -334,6 +347,18 @@ class TapTinDuyetDeXuat:
                 if uid not in seen_units:
                     seen_units[uid] = f"{don_vi['kyHieu']} [{uid}]"
         unit_labels = list(seen_units.values())
+
+        meta_groups = (ingredient_meta or {}).get("groups") or []
+        meta_units = (ingredient_meta or {}).get("units") or []
+        group_labels = [f"{g['tenNhom']} [{g['maNhom']}]" for g in meta_groups]
+        all_unit_labels = (
+            [f"{u['kyHieu']} [{u['maDonVi']}]" for u in meta_units] if meta_units else unit_labels
+        )
+        all_unit_by_norm = {}
+        for u in meta_units:
+            lbl = f"{u['kyHieu']} [{u['maDonVi']}]"
+            all_unit_by_norm[TapTinDuyetDeXuat._norm_text(u.get("kyHieu"))] = lbl
+            all_unit_by_norm[TapTinDuyetDeXuat._norm_text(u.get("tenDonVi"))] = lbl
 
         for dong in cac_dong:
             identity = dong["maDeXuat"]
@@ -385,6 +410,11 @@ class TapTinDuyetDeXuat:
                     else (target_id or "")
                 )
                 unit_label = f"{don_vi['kyHieu']} [{don_vi['maDonVi']}]" if don_vi else ""
+                new_unit_hint = ""
+                if not ing_label and nguon:
+                    new_unit_hint = all_unit_by_norm.get(
+                        TapTinDuyetDeXuat._norm_text(nguon.get("donViDeXuat")), ""
+                    )
                 main_rows.append(
                     [
                         identity,
@@ -401,6 +431,9 @@ class TapTinDuyetDeXuat:
                         ing_label,
                         nguon["soLuong"] if nguon else "",
                         unit_label,
+                        "",
+                        new_unit_hint,
+                        "",
                         tools_str if idx == 0 else "",
                         detail["huongDanCheBien"] if idx == 0 else "",
                         (detail.get("duongDanAnh") or "") if idx == 0 else "",
@@ -451,12 +484,16 @@ class TapTinDuyetDeXuat:
         for dung_cu in options.get("tools", []):
             cat_rows.append(["DUNG_CU", dung_cu["maDungCu"], dung_cu["tenDungCu"], "", ""])
 
-        total_cat = max(len(cat_rows), len(ing_labels), len(unit_labels))
+        total_cat = max(
+            len(cat_rows), len(ing_labels), len(unit_labels), len(group_labels), len(all_unit_labels)
+        )
         for i in range(total_cat):
             base = cat_rows[i] if i < len(cat_rows) else ["", "", "", "", ""]
             f_val = ing_labels[i] if i < len(ing_labels) else ""
             g_val = unit_labels[i] if i < len(unit_labels) else ""
-            lookup_rows.append([*base, f_val, g_val])
+            h_val = group_labels[i] if i < len(group_labels) else ""
+            i_val = all_unit_labels[i] if i < len(all_unit_labels) else ""
+            lookup_rows.append([*base, f_val, g_val, h_val, i_val])
 
         last_row = max(2, len(main_rows))
         dv_rules = [
@@ -467,6 +504,10 @@ class TapTinDuyetDeXuat:
             dv_rules.append((f"L2:L{last_row}", f"'Danh mục'!$F$2:$F${len(ing_labels) + 1}"))
         if unit_labels:
             dv_rules.append((f"N2:N{last_row}", f"'Danh mục'!$G$2:$G${len(unit_labels) + 1}"))
+        if group_labels:
+            dv_rules.append((f"O2:O{last_row}", f"'Danh mục'!$H$2:$H${len(group_labels) + 1}"))
+        if all_unit_labels:
+            dv_rules.append((f"P2:P{last_row}", f"'Danh mục'!$I$2:$I${len(all_unit_labels) + 1}"))
 
         return TapTinDuyetDeXuat.tao_so_excel(
             {
@@ -579,6 +620,11 @@ class TapTinDuyetDeXuat:
                         "Lượng gốc": row.get("Lượng gốc", ""),
                         "Đơn vị gốc": row.get("Đơn vị gốc", ""),
                         "Mã nguyên liệu chuẩn": ing_raw,
+                        "Nhóm nếu tạo mới (dropdown)": row.get("Nhóm nếu tạo mới (dropdown)", ""),
+                        "Đơn vị chuẩn nếu tạo mới (dropdown)": row.get(
+                            "Đơn vị chuẩn nếu tạo mới (dropdown)", ""
+                        ),
+                        "Giá tham chiếu nếu tạo mới": row.get("Giá tham chiếu nếu tạo mới", ""),
                     }
                 )
                 ing_id = TapTinDuyetDeXuat._extract_bracket_id(ing_raw)
@@ -593,6 +639,7 @@ class TapTinDuyetDeXuat:
                             "Lượng cuối": row.get("Lượng cuối", ""),
                             "Mã đơn vị": unit_raw,
                             "Ký hiệu đơn vị": unit_raw,
+                            "_source_line": dong_nguon,
                         }
                     )
         return {
