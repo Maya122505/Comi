@@ -6,8 +6,8 @@ import {
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-chunk-v1';
 import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261207-photos-v3';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261207-report-routes-v1';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-route-filters-v1';
-import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-photos-v3';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-back-scroll-v1';
+import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-back-scroll-v1';
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261204-oop-v1';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-swap-fix-v1';
 import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261207-fridge-copy-v1';
@@ -57,6 +57,82 @@ let dau_cac_thong_bao = null;
 let shellSession = null;
 let hien_thi_thu_tu = 0;
 let renderedPage = null;
+const vi_tri_cuon_theo_trang = new Map();
+let cho_khoi_phuc_cuon = false;
+let huy_theo_doi_cuon = null;
+function luu_vi_tri_trang_hien_tai(clickedHref = '') {
+  const hash = window.location.hash || '#/home';
+  vi_tri_cuon_theo_trang.set(hash, {
+    y: window.scrollY || 0,
+    href: clickedHref || '',
+    time: Date.now(),
+  });
+}
+function khoi_phuc_vi_tri_trang(hash) {
+  if (huy_theo_doi_cuon) {
+    huy_theo_doi_cuon();
+    huy_theo_doi_cuon = null;
+  }
+  const da_luu = vi_tri_cuon_theo_trang.get(hash);
+  if (!da_luu) return false;
+  let da_tim_thay = false;
+  let nguoi_dung_cuon = false;
+  const danh_dau_nguoi_dung = () => {
+    nguoi_dung_cuon = true;
+    don_dep();
+  };
+  const ap_dung = () => {
+    if (nguoi_dung_cuon || da_tim_thay) return;
+    if (da_luu.href) {
+      const muc_tieu = [...noi_dung.querySelectorAll('a[href]')].find(
+        (el) => el.getAttribute('href') === da_luu.href,
+      );
+      if (muc_tieu) {
+        da_tim_thay = true;
+        muc_tieu.scrollIntoView({ block: 'center', behavior: 'instant' });
+        muc_tieu.focus?.({ preventScroll: true });
+        don_dep();
+        return;
+      }
+    }
+    if (
+      da_luu.y > 0 &&
+      document.documentElement.scrollHeight >= da_luu.y + window.innerHeight * 0.5
+    ) {
+      window.scrollTo({ top: da_luu.y, left: 0, behavior: 'instant' });
+    }
+  };
+  const observer = new MutationObserver(() => requestAnimationFrame(ap_dung));
+  observer.observe(noi_dung, { childList: true, subtree: true });
+  window.addEventListener('wheel', danh_dau_nguoi_dung, { passive: true, once: true });
+  window.addEventListener('touchstart', danh_dau_nguoi_dung, { passive: true, once: true });
+  const bo_hen_gio = setTimeout(() => {
+    if (!da_tim_thay && !nguoi_dung_cuon && da_luu.y > 0) {
+      window.scrollTo({ top: da_luu.y, left: 0, behavior: 'instant' });
+    }
+    don_dep();
+  }, 3000);
+  function don_dep() {
+    observer.disconnect();
+    clearTimeout(bo_hen_gio);
+    window.removeEventListener('wheel', danh_dau_nguoi_dung);
+    window.removeEventListener('touchstart', danh_dau_nguoi_dung);
+    if (huy_theo_doi_cuon === don_dep) huy_theo_doi_cuon = null;
+  }
+  huy_theo_doi_cuon = don_dep;
+  requestAnimationFrame(ap_dung);
+  return true;
+}
+document.addEventListener(
+  'click',
+  (su_kien) => {
+    const lien_ket = su_kien.target?.closest?.('a[href^="#/"]');
+    if (!lien_ket) return;
+    if (lien_ket.matches('.app-page-back, .admin-back-btn, .stats-back-btn')) return;
+    luu_vi_tri_trang_hien_tai(lien_ket.getAttribute('href') || '');
+  },
+  true,
+);
 function dat_bo_giao_dien_theo_vai_tro(vai_tro) {
   const studentStyle = document.querySelector('#student-role-style');
   const adminStyle = document.querySelector('#admin-role-style');
@@ -365,6 +441,14 @@ function dat_con_tro_trang() {
     document.querySelector('#main-content').focus({
       preventScroll: true,
     });
+    const hash = window.location.hash || '#/home';
+    if (cho_khoi_phuc_cuon) {
+      cho_khoi_phuc_cuon = false;
+      if (khoi_phuc_vi_tri_trang(hash)) {
+        ban_dau_hien_thi = false;
+        return;
+      }
+    }
     window.scrollTo({
       top: 0,
       behavior: 'instant',
@@ -459,6 +543,7 @@ function cai_dat_nut_quay_lai(phien, tuyen) {
     )
       return;
     su_kien.preventDefault();
+    cho_khoi_phuc_cuon = true;
     if (tu) {
       history.back();
       return;
@@ -468,6 +553,24 @@ function cai_dat_nut_quay_lai(phien, tuyen) {
     hien_thi();
   };
 }
+window.addEventListener('comi-back-nav', (su_kien) => {
+  const fallback = su_kien.detail?.fallback || '#/admin';
+  const currentHash = window.location.hash || fallback;
+  const trang = history.state?.comiPage;
+  const tu =
+    trang?.hash === currentHash && trang.from && trang.from !== currentHash ? trang.from : null;
+  cho_khoi_phuc_cuon = true;
+  if (tu) {
+    history.back();
+    return;
+  }
+  history.replaceState(null, '', fallback);
+  renderedPage = null;
+  hien_thi();
+});
+window.addEventListener('popstate', () => {
+  cho_khoi_phuc_cuon = true;
+});
 function thay_tuyen_ung_dung(hash) {
   history.replaceState(null, '', hash);
   renderedPage = null;

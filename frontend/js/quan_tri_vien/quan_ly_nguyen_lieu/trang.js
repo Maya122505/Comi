@@ -5,7 +5,7 @@ import {
   tieu_de_quan_tri,
   thong_bao_quan_tri,
   cai_dat_lua_chon,
-} from '../dung_chung/giao_dien.js?v=20261204-oop-v1';
+} from '../dung_chung/giao_dien.js?v=20261207-back-scroll-v1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
