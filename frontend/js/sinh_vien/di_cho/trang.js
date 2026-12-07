@@ -191,7 +191,7 @@ const displayBatchName = (ten) => {
     trang.kho_nguyen_lieu_thong_bao_noi?.remove();
     const thong_bao_noi = tao_phan_tu(
       'div',
-      'Nếu nguyên liệu trong Kho đã đủ cho chuyến này, chọn “Đã có đủ”.',
+      'Nếu nguyên liệu trong Tủ lạnh đã đủ cho chuyến này, chọn “Đã có đủ”.',
       'comi-toast shopping-pantry-toast',
     );
     thong_bao_noi.setAttribute('role', 'status');

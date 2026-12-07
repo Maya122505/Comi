@@ -337,11 +337,11 @@ const dinh_dang_tien = (gia_tri) => {
         if (dau_thiet_lap) {
           const tiep_theo = document.createElement('dialog');
           tiep_theo.className = 'profile-dialog pantry-setup-question';
-          tiep_theo.innerHTML = `<h2>Bạn có sẵn nguyên liệu không?</h2>
-            <p>Thêm nguyên liệu đang có vào Kho để Comi chỉ tính tiền những thứ cần mua thêm.</p>
+          tiep_theo.innerHTML = `<h2>Nhà bạn đang có sẵn thực phẩm nào không?</h2>
+            <p>Nếu phòng trọ đã có sẵn gạo, trứng, rau củ, gia vị… hãy thêm vào Tủ lạnh để Comi tận dụng nấu trước và chỉ tính tiền những thứ cần mua thêm.</p>
             <div class="editor-actions">
-              <button type="button" class="auth-secondary" data-setup-no>Không, lập thực đơn</button>
-              <button type="button" class="auth-primary" data-setup-yes>Có, thêm vào Kho</button>
+              <button type="button" class="auth-secondary" data-setup-no>Chưa có, lập thực đơn ngay</button>
+              <button type="button" class="auth-primary" data-setup-yes>Có, thêm vào Tủ lạnh</button>
             </div>`;
           tiep_theo.querySelector('[data-setup-no]').onclick = () => {
             tiep_theo.close();

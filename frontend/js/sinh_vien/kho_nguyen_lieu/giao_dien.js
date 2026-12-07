@@ -18,7 +18,7 @@ function giao_dien_kho_nguyen_lieu() {
       <div class="pantry-match-head">
         <div>
           <h2 id="pantry-suggestions-title">Hôm nay nấu gì?</h2>
-          <p class="auth-copy">Tìm món phù hợp với nguyên liệu trong Kho.</p>
+          <p class="auth-copy">Tìm món phù hợp với nguyên liệu đang có trong Tủ lạnh.</p>
         </div>
         <button type="button" class="auth-primary" id="pantry-search">Gợi ý món</button>
       </div>
