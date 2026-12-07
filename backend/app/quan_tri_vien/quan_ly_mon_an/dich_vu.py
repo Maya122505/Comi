@@ -579,11 +579,27 @@ class DichVuMonAn:
                 gia_tri = dong.get(khoa)
                 if gia_tri is None or not str(gia_tri).strip():
                     continue
-                gia_tri = str(gia_tri).strip()
+                gia_tri = (
+                    str(gia_tri)
+                    .replace("_x000D_", "")
+                    .replace("\r\n", "\n")
+                    .replace("\r", "\n")
+                    .strip()
+                )
                 if khoa in ("thoiGianChuanBi", "thoiGianNau"):
                     gia_tri = DichVuMonAn._doc_so_nguyen_tuy_chon(gia_tri, vi_tri, khoa)
-                if gia_tri != cur.get(khoa):
-                    cac_thay_doi[khoa] = gia_tri
+                    if gia_tri != cur.get(khoa):
+                        cac_thay_doi[khoa] = gia_tri
+                else:
+                    cur_val = (
+                        str(cur.get(khoa) or "")
+                        .replace("_x000D_", "")
+                        .replace("\r\n", "\n")
+                        .replace("\r", "\n")
+                        .strip()
+                    )
+                    if gia_tri != cur_val:
+                        cac_thay_doi[khoa] = gia_tri
             state = dong.get("trangThai")
             change_state = state is not None and state != cur.get("trangThai")
             if not cac_thay_doi and not change_state:
