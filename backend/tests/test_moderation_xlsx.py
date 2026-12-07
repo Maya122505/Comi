@@ -109,7 +109,7 @@ def test_export_pending_includes_source_and_normalized_catalog_mappings():
     assert parsed["Công thức chuẩn"][0]["Mã đơn vị"] == "kg [3]"
     assert parsed["Dụng cụ"][0]["Mã dụng cụ trong kho"] == "7"
     assert parsed["Dụng cụ"][1]["Mã dụng cụ trong kho"] == "9"
-    assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "DUYET"
+    assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "BO_QUA"
     assert parsed["Đề xuất"][0]["Lý do từ chối"] == ""
     assert parsed["Đề xuất"][0]["Mô tả"] == "Canh [rau]"
     assert parsed["Đề xuất"][0]["Chuẩn bị (phút)"] == "0"
@@ -182,7 +182,7 @@ def test_export_unmatched_defaults_to_bo_qua_and_fuzzy_matches():
     parsed = moderation_xlsx.TapTinDuyetDeXuat.doc_tep_tai_len(
         moderation_xlsx.TapTinDuyetDeXuat.xuat_cho_duyet(rows, details, options)
     )
-    assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "DUYET"
+    assert parsed["Đề xuất"][0]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "BO_QUA"
     assert parsed["Nguyên liệu nguồn"][0]["Mã nguyên liệu chuẩn"] == "Thịt ba chỉ [NL12]"
     assert parsed["Đề xuất"][1]["Quyết định (DUYET/BO_QUA/TU_CHOI)"] == "BO_QUA"
     assert parsed["Nguyên liệu nguồn"][1]["Mã nguyên liệu chuẩn"] == ""

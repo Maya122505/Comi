@@ -569,7 +569,6 @@ class TapTinDuyetDeXuat:
             identity = dong["maDeXuat"]
             detail = details[identity]
             resolved_tools = []
-            unmapped_tool = False
             for tool_id in detail["dungCu"]:
                 sid = str(tool_id)
                 dc = tools_by_id.get(sid)
@@ -580,12 +579,10 @@ class TapTinDuyetDeXuat:
                     dc = tools_by_id.get(tid)
                     resolved_tools.append(f"{dc['tenDungCu']} [{tid}]" if dc else tid)
                 else:
-                    unmapped_tool = True
                     resolved_tools.append(f"MOI:{proposed_name}")
             tools_str = ", ".join(resolved_tools)
 
             ing_entries = []
-            all_matched = not unmapped_tool
             for nguon in detail["ingredients"]:
                 target_id = nguon.get("maNguyenLieuGoiY")
                 matched_ing = ingredients_by_id.get(str(target_id)) if target_id else None
@@ -600,11 +597,9 @@ class TapTinDuyetDeXuat:
                     if matched_ing
                     else None
                 )
-                if not (target_id and don_vi):
-                    all_matched = False
                 ing_entries.append((nguon, target_id, matched_ing, don_vi))
 
-            default_decision = "DUYET" if (all_matched and ing_entries) else "BO_QUA"
+            default_decision = "BO_QUA"
             if not ing_entries:
                 ing_entries = [(None, None, None, None)]
 
