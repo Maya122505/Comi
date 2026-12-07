@@ -1,6 +1,8 @@
 """UC6.3 pending moderation and post-commit in-app result notifications."""
 
 import logging
+import re
+import unicodedata
 from decimal import Decimal
 
 import sqlalchemy as sa
@@ -138,6 +140,62 @@ class DichVuDuyetDeXuat:
                 ):
                     thanh_phan["maNguyenLieuGoiY"] = matches[0].maNguyenLieu
                     thanh_phan["maDonViGoiY"] = matches[0].maDonVi
+        missing_suggestions = [tp for tp in cac_thanh_phan if not tp.get("maNguyenLieuGoiY")]
+        if missing_suggestions:
+            nguyen_lieu_tbl = DichVuHoSo.lay_bang("NguyenLieu")
+            nl_dv_tbl = DichVuHoSo.lay_bang("NguyenLieuDonVi")
+            nl_rows = ket_noi.execute(
+                sa.select(
+                    nguyen_lieu_tbl.c.maNguyenLieu,
+                    nguyen_lieu_tbl.c.tenNguyenLieu,
+                    nl_dv_tbl.c.maDonVi,
+                    don_vi.c.kyHieu,
+                    don_vi.c.tenDonVi,
+                )
+                .outerjoin(nl_dv_tbl, nl_dv_tbl.c.maNguyenLieu == nguyen_lieu_tbl.c.maNguyenLieu)
+                .outerjoin(don_vi, don_vi.c.maDonVi == nl_dv_tbl.c.maDonVi)
+                .where(nguyen_lieu_tbl.c.maDeXuatNguon.is_(None))
+            ).all()
+
+            def _norm_vi(val):
+                s = (val or "").strip().lower().replace("đ", "d")
+                s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+                return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]+", " ", s)).strip()
+
+            by_exact = {}
+            by_norm = {}
+            units_by_ing = {}
+            for r in nl_rows:
+                exact_k = (r.tenNguyenLieu or "").strip().casefold()
+                norm_k = _norm_vi(r.tenNguyenLieu)
+                if exact_k and exact_k not in by_exact:
+                    by_exact[exact_k] = r.maNguyenLieu
+                if norm_k and norm_k not in by_norm:
+                    by_norm[norm_k] = r.maNguyenLieu
+                if r.maDonVi is not None:
+                    units_by_ing.setdefault(r.maNguyenLieu, []).append(
+                        (r.maDonVi, r.kyHieu or "", r.tenDonVi or "")
+                    )
+
+            for thanh_phan in missing_suggestions:
+                raw_name = thanh_phan.get("tenNguyenLieuDeXuat") or ""
+                matched_id = by_exact.get(raw_name.strip().casefold()) or by_norm.get(
+                    _norm_vi(raw_name)
+                )
+                if not matched_id:
+                    continue
+                thanh_phan["maNguyenLieuGoiY"] = matched_id
+                unit_raw = (thanh_phan.get("donViDeXuat") or "").strip()
+                unit_norm = _norm_vi(unit_raw)
+                for ma_dv, ky_hieu, ten_dv in units_by_ing.get(matched_id, []):
+                    if (
+                        ky_hieu == unit_raw
+                        or ky_hieu.casefold() == unit_raw.casefold()
+                        or _norm_vi(ky_hieu) == unit_norm
+                        or _norm_vi(ten_dv) == unit_norm
+                    ):
+                        thanh_phan["maDonViGoiY"] = ma_dv
+                        break
         for thanh_phan in cac_thanh_phan:
             for khoa, gia_tri in list(thanh_phan.items()):
                 if isinstance(gia_tri, Decimal):
