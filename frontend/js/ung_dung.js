@@ -12,7 +12,7 @@ import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261207-v4';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-v4';
 import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261207-v4';
 import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261207-recorded-daily-v1';
-import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261207-v5';
+import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261207-propose-nav-v1';
 import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261207-v4';
 import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261207-v4';
 import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261207-v4';
@@ -323,7 +323,7 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
   dieu_huong.innerHTML = cac_muc
     .map(
       ({ id: ma, label: nhan, symbol: ky_hieu }) =>
-        `<a href="#/${ma}" data-route="${ma}">${bieu_tuong(ky_hieu)}<span>${nhan}</span></a>`,
+        `<a href="#/${!quan_tri && ma === 'dishes' ? 'dishes?propose=1' : ma}" data-route="${ma}">${bieu_tuong(ky_hieu)}<span>${nhan}</span></a>`,
     )
     .join('');
   document.querySelector('#mobile-more-sheet')?.remove();
@@ -348,7 +348,7 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
         symbol: 'chart',
       },
       {
-        id: 'dishes',
+        id: 'dishes?propose=1',
         label: 'Đề xuất món',
         symbol: 'dishes',
       },

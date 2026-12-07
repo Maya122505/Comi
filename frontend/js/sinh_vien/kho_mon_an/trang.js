@@ -134,7 +134,12 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         'student-catalog-search',
       );
       await Promise.allSettled([trang.tai(), chuan_bi_cac_de_xuat]);
-      if (trang.tham_so?.get('open_proposal') || location.hash.includes('open_proposal=')) {
+      if (trang.tham_so?.get('propose') === '1' || location.hash.includes('propose=1')) {
+        const mo_de_xuat = trang.vung_chua.querySelector('#proposal-open');
+        if (mo_de_xuat && !mo_de_xuat.disabled) {
+          mo_de_xuat.click();
+        }
+      } else if (trang.tham_so?.get('open_proposal') || location.hash.includes('open_proposal=')) {
         const dich_mon_an =
           trang.tham_so?.get('open_proposal') ||
           new URLSearchParams(location.hash.split('?')[1] || '').get('open_proposal') ||
