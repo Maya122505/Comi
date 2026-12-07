@@ -10557,7 +10557,7 @@ body[data-role=student] .stats-vchart-x span {
     font-size: var(--workspace-secondary)!important;
   }
 }
-body[data-role=student] .topbar .header-tools button,
+body[data-role=student] .topbar .header-tools button:not(:where(.account-popover *, .notification-panel *)),
 body[data-role=student] .topbar .account-avatar,
 body[data-role=student] .topbar #shell-logout,
 body[data-role=student] .topbar #logout-button {
@@ -10567,7 +10567,7 @@ body[data-role=student] .topbar #logout-button {
   color: rgba(255, 255, 255, 0.92) !important;
   box-shadow: none !important;
 }
-body[data-role=student] .topbar .header-tools button:hover:not(:disabled),
+body[data-role=student] .topbar .header-tools button:not(:where(.account-popover *, .notification-panel *)):hover:not(:disabled),
 body[data-role=student] .topbar .account-avatar:hover,
 body[data-role=student] .topbar #shell-logout:hover:not(:disabled),
 body[data-role=student] .topbar #logout-button:hover:not(:disabled) {

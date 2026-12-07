@@ -3916,7 +3916,7 @@ body[data-role=admin] .admin-dashboard-card {
 }
 
 /* ─── Đồng bộ Admin UI/UX theo hệ thống (không faux-bold, không neon, không template AI) ─── */
-body[data-role=admin] .topbar .header-tools button,
+body[data-role=admin] .topbar .header-tools button:not(:where(.account-popover *, .notification-panel *)),
 body[data-role=admin] .topbar .account-avatar,
 body[data-role=admin] .topbar #shell-logout,
 body[data-role=admin] .topbar #logout-button {
@@ -3926,7 +3926,7 @@ body[data-role=admin] .topbar #logout-button {
   color: rgba(255, 255, 255, 0.92) !important;
   box-shadow: none !important;
 }
-body[data-role=admin] .topbar .header-tools button:hover:not(:disabled),
+body[data-role=admin] .topbar .header-tools button:not(:where(.account-popover *, .notification-panel *)):hover:not(:disabled),
 body[data-role=admin] .topbar .account-avatar:hover,
 body[data-role=admin] .topbar #shell-logout:hover:not(:disabled),
 body[data-role=admin] .topbar #logout-button:hover:not(:disabled) {

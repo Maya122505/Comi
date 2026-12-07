@@ -55,12 +55,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .brand img { width: 42px; height: 42px; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12)); }
 .brand strong { display: block; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 28px; letter-spacing: -0.3px; line-height: 1; font-weight: 800; color: #fffaf5; }
 .brand strong span { color: #fffaf5; font-weight: 800; }
-.topbar .header-tools :is(button, a):not(:where(.account-popover *)) {
+.topbar .header-tools :is(button, a):not(:where(.account-popover *, .notification-panel *)) {
   color: #fffaf5 !important;
   background: rgba(255, 255, 255, 0.18) !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
-.topbar .header-tools :is(button, a):not(:where(.account-popover *)):hover {
+.topbar .header-tools :is(button, a):not(:where(.account-popover *, .notification-panel *)):hover {
   background: rgba(255, 255, 255, 0.28) !important;
 }
 body:is([data-role=student], [data-role=admin]) .topbar .brand strong {
