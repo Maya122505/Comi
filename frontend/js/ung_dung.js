@@ -6,8 +6,8 @@ import {
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261204-swap-close-fix-v1';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261204-oop-v1';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-xlsx-all-v1';
-import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-xlsx-all-v1';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-xlsx-headers-v1';
+import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-xlsx-headers-v1';
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261204-oop-v1';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261206-week-lock-v1';
 import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261206-week-lock-v1';

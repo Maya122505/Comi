@@ -11,7 +11,7 @@ import {
   yeu_cau_du_lieu,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
-import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-all-v1';
+import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-headers-v1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
@@ -155,8 +155,8 @@ const fold = (gia_tri) =>
     trang.vung_chua.querySelector('#dish-bulk-import').onclick = () =>
       mo_nhap_hang_loat({
         root: trang.vung_chua,
-        title: 'Nhập món ăn từ CSV',
-        hint: 'Có maMon: cập nhật món cũ. Để trống maMon: thêm món mới (các dòng nguyên liệu cùng món để chung tenMon).',
+        title: 'Nhập món ăn từ Excel / CSV',
+        hint: 'Có Mã món: cập nhật món cũ. Để trống Mã món: thêm món mới (các dòng nguyên liệu cùng món để chung Tên món).',
         mapRow: (r) => {
           const goc_ma = String(r.maMon || '').trim();
           if (goc_ma) {

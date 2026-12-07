@@ -1,5 +1,52 @@
 import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 
+const HEADER_ALIASES = {
+  'Mã món': 'maMon',
+  'Tên món': 'tenMon',
+  'Phân loại': 'loaiMon',
+  'Chế độ': 'loaiChayMan',
+  'Trạng thái': 'trangThai',
+  'Mô tả ngắn': 'moTaNgan',
+  'Chuẩn bị (phút)': 'thoiGianChuanBi',
+  'Nấu (phút)': 'thoiGianNau',
+  'Độ khó': 'doKho',
+  'Cách chế biến': 'huongDanCheBien',
+  'Mẹo nấu': 'meoNau',
+  'Hình ảnh': 'duongDanAnh',
+  'Dụng cụ': 'dungCu',
+  'Bữa phù hợp': 'buaPhuHop',
+  'Nguyên liệu': 'tenNguyenLieu',
+  'Số lượng': 'soLuong',
+  'Đơn vị': 'donVi',
+  'Mã nguyên liệu': 'maNguyenLieu',
+  'Tên nguyên liệu': 'tenNguyenLieu',
+  'Mã nhóm': 'maNhom',
+  'Nhóm nguyên liệu': 'tenNhom',
+  'Mã đơn vị chuẩn': 'maDonViChuan',
+  'Đơn vị chuẩn': 'donViChuan',
+  'Mã đơn vị tính giá': 'maDonViTinhGia',
+  'Đơn vị tính giá': 'donViTinhGia',
+  'Giá tham chiếu (VNĐ)': 'giaThamChieu',
+  'Mã đơn vị quy đổi': 'quyDoi_maDonVi',
+  'Đơn vị quy đổi': 'quyDoi_kyHieu',
+  'Hệ số quy đổi': 'quyDoi_heSo',
+};
+
+function chuan_hoa_bang_2d(cac_dong) {
+  if (!Array.isArray(cac_dong) || cac_dong.length < 2) return [];
+  const headers = cac_dong[0].map((h) => String(h ?? '').trim());
+  return cac_dong.slice(1).map((gia_tri) => {
+    const obj = Object.create(null);
+    headers.forEach((h, idx) => {
+      if (!h) return;
+      const v = String(gia_tri[idx] ?? '').trim();
+      obj[h] = v;
+      if (HEADER_ALIASES[h]) obj[HEADER_ALIASES[h]] = v;
+    });
+    return obj;
+  });
+}
+
 function doc_dong_csv(van_ban, { strict = false } = {}) {
   const clean = String(van_ban || '').replace(/^\uFEFF/, '');
   const cac_dong = [];
@@ -165,7 +212,7 @@ function mo_nhap_hang_loat({
         if (!phan_hoi.ok) {
           throw new Error(du_lieu?.error?.message || 'Không thể đọc file Excel.');
         }
-        goc_cac_dong = Array.isArray(du_lieu.rows) ? du_lieu.rows : [];
+        goc_cac_dong = chuan_hoa_bang_2d(Array.isArray(du_lieu.rows) ? du_lieu.rows : []);
       } else {
         const van_ban = await tep.text();
         goc_cac_dong = doc_dong_csv(van_ban);

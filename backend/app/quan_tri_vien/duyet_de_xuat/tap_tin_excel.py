@@ -72,32 +72,52 @@ HEADERS = {
 SINGLE_SHEET = "Duyệt đề xuất"
 SINGLE_HEADERS = (
     "Mã đề xuất",
-    "Quyết định (DUYET/BO_QUA/TU_CHOI)",
+    "Quyết định",
     "Lý do từ chối",
     "Tên món",
-    "Chay/mặn (CHAY/MAN)",
-    "Loại món (mã)",
-    "Bữa ăn (SANG,TRUA,TOI)",
-    "Dòng nguồn",
+    "Chế độ",
+    "Phân loại",
+    "Bữa ăn phù hợp",
+    "STT",
     "Nguyên liệu đề xuất",
-    "Lượng gốc",
+    "Số lượng gốc",
     "Đơn vị gốc",
-    "Nguyên liệu chuẩn (chọn dropdown)",
-    "Lượng cuối",
-    "Đơn vị chuẩn (chọn dropdown)",
-    "Nhóm nếu tạo mới (dropdown)",
-    "Đơn vị chuẩn nếu tạo mới (dropdown)",
-    "Giá tham chiếu nếu tạo mới",
-    "Dụng cụ (mã hoặc tên)",
+    "Nguyên liệu chuẩn",
+    "Số lượng chuẩn",
+    "Đơn vị chuẩn",
+    "Nhóm nguyên liệu (nếu tạo mới)",
+    "Đơn vị chuẩn (nếu tạo mới)",
+    "Giá tham chiếu (nếu tạo mới)",
+    "Dụng cụ sử dụng",
     "Cách chế biến",
-    "Ảnh URL",
-    "Người gửi",
-    "Mô tả",
-    "Chuẩn bị (phút)",
-    "Nấu (phút)",
+    "Hình ảnh",
+    "Người đề xuất",
+    "Mô tả ngắn",
+    "Thời gian chuẩn bị (phút)",
+    "Thời gian nấu (phút)",
     "Độ khó",
     "Mẹo nấu",
 )
+_SINGLE_HEADER_ALIASES = {
+    "Quyết định": "Quyết định (DUYET/BO_QUA/TU_CHOI)",
+    "Chế độ": "Chay/mặn (CHAY/MAN)",
+    "Phân loại": "Loại món (mã)",
+    "Bữa ăn phù hợp": "Bữa ăn (SANG,TRUA,TOI)",
+    "STT": "Dòng nguồn",
+    "Số lượng gốc": "Lượng gốc",
+    "Nguyên liệu chuẩn": "Nguyên liệu chuẩn (chọn dropdown)",
+    "Số lượng chuẩn": "Lượng cuối",
+    "Đơn vị chuẩn": "Đơn vị chuẩn (chọn dropdown)",
+    "Nhóm nguyên liệu (nếu tạo mới)": "Nhóm nếu tạo mới (dropdown)",
+    "Đơn vị chuẩn (nếu tạo mới)": "Đơn vị chuẩn nếu tạo mới (dropdown)",
+    "Giá tham chiếu (nếu tạo mới)": "Giá tham chiếu nếu tạo mới",
+    "Dụng cụ sử dụng": "Dụng cụ (mã hoặc tên)",
+    "Hình ảnh": "Ảnh URL",
+    "Người đề xuất": "Người gửi",
+    "Mô tả ngắn": "Mô tả",
+    "Thời gian chuẩn bị (phút)": "Chuẩn bị (phút)",
+    "Thời gian nấu (phút)": "Nấu (phút)",
+}
 IMPORT_SHEETS = ("Đề xuất", "Nguyên liệu nguồn", "Công thức chuẩn", "Dụng cụ")
 
 
@@ -869,9 +889,18 @@ class TapTinDuyetDeXuat:
                     cac_dong, headers = TapTinDuyetDeXuat._doc_trang_tinh(
                         archive.read(sheet_files[SINGLE_SHEET]), shared
                     )
-                    if headers != SINGLE_HEADERS:
+                    normalized_rows = [
+                        {
+                            _SINGLE_HEADER_ALIASES.get(k, k): v
+                            for k, v in row.items()
+                        }
+                        for row in cac_dong
+                    ]
+                    expected_legacy = tuple(_SINGLE_HEADER_ALIASES.get(h, h) for h in SINGLE_HEADERS)
+                    normalized_headers = tuple(_SINGLE_HEADER_ALIASES.get(h, h) for h in headers)
+                    if normalized_headers != expected_legacy:
                         raise WorkbookError(f"Sheet “{SINGLE_SHEET}” bị đổi hoặc thiếu tiêu đề cột.")
-                    return TapTinDuyetDeXuat._chuyen_sheet_don(cac_dong)
+                    return TapTinDuyetDeXuat._chuyen_sheet_don(normalized_rows)
                 missing_sheets = [ten for ten in IMPORT_SHEETS if ten not in sheet_files]
                 if missing_sheets:
                     raise WorkbookError("File thiếu các sheet: " + ", ".join(missing_sheets) + ".")

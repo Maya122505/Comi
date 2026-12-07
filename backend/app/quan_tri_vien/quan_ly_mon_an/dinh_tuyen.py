@@ -189,9 +189,28 @@ def export_csv(request: Request, format: str = "xlsx"):
                 "Cache-Control": "no-store",
             },
         )
+    xlsx_headers = [
+        "Mã món",
+        "Tên món",
+        "Phân loại",
+        "Chế độ",
+        "Trạng thái",
+        "Mô tả ngắn",
+        "Chuẩn bị (phút)",
+        "Nấu (phút)",
+        "Độ khó",
+        "Cách chế biến",
+        "Mẹo nấu",
+        "Hình ảnh",
+        "Dụng cụ",
+        "Bữa phù hợp",
+        "Nguyên liệu",
+        "Số lượng",
+        "Đơn vị",
+    ]
     last_row = max(2, len(data_rows) + 1)
     xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
-        {"Món ăn": [headers, *data_rows]},
+        {"Món ăn": [xlsx_headers, *data_rows]},
         freeze_sheets={"Món ăn"},
         status_cols={"Món ăn": 5},
         validations={

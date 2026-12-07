@@ -213,8 +213,23 @@ def export_csv(request: Request, format: str = "xlsx"):
     if units:
         dv_rules.append((f"F2:F{last_row}", f"'Danh mục'!$B$2:$B${len(units) + 1}"))
         dv_rules.append((f"H2:H{last_row}", f"'Danh mục'!$B$2:$B${len(units) + 1}"))
+    xlsx_headers = [
+        "Mã nguyên liệu",
+        "Tên nguyên liệu",
+        "Mã nhóm",
+        "Nhóm nguyên liệu",
+        "Mã đơn vị chuẩn",
+        "Đơn vị chuẩn",
+        "Mã đơn vị tính giá",
+        "Đơn vị tính giá",
+        "Giá tham chiếu (VNĐ)",
+        "Trạng thái",
+        "Mã đơn vị quy đổi",
+        "Đơn vị quy đổi",
+        "Hệ số quy đổi",
+    ]
     xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
-        {"Nguyên liệu": [headers, *data_rows], "Danh mục": lookup_rows},
+        {"Nguyên liệu": [xlsx_headers, *data_rows], "Danh mục": lookup_rows},
         hidden_sheets={"Danh mục"},
         freeze_sheets={"Nguyên liệu"},
         status_cols={"Nguyên liệu": 10},

@@ -11,7 +11,7 @@ import {
   yeu_cau_du_lieu,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
-import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-all-v1';
+import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-headers-v1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
@@ -112,8 +112,8 @@ function gia_van_ban(gia_tri) {
     trang.vung_chua.querySelector('#ingredient-bulk-import').onclick = () =>
       mo_nhap_hang_loat({
         root: trang.vung_chua,
-        title: 'Nhập nguyên liệu từ CSV',
-        hint: 'Có maNguyenLieu: cập nhật nguyên liệu cũ. Để trống maNguyenLieu: thêm nguyên liệu mới (các dòng quy đổi cùng loại để chung tenNguyenLieu).',
+        title: 'Nhập nguyên liệu từ Excel / CSV',
+        hint: 'Có Mã nguyên liệu: cập nhật nguyên liệu cũ. Để trống Mã nguyên liệu: thêm nguyên liệu mới (các dòng quy đổi cùng loại để chung Tên nguyên liệu).',
         mapRow: (r) => {
           const goc_ma = String(r.maNguyenLieu || '').trim();
           if (goc_ma) {
