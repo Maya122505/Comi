@@ -666,11 +666,15 @@ window.addEventListener('mamplan-auth-changed', (su_kien) => {
     const dich = ['admin', 'home', 'profile'].includes(phien.destination)
       ? phien.destination
       : 'profile';
-    thay_tuyen_ung_dung('#/' + dich);
+    history.replaceState(null, '', '#/' + dich);
+    renderedPage = null;
+    hien_thi_trang(dich, phien);
   } else if (hanh_dong === 'login' && !document.querySelector('#account-email')) {
     hien_thi();
   } else if (hanh_dong === 'logout') {
-    thay_tuyen_ung_dung('#/profile');
+    history.replaceState(null, '', '#/profile');
+    renderedPage = null;
+    hien_thi_trang('profile', null);
   }
 });
 document.querySelector('#shell-logout').onclick = async (su_kien) => {
