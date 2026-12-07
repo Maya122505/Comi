@@ -9,7 +9,7 @@ import {
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-fast-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-chunk-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
 import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-csrf-v1';
 import {
@@ -200,15 +200,43 @@ const fold = (gia_tri) =>
           };
         },
         onSubmit: async (cac_dong) => {
-          const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
-            method: 'POST',
-            body: {
-              rows: cac_dong,
-            },
-            csrf: trang.phien.csrfToken,
-          });
+          const cap_nhat_map = new Map();
+          const them_moi = [];
+          for (const dong of cac_dong) {
+            if (dong.maMon != null) cap_nhat_map.set(dong.maMon, dong);
+            else them_moi.push(dong);
+          }
+          const cap_nhat = [...cap_nhat_map.values()];
+          let totalUpdated = 0;
+          let totalCreated = 0;
+          let totalSkipped = 0;
+          for (let i = 0; i < cap_nhat.length; i += 20) {
+            const batch = cap_nhat.slice(i, i + 20);
+            const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
+              method: 'POST',
+              body: { rows: batch },
+              csrf: trang.phien.csrfToken,
+            });
+            totalUpdated += phan_hoi.updated || 0;
+            totalSkipped += phan_hoi.skipped || 0;
+          }
+          if (them_moi.length) {
+            const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
+              method: 'POST',
+              body: { rows: them_moi },
+              csrf: trang.phien.csrfToken,
+            });
+            totalCreated += phan_hoi.created || 0;
+            totalSkipped += phan_hoi.skipped || 0;
+          }
           await trang.tai();
-          thong_bao_quan_tri(phan_hoi.message || `Đã xử lý ${cac_dong.length} dòng.`);
+          const msg =
+            totalCreated && totalUpdated
+              ? `Đã thêm ${totalCreated} món mới, cập nhật ${totalUpdated} món ăn (bỏ qua ${totalSkipped} mục).`
+              : totalCreated
+                ? `Đã thêm ${totalCreated} món ăn mới vào kho.`
+                : `Đã cập nhật ${totalUpdated} món ăn (bỏ qua ${totalSkipped} mục).`;
+          thong_bao_quan_tri(msg);
         },
       });
     try {

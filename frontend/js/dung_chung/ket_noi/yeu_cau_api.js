@@ -282,10 +282,10 @@ async function yeu_cau_json(
           : JSON.stringify(noi_dung)
         : undefined,
     });
-    const du_lieu = await phan_hoi.json();
+    const du_lieu = await phan_hoi.json().catch(() => null);
     if (!phan_hoi.ok)
       throw new LoiApi(
-        du_lieu?.error?.message || 'Chưa thể xử lý. Vui lòng thử lại.',
+        du_lieu?.error?.message || `Chưa thể xử lý (HTTP ${phan_hoi.status}). Vui lòng thử lại.`,
         phan_hoi.status,
       );
     return du_lieu;
