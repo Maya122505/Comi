@@ -10,18 +10,38 @@ from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.models import metadata
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 
-BASIC_PANTRY_KEYWORDS = (
-    "gạo",
-    "muối",
-    "đường",
-    "nước mắm",
-    "dầu ăn",
-    "hạt nêm",
-    "nước tương",
-    "tiêu",
-    "tỏi",
-    "hành",
+BASIC_PANTRY_NAMES = frozenset(
+    {
+        "gạo",
+        "gạo tẻ",
+        "dầu ăn",
+        "dầu thực vật",
+        "muối",
+        "đường",
+        "bột ngọt",
+        "mì chính",
+        "bột canh",
+        "hạt nêm",
+        "hạt nêm heo",
+        "hạt nêm chay",
+        "nước mắm",
+        "nước mắm chay",
+        "nước tương",
+        "dầu hào",
+        "dầu hào chay",
+        "tương ớt",
+        "tương cà",
+        "tiêu",
+        "tiêu xay",
+        "giấm",
+        "giấm gạo",
+        "tỏi",
+        "hành tím",
+        "hành lá",
+    }
 )
+# Giữ tên cũ để không phá tương thích nếu có test/module khác import.
+BASIC_PANTRY_KEYWORDS = tuple(sorted(BASIC_PANTRY_NAMES))
 
 
 class DichVuKhoNguyenLieu:
@@ -520,8 +540,8 @@ class DichVuKhoNguyenLieu:
             mid = ing["maNguyenLieu"]
             if mid in hien_co:
                 continue
-            name_l = (ing["tenNguyenLieu"] or "").lower()
-            if any((kw in name_l for kw in BASIC_PANTRY_KEYWORDS)):
+            name_l = " ".join((ing["tenNguyenLieu"] or "").lower().split())
+            if name_l in BASIC_PANTRY_NAMES:
                 ket_noi.execute(
                     p.insert().values(
                         maTaiKhoan=ma_tai_khoan,
