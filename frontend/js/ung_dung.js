@@ -6,7 +6,7 @@ import {
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-chunk-v1';
 import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261207-photos-v3';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261207-report-routes-v1';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-back-scroll-v1';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-dish-state-v1';
 import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-back-scroll-v1';
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261204-oop-v1';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-swap-fix-v1';

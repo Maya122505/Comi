@@ -265,7 +265,14 @@ const fold = (gia_tri) =>
     try {
       trang.phien = trang.phien_da_xac_minh ?? (await yeu_cau_xac_thuc('me'));
       gan_ban_nhap(trang.vung_chua.querySelector('#dish-search'), 'admin-dish-search');
-      await trang.tai();
+      if (['CONG_KHAI', 'NGUNG_PHUC_VU'].includes(trang_thai_tu_tuyen)) {
+        const o_tim = trang.vung_chua.querySelector('#dish-search input[name=q]');
+        if (o_tim) o_tim.value = '';
+        o_loc_trang_thai.value = trang_thai_tu_tuyen;
+        o_loc_trang_thai.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        await trang.tai();
+      }
       const dang_cho = ban_nhap('admin-dish-editor').read();
       if (dang_cho && !trang.bo_soan_thao.querySelector('form'))
         await trang.chinh_sua(dang_cho.meta.id || undefined);
