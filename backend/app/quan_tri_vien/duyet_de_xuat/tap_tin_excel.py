@@ -152,6 +152,13 @@ class TapTinDuyetDeXuat:
         return gia_tri - 1
 
     @staticmethod
+    def _tach_toa_do(reference):
+        match = re.match(r"^([A-Z]+)(\d+)$", (reference or "").strip().upper())
+        if not match:
+            raise WorkbookError("Tệp Excel có ô không hợp lệ.")
+        return TapTinDuyetDeXuat._vi_tri_cot(match.group(1)), int(match.group(2))
+
+    @staticmethod
     def _van_ban_an_toan(gia_tri):
         van_ban = "" if gia_tri is None else str(gia_tri)
         if len(van_ban.encode("utf-16-le")) // 2 > 32767:
@@ -300,12 +307,14 @@ class TapTinDuyetDeXuat:
         validations=None,
         freeze_sheets=None,
         status_cols=None,
+        merge_ranges=None,
     ):
         """Create an XLSX with literal text cells and no formulas or macros."""
         hidden_sheets = set(hidden_sheets or ())
         validations = validations or {}
         freeze_sheets = set(freeze_sheets if freeze_sheets is not None else (SINGLE_SHEET,))
         status_cols = status_cols or {}
+        merge_ranges = merge_ranges or {}
         sheet_root = E.Element("workbook", xmlns=MAIN_NS)
         sheet_list = E.SubElement(sheet_root, f"{{{MAIN_NS}}}sheets")
         rel_root = E.Element("Relationships", xmlns=PKG_REL_NS)
@@ -424,6 +433,14 @@ class TapTinDuyetDeXuat:
                     f"{{{MAIN_NS}}}autoFilter",
                     ref=f"A1:{last_col}{max(1, len(cac_dong))}",
                 )
+            if ten in merge_ranges and merge_ranges[ten]:
+                mc_list = E.SubElement(
+                    sheet_xml,
+                    f"{{{MAIN_NS}}}mergeCells",
+                    count=str(len(merge_ranges[ten])),
+                )
+                for merge_ref in merge_ranges[ten]:
+                    E.SubElement(mc_list, f"{{{MAIN_NS}}}mergeCell", ref=merge_ref)
             if ten in validations and validations[ten]:
                 dv_list = E.SubElement(
                     sheet_xml,
@@ -821,19 +838,46 @@ class TapTinDuyetDeXuat:
         sheet_data = root.find(f"{{{MAIN_NS}}}sheetData")
         if sheet_data is None:
             raise WorkbookError("Sheet Excel không có dữ liệu.")
-        cac_dong = []
+        rows_by_num = {}
+        next_row_num = 1
         for dong in sheet_data.findall(f"{{{MAIN_NS}}}row"):
-            if len(cac_dong) >= MAX_ROWS_PER_SHEET:
+            if len(rows_by_num) >= MAX_ROWS_PER_SHEET:
                 raise WorkbookError("Sheet Excel vượt quá số dòng cho phép.")
+            r_attr = dong.get("r")
+            row_num = int(r_attr) if (r_attr and r_attr.isdigit()) else next_row_num
+            next_row_num = row_num + 1
             cac_gia_tri = {}
             for o_tinh in dong.findall(f"{{{MAIN_NS}}}c"):
                 cac_gia_tri[TapTinDuyetDeXuat._vi_tri_cot(o_tinh.get("r"))] = (
                     TapTinDuyetDeXuat._gia_tri_o(o_tinh, shared)
                 )
             if cac_gia_tri:
-                cac_dong.append(
-                    [cac_gia_tri.get(vi_tri, "") for vi_tri in range(max(cac_gia_tri) + 1)]
-                )
+                rows_by_num[row_num] = cac_gia_tri
+        merge_cells = root.find(f"{{{MAIN_NS}}}mergeCells")
+        if merge_cells is not None:
+            for mc in merge_cells.findall(f"{{{MAIN_NS}}}mergeCell"):
+                ref = (mc.get("ref") or "").strip()
+                if ":" not in ref:
+                    continue
+                start_ref, end_ref = ref.split(":", 1)
+                c1, r1 = TapTinDuyetDeXuat._tach_toa_do(start_ref)
+                c2, r2 = TapTinDuyetDeXuat._tach_toa_do(end_ref)
+                if r1 > r2 or c1 > c2 or (r2 - r1) > MAX_ROWS_PER_SHEET:
+                    continue
+                top_val = rows_by_num.get(r1, {}).get(c1, "")
+                for rr in range(r1, r2 + 1):
+                    if rr not in rows_by_num:
+                        continue
+                    for cc in range(c1, c2 + 1):
+                        rows_by_num[rr][cc] = top_val
+        cac_dong = [
+            [
+                rows_by_num[rn].get(vi_tri, "")
+                for vi_tri in range(max(rows_by_num[rn]) + 1)
+            ]
+            for rn in sorted(rows_by_num)
+            if rows_by_num[rn]
+        ]
         if not cac_dong:
             return ([], ())
         headers = tuple((str(gia_tri).strip() for gia_tri in cac_dong[0]))
