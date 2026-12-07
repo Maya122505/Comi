@@ -1280,6 +1280,10 @@ class DichVuLapThucDon:
                 nganSachChot=ngu_canh["budget"],
             )
         ).inserted_primary_key[0]
+        mon_trong_bua_rows = []
+        nguyen_lieu_ke_hoach_rows = []
+        bua_dung_lai_rows = []
+        reused_tbl = DichVuLapThucDon.lay_bang("BuaDungLai")
         for bua_an in cac_bua_an:
             mult = DichVuLapThucDon.he_so_bua(bua_an)
             meal_date = dt.date.fromisoformat(bua_an["date"])
@@ -1298,7 +1302,6 @@ class DichVuLapThucDon:
                 for cur_d, cur_k in DichVuLapThucDon.bua_dung_lai(
                     meal_date, bua_an["loaiBua"], mult
                 ):
-                    reused_tbl = DichVuLapThucDon.lay_bang("BuaDungLai")
                     ket_noi.execute(
                         reused_tbl.delete().where(
                             reused_tbl.c.maTaiKhoan == ma_tai_khoan,
@@ -1306,13 +1309,13 @@ class DichVuLapThucDon:
                             reused_tbl.c.loaiBua == cur_k,
                         )
                     )
-                    ket_noi.execute(
-                        reused_tbl.insert().values(
-                            maTaiKhoan=ma_tai_khoan,
-                            maBuaAnNguon=ma_bua_an,
-                            ngayAn=cur_d,
-                            loaiBua=cur_k,
-                        )
+                    bua_dung_lai_rows.append(
+                        {
+                            "maTaiKhoan": ma_tai_khoan,
+                            "maBuaAnNguon": ma_bua_an,
+                            "ngayAn": cur_d,
+                            "loaiBua": cur_k,
+                        }
                     )
             components = [ngu_canh["templates"][vid] for vid in bua_an["versions"]]
             rice = rice_side.ComKem.thanh_phan(ngu_canh, bua_an)
@@ -1320,11 +1323,7 @@ class DichVuLapThucDon:
                 components.append(rice)
             for component in components:
                 vid = component["maPhienBan"]
-                ket_noi.execute(
-                    DichVuLapThucDon.lay_bang("MonTrongBua")
-                    .insert()
-                    .values(maBuaAn=ma_bua_an, maPhienBan=vid)
-                )
+                mon_trong_bua_rows.append({"maBuaAn": ma_bua_an, "maPhienBan": vid})
                 for leaf in component["leaves"]:
                     frozen = {
                         k: leaf[k] * mult if k in ("soLuongChot", "thanhTienChot") else leaf[k]
@@ -1336,11 +1335,20 @@ class DichVuLapThucDon:
                             "thanhTienChot",
                         )
                     }
-                    ket_noi.execute(
-                        DichVuLapThucDon.lay_bang("NguyenLieuKeHoach")
-                        .insert()
-                        .values(maBuaAn=ma_bua_an, maPhienBan=vid, **frozen)
+                    nguyen_lieu_ke_hoach_rows.append(
+                        {"maBuaAn": ma_bua_an, "maPhienBan": vid, **frozen}
                     )
+        if bua_dung_lai_rows:
+            for i in range(0, len(bua_dung_lai_rows), 200):
+                ket_noi.execute(reused_tbl.insert().values(bua_dung_lai_rows[i : i + 200]))
+        if mon_trong_bua_rows:
+            mon_trong_bua_tbl = DichVuLapThucDon.lay_bang("MonTrongBua")
+            for i in range(0, len(mon_trong_bua_rows), 500):
+                ket_noi.execute(mon_trong_bua_tbl.insert().values(mon_trong_bua_rows[i : i + 500]))
+        if nguyen_lieu_ke_hoach_rows:
+            nlkh_tbl = DichVuLapThucDon.lay_bang("NguyenLieuKeHoach")
+            for i in range(0, len(nguyen_lieu_ke_hoach_rows), 150):
+                ket_noi.execute(nlkh_tbl.insert().values(nguyen_lieu_ke_hoach_rows[i : i + 150]))
         for entry in ngu_canh.get("eatOutDraft", []):
             menus.DichVuThucDon(ket_noi).luu_an_ngoai(
                 ma_tai_khoan,

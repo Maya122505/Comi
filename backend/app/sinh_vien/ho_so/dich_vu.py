@@ -176,8 +176,9 @@ class DichVuHoSo:
             ket_noi.execute(TOOLS.delete().where(TOOLS.c.maHoSo == khoa))
             if ids:
                 ket_noi.execute(
-                    TOOLS.insert(),
-                    [{"maHoSo": khoa, "maDungCu": gia_tri} for gia_tri in ids],
+                    TOOLS.insert().values(
+                        [{"maHoSo": khoa, "maDungCu": gia_tri} for gia_tri in ids]
+                    )
                 )
         elif loai == "diet":
             cac_ngay = (
@@ -206,7 +207,7 @@ class DichVuHoSo:
                 for ngay in sorted(set(excluded))
             ]
             if day_rows:
-                ket_noi.execute(DAYS.insert(), day_rows)
+                ket_noi.execute(DAYS.insert().values(day_rows))
         elif loai == "avoid":
             for nhom in ("diUng", "khongMuonAn"):
                 self.kiem_tra_danh_sach_ma("NguyenLieu", "maNguyenLieu", du_lieu_gui[nhom])
@@ -217,5 +218,5 @@ class DichVuHoSo:
                 for gia_tri in du_lieu_gui[nhom]
             ]
             if avoid_rows:
-                ket_noi.execute(AVOID.insert(), avoid_rows)
+                ket_noi.execute(AVOID.insert().values(avoid_rows))
         return self.lay_hien_tai(ma_tai_khoan)
