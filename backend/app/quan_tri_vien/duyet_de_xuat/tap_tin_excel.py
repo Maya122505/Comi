@@ -748,13 +748,19 @@ class TapTinDuyetDeXuat:
             raise WorkbookError("Không dùng công thức Excel trong file nhập.")
         loai = o_tinh.get("t")
         if loai == "inlineStr":
-            return "".join((node.text or "" for node in o_tinh.iter(f"{{{MAIN_NS}}}t")))
+            raw = "".join((node.text or "" for node in o_tinh.iter(f"{{{MAIN_NS}}}t")))
+            return raw.replace("_x000D_", "").replace("\r\n", "\n").replace("\r", "\n")
         gia_tri = o_tinh.find(f"{{{MAIN_NS}}}v")
         if gia_tri is None or gia_tri.text is None:
             return ""
         if loai == "s":
             try:
-                return shared[int(gia_tri.text)]
+                return (
+                    shared[int(gia_tri.text)]
+                    .replace("_x000D_", "")
+                    .replace("\r\n", "\n")
+                    .replace("\r", "\n")
+                )
             except (ValueError, IndexError):
                 raise WorkbookError("Tệp Excel có ô tham chiếu văn bản không hợp lệ.") from None
         if loai == "b":
