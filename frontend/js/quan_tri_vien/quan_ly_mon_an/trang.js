@@ -108,7 +108,7 @@ const fold = (gia_tri) =>
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m21 21-4.35-4.35"></path>
             </svg>
-            <input name="q" type="search" placeholder="Nhập tên món ăn cần tìm…" aria-label="Tìm tên món">
+            <input name="q" type="search" placeholder="Tìm món ăn…" aria-label="Tìm tên món">
             <button type="submit" class="catalog-search-btn">
               <svg class="btn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>

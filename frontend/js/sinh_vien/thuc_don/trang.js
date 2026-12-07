@@ -988,7 +988,8 @@ export class TrangThucDon {
               them_chi_tiet.className = 'meal-more-menu';
               const them_tom_tat = document.createElement('summary');
               them_tom_tat.className = 'meal-more-trigger';
-              them_tom_tat.textContent = '⋯ Tùy chọn bữa';
+              them_tom_tat.textContent = '⋯ Tùy chọn';
+      them_tom_tat.setAttribute('aria-label', 'Tùy chọn bữa');
               const them_bang = document.createElement('div');
               them_bang.className = 'meal-more-panel';
               while (cac_thao_tac_chan.firstChild) them_bang.append(cac_thao_tac_chan.firstChild);
