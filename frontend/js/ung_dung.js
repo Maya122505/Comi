@@ -349,7 +349,7 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
       },
       {
         id: 'dishes',
-        label: 'Món ăn',
+        label: 'Đề xuất món',
         symbol: 'dishes',
       },
       {
