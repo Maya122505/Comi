@@ -1100,9 +1100,20 @@ const fold = (gia_tri) =>
         const thu_tu = ++quoteTicket;
         quote.textContent = 'Đang cập nhật dự toán…';
         bo_hen_gio = setTimeout(async () => {
+          if (!bieu_mau.isConnected || thu_tu !== quoteTicket) return;
+          const payload = noi_dung_gui();
+          if (
+            !payload.ingredients.length ||
+            payload.ingredients.some(
+              (i) => !i.maNguyenLieu || !i.maDonVi || !(Number(i.soLuong) > 0),
+            )
+          ) {
+            quote.textContent = 'Nhập đủ nguyên liệu, đơn vị và số lượng để xem dự toán.';
+            return;
+          }
           try {
             const ket_qua = await trang.api('/quote', 'POST', {
-              ...noi_dung_gui(),
+              ...payload,
               duongDanAnh: null,
             });
             if (bieu_mau.isConnected && thu_tu === quoteTicket) {

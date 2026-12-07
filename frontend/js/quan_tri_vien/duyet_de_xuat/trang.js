@@ -1114,6 +1114,7 @@ export { dinh_dang_luong_goc };
       ++quoteSequence;
       quote.textContent = 'Đang cập nhật dự toán…';
       bo_hen_gio = setTimeout(async () => {
+        if (!bieu_mau.isConnected) return;
         const thu_tu = ++quoteSequence;
         try {
           const ket_qua = await trang.api('/quote', 'POST', {
