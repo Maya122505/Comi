@@ -11,7 +11,7 @@ import {
   yeu_cau_du_lieu,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-bulk-chunk-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
-import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-xlsx-csrf-v1';
+import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-bulk-batch5-v1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
@@ -199,7 +199,7 @@ const fold = (gia_tri) =>
             donVi: r.donVi || undefined,
           };
         },
-        onSubmit: async (cac_dong) => {
+        onSubmit: async (cac_dong, cap_nhat_tien_do) => {
           const cap_nhat_map = new Map();
           const them_moi = [];
           for (const dong of cac_dong) {
@@ -210,8 +210,12 @@ const fold = (gia_tri) =>
           let totalUpdated = 0;
           let totalCreated = 0;
           let totalSkipped = 0;
-          for (let i = 0; i < cap_nhat.length; i += 20) {
-            const batch = cap_nhat.slice(i, i + 20);
+          const batchSize = 5;
+          for (let i = 0; i < cap_nhat.length; i += batchSize) {
+            const batch = cap_nhat.slice(i, i + batchSize);
+            cap_nhat_tien_do?.(
+              `Đang cập nhật ${Math.min(i + batch.length, cap_nhat.length)} / ${cap_nhat.length} món…`,
+            );
             const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
               method: 'POST',
               body: { rows: batch },
@@ -221,6 +225,7 @@ const fold = (gia_tri) =>
             totalSkipped += phan_hoi.skipped || 0;
           }
           if (them_moi.length) {
+            cap_nhat_tien_do?.(`Đang thêm món mới (${them_moi.length} dòng)…`);
             const phan_hoi = await yeu_cau_du_lieu('/admin/dishes/bulk-import', {
               method: 'POST',
               body: { rows: them_moi },

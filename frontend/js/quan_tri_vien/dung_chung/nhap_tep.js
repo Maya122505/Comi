@@ -243,7 +243,10 @@ function mo_nhap_hang_loat({
     tep_o_nhap.disabled = true;
     gui_nut.textContent = 'Đang cập nhật…';
     try {
-      if ((await khi_gui(parsedRows)) !== false) hop_thoai.close();
+      const cap_nhat_tien_do = (text) => {
+        if (text) xem_truoc.textContent = text;
+      };
+      if ((await khi_gui(parsedRows, cap_nhat_tien_do)) !== false) hop_thoai.close();
     } catch (loi) {
       loi_phan_tu.textContent = loi?.message || 'Cập nhật thất bại.';
     } finally {
