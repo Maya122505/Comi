@@ -14,6 +14,7 @@ from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
 from backend.app.models import metadata
+from backend.app.quan_tri_vien.duyet_de_xuat.tap_tin_excel import TapTinDuyetDeXuat
 from backend.app.quan_tri_vien.quan_ly_nguyen_lieu import dich_vu as catalog
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, Id, Price, ProposalRoute
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
@@ -76,7 +77,7 @@ def meta(request: Request, response: Response):
 
 
 @router.get("/export")
-def export_csv(request: Request):
+def export_csv(request: Request, format: str = "xlsx"):
     with lay_bo_ket_noi(request).begin() as cn:
         lay_phien(cn, request, False, role=auth.ADMIN)
         nl = metadata.tables["dbo.NguyenLieu"]
@@ -130,30 +131,28 @@ def export_csv(request: Request):
         factors_map: dict = defaultdict(list)
         for f in factor_rows:
             factors_map[f["maNguyenLieu"]].append(f)
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(
-        [
-            "maNguyenLieu",
-            "tenNguyenLieu",
-            "maNhom",
-            "tenNhom",
-            "maDonViChuan",
-            "donViChuan",
-            "maDonViTinhGia",
-            "donViTinhGia",
-            "giaThamChieu",
-            "trangThai",
-            "quyDoi_maDonVi",
-            "quyDoi_kyHieu",
-            "quyDoi_heSo",
-        ]
-    )
+        meta_info = catalog.DichVuNguyenLieu(cn).lay_danh_muc()
+    headers = [
+        "maNguyenLieu",
+        "tenNguyenLieu",
+        "maNhom",
+        "tenNhom",
+        "maDonViChuan",
+        "donViChuan",
+        "maDonViTinhGia",
+        "donViTinhGia",
+        "giaThamChieu",
+        "trangThai",
+        "quyDoi_maDonVi",
+        "quyDoi_kyHieu",
+        "quyDoi_heSo",
+    ]
+    data_rows = []
     for r in rows:
         factors = factors_map.get(r["maNguyenLieu"], [])
         if factors:
             for f in factors:
-                w.writerow(
+                data_rows.append(
                     [
                         r["maNguyenLieu"],
                         r["tenNguyenLieu"],
@@ -171,7 +170,7 @@ def export_csv(request: Request):
                     ]
                 )
         else:
-            w.writerow(
+            data_rows.append(
                 [
                     r["maNguyenLieu"],
                     r["tenNguyenLieu"],
@@ -188,12 +187,44 @@ def export_csv(request: Request):
                     "",
                 ]
             )
-    content = "\ufeff" + buf.getvalue()
+    if format.lower() == "csv":
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(headers)
+        w.writerows(data_rows)
+        content = "\ufeff" + buf.getvalue()
+        return Response(
+            content=content.encode("utf-8"),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="nguyen-lieu-comi.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+    groups = [g["tenNhom"] for g in (meta_info.get("groups") or [])]
+    units = [u["kyHieu"] for u in (meta_info.get("units") or [])]
+    lookup_rows = [["Nhóm nguyên liệu", "Đơn vị"]]
+    for i in range(max(len(groups), len(units))):
+        lookup_rows.append([groups[i] if i < len(groups) else "", units[i] if i < len(units) else ""])
+    last_row = max(2, len(data_rows) + 1)
+    dv_rules = [(f"J2:J{last_row}", '"DANG_SU_DUNG,NGUNG_SU_DUNG"')]
+    if groups:
+        dv_rules.append((f"D2:D{last_row}", f"'Danh mục'!$A$2:$A${len(groups) + 1}"))
+    if units:
+        dv_rules.append((f"F2:F{last_row}", f"'Danh mục'!$B$2:$B${len(units) + 1}"))
+        dv_rules.append((f"H2:H{last_row}", f"'Danh mục'!$B$2:$B${len(units) + 1}"))
+    xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
+        {"Nguyên liệu": [headers, *data_rows], "Danh mục": lookup_rows},
+        hidden_sheets={"Danh mục"},
+        freeze_sheets={"Nguyên liệu"},
+        status_cols={"Nguyên liệu": 10},
+        validations={"Nguyên liệu": dv_rules},
+    )
     return Response(
-        content=content.encode("utf-8"),
-        media_type="text/csv; charset=utf-8",
+        content=xlsx_bytes,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={
-            "Content-Disposition": 'attachment; filename="nguyen-lieu-comi.csv"',
+            "Content-Disposition": 'attachment; filename="nguyen-lieu-comi.xlsx"',
             "Cache-Control": "no-store",
         },
     )

@@ -12,6 +12,7 @@ from backend.app.dung_chung.cong_thuc.noi_dung import FIELDS, NoiDungCongThuc
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
 from backend.app.models import metadata
+from backend.app.quan_tri_vien.duyet_de_xuat.tap_tin_excel import TapTinDuyetDeXuat
 from backend.app.quan_tri_vien.quan_ly_mon_an import dich_vu as dish_catalog
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, ProposalRoute, Submit
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
@@ -53,7 +54,7 @@ def listing(
 
 
 @router.get("/export")
-def export_csv(request: Request):
+def export_csv(request: Request, format: str = "xlsx"):
     with lay_bo_ket_noi(request).begin() as cn:
         lay_phien(cn, request, False, role=auth.ADMIN)
         ma = metadata.tables["dbo.MonAn"]
@@ -129,34 +130,31 @@ def export_csv(request: Request):
             .mappings()
             .all()
         )
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(
-        [
-            "maMon",
-            "tenMon",
-            "loaiMon",
-            "loaiChayMan",
-            "trangThai",
-            "moTaNgan",
-            "thoiGianChuanBi",
-            "thoiGianNau",
-            "doKho",
-            "huongDanCheBien",
-            "meoNau",
-            "duongDanAnh",
-            "dungCu",
-            "buaPhuHop",
-            "tenNguyenLieu",
-            "soLuong",
-            "donVi",
-        ]
-    )
+    headers = [
+        "maMon",
+        "tenMon",
+        "loaiMon",
+        "loaiChayMan",
+        "trangThai",
+        "moTaNgan",
+        "thoiGianChuanBi",
+        "thoiGianNau",
+        "doKho",
+        "huongDanCheBien",
+        "meoNau",
+        "duongDanAnh",
+        "dungCu",
+        "buaPhuHop",
+        "tenNguyenLieu",
+        "soLuong",
+        "donVi",
+    ]
+    data_rows = []
     for r in rows:
         dc_str = ", ".join(dungcu_map.get(r["maMon"], []))
         bua_str = ", ".join(bua_map.get(r["maMon"], []))
         parsed = NoiDungCongThuc.cac_truong(r)
-        w.writerow(
+        data_rows.append(
             [
                 r["maMon"],
                 r["tenMon"],
@@ -177,12 +175,37 @@ def export_csv(request: Request):
                 r["kyHieu"] or r["tenDonVi"],
             ]
         )
-    content = "\ufeff" + buf.getvalue()
+    if format.lower() == "csv":
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(headers)
+        w.writerows(data_rows)
+        content = "\ufeff" + buf.getvalue()
+        return Response(
+            content=content.encode("utf-8"),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="mon-an-comi.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+    last_row = max(2, len(data_rows) + 1)
+    xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
+        {"Món ăn": [headers, *data_rows]},
+        freeze_sheets={"Món ăn"},
+        status_cols={"Món ăn": 5},
+        validations={
+            "Món ăn": [
+                (f"D2:D{last_row}", '"CHAY,MAN"'),
+                (f"E2:E{last_row}", '"CONG_KHAI,NGUNG_PHUC_VU"'),
+            ]
+        },
+    )
     return Response(
-        content=content.encode("utf-8"),
-        media_type="text/csv; charset=utf-8",
+        content=xlsx_bytes,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={
-            "Content-Disposition": 'attachment; filename="mon-an-comi.csv"',
+            "Content-Disposition": 'attachment; filename="mon-an-comi.xlsx"',
             "Cache-Control": "no-store",
         },
     )

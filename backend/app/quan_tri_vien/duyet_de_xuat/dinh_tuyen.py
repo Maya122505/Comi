@@ -54,6 +54,19 @@ def pending(request: Request, response: Response, countOnly: bool = False):
     return ket_qua
 
 
+@router.post("/xlsx/rows")
+async def parse_xlsx_rows(request: Request, response: Response):
+    engine = lay_bo_ket_noi(request)
+    with engine.begin() as cn:
+        lay_phien(cn, request, True, role=auth.ADMIN)
+    try:
+        rows = moderation_xlsx.TapTinDuyetDeXuat.doc_bang_don(await _read_xlsx_body(request))
+    except moderation_xlsx.WorkbookError as error:
+        raise auth.AuthError(422, "INVALID_XLSX", str(error)) from error
+    response.headers["Cache-Control"] = "no-store"
+    return {"rows": rows}
+
+
 @router.get("/proposals/excel")
 def export_excel(request: Request, response: Response):
     with lay_bo_ket_noi(request).begin() as cn:

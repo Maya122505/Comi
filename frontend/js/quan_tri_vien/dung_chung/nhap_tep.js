@@ -1,3 +1,5 @@
+import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+
 function doc_dong_csv(van_ban, { strict = false } = {}) {
   const clean = String(van_ban || '').replace(/^\uFEFF/, '');
   const cac_dong = [];
@@ -97,10 +99,11 @@ function mo_nhap_hang_loat({
   bieu_mau.className = 'bulk-import-form';
   const tep_nhan = document.createElement('label');
   tep_nhan.className = 'bulk-import-file-label';
-  tep_nhan.textContent = 'Chọn file CSV';
+  tep_nhan.textContent = 'Chọn file Excel (.xlsx) hoặc CSV';
   const tep_o_nhap = document.createElement('input');
   tep_o_nhap.type = 'file';
-  tep_o_nhap.accept = '.csv,text/csv';
+  tep_o_nhap.accept =
+    '.xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   tep_o_nhap.required = true;
   tep_nhan.append(tep_o_nhap);
   const xem_truoc = document.createElement('p');
@@ -142,11 +145,33 @@ function mo_nhap_hang_loat({
     const tep = tep_o_nhap.files?.[0];
     if (!tep) return;
     try {
-      if (tep.size > 2 * 1024 * 1024) throw new Error('File CSV tối đa 2 MB.');
-      const van_ban = await tep.text();
-      const goc_cac_dong = doc_dong_csv(van_ban);
+      const la_xlsx = tep.name.toLowerCase().endsWith('.xlsx');
+      if (tep.size > (la_xlsx ? 12 : 2) * 1024 * 1024) {
+        throw new Error(la_xlsx ? 'File Excel tối đa 12 MB.' : 'File CSV tối đa 2 MB.');
+      }
+      let goc_cac_dong;
+      if (la_xlsx) {
+        const phan_hoi = await gui_kem_phien('/api/admin/xlsx/rows', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: {
+            'Content-Type':
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          },
+          body: await tep.arrayBuffer(),
+        });
+        const du_lieu = await phan_hoi.json().catch(() => ({}));
+        if (!phan_hoi.ok) {
+          throw new Error(du_lieu?.error?.message || 'Không thể đọc file Excel.');
+        }
+        goc_cac_dong = Array.isArray(du_lieu.rows) ? du_lieu.rows : [];
+      } else {
+        const van_ban = await tep.text();
+        goc_cac_dong = doc_dong_csv(van_ban);
+      }
       const cac_dong = goc_cac_dong.map(bang_anh_xa_dong).filter(Boolean);
-      if (!cac_dong.length) throw new Error('Không tìm thấy dữ liệu trong file CSV.');
+      if (!cac_dong.length) throw new Error('Không tìm thấy dữ liệu trong file.');
       if (hien_tai !== lua_chon || !hop_thoai.open) return;
       parsedRows = cac_dong;
       xem_truoc.textContent = `Đã đọc ${cac_dong.length} dòng sẵn sàng cập nhật.`;
@@ -154,7 +179,7 @@ function mo_nhap_hang_loat({
     } catch (loi) {
       if (hien_tai !== lua_chon || !hop_thoai.open) return;
       xem_truoc.textContent = '';
-      loi_phan_tu.textContent = loi?.message || 'Không thể đọc file CSV.';
+      loi_phan_tu.textContent = loi?.message || 'Không thể đọc file.';
       tep_o_nhap.value = '';
     }
   };

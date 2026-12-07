@@ -246,12 +246,21 @@ class TapTinDuyetDeXuat:
         ).encode("utf-8")
 
     @staticmethod
-    def _cell_style(sheet_name, row_number, cot, gia_tri, cac_gia_tri):
-        if sheet_name != SINGLE_SHEET:
-            return "1" if row_number == 1 else "3"
+    def _cell_style(sheet_name, row_number, cot, gia_tri, cac_gia_tri, *, status_col=None):
         if row_number == 1:
-            return "2" if cot in (15, 16, 17) else "1"
+            if sheet_name == SINGLE_SHEET and cot in (15, 16, 17):
+                return "2"
+            return "1"
         val = str(gia_tri or "").strip().upper()
+        if status_col is not None and cot == status_col:
+            if val in ("CONG_KHAI", "DANG_SU_DUNG", "DUYET"):
+                return "4"
+            if val in ("BO_QUA", "RIENG_TU"):
+                return "5"
+            if val in ("NGUNG_PHUC_VU", "NGUNG_SU_DUNG", "TU_CHOI"):
+                return "6"
+        if sheet_name != SINGLE_SHEET:
+            return "3"
         if cot == 2:
             if val == "DUYET":
                 return "4"
@@ -259,17 +268,24 @@ class TapTinDuyetDeXuat:
                 return "5"
             if val == "TU_CHOI":
                 return "6"
-        if cot == 12 and not str(gia_tri or "").strip() and len(cac_gia_tri) >= 9 and str(cac_gia_tri[8] or "").strip():
-            return "5"
-        if cot == 14 and not str(gia_tri or "").strip() and len(cac_gia_tri) >= 9 and str(cac_gia_tri[8] or "").strip():
+        if cot in (12, 14) and not str(gia_tri or "").strip() and len(cac_gia_tri) >= 9 and str(cac_gia_tri[8] or "").strip():
             return "5"
         return "3"
 
     @staticmethod
-    def tao_so_excel(cac_trang_tinh, *, hidden_sheets=None, validations=None):
+    def tao_so_excel(
+        cac_trang_tinh,
+        *,
+        hidden_sheets=None,
+        validations=None,
+        freeze_sheets=None,
+        status_cols=None,
+    ):
         """Create an XLSX with literal text cells and no formulas or macros."""
         hidden_sheets = set(hidden_sheets or ())
         validations = validations or {}
+        freeze_sheets = set(freeze_sheets if freeze_sheets is not None else (SINGLE_SHEET,))
+        status_cols = status_cols or {}
         sheet_root = E.Element("workbook", xmlns=MAIN_NS)
         sheet_list = E.SubElement(sheet_root, f"{{{MAIN_NS}}}sheets")
         rel_root = E.Element("Relationships", xmlns=PKG_REL_NS)
@@ -320,7 +336,7 @@ class TapTinDuyetDeXuat:
                 Target=f"worksheets/sheet{vi_tri}.xml",
             )
             sheet_xml = E.Element("worksheet", xmlns=MAIN_NS)
-            if ten == SINGLE_SHEET:
+            if ten in freeze_sheets:
                 views = E.SubElement(sheet_xml, f"{{{MAIN_NS}}}sheetViews")
                 view = E.SubElement(views, f"{{{MAIN_NS}}}sheetView", workbookViewId="0")
                 E.SubElement(
@@ -361,7 +377,12 @@ class TapTinDuyetDeXuat:
                 dong = E.SubElement(du_lieu, f"{{{MAIN_NS}}}row", row_attrs)
                 for cot, gia_tri in enumerate(cac_gia_tri, 1):
                     style_id = TapTinDuyetDeXuat._cell_style(
-                        ten, row_number, cot, gia_tri, cac_gia_tri
+                        ten,
+                        row_number,
+                        cot,
+                        gia_tri,
+                        cac_gia_tri,
+                        status_col=status_cols.get(ten),
                     )
                     o_tinh = E.SubElement(
                         dong,
@@ -376,7 +397,7 @@ class TapTinDuyetDeXuat:
                         {"{http://www.w3.org/XML/1998/namespace}space": "preserve"},
                     )
                     van_ban.text = TapTinDuyetDeXuat._van_ban_an_toan(gia_tri)
-            if ten == SINGLE_SHEET and max_cols:
+            if ten in freeze_sheets and max_cols:
                 last_col = TapTinDuyetDeXuat._ten_cot(max_cols)
                 E.SubElement(
                     sheet_xml,
@@ -870,3 +891,41 @@ class TapTinDuyetDeXuat:
             raise WorkbookError(
                 "Không đọc được file Excel. Hãy dùng file .xlsx vừa tải từ Comi."
             ) from loi
+
+    @staticmethod
+    def doc_bang_don(du_lieu):
+        if not isinstance(du_lieu, bytes) or not du_lieu:
+            raise WorkbookError("Vui lòng chọn file Excel .xlsx.")
+        if len(du_lieu) > MAX_UPLOAD_BYTES:
+            raise WorkbookError("File Excel quá lớn (tối đa 12 MB).")
+        try:
+            with ZipFile(io.BytesIO(du_lieu)) as archive:
+                infos = archive.infolist()
+                if (
+                    len(infos) > MAX_ZIP_ENTRIES
+                    or sum((muc.file_size for muc in infos)) > MAX_UNCOMPRESSED_BYTES
+                ):
+                    raise WorkbookError("File Excel vượt giới hạn dung lượng.")
+                if any((muc.filename.lower().endswith("vbaproject.bin") for muc in infos)):
+                    raise WorkbookError("File Excel có macro không được hỗ trợ.")
+                book = E.fromstring(archive.read("xl/workbook.xml"))
+                rel_root = E.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+                relations = {
+                    rel.get("Id"): rel.get("Target")
+                    for rel in rel_root.findall(f"{{{PKG_REL_NS}}}Relationship")
+                }
+                first_sheet = book.find(f".//{{{MAIN_NS}}}sheet")
+                if first_sheet is None:
+                    raise WorkbookError("File Excel không có sheet nào.")
+                path = TapTinDuyetDeXuat._tep_lien_ket(
+                    relations.get(first_sheet.get(f"{{{DOC_REL_NS}}}id"))
+                )
+                shared = TapTinDuyetDeXuat._chuoi_dung_chung(archive)
+                cac_dong, headers = TapTinDuyetDeXuat._doc_trang_tinh(archive.read(path), shared)
+                if not headers:
+                    return []
+                return [list(headers), *([row.get(h, "") for h in headers] for row in cac_dong)]
+        except WorkbookError:
+            raise
+        except (BadZipFile, KeyError, E.ParseError, OSError, RuntimeError, ValueError) as loi:
+            raise WorkbookError("Không đọc được file Excel .xlsx.") from loi
