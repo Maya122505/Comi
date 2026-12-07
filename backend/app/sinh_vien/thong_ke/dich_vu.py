@@ -80,6 +80,13 @@ class DichVuThongKe:
         amounts = [Decimal(r["tongThucChi"]) for r in cac_dong if r["tongThucChi"] is not None]
         return sum(amounts, Decimal(0)) if amounts else None
 
+    @staticmethod
+    def ngan_sach_con_lai(ngan_sach, tong_thuc_chi, tong_an_ngoai):
+        """Số ngân sách còn lại sau cả tiền đi chợ và tiền ăn ngoài đã ghi nhận."""
+        return Decimal(ngan_sach) - sum(
+            (Decimal(tong_thuc_chi or 0), Decimal(tong_an_ngoai or 0)), Decimal(0)
+        )
+
     def theo_tuan(self, ma_tai_khoan, ngay_bat_dau):
         ket_noi = self.ket_noi
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan)
@@ -167,9 +174,11 @@ class DichVuThongKe:
             batches=cac_dong,
             cookedMeals=cooked_count or 0,
             tongThucChi=DichVuThongKe.chuoi_tien(tong),
-            chenhLech=DichVuThongKe.chuoi_tien(thuc_don["nganSachChot"] - tong)
-            if tong is not None
-            else None,
+            chenhLech=DichVuThongKe.chuoi_tien(
+                DichVuThongKe.ngan_sach_con_lai(
+                    thuc_don["nganSachChot"], tong, eat_out_total
+                )
+            ),
             recordedBatches=sum((r["tongThucChi"] is not None for r in cac_dong)),
             totalBatches=len(cac_dong),
             unallocatedMeals=unallocated,

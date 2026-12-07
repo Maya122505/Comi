@@ -11,7 +11,7 @@ import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lie
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261207-v4';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-v4';
 import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261207-v4';
-import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261207-v4';
+import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261207-budget-eatout-v1';
 import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261207-v4';
 import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261207-v4';
 import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261207-v4';

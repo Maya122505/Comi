@@ -527,6 +527,7 @@ export class TrangThongKe {
     const thuc_te_an_ngoai = BigInt(String(du_lieu.tongAnNgoai ?? '0').split('.')[0]);
     const co_thuc_te = di_cho_da_ghi || an_ngoai_cac_bua_an.length > 0 || thuc_te_an_ngoai > 0n;
     const thuc_te_tong = thuc_te_di_cho + thuc_te_an_ngoai;
+    const ngan_sach_da_dung = thuc_te_tong;
     const the = phan_tu('section', undefined, 'card spending-overview stats-overview-card');
     const dau = phan_tu('div', undefined, 'stats-overview-head');
     dau.append(phan_tu('h2', `Tuần ${ngay_nhan(du_lieu.start)} – ${ngay_nhan(du_lieu.end)}`));
@@ -563,21 +564,23 @@ export class TrangThongKe {
     the.append(cac_tong);
     if (du_lieu.plan) {
       const ngan_sach = BigInt(String(du_lieu.plan.nganSachChot).split('.')[0]);
-      const con_lai = ngan_sach - thuc_te_di_cho;
+      const con_lai = ngan_sach - ngan_sach_da_dung;
+      const co_chi_phi_da_ghi =
+        di_cho_da_ghi || an_ngoai_cac_bua_an.length > 0 || thuc_te_an_ngoai > 0n;
       const ngan_sach_bang = phan_tu('section', undefined, 'stats-week-budget');
       const ngan_sach_dau = phan_tu('div', undefined, 'stats-overview-head');
       ngan_sach_dau.append(
-        phan_tu('h3', 'Ngân sách đi chợ khi chốt thực đơn'),
+        phan_tu('h3', 'Ngân sách khi chốt thực đơn'),
         phan_tu('strong', exactVnd(ngan_sach)),
       );
       ngan_sach_bang.append(ngan_sach_dau);
-      if (di_cho_da_ghi) {
-        const percent = ngan_sach > 0n ? Number((thuc_te_di_cho * 1000n) / ngan_sach) / 10 : null;
+      if (co_chi_phi_da_ghi) {
+        const percent = ngan_sach > 0n ? Number((ngan_sach_da_dung * 1000n) / ngan_sach) / 10 : null;
         if (percent !== null) {
           const thanh = phan_tu('progress', undefined, 'stats-week-progress');
           thanh.max = 100;
           thanh.value = Math.min(percent, 100);
-          thanh.setAttribute('aria-label', 'Tỷ lệ ngân sách đi chợ đã dùng');
+          thanh.setAttribute('aria-label', 'Tỷ lệ ngân sách đã dùng');
           ngan_sach_bang.append(thanh);
         }
         ngan_sach_bang.append(
@@ -591,7 +594,7 @@ export class TrangThongKe {
         );
       } else {
         ngan_sach_bang.append(
-          phan_tu('p', 'Ghi tiền đi chợ để xem phần ngân sách còn lại.', 'auth-copy'),
+          phan_tu('p', 'Ghi tiền đi chợ hoặc ăn ngoài để xem phần ngân sách còn lại.', 'auth-copy'),
         );
       }
       the.append(ngan_sach_bang);

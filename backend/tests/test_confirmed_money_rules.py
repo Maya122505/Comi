@@ -14,6 +14,7 @@ from backend.app.sinh_vien.kho_nguyen_lieu.dinh_tuyen import (
 )
 from backend.app.sinh_vien.lap_thuc_don.dich_vu import DichVuLapThucDon
 from backend.app.sinh_vien.lap_thuc_don.dinh_tuyen import Generate
+from backend.app.sinh_vien.thong_ke.dich_vu import DichVuThongKe
 from backend.app.sinh_vien.thuc_don.dich_vu import (
     MAX_EAT_OUT_AMOUNT,
     DichVuThucDon,
@@ -104,3 +105,8 @@ def test_legacy_consume_meal_endpoint_is_disabled():
 def test_reports_keep_large_money_exact_without_float_conversion():
     value = Decimal("9007199254740993")
     assert _tien_nguyen(value) == 9007199254740993
+
+
+def test_statistics_remaining_budget_includes_grocery_and_eatout_actuals():
+    assert DichVuThongKe.ngan_sach_con_lai("500000", "54000", "85000") == Decimal("361000")
+    assert DichVuThongKe.ngan_sach_con_lai("500000", None, "85000") == Decimal("415000")
