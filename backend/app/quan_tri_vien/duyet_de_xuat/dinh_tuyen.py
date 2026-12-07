@@ -227,6 +227,32 @@ async def _read_xlsx_body(request):
     return bytes(data)
 
 
+def _resolve_tools(cn, tool_rows):
+    """Resolve plain tool names (e.g. 'Nồi', 'Chảo') or 'Tên [id]' to catalog tool IDs."""
+    dc_tbl = DichVuHoSo.lay_bang("DungCu")
+    dc_by_name = {
+        r["tenDungCu"].strip().casefold(): str(r["maDungCu"])
+        for r in cn.execute(
+            sa.select(dc_tbl.c.maDungCu, dc_tbl.c.tenDungCu).where(
+                dc_tbl.c.trangThai == "DANG_SU_DUNG"
+            )
+        ).mappings()
+    }
+    for item in tool_rows:
+        raw_target = (item.get("Mã dụng cụ trong kho") or "").strip()
+        if raw_target.isascii() and raw_target.isdigit():
+            continue
+        lookup = raw_target or (item.get("Tên dụng cụ nguồn") or "").strip()
+        tid = dc_by_name.get(lookup.casefold())
+        if not tid:
+            raise moderation_xlsx.WorkbookError(
+                f"Không tìm thấy dụng cụ '{lookup}' trong danh mục."
+            )
+        item["Mã dụng cụ trong kho"] = tid
+        if item.get("Loại nguồn (DANH_MUC/MOI)", "").strip().upper() != "MOI":
+            item["Dữ liệu nguồn"] = tid
+
+
 def _resolve_and_create_ingredients(cn, src_list, rec_list):
     nl_tbl = DichVuHoSo.lay_bang("NguyenLieu")
     nh_tbl = DichVuHoSo.lay_bang("NhomNguyenLieu")
@@ -393,12 +419,15 @@ async def import_excel(request: Request, response: Response):
             with engine.begin() as cn:
                 session = lay_phien(cn, request, True, role=auth.ADMIN)
                 _resolve_and_create_ingredients(cn, src_rows, rec_rows)
+                _resolve_tools(cn, tl_rows)
                 payload = Approval.model_validate(
                     _approval_payload(row, src_rows, rec_rows, tl_rows)
                 ).model_dump()
                 detail = moderation.DichVuDuyetDeXuat(cn).lay_chi_tiet(identity)
                 _validate_sources(detail, src_rows)
-                _validate_tools(detail, tl_rows)
+                if detail.get("dungCuMoi") and payload.get("dungCu"):
+                    for new_t in detail["dungCuMoi"]:
+                        payload["toolMapping"].setdefault(new_t, payload["dungCu"][0])
                 result = moderation.DichVuDuyetDeXuat(cn).duyet(
                     session["maTaiKhoan"], identity, payload
                 )
