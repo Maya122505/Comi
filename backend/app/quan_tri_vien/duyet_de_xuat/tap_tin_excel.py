@@ -202,6 +202,70 @@ class TapTinDuyetDeXuat:
         return m.group(1).strip() if m else text
 
     @staticmethod
+    def _tao_styles_xml():
+        return (
+            '<?xml version="1.0" encoding="utf-8"?>'
+            f'<styleSheet xmlns="{MAIN_NS}">'
+            '<fonts count="5">'
+            '<font><sz val="11"/><color rgb="FF1C1917"/><name val="Calibri"/></font>'
+            '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+            '<font><b/><sz val="11"/><color rgb="FF166534"/><name val="Calibri"/></font>'
+            '<font><b/><sz val="11"/><color rgb="FF92400E"/><name val="Calibri"/></font>'
+            '<font><b/><sz val="11"/><color rgb="FF991B1B"/><name val="Calibri"/></font>'
+            '</fonts>'
+            '<fills count="7">'
+            '<fill><patternFill patternType="none"/></fill>'
+            '<fill><patternFill patternType="gray125"/></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FF991B1B"/></patternFill></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FF1E40AF"/></patternFill></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill>'
+            '</fills>'
+            '<borders count="2">'
+            '<border><left/><right/><top/><bottom/><diagonal/></border>'
+            '<border>'
+            '<left style="thin"><color rgb="FFD6D3D1"/></left>'
+            '<right style="thin"><color rgb="FFD6D3D1"/></right>'
+            '<top style="thin"><color rgb="FFD6D3D1"/></top>'
+            '<bottom style="thin"><color rgb="FFD6D3D1"/></bottom>'
+            '<diagonal/>'
+            '</border>'
+            '</borders>'
+            '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            '<cellXfs count="7">'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+            '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="4" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+            '</cellXfs>'
+            '</styleSheet>'
+        ).encode("utf-8")
+
+    @staticmethod
+    def _cell_style(sheet_name, row_number, cot, gia_tri, cac_gia_tri):
+        if sheet_name != SINGLE_SHEET:
+            return "1" if row_number == 1 else "3"
+        if row_number == 1:
+            return "2" if cot in (15, 16, 17) else "1"
+        val = str(gia_tri or "").strip().upper()
+        if cot == 2:
+            if val == "DUYET":
+                return "4"
+            if val == "BO_QUA":
+                return "5"
+            if val == "TU_CHOI":
+                return "6"
+        if cot == 12 and not str(gia_tri or "").strip() and len(cac_gia_tri) >= 9 and str(cac_gia_tri[8] or "").strip():
+            return "5"
+        if cot == 14 and not str(gia_tri or "").strip() and len(cac_gia_tri) >= 9 and str(cac_gia_tri[8] or "").strip():
+            return "5"
+        return "3"
+
+    @staticmethod
     def tao_so_excel(cac_trang_tinh, *, hidden_sheets=None, validations=None):
         """Create an XLSX with literal text cells and no formulas or macros."""
         hidden_sheets = set(hidden_sheets or ())
@@ -225,7 +289,21 @@ class TapTinDuyetDeXuat:
             PartName="/xl/workbook.xml",
             ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
         )
-        cac_phan = {}
+        E.SubElement(
+            types_root,
+            f"{{{CONTENT_NS}}}Override",
+            PartName="/xl/styles.xml",
+            ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+        )
+        cac_phan = {"xl/styles.xml": TapTinDuyetDeXuat._tao_styles_xml()}
+        total_sheets = len(cac_trang_tinh)
+        E.SubElement(
+            rel_root,
+            f"{{{PKG_REL_NS}}}Relationship",
+            Id=f"rId{total_sheets + 1}",
+            Type=f"{DOC_REL_NS}/styles",
+            Target="styles.xml",
+        )
         for vi_tri, (ten, cac_dong) in enumerate(cac_trang_tinh.items(), 1):
             relation_id = f"rId{vi_tri}"
             trang_tinh = E.SubElement(
@@ -242,15 +320,55 @@ class TapTinDuyetDeXuat:
                 Target=f"worksheets/sheet{vi_tri}.xml",
             )
             sheet_xml = E.Element("worksheet", xmlns=MAIN_NS)
+            if ten == SINGLE_SHEET:
+                views = E.SubElement(sheet_xml, f"{{{MAIN_NS}}}sheetViews")
+                view = E.SubElement(views, f"{{{MAIN_NS}}}sheetView", workbookViewId="0")
+                E.SubElement(
+                    view,
+                    f"{{{MAIN_NS}}}pane",
+                    ySplit="1",
+                    topLeftCell="A2",
+                    activePane="bottomLeft",
+                    state="frozen",
+                )
+            max_cols = max((len(r) for r in cac_dong), default=0)
+            if max_cols:
+                cols_el = E.SubElement(sheet_xml, f"{{{MAIN_NS}}}cols")
+                for col_idx in range(1, max_cols + 1):
+                    max_len = max(
+                        (
+                            len(str(r[col_idx - 1] or ""))
+                            for r in cac_dong[:100]
+                            if col_idx - 1 < len(r)
+                        ),
+                        default=12,
+                    )
+                    width = min(max(max_len + 4, 14), 40)
+                    E.SubElement(
+                        cols_el,
+                        f"{{{MAIN_NS}}}col",
+                        min=str(col_idx),
+                        max=str(col_idx),
+                        width=str(width),
+                        customWidth="1",
+                    )
             du_lieu = E.SubElement(sheet_xml, f"{{{MAIN_NS}}}sheetData")
             for row_number, cac_gia_tri in enumerate(cac_dong, 1):
-                dong = E.SubElement(du_lieu, f"{{{MAIN_NS}}}row", r=str(row_number))
+                row_attrs = {"r": str(row_number)}
+                if row_number == 1:
+                    row_attrs["ht"] = "28"
+                    row_attrs["customHeight"] = "1"
+                dong = E.SubElement(du_lieu, f"{{{MAIN_NS}}}row", row_attrs)
                 for cot, gia_tri in enumerate(cac_gia_tri, 1):
+                    style_id = TapTinDuyetDeXuat._cell_style(
+                        ten, row_number, cot, gia_tri, cac_gia_tri
+                    )
                     o_tinh = E.SubElement(
                         dong,
                         f"{{{MAIN_NS}}}c",
                         r=f"{TapTinDuyetDeXuat._ten_cot(cot)}{row_number}",
                         t="inlineStr",
+                        s=style_id,
                     )
                     van_ban = E.SubElement(
                         E.SubElement(o_tinh, f"{{{MAIN_NS}}}is"),
@@ -258,6 +376,13 @@ class TapTinDuyetDeXuat:
                         {"{http://www.w3.org/XML/1998/namespace}space": "preserve"},
                     )
                     van_ban.text = TapTinDuyetDeXuat._van_ban_an_toan(gia_tri)
+            if ten == SINGLE_SHEET and max_cols:
+                last_col = TapTinDuyetDeXuat._ten_cot(max_cols)
+                E.SubElement(
+                    sheet_xml,
+                    f"{{{MAIN_NS}}}autoFilter",
+                    ref=f"A1:{last_col}{max(1, len(cac_dong))}",
+                )
             if ten in validations and validations[ten]:
                 dv_list = E.SubElement(
                     sheet_xml,
