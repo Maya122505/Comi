@@ -129,6 +129,7 @@ function mo_nhap_hang_loat({
   root: vung_chua,
   title: tieu_de,
   hint: goi_y,
+  csrf: ma_csrf,
   mapRow: bang_anh_xa_dong,
   onSubmit: khi_gui,
 }) {
@@ -198,14 +199,16 @@ function mo_nhap_hang_loat({
       }
       let goc_cac_dong;
       if (la_xlsx) {
+        const headers = {
+          'Content-Type':
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        };
+        if (ma_csrf) headers['X-CSRF-Token'] = ma_csrf;
         const phan_hoi = await gui_kem_phien('/api/admin/xlsx/rows', {
           method: 'POST',
           credentials: 'same-origin',
           cache: 'no-store',
-          headers: {
-            'Content-Type':
-              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-          },
+          headers,
           body: await tep.arrayBuffer(),
         });
         const du_lieu = await phan_hoi.json().catch(() => ({}));
