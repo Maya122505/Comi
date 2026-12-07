@@ -174,8 +174,11 @@ class DichVuHoSo:
             ids = du_lieu_gui["dungCu"]
             self.kiem_tra_danh_sach_ma("DungCu", "maDungCu", ids)
             ket_noi.execute(TOOLS.delete().where(TOOLS.c.maHoSo == khoa))
-            for gia_tri in ids:
-                ket_noi.execute(TOOLS.insert().values(maHoSo=khoa, maDungCu=gia_tri))
+            if ids:
+                ket_noi.execute(
+                    TOOLS.insert(),
+                    [{"maHoSo": khoa, "maDungCu": gia_tri} for gia_tri in ids],
+                )
         elif loai == "diet":
             cac_ngay = (
                 du_lieu_gui["ngayAnChay"] if du_lieu_gui["cheDoAn"] == "CHAY_LINH_HOAT" else []
@@ -195,17 +198,24 @@ class DichVuHoSo:
                 .values(cheDoAn=du_lieu_gui["cheDoAn"])
             )
             ket_noi.execute(DAYS.delete().where(DAYS.c.maHoSo == khoa))
-            for ngay in sorted(set(cac_ngay)):
-                ket_noi.execute(DAYS.insert().values(maHoSo=khoa, ngayDuongLich=ngay, anChay=True))
-            for ngay in sorted(set(excluded)):
-                ket_noi.execute(DAYS.insert().values(maHoSo=khoa, ngayDuongLich=ngay, anChay=False))
+            day_rows = [
+                {"maHoSo": khoa, "ngayDuongLich": ngay, "anChay": True}
+                for ngay in sorted(set(cac_ngay))
+            ] + [
+                {"maHoSo": khoa, "ngayDuongLich": ngay, "anChay": False}
+                for ngay in sorted(set(excluded))
+            ]
+            if day_rows:
+                ket_noi.execute(DAYS.insert(), day_rows)
         elif loai == "avoid":
             for nhom in ("diUng", "khongMuonAn"):
                 self.kiem_tra_danh_sach_ma("NguyenLieu", "maNguyenLieu", du_lieu_gui[nhom])
             ket_noi.execute(AVOID.delete().where(AVOID.c.maHoSo == khoa))
-            for nhom, nhan in (("diUng", "DI_UNG"), ("khongMuonAn", "KHONG_MUON_AN")):
-                for gia_tri in du_lieu_gui[nhom]:
-                    ket_noi.execute(
-                        AVOID.insert().values(maHoSo=khoa, maNguyenLieu=gia_tri, loaiCanTranh=nhan)
-                    )
+            avoid_rows = [
+                {"maHoSo": khoa, "maNguyenLieu": gia_tri, "loaiCanTranh": nhan}
+                for nhom, nhan in (("diUng", "DI_UNG"), ("khongMuonAn", "KHONG_MUON_AN"))
+                for gia_tri in du_lieu_gui[nhom]
+            ]
+            if avoid_rows:
+                ket_noi.execute(AVOID.insert(), avoid_rows)
         return self.lay_hien_tai(ma_tai_khoan)

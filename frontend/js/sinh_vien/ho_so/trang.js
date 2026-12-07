@@ -53,9 +53,10 @@ const dinh_dang_tien = (gia_tri) => {
   }
 };
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangHoSo {
-  constructor(vung_chua, phien) {
+  constructor(vung_chua, phien, ho_so_san = null) {
     this.vung_chua = vung_chua;
     this.phien = phien;
+    this.ho_so_san = ho_so_san;
   }
   async khoi_tao() {
     const trang = this;
@@ -71,18 +72,20 @@ const dinh_dang_tien = (gia_tri) => {
         '<section class="card shopping-card"><h2>Quản trị viên</h2><a class="soft-link" href="#/admin/proposals">Mở quản trị đề xuất</a></section>';
       return;
     }
-    trang.vung_chua.innerHTML = '<p role="status">Đang tải hồ sơ ăn uống…</p>';
-    trang.ho_so = undefined;
-    try {
-      trang.ho_so = await yeu_cau_du_lieu('/profile');
-    } catch (loi) {
-      if (!trang.vung_chua.isConnected || loads.get(trang.vung_chua) !== trang.tai) return;
-      trang.vung_chua.innerHTML =
-        '<section class="card"><p role="alert"></p><button type="button" class="auth-secondary">Thử lại</button></section>';
-      trang.vung_chua.querySelector('p').textContent = loi.message;
-      trang.vung_chua.querySelector('button').onclick = () =>
-        hien_thi_ho_so(trang.vung_chua, trang.phien);
-      return;
+    trang.ho_so = trang.ho_so_san || undefined;
+    if (!trang.ho_so) {
+      trang.vung_chua.innerHTML = '<p role="status">Đang tải hồ sơ ăn uống…</p>';
+      try {
+        trang.ho_so = await yeu_cau_du_lieu('/profile');
+      } catch (loi) {
+        if (!trang.vung_chua.isConnected || loads.get(trang.vung_chua) !== trang.tai) return;
+        trang.vung_chua.innerHTML =
+          '<section class="card"><p role="alert"></p><button type="button" class="auth-secondary">Thử lại</button></section>';
+        trang.vung_chua.querySelector('p').textContent = loi.message;
+        trang.vung_chua.querySelector('button').onclick = () =>
+          hien_thi_ho_so(trang.vung_chua, trang.phien);
+        return;
+      }
     }
     if (!trang.vung_chua.isConnected || loads.get(trang.vung_chua) !== trang.tai) return;
     trang.vung_chua.innerHTML = `<div id="profile-feedback" class="profile-toast" role="status" aria-live="polite"></div>
@@ -314,25 +317,32 @@ const dinh_dang_tien = (gia_tri) => {
           },
           csrf: trang.phien.csrfToken,
         });
-        await yeu_cau_du_lieu('/profile/tools', {
-          method: 'PUT',
-          body: {
-            dungCu,
-          },
-          csrf: trang.phien.csrfToken,
-        });
-        await yeu_cau_du_lieu('/profile/diet', {
-          method: 'PUT',
-          body: {
-            cheDoAn,
-            ngayAnChay: trang.ho_so.ngayAnChay || [],
-            ngayKhongAnChay: trang.ho_so.ngayKhongAnChay || [],
-          },
-          csrf: trang.phien.csrfToken,
-        });
+        const [kq_dung_cu, kq_che_do] = await Promise.all([
+          yeu_cau_du_lieu('/profile/tools', {
+            method: 'PUT',
+            body: {
+              dungCu,
+            },
+            csrf: trang.phien.csrfToken,
+          }),
+          yeu_cau_du_lieu('/profile/diet', {
+            method: 'PUT',
+            body: {
+              cheDoAn,
+              ngayAnChay: trang.ho_so.ngayAnChay || [],
+              ngayKhongAnChay: trang.ho_so.ngayKhongAnChay || [],
+            },
+            csrf: trang.phien.csrfToken,
+          }),
+        ]);
+        const ho_so_moi = {
+          ...kq_che_do,
+          dungCu: kq_dung_cu.dungCu,
+          complete: Boolean(kq_che_do.nganSachTuan && kq_che_do.cheDoAn && kq_dung_cu.dungCu?.length),
+        };
         hop_thoai.close();
         if (!trang.vung_chua.isConnected) return;
-        await hien_thi_ho_so(trang.vung_chua, trang.phien);
+        await hien_thi_ho_so(trang.vung_chua, trang.phien, ho_so_moi);
         if (!trang.vung_chua.isConnected) return;
         if (dau_thiet_lap) {
           const tiep_theo = document.createElement('dialog');
