@@ -15321,3 +15321,13 @@ body[data-role=student] #menus .meal-heading > button.meal-skip-link {
   flex: 0 0 auto !important;
   white-space: nowrap !important;
 }
+
+/* Đảm bảo dropdown trạng thái đi chợ đang mở luôn nổi trên các dòng bên dưới. */
+body[data-role=student] #main-content #shopping .shopping-ingredient-group:has(.custom-select-wrapper.open),
+body[data-role=student] #main-content #shopping .shopping-ingredient:has(.custom-select-wrapper.open),
+body[data-role=student] #main-content #shopping .shopping-item-row:has(.custom-select-wrapper.open),
+body[data-role=student] #main-content #shopping .shopping-item-actions:has(.custom-select-wrapper.open),
+body[data-role=student] #main-content #shopping .custom-select-wrapper.open {
+  position: relative !important;
+  z-index: 80 !important;
+}
