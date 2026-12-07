@@ -1,4 +1,4 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
 class TrangDanhGia {
   constructor(bieu_mau, phien) {

@@ -2,7 +2,7 @@ import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=2026
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
 import {
   lay_anh_mon,

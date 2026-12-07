@@ -1,4 +1,4 @@
-import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
 import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 import {
   mo_lich_su_de_xuat,

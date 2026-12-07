@@ -1,4 +1,4 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
 function hoi_xac_nhan_vuot_ngan_sach(vung_chua, thong_bao) {
   return new Promise((resolve) => {
     document.querySelector('#eatout-budget-dialog')?.remove();

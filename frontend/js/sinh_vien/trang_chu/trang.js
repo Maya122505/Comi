@@ -6,7 +6,7 @@ import {
 } from '../thuc_don/cong_thuc.js?v=20261207-unit-abbr-v1';
 import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261204-swap-close-fix-v1';
 import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261204-oop-v1';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
 import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
 const cac_bua_an = {
   SANG: 'Sáng',
