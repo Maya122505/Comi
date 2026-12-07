@@ -175,6 +175,9 @@ const fold = (gia_tri) =>
               doKho: r.doKho || undefined,
               huongDanCheBien: r.huongDanCheBien || undefined,
               meoNau: r.meoNau || undefined,
+              duongDanAnh: r.duongDanAnh || undefined,
+              dungCu: r.dungCu || undefined,
+              buaPhuHop: r.buaPhuHop || undefined,
             };
           }
           const ten = String(r.tenMon || '').trim();

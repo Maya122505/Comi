@@ -519,6 +519,43 @@ class DichVuMonAn:
     def cap_nhat_hang_loat(self, cac_dong):
         ma_tbl = DichVuHoSo.lay_bang("MonAn")
         ver_tbl = DichVuHoSo.lay_bang("PhienBanMon")
+        mdc_tbl = DichVuHoSo.lay_bang("MonDungCu")
+        bph_tbl = DichVuHoSo.lay_bang("BuaPhuHop")
+        dc_tbl = DichVuHoSo.lay_bang("DungCu")
+        dc_by_name = {
+            r["tenDungCu"].strip().casefold(): r["maDungCu"]
+            for r in self.ket_noi.execute(
+                sa.select(dc_tbl.c.maDungCu, dc_tbl.c.tenDungCu).where(
+                    dc_tbl.c.trangThai == "DANG_SU_DUNG"
+                )
+            ).mappings()
+        }
+        meal_aliases = {
+            "sang": "SANG",
+            "sáng": "SANG",
+            "bữa sáng": "SANG",
+            "trua": "TRUA",
+            "trưa": "TRUA",
+            "bữa trưa": "TRUA",
+            "toi": "TOI",
+            "tối": "TOI",
+            "bữa tối": "TOI",
+        }
+        tools_by_mon: dict[int, set[int]] = {}
+        for r in self.ket_noi.execute(
+            sa.select(ver_tbl.c.maMon, mdc_tbl.c.maDungCu)
+            .select_from(ver_tbl.join(mdc_tbl, mdc_tbl.c.maPhienBan == ver_tbl.c.maPhienBan))
+            .where(ver_tbl.c.trangThaiPhienBan == "HIEU_LUC")
+        ).mappings():
+            if r["maDungCu"] is not None:
+                tools_by_mon.setdefault(r["maMon"], set()).add(r["maDungCu"])
+        meals_by_mon: dict[int, set[str]] = {}
+        for r in self.ket_noi.execute(
+            sa.select(ver_tbl.c.maMon, bph_tbl.c.loaiBua)
+            .select_from(ver_tbl.join(bph_tbl, bph_tbl.c.maPhienBan == ver_tbl.c.maPhienBan))
+            .where(ver_tbl.c.trangThaiPhienBan == "HIEU_LUC")
+        ).mappings():
+            meals_by_mon.setdefault(r["maMon"], set()).add(r["loaiBua"])
         current_dishes = {}
         for r in self.ket_noi.execute(
             sa.select(
@@ -528,6 +565,7 @@ class DichVuMonAn:
                 ver_tbl.c.loaiMon,
                 ver_tbl.c.loaiChayMan,
                 ver_tbl.c.huongDanCheBien,
+                ver_tbl.c.duongDanAnh,
                 ver_tbl.c.moTaNgan,
                 ver_tbl.c.thoiGianChuanBi,
                 ver_tbl.c.thoiGianNau,
@@ -550,6 +588,9 @@ class DichVuMonAn:
                 "loaiMon": r["loaiMon"],
                 "loaiChayMan": r["loaiChayMan"],
                 "trangThai": r["trangThai"],
+                "duongDanAnh": (r["duongDanAnh"] or "").strip(),
+                "dungCu": tools_by_mon.get(r["maMon"], set()),
+                "buaAn": meals_by_mon.get(r["maMon"], set()),
                 **parsed,
             }
         updated = skipped = 0
@@ -600,6 +641,45 @@ class DichVuMonAn:
                     )
                     if gia_tri != cur_val:
                         cac_thay_doi[khoa] = gia_tri
+            raw_img = (dong.get("duongDanAnh") or "").strip()
+            if raw_img and raw_img != cur.get("duongDanAnh"):
+                cac_thay_doi["duongDanAnh"] = raw_img
+            raw_tools = (dong.get("dungCu") or "").strip()
+            if raw_tools:
+                new_tool_ids = []
+                for part in raw_tools.split(","):
+                    t_key = part.strip().casefold()
+                    if not t_key:
+                        continue
+                    tid = dc_by_name.get(t_key)
+                    if tid is None:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_TOOLS",
+                            f"Dòng dữ liệu {vi_tri} (món {identity}): Không tìm thấy dụng cụ '{part.strip()}'.",
+                        )
+                    if tid not in new_tool_ids:
+                        new_tool_ids.append(tid)
+                if new_tool_ids and set(new_tool_ids) != cur.get("dungCu", set()):
+                    cac_thay_doi["dungCu"] = new_tool_ids
+            raw_meals = (dong.get("buaPhuHop") or "").strip()
+            if raw_meals:
+                new_meals = []
+                for part in raw_meals.split(","):
+                    m_key = part.strip().casefold()
+                    if not m_key:
+                        continue
+                    mapped = meal_aliases.get(m_key, part.strip().upper())
+                    if mapped not in {"SANG", "TRUA", "TOI"}:
+                        raise auth.AuthError(
+                            422,
+                            "INVALID_RECIPE",
+                            f"Dòng dữ liệu {vi_tri} (món {identity}): Bữa phù hợp không hợp lệ ('{part.strip()}').",
+                        )
+                    if mapped not in new_meals:
+                        new_meals.append(mapped)
+                if new_meals and set(new_meals) != cur.get("buaAn", set()):
+                    cac_thay_doi["buaAn"] = new_meals
             state = dong.get("trangThai")
             change_state = state is not None and state != cur.get("trangThai")
             if not cac_thay_doi and not change_state:
@@ -615,7 +695,8 @@ class DichVuMonAn:
                 raise auth.AuthError(
                     loi.status, loi.code, f"Dòng dữ liệu {vi_tri} (món {identity}): {loi.message}"
                 ) from loi
-            cur.update(cac_thay_doi)
+            for k, v in cac_thay_doi.items():
+                cur[k] = set(v) if k in ("dungCu", "buaAn") else v
             if change_state:
                 cur["trangThai"] = state
             updated += 1
