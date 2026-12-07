@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261207-v4';
 const rong = (ky_hieu, tieu_de, copy) =>
   `<div class="empty-state">${bieu_tuong(ky_hieu)}<h3>${tieu_de}</h3><p>${copy}</p></div>`;
 const tieu_de_muc = (tieu_de) => `<div class="page-heading"><h1>${tieu_de}</h1></div>`;

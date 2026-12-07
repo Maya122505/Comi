@@ -1,20 +1,20 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261204-oop-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
 import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261204-oop-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-photos-v3';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
+} from '../de_xuat_mon/trang.js?v=20261207-v4';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',

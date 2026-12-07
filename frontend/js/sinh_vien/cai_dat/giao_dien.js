@@ -1,5 +1,5 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261204-oop-v1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261207-v4';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
 function giao_dien_cai_dat() {
   return `${backHeading('Cài đặt', 'settings-back')}
     <section class="card app-settings-card" aria-label="Các mục cài đặt">

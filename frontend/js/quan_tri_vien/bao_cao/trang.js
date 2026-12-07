@@ -1,9 +1,9 @@
-import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261204-oop-v1';
+import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261207-v4';
 import {
   gui_kem_phien,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
 const trang_thai_thong_tin = {
   CHO_DUYET: {
     label: 'Chờ duyệt',

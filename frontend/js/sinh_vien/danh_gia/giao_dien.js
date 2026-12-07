@@ -1,4 +1,4 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261204-oop-v1';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261207-v4';
 function danh_gia_giao_dien() {
   return `${backHeading('Góp ý & Đánh giá', 'feedback-back')}
     <section class="card app-feedback-card" aria-label="Góp ý và đánh giá ứng dụng">

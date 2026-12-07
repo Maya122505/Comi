@@ -1,4 +1,4 @@
-import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261204-oop-v1';
+import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261207-v4';
 function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',

@@ -1,8 +1,8 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-auth-sync-v1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
 function che_do_an_bua(bua_an) {
   const kinds = new Set(bua_an.dishes.filter((d) => !d.isRice).map((d) => d.loaiChayMan));
   return kinds.size > 1 ? 'Chay và mặn' : kinds.has('CHAY') ? 'Chay' : 'Mặn';
