@@ -284,11 +284,17 @@ export { dinh_dang_luong_goc };
     trang.vung_chua.append(bieu_mau);
     cai_dat_kiem_tra_truong(bieu_mau);
     const parsed = doc_huong_dan_nau(du_lieu);
-    const anh_dia_chi = lay_anh_mon(
+    // Ảnh đã lưu trong đề xuất là nguồn duy nhất cho cả thẻ danh sách và form chi tiết.
+    // Khi QTV đổi tên/phân loại, vẫn giữ ảnh này; chỉ quay về ảnh mặc định nếu ảnh bị bỏ.
+    let anh_uu_tien =
+      typeof du_lieu?.duongDanAnh === 'string' ? du_lieu.duongDanAnh.trim() : '';
+    const anh_mac_dinh = lay_anh_mon(
       du_lieu.tenMon,
       du_lieu.loaiChayMan || 'MAN',
       du_lieu.loaiMon || '',
+      '',
     );
+    const anh_dia_chi = anh_uu_tien || anh_mac_dinh;
 
     // 0. Hero Header Card with Dish Photo & Info
     const hero = tao_phan_tu('div', undefined, 'recipe-hero admin-proposal-hero');
@@ -382,7 +388,12 @@ export { dinh_dang_luong_goc };
     loai.value = du_lieu.loaiMon || '';
     cai_dat_lua_chon(loai);
     function cap_nhat_anh_chinh() {
-      anh.src = lay_anh_mon(ten.value.trim() || du_lieu.tenMon, che_do_an.value, loai.value);
+      anh.src = lay_anh_mon(
+        ten.value.trim() || du_lieu.tenMon,
+        che_do_an.value,
+        loai.value,
+        anh_uu_tien,
+      );
       const isChayNow = che_do_an.value === 'CHAY';
       che_do_an_nhan.textContent = isChayNow ? 'Chay' : 'Mặn';
       che_do_an_nhan.className = `recipe-diet ${isChayNow ? 'diet-chay' : 'diet-man'}`;
@@ -644,9 +655,12 @@ export { dinh_dang_luong_goc };
       o_nhap.placeholder = 'Chọn nguyên liệu đang sử dụng';
       o_nhap.setAttribute('list', datalistId);
       o_nhap.autocomplete = 'off';
+      const anh_goc =
+        typeof nguon.duongDanAnh === 'string' ? nguon.duongDanAnh.trim() : '';
       const anh_nho = document.createElement('img');
       anh_nho.className = 'row-ingredient-thumb';
-      anh_nho.src = nguon.duongDanAnh || lay_anh_nguyen_lieu(nguon.tenNguyenLieuDeXuat);
+      anh_nho.src =
+        anh_goc || lay_anh_nguyen_lieu(nguon.tenNguyenLieuDeXuat);
       anh_nho.alt = nguon.tenNguyenLieuDeXuat;
       anh_nho.loading = 'lazy';
       const anh_nho_khung = tao_phan_tu('div', undefined, 'ingredient-input-thumb-box');
@@ -656,11 +670,15 @@ export { dinh_dang_luong_goc };
         const khop = trang.danh_muc.ingredients.find(
           (i) => String(i.maNguyenLieu) === o_chon.value || khoa(i.tenNguyenLieu) === khoa(gia_tri),
         );
-        anh_nho.src = khop
-          ? lay_anh_nguyen_lieu(khop.tenNguyenLieu)
-          : gia_tri
-            ? lay_anh_nguyen_lieu(gia_tri)
-            : lay_anh_nguyen_lieu(nguon.tenNguyenLieuDeXuat);
+        // Ảnh sinh viên gửi là bằng chứng gốc, không thay bằng ảnh catalog khi liên kết.
+        // Nếu đề xuất không có ảnh gốc thì mới dùng ảnh catalog đã lưu hoặc ảnh fallback.
+        anh_nho.src =
+          anh_goc ||
+          (khop
+            ? lay_anh_nguyen_lieu(khop.tenNguyenLieu, '', khop.duongDanAnh || '')
+            : gia_tri
+              ? lay_anh_nguyen_lieu(gia_tri)
+              : lay_anh_nguyen_lieu(nguon.tenNguyenLieuDeXuat));
       }
       const datalist = document.createElement('datalist');
       datalist.id = datalistId;
@@ -1049,14 +1067,18 @@ export { dinh_dang_luong_goc };
       labelText: 'Ảnh món ăn',
       subText: 'Tải ảnh chụp thực tế hoặc giữ nguyên ảnh đề xuất',
       initialUrl: du_lieu?.duongDanAnh || null,
+      fallbackUrl: anh_mac_dinh,
       getName: () => ten.value.trim(),
       compact: true,
       onPhotoChange: () => {
         const tuy_chon = modPhotoUploader.isCustom() ? modPhotoUploader.getDataUrl() : null;
-        anh.src =
-          tuy_chon ||
-          du_lieu?.duongDanAnh ||
-          lay_anh_mon(ten.value.trim() || du_lieu.tenMon, che_do_an.value, loai.value);
+        anh_uu_tien = tuy_chon || '';
+        anh.src = lay_anh_mon(
+          ten.value.trim() || du_lieu.tenMon,
+          che_do_an.value,
+          loai.value,
+          anh_uu_tien,
+        );
         dirty = true;
       },
     });

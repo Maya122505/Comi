@@ -3,6 +3,7 @@ function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',
   initialUrl: ban_dau_dia_chi = null,
+  fallbackUrl: anh_mac_dinh = null,
   getName: lay_ten = () => '',
   getGroup: lay_nhom = () => '',
   compact = false,
@@ -105,14 +106,17 @@ function tao_o_tai_anh_nguyen_lieu({
     }
   }
 
+  function lay_anh_mac_dinh_hien_thi() {
+    if (anh_mac_dinh) return anh_mac_dinh;
+    const hien_tai_ten = lay_ten();
+    return hien_tai_ten ? lay_anh_nguyen_lieu(hien_tai_ten, lay_nhom()) : null;
+  }
+
   // Initial preview
   if (ban_dau_dia_chi) {
     tap_xem_truoc(ban_dau_dia_chi, false);
   } else {
-    const hien_tai_ten = lay_ten();
-    if (hien_tai_ten) {
-      tap_xem_truoc(lay_anh_nguyen_lieu(hien_tai_ten, lay_nhom()), false);
-    }
+    tap_xem_truoc(lay_anh_mac_dinh_hien_thi(), false);
   }
   function xu_ly_tep(tep) {
     if (!tep) return;
@@ -144,12 +148,7 @@ function tao_o_tai_anh_nguyen_lieu({
       ++doc_thu_tu;
       la_tuy_chon = false;
       tep_o_nhap.value = '';
-      const hien_tai_ten = lay_ten();
-      if (hien_tai_ten) {
-        tap_xem_truoc(lay_anh_nguyen_lieu(hien_tai_ten, lay_nhom()), false);
-      } else {
-        tap_xem_truoc(null, false);
-      }
+      tap_xem_truoc(lay_anh_mac_dinh_hien_thi(), false);
       onPhotoChange(null);
       return;
     }
@@ -180,12 +179,7 @@ function tao_o_tai_anh_nguyen_lieu({
     getCurrentUrl: () => xem_truoc_anh.src || null,
     syncFromCatalog: () => {
       if (la_tuy_chon && tuy_chon_anh_du_lieu_dia_chi) return; // Keep user's custom photo
-      const hien_tai_ten = lay_ten();
-      if (hien_tai_ten) {
-        tap_xem_truoc(lay_anh_nguyen_lieu(hien_tai_ten, lay_nhom()), false);
-      } else if (!ban_dau_dia_chi) {
-        tap_xem_truoc(null, false);
-      }
+      tap_xem_truoc(lay_anh_mac_dinh_hien_thi(), false);
     },
     setPhoto: (du_lieu_dia_chi) => {
       changed = true;
