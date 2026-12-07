@@ -1,7 +1,7 @@
 import {
   sap_xep_hop_thoai,
   dinh_dang_so_luong,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261204-oop-v1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,

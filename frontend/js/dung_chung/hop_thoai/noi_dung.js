@@ -57,11 +57,18 @@ function sap_xep_hop_thoai(hop_thoai, { size: kich_thuoc = 'regular' } = {}) {
   return noi_dung;
 }
 export { sap_xep_hop_thoai };
+function rut_gon_don_vi_hien_thi(don_vi = '') {
+  const u = (don_vi || '').trim();
+  const uLower = u.toLowerCase();
+  if (uLower === 'muỗng cà phê') return 'mcf';
+  if (uLower === 'muỗng canh') return 'mc';
+  return u;
+}
 function dinh_dang_so_luong(goc, don_vi = '') {
   if (goc === null || goc === undefined || goc === '') return '';
+  const u = rut_gon_don_vi_hien_thi(don_vi);
   const gia_tri = parseFloat(String(goc));
-  if (isNaN(gia_tri) || gia_tri <= 0) return `${goc} ${don_vi}`.trim();
-  const u = (don_vi || '').trim();
+  if (isNaN(gia_tri) || gia_tri <= 0) return `${goc} ${u}`.trim();
   const uLower = u.toLowerCase();
 
   // Grams / Milliliters: round decimals to natural approximate values

@@ -26,7 +26,7 @@ import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261204-oop-v1'
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261204-oop-v1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
 import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261204-oop-v1';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 const mon_an_cac_loai = {

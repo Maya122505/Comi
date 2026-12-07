@@ -7,7 +7,7 @@ import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
 } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261204-oop-v1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261204-oop-v1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-unit-abbr-v1';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;

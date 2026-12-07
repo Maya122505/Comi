@@ -1957,12 +1957,21 @@ body[data-role=admin] .recipe-ingredient {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   padding: 6px 10px;
   background: var(--card);
   border-radius: 8px;
   font-size: var(--workspace-secondary);
 }
+body[data-role=admin] .recipe-ingredient > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
 body[data-role=admin] .recipe-quantity {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-weight: 700;
   color: #cc010a;
 }

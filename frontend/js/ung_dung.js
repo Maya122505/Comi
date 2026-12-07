@@ -4,18 +4,18 @@ import {
   yeu_cau_xac_thuc,
   thay_duong_dan,
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261204-oop-v1';
-import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261204-swap-close-fix-v1';
+import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261207-unit-abbr-v1';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261204-oop-v1';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-xlsx-headers-v1';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-unit-abbr-v1';
 import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-xlsx-headers-v1';
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261204-oop-v1';
-import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261206-week-lock-v1';
-import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261206-week-lock-v1';
-import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261204-stats-inline-actual-v2';
-import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261204-fav-type-filter-v1';
-import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261204-oop-v1';
+import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-unit-abbr-v1';
+import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261207-unit-abbr-v1';
+import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261207-unit-abbr-v1';
+import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261207-unit-abbr-v1';
+import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261207-unit-abbr-v1';
 import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261204-oop-v1';
-import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261204-profile-pantry-v1';
+import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261207-unit-abbr-v1';
 import { bieu_tuong } from './dung_chung/hinh_anh/bieu_tuong.js?v=20261204-oop-v1';
 import { khoi_tao_danh_gia_quan_tri } from './quan_tri_vien/danh_gia/trang.js?v=20261204-oop-v1';
 import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261204-oop-v1';
@@ -23,7 +23,7 @@ import {
   danh_muc_dieu_huong,
   cac_giao_dien,
 } from './dung_chung/khung_trang/giao_dien.js?v=20261204-pantry-collapse-v1';
-import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261204-pantry-copy-v1';
+import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261207-unit-abbr-v1';
 import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261204-oop-v1';
 import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261204-oop-v1';
 function cai_dat_o_nhap(vung_chua = document.body) {
