@@ -220,6 +220,10 @@ const dinh_dang_tien = (gia_tri) => {
               .join('')}
           </div>
         </div>
+        <div class="quick-setup-block">
+          <h3>4. Nguyên liệu cần tránh (không bắt buộc)</h3>
+          <div class="quick-avoid-groups"></div>
+        </div>
       </div>
       <p class="editor-error" role="alert" aria-live="polite"></p>
       <div class="editor-actions">
@@ -247,6 +251,84 @@ const dinh_dang_tien = (gia_tri) => {
     trang.vung_chua.append(hop_thoai);
     hop_thoai.showModal();
     const cac_dung_cu_vung_chua = bieu_mau.querySelector('.quick-tools-list');
+    const quickAvoidBox = bieu_mau.querySelector('.quick-avoid-groups');
+    const quickAvoidMap = {
+      diUng: new Map((trang.ho_so.diUng || []).map((x) => [x.maNguyenLieu, x])),
+      khongMuonAn: new Map((trang.ho_so.khongMuonAn || []).map((x) => [x.maNguyenLieu, x])),
+    };
+    for (const [nhom, ten] of [
+      ['diUng', 'Nguyên liệu gây dị ứng'],
+      ['khongMuonAn', 'Nguyên liệu không muốn ăn'],
+    ]) {
+      const phan = document.createElement('section');
+      phan.className = 'avoid-group';
+      phan.innerHTML =
+        '<h4></h4><div class="ingredient-chips"></div><label>Tìm nguyên liệu<input type="search" placeholder="Ví dụ: tôm, đậu phộng, hành…" autocomplete="off"></label><div class="ingredient-results"></div>';
+      phan.querySelector('h4').textContent = ten;
+      const cac_the_nho = phan.querySelector('.ingredient-chips');
+      const cac_ket_qua = phan.querySelector('.ingredient-results');
+      const o_tim = phan.querySelector('input');
+      const ve_the = () => {
+        cac_the_nho.replaceChildren();
+        if (!quickAvoidMap[nhom].size) {
+          cac_the_nho.textContent = 'Chưa khai báo.';
+          return;
+        }
+        for (const [ma, muc] of quickAvoidMap[nhom]) {
+          const the_nho = document.createElement('button');
+          the_nho.type = 'button';
+          the_nho.className = 'ingredient-chip';
+          the_nho.textContent = `${muc.tenNguyenLieu} ×`;
+          the_nho.setAttribute('aria-label', `Bỏ ${muc.tenNguyenLieu}`);
+          the_nho.onclick = () => {
+            quickAvoidMap[nhom].delete(ma);
+            ve_the();
+            cac_ket_qua.replaceChildren();
+          };
+          cac_the_nho.append(the_nho);
+        }
+      };
+      ve_the();
+      let thu_tu = 0;
+      let bo_hen_gio;
+      o_tim.oninput = () => {
+        clearTimeout(bo_hen_gio);
+        const truy_van = o_tim.value.trim();
+        const version = ++thu_tu;
+        if (!truy_van) {
+          cac_ket_qua.replaceChildren();
+          return;
+        }
+        bo_hen_gio = setTimeout(async () => {
+          try {
+            const cac_muc = await yeu_cau_du_lieu(
+              `/catalog/ingredients?q=${encodeURIComponent(truy_van)}`,
+            );
+            if (!hop_thoai.isConnected || version !== thu_tu) return;
+            cac_ket_qua.replaceChildren();
+            if (!cac_muc.length) cac_ket_qua.textContent = 'Không tìm thấy nguyên liệu phù hợp.';
+            for (const muc of cac_muc) {
+              const tao_nut = document.createElement('button');
+              tao_nut.type = 'button';
+              tao_nut.className = 'auth-secondary';
+              tao_nut.disabled = quickAvoidMap[nhom].has(muc.maNguyenLieu);
+              tao_nut.textContent = muc.tenNguyenLieu + (tao_nut.disabled ? ' · Đã chọn' : '');
+              tao_nut.onclick = () => {
+                quickAvoidMap[nhom].set(muc.maNguyenLieu, muc);
+                o_tim.value = '';
+                cac_ket_qua.replaceChildren();
+                ve_the();
+              };
+              cac_ket_qua.append(tao_nut);
+            }
+          } catch (loi) {
+            if (hop_thoai.isConnected && version === thu_tu)
+              cac_ket_qua.textContent = loi.message;
+          }
+        }, 180);
+      };
+      quickAvoidBox.append(phan);
+    }
     let cac_dung_cu_danh_muc = [];
     try {
       cac_dung_cu_danh_muc = await yeu_cau_du_lieu('/catalog/tools');
@@ -317,7 +399,7 @@ const dinh_dang_tien = (gia_tri) => {
           },
           csrf: trang.phien.csrfToken,
         });
-        const [kq_dung_cu, kq_che_do] = await Promise.all([
+        const [kq_dung_cu, kq_che_do, kq_tranh] = await Promise.all([
           yeu_cau_du_lieu('/profile/tools', {
             method: 'PUT',
             body: {
@@ -334,10 +416,20 @@ const dinh_dang_tien = (gia_tri) => {
             },
             csrf: trang.phien.csrfToken,
           }),
+          yeu_cau_du_lieu('/profile/avoid', {
+            method: 'PUT',
+            body: {
+              diUng: [...quickAvoidMap.diUng.keys()],
+              khongMuonAn: [...quickAvoidMap.khongMuonAn.keys()],
+            },
+            csrf: trang.phien.csrfToken,
+          }),
         ]);
         const ho_so_moi = {
           ...kq_che_do,
           dungCu: kq_dung_cu.dungCu,
+          diUng: kq_tranh.diUng,
+          khongMuonAn: kq_tranh.khongMuonAn,
           complete: Boolean(kq_che_do.nganSachTuan && kq_che_do.cheDoAn && kq_dung_cu.dungCu?.length),
         };
         hop_thoai.close();
