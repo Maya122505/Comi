@@ -1,20 +1,21 @@
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from './cong_thuc.js?v=20261207-v4';
-import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261207-v4';
-import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261207-v4';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261207-v4';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
+} from './cong_thuc.js?v=20261217-rc1';
+import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261217-rc1';
+import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261217-rc1';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -117,7 +118,7 @@ export class TrangThucDon {
     if (trang.truoc_giao_dien?.tab === 'week') trang.tab = 'week';
     trang.ngay = trang.truoc_giao_dien?.day;
     trang.vung_chua.innerHTML =
-      '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món mới</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-header-card"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Theo tuần</button></div></div><div class="menu-day-picker" hidden></div></div><div id="menu-body"></div></section></div>';
+      '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><button type="button" class="auth-secondary" id="menu-community-btn">Thực đơn cộng đồng</button><button type="button" class="auth-secondary" id="menu-share-btn" hidden>Chia sẻ mẫu</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món mới</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-header-card"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Theo tuần</button></div></div><div class="menu-day-picker" hidden></div></div><div id="menu-body"></div></section></div>';
     trang.bo_chon = trang.vung_chua.querySelector('#menu-week');
     trang.noi_dung = trang.vung_chua.querySelector('#menu-body');
     trang.danh_gia = trang.vung_chua.querySelector('#menu-message');
@@ -135,6 +136,10 @@ export class TrangThucDon {
       });
     };
     trang.tao_nut.onclick = trang.tao;
+    trang.shareBtn = trang.vung_chua.querySelector('#menu-share-btn');
+    trang.vung_chua.querySelector('#menu-community-btn').onclick = () =>
+      trang.mo_thuc_don_cong_dong();
+    trang.shareBtn.onclick = () => trang.mo_chia_se_thuc_don();
     trang.bo_chon.onchange = () => trang.tai(trang.bo_chon.value);
     cai_dat_chon_ngay(trang.bo_chon);
     trang.vung_chua.querySelectorAll('[data-tab]').forEach((tao_nut) => {
@@ -297,6 +302,7 @@ export class TrangThucDon {
       day: trang.ngay,
     });
     trang.menuTabs.hidden = !trang.du_lieu.plan;
+    if (trang.shareBtn) trang.shareBtn.hidden = !trang.du_lieu.plan;
     const noi_dung_bang = trang.vung_chua.querySelector('.menu-content-panel');
     noi_dung_bang?.classList.toggle('card', !trang.du_lieu.plan);
     noi_dung_bang?.classList.toggle('has-plan-cards', Boolean(trang.du_lieu.plan));
@@ -361,6 +367,60 @@ export class TrangThucDon {
       return;
     }
     cac_ngay.hidden = trang.tab === 'week';
+    if (trang.phien?.csrfToken && trang.du_lieu.plan) {
+      const cloneBar = document.createElement('div');
+      cloneBar.className = 'menu-clone-bar';
+      const cloneBtn = document.createElement('button');
+      cloneBtn.type = 'button';
+      cloneBtn.className = 'auth-secondary menu-clone-btn';
+      cloneBtn.textContent = 'Dùng lại thực đơn này cho tuần khác';
+      cloneBtn.onclick = () => {
+        const dNext = new Date(`${trang.du_lieu.start}T00:00:00Z`);
+        dNext.setUTCDate(dNext.getUTCDate() + 7);
+        const defaultTarget = dNext.toISOString().slice(0, 10);
+        const dlg = document.createElement('dialog');
+        dlg.className = 'profile-dialog';
+        dlg.innerHTML = `<form>
+          <h2>Sao chép thực đơn sang tuần khác</h2>
+          <p>Toàn bộ bữa ăn của tuần <strong>${trang.du_lieu.start}</strong> sẽ được nhân bản sang tuần bạn chọn (tuần đích phải chưa có thực đơn).</p>
+          <label>Chọn ngày thuộc tuần đích<input type="date" name="targetWeekStart" required value="${defaultTarget}"></label>
+          <p class="editor-error" role="alert"></p>
+          <div class="editor-actions">
+            <button type="button" class="auth-secondary" data-close>Đóng</button>
+            <button type="submit" class="auth-primary">Sao chép thực đơn</button>
+          </div>
+        </form>`;
+        const f = dlg.querySelector('form');
+        const err = f.querySelector('.editor-error');
+        f.querySelector('[data-close]').onclick = () => dlg.close();
+        f.onsubmit = async (e) => {
+          e.preventDefault();
+          err.textContent = '';
+          try {
+            const kq = await yeu_cau_du_lieu('/menus/clone', {
+              method: 'POST',
+              csrf: trang.phien.csrfToken,
+              body: {
+                sourceWeekStart: trang.du_lieu.start,
+                targetWeekStart: f.targetWeekStart.value,
+              },
+            });
+            dlg.close();
+            trang.bo_chon.value = kq.weekStart;
+            await trang.tai(kq.weekStart);
+            trang.danh_gia.textContent = kq.message || 'Đã sao chép thực đơn sang tuần mới!';
+          } catch (loi) {
+            err.textContent = loi.message || 'Không thể sao chép thực đơn.';
+          }
+        };
+        document.body.append(dlg);
+        dlg.onclose = () => dlg.remove();
+        sap_xep_hop_thoai(dlg, { size: 'compact' });
+        dlg.showModal();
+      };
+      cloneBar.append(cloneBtn);
+      trang.noi_dung.append(cloneBar);
+    }
     for (const mot of trang.du_lieu.days) {
       const tao_nut = document.createElement('button');
       tao_nut.type = 'button';
@@ -415,6 +475,33 @@ export class TrangThucDon {
         ngay_dau.append(chi_phi_nhan);
       }
       phan.append(ngay_dau);
+      if (mot.nutrition && mot.nutrition.calo > 0) {
+        const nut = mot.nutrition;
+        const targetCal = trang.du_lieu.mucTieuCaloNgay || null;
+        const nutBar = document.createElement('div');
+        nutBar.className = 'menu-day-nutrition';
+        const pct = targetCal ? Math.min(130, Math.round((nut.calo / targetCal) * 100)) : null;
+        const statusCls =
+          pct == null
+            ? ''
+            : pct >= 85 && pct <= 115
+              ? 'is-on-target'
+              : pct > 115
+                ? 'is-over'
+                : 'is-under';
+        nutBar.innerHTML = `
+          <div class="menu-day-nutrition-top">
+            <span class="menu-day-cal">🔥 <strong>${nut.calo.toLocaleString('vi-VN')}</strong>${targetCal ? ` / ${targetCal.toLocaleString('vi-VN')}` : ''} kcal <small>(1 người)</small></span>
+            <span class="menu-day-macros">Đạm <strong>${nut.dam}g</strong> · Tinh bột <strong>${nut.tinhBot}g</strong> · Béo <strong>${nut.chatBeo}g</strong></span>
+          </div>
+          ${
+            pct != null
+              ? `<div class="menu-day-cal-track" aria-label="Đạt ${pct}% mục tiêu calo ngày"><div class="menu-day-cal-fill ${statusCls}" style="width:${Math.min(100, pct)}%"></div></div>`
+              : ''
+          }
+        `;
+        phan.append(nutBar);
+      }
       for (const [kind, tieu_de] of Object.entries(bua_an_cac_ten)) {
         const the = document.createElement('article');
         the.className = 'card meal-card';
@@ -851,15 +938,12 @@ export class TrangThucDon {
                 if (bua_an.daNau) {
                   await trang.hien_rong_kho_nguyen_lieu_hop_thoai(bua_an.maBuaAn);
                 } else {
-                  await yeu_cau_du_lieu(`/meals/${bua_an.maBuaAn}/cooked`, {
-                    method: 'PUT',
-                    body: {
-                      daNau: true,
-                    },
+                  const kq = await yeu_cau_du_lieu(`/meals/${bua_an.maBuaAn}/cook-and-consume`, {
+                    method: 'POST',
                     csrf: trang.phien.csrfToken,
                   });
                   await trang.tai(trang.bo_chon.value);
-                  trang.danh_gia.textContent = 'Đã đánh dấu bữa đã nấu.';
+                  trang.danh_gia.textContent = kq.message || 'Đã đánh dấu bữa đã nấu.';
                 }
               } catch (loi) {
                 trang.danh_gia.textContent =
@@ -1019,6 +1103,131 @@ export class TrangThucDon {
           nut.disabled = true;
           nut.title = 'Tuần đã kết thúc và đang ở chế độ chỉ xem.';
         });
+    }
+  };
+  mo_chia_se_thuc_don = () => {
+    const trang = this;
+    if (!trang.du_lieu?.plan) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    dlg.innerHTML = `<form>
+      <h2>Chia sẻ thực đơn tuần mẫu</h2>
+      <p class="auth-copy">Chia sẻ thực đơn tuần này để các bạn sinh viên khác có thể áp dụng 1 chạm.</p>
+      <label>Tiêu đề thực đơn mẫu
+        <input name="tieuDe" required maxlength="150" placeholder="Ví dụ: Tuần 280k tiết kiệm cho sinh viên bận">
+      </label>
+      <label>Mục tiêu (tùy chọn)
+        <select name="mucTieu">
+          <option value="">Chung</option>
+          <option value="CAN_BANG">Cân bằng</option>
+          <option value="GIAM_CAN">Giảm cân</option>
+          <option value="HEALTHY">Healthy</option>
+          <option value="TANG_CAN">Tăng cân</option>
+        </select>
+      </label>
+      <label>Mô tả ngắn (tùy chọn)
+        <textarea name="moTa" rows="2" maxlength="400" placeholder="Ưu tiên món nhanh gọn dưới 20 phút…"></textarea>
+      </label>
+      <p role="alert" class="editor-error"></p>
+      <div class="profile-dialog-actions">
+        <button type="button" class="auth-secondary" data-close>Đóng</button>
+        <button type="submit" class="auth-primary">Chia sẻ ngay</button>
+      </div>
+    </form>`;
+    trang.vung_chua.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    const form = dlg.querySelector('form');
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const errEl = form.querySelector('[role="alert"]');
+      errEl.textContent = '';
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await yeu_cau_du_lieu('/menus/community/share', {
+          method: 'POST',
+          csrf: trang.phien.csrfToken,
+          body: {
+            maThucDon: trang.du_lieu.plan.maThucDon,
+            tieuDe: form.tieuDe.value.trim(),
+            moTa: form.moTa.value.trim() || null,
+            mucTieu: form.mucTieu.value || null,
+          },
+        });
+        if (!dlg.isConnected) return;
+        dlg.close();
+        trang.danh_gia.textContent = res.message;
+      } catch (err) {
+        if (errEl.isConnected) errEl.textContent = err.message;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    };
+    dlg.showModal();
+  };
+  mo_thuc_don_cong_dong = async () => {
+    const trang = this;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    dlg.innerHTML = `
+      <h2>🌟 Thực đơn tuần cộng đồng</h2>
+      <p id="cm-status" class="auth-copy" role="status">Đang tải…</p>
+      <div id="cm-list" class="personal-price-list"></div>
+      <div class="profile-dialog-actions">
+        <button type="button" class="auth-secondary" data-close>Đóng</button>
+      </div>
+    `;
+    trang.vung_chua.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    const statusEl = dlg.querySelector('#cm-status');
+    const listEl = dlg.querySelector('#cm-list');
+    const fmt = (v) => `${new Intl.NumberFormat('vi-VN').format(Number(v || 0))} VNĐ`;
+    dlg.showModal();
+    try {
+      const data = await yeu_cau_du_lieu('/menus/community');
+      if (!dlg.isConnected) return;
+      const items = data.items || [];
+      statusEl.textContent = items.length
+        ? `Có ${items.length} thực đơn tuần mẫu từ cộng đồng. Bấm áp dụng cho tuần đang chọn (${trang.bo_chon.value || 'hiện tại'}).`
+        : 'Chưa có thực đơn cộng đồng nào. Bạn hãy là người đầu tiên chia sẻ thực đơn tuần của mình!';
+      for (const it of items) {
+        const card = document.createElement('div');
+        card.className = 'personal-price-row';
+        card.innerHTML = `
+          <div class="pp-info">
+            <strong>${thoat_html(it.tieuDe)}</strong>
+            <span class="auth-copy">${thoat_html(it.soBuaNau)} bữa · Dự toán: <strong>${thoat_html(fmt(it.tongDuToan))}</strong> · Bởi ${thoat_html(it.tacGia)} · ${thoat_html(it.luotApDung)} lượt dùng</span>
+            ${it.previewDishes?.length ? `<span class="auth-copy">Món nổi bật: ${thoat_html(it.previewDishes.join(', '))}</span>` : ''}
+          </div>
+          <div class="pp-controls">
+            <button type="button" class="auth-primary" data-apply="${thoat_html(it.maMau)}">Áp dụng 1 chạm</button>
+          </div>
+        `;
+        card.querySelector('[data-apply]').onclick = async (ev) => {
+          const btn = ev.currentTarget;
+          btn.disabled = true;
+          try {
+            const targetDate = trang.bo_chon.value || new Date().toISOString().slice(0, 10);
+            const res = await yeu_cau_du_lieu(`/menus/community/${it.maMau}/apply`, {
+              method: 'POST',
+              csrf: trang.phien.csrfToken,
+              body: { targetWeekStart: targetDate },
+            });
+            if (!dlg.isConnected) return;
+            dlg.close();
+            await trang.tai(res.weekStart);
+            trang.danh_gia.textContent = res.message;
+          } catch (err) {
+            if (statusEl.isConnected) statusEl.textContent = err.message;
+            btn.disabled = false;
+          }
+        };
+        listEl.append(card);
+      }
+    } catch (err) {
+      if (statusEl.isConnected) statusEl.textContent = err.message;
     }
   };
 }

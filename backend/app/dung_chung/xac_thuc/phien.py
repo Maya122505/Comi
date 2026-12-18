@@ -38,7 +38,7 @@ def lay_phien(cn, request, write=False, *, role=auth.STUDENT):
     if role == auth.ADMIN:
         if session["vaiTro"] != auth.ADMIN:
             raise auth.AuthError(403, "ADMIN_REQUIRED", "Chức năng này dành cho Quản trị viên.")
-    else:
+    elif role is not None:
         profile.DichVuHoSo.yeu_cau_sinh_vien(session)
     if write:
         kiem_tra_cung_nguon(request)

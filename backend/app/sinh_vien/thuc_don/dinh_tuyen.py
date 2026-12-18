@@ -187,3 +187,78 @@ def add_dish_to_plan_slot(plan_id: PathId, body: AddMealDishBody, request: Reque
         return menus.DichVuThucDon(cn).them_mon_vao_bua(
             session["maTaiKhoan"], plan_id, body.ngayAn, body.loaiBua, body.maPhienBan
         )
+
+
+class CloneMenuBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sourceWeekStart: dt.date
+    targetWeekStart: dt.date
+
+    @field_validator("sourceWeekStart", "targetWeekStart", mode="before")
+    @classmethod
+    def valid_date(cls, value):
+        return calendar_date_input(value)
+
+
+@router.post("/menus/clone", status_code=201)
+def clone_menu_week(body: CloneMenuBody, request: Request):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, True)
+        return menus.DichVuThucDon(cn).nhan_ban_tuan(
+            session["maTaiKhoan"], body.sourceWeekStart, body.targetWeekStart
+        )
+
+
+class ShareCommunityMenuBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    maThucDon: PathId
+    tieuDe: str = Field(min_length=2, max_length=150)
+    moTa: str | None = Field(default=None, max_length=400)
+    mucTieu: Literal["GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY"] | None = None
+
+
+class ApplyCommunityMenuBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    targetWeekStart: dt.date
+
+    @field_validator("targetWeekStart", mode="before")
+    @classmethod
+    def valid_target_date(cls, value):
+        return calendar_date_input(value)
+
+
+@router.get("/menus/community")
+def list_community_menus(
+    request: Request,
+    response: Response,
+    mucTieu: Literal["GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY"] | None = None,
+):
+    with lay_bo_ket_noi(request).begin() as cn:
+        lay_phien(cn, request, False)
+        result = menus.DichVuThucDon(cn).danh_sach_thuc_don_cong_dong(mucTieu)
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@router.post("/menus/community/share", status_code=201)
+def share_community_menu(body: ShareCommunityMenuBody, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, True)
+        result = menus.DichVuThucDon(cn).chia_se_thuc_don_cong_dong(
+            session["maTaiKhoan"], body.maThucDon, body.tieuDe, body.moTa, body.mucTieu
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@router.post("/menus/community/{template_id}/apply", status_code=201)
+def apply_community_menu(
+    template_id: PathId, body: ApplyCommunityMenuBody, request: Request, response: Response
+):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, True)
+        result = menus.DichVuThucDon(cn).ap_dung_thuc_don_cong_dong(
+            session["maTaiKhoan"], template_id, body.targetWeekStart
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return result

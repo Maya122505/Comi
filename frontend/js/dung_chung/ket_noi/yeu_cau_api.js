@@ -1,4 +1,4 @@
-import { dat_chu_so_huu_nhap, xoa_cac_ban_nhap } from '../bieu_mau/ban_nhap.js?v=20261207-v4';
+import { dat_chu_so_huu_nhap, xoa_cac_ban_nhap } from '../bieu_mau/ban_nhap.js?v=20261217-rc1';
 let thong_bao_xac_thuc_cho = '';
 function lay_thong_bao_xac_thuc() {
   const thong_bao = thong_bao_xac_thuc_cho;
@@ -78,10 +78,12 @@ function ghi_nho_phien(phien) {
 function het_han_phien() {
   if (phien_trong_tab === null) return;
   thong_bao_xac_thuc_cho = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại';
+  xoa_du_lieu_phien_cuc_bo();
   ghi_nho_phien(null);
   window.dispatchEvent(new Event('comi-session-invalidated'));
 }
 function kiem_tra_lai_cookie() {
+  xoa_du_lieu_phien_cuc_bo();
   ghi_nho_phien(undefined);
   window.dispatchEvent(new Event('comi-session-invalidated'));
 }
@@ -114,11 +116,37 @@ function lay_phien_hien_tai() {
   }
   return lan_kiem_tra_phien;
 }
+function xoa_du_lieu_phien_cuc_bo() {
+  xoa_cac_ban_nhap();
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+      const k = sessionStorage.key(i);
+      if (
+        k &&
+        (k.startsWith('comi:ai-chat:') ||
+          k.startsWith('comi_budget_alert_') ||
+          k === 'comi-ricecooker-mode')
+      ) {
+        sessionStorage.removeItem(k);
+      }
+    }
+  } catch {
+    /* Storage unavailable. */
+  }
+  try {
+    if (typeof caches !== 'undefined') {
+      caches.delete('comi-api-offline-v1').catch(() => {});
+    }
+    navigator.serviceWorker?.controller?.postMessage?.({ type: 'CLEAR_API_CACHE' });
+  } catch {
+    /* Cache API unavailable. */
+  }
+}
 async function yeu_cau_xac_thuc(duong_dan, tuy_chon = {}) {
   if (duong_dan === 'me') return lay_phien_hien_tai();
   const ket_qua = await gui_yeu_cau_xac_thuc(duong_dan, tuy_chon);
   if (duong_dan === 'login' || duong_dan === 'logout') {
-    if (duong_dan === 'logout') xoa_cac_ban_nhap();
+    xoa_du_lieu_phien_cuc_bo();
     ghi_nho_phien(duong_dan === 'login' ? ket_qua : null);
     // Only a change marker crosses tabs. Each tab reads its own current cookie.
     try {
@@ -190,14 +218,18 @@ const nhom_can_lam_moi = {
   favorites: ['favorites'],
   feedback: ['feedback'],
   notifications: ['notifications'],
-  profile: ['profile', ...nhom_du_lieu_bua_an],
+  profile: ['profile', 'catalog', ...nhom_du_lieu_bua_an],
   pantry: ['pantry', ...nhom_du_lieu_bua_an],
+  'personal-prices': ['personal-prices', 'profile', 'catalog', ...nhom_du_lieu_bua_an],
+  'blocked-dishes': ['blocked-dishes', 'pantry', 'catalog'],
+  room: ['room', 'shopping', 'menus'],
   proposals: ['proposals', 'catalog', 'meals', 'plans'],
-  shopping: nhom_du_lieu_bua_an,
+  shopping: ['pantry', 'room', ...nhom_du_lieu_bua_an],
   meals: ['pantry', ...nhom_du_lieu_bua_an],
   plans: nhom_du_lieu_bua_an,
   planning: nhom_du_lieu_bua_an,
   'eat-out': nhom_du_lieu_bua_an,
+  'ai-chat': ['ai-chat'],
 };
 function xoa_du_lieu_lien_quan(duong_dan) {
   if (
@@ -207,6 +239,7 @@ function xoa_du_lieu_lien_quan(duong_dan) {
       '/planning/alternatives',
       '/planning/restore',
       '/proposals/quote',
+      '/ai-chat',
     ].includes(duong_dan)
   )
     return;
@@ -236,6 +269,9 @@ async function yeu_cau_du_lieu(duong_dan, tuy_chon = {}) {
         xoa_du_lieu_lien_quan(duong_dan);
       throw loi;
     }
+  }
+  if (tuy_chon.noCache || duong_dan.startsWith('/room/shopping')) {
+    return yeu_cau_json(duong_dan, tuy_chon);
   }
   const khoa = khoa_du_lieu_sinh_vien(duong_dan);
   let yeu_cau = du_lieu_sinh_vien.get(khoa);
@@ -304,8 +340,9 @@ function hien_goi_y({
   title: tieu_de,
   body: noi_dung,
   actions: cac_thao_tac = [],
-  durationMs = 12000,
+  durationMs,
 } = {}) {
+  const effectiveDuration = durationMs ?? (cac_thao_tac.length ? 10000 : 3500);
   dong_goi_y();
   const khung = document.createElement('aside');
   khung.id = 'floating-next-guide';
@@ -349,10 +386,10 @@ function hien_goi_y({
   if (cac_thao_tac.length) khung.append(row);
   const vung_chua = document.querySelector('dialog[open]') || document.body;
   vung_chua.appendChild(khung);
-  if (durationMs > 0) {
+  if (effectiveDuration > 0) {
     setTimeout(() => {
       if (khung.isConnected) khung.remove();
-    }, durationMs);
+    }, effectiveDuration);
   }
 }
 export { hien_goi_y };

@@ -42,14 +42,19 @@ class Rejection(Body):
 
 
 @router.get("/proposals")
-def pending(request: Request, response: Response, countOnly: bool = False):
+def pending(
+    request: Request,
+    response: Response,
+    countOnly: bool = False,
+    state: Literal["CHO_DUYET", "TU_CHOI"] = "CHO_DUYET",
+):
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, role=auth.ADMIN)
-        ket_qua = (
-            moderation.DichVuDuyetDeXuat(ket_noi).dem_cho_duyet()
-            if countOnly
-            else moderation.DichVuDuyetDeXuat(ket_noi).cho_duyet()
-        )
+        dich_vu = moderation.DichVuDuyetDeXuat(ket_noi)
+        if state == "TU_CHOI":
+            ket_qua = dich_vu.dem_da_tu_choi() if countOnly else dich_vu.da_tu_choi()
+        else:
+            ket_qua = dich_vu.dem_cho_duyet() if countOnly else dich_vu.cho_duyet()
     response.headers["Cache-Control"] = "no-store"
     return ket_qua
 
@@ -457,10 +462,17 @@ def options(request: Request, response: Response):
 
 
 @router.get("/proposals/{identity}")
-def detail(identity: PathId, request: Request, response: Response):
+def detail(
+    identity: PathId,
+    request: Request,
+    response: Response,
+    allowRejected: bool = False,
+):
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, role=auth.ADMIN)
-        ket_qua = moderation.DichVuDuyetDeXuat(ket_noi).lay_chi_tiet(identity)
+        ket_qua = moderation.DichVuDuyetDeXuat(ket_noi).lay_chi_tiet(
+            identity, allow_rejected=allowRejected
+        )
     response.headers["Cache-Control"] = "no-store"
     return ket_qua
 

@@ -1,5 +1,6 @@
 """API endpoints for student pantry inventory (TuLanhSinhVien) and favorite dishes (MonYeuThich)."""
 
+import datetime as dt
 from decimal import Decimal
 from typing import Annotated
 
@@ -20,6 +21,7 @@ class PantryUpsertBody(RequestBody):
     soLuong: Annotated[Decimal, Field(gt=0)] | None = None
     maDonVi: int | None = None
     ghiChu: str | None = Field(default=None, max_length=120)
+    hanSuDung: dt.date | None = None
 
 
 @router.get("/api/pantry")
@@ -39,7 +41,12 @@ def put_pantry(request: Request, body: PantryUpsertBody):
         if session["vaiTro"] != auth.STUDENT:
             raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
         return pantry.DichVuKhoNguyenLieu(cn).luu_nguyen_lieu(
-            session["maTaiKhoan"], body.maNguyenLieu, body.soLuong, body.maDonVi, body.ghiChu
+            session["maTaiKhoan"],
+            body.maNguyenLieu,
+            body.soLuong,
+            body.maDonVi,
+            body.ghiChu,
+            body.hanSuDung,
         )
 
 
@@ -69,6 +76,25 @@ def post_toggle_favorite(request: Request, ma_mon: int):
         if session["vaiTro"] != auth.STUDENT:
             raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách yêu thích.")
         return pantry.DichVuKhoNguyenLieu(cn).doi_yeu_thich(session["maTaiKhoan"], ma_mon)
+
+
+@router.get("/api/blocked-dishes")
+def get_blocked_dishes(request: Request):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, False)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách chặn món.")
+        blocked = pantry.DichVuKhoNguyenLieu(cn).lay_mon_khong_thich(session["maTaiKhoan"])
+    return {"blocked": blocked}
+
+
+@router.post("/api/blocked-dishes/{ma_mon}/toggle")
+def post_toggle_blocked_dish(request: Request, ma_mon: int):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, True)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách chặn món.")
+        return pantry.DichVuKhoNguyenLieu(cn).doi_chan_mon(session["maTaiKhoan"], ma_mon)
 
 
 class ConsumeMealBody(RequestBody):
@@ -131,3 +157,12 @@ def post_seed_basics(request: Request):
         if session["vaiTro"] != auth.STUDENT:
             raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
         return pantry.DichVuKhoNguyenLieu(cn).them_gia_vi_co_ban(session["maTaiKhoan"])
+
+
+@router.get("/api/pantry/suggestions")
+def get_pantry_suggestions(request: Request):
+    with lay_bo_ket_noi(request).begin() as cn:
+        session = lay_phien(cn, request, False)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
+        return pantry.DichVuKhoNguyenLieu(cn).goi_y_mon_tu_tu_lanh(session["maTaiKhoan"])

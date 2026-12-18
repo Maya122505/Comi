@@ -1,31 +1,57 @@
-import { giao_dien_xac_thuc } from './khach/xac_thuc/giao_dien.js?v=20261207-v4';
+import { giao_dien_xac_thuc } from './khach/xac_thuc/giao_dien.js?v=20261217-rc1';
 import {
   kiem_tra_may_chu,
   yeu_cau_xac_thuc,
   thay_duong_dan,
-} from './dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261207-v4';
-import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261207-v4';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261207-v4';
-import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261207-v4';
-import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261207-v4';
-import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261207-v4';
-import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261207-v4';
-import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261207-recorded-daily-v1';
-import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261207-propose-nav-v1';
-import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261207-proposal-photo-v3';
-import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261207-v4';
-import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261208-quick-avoid';
-import { bieu_tuong } from './dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
-import { khoi_tao_danh_gia_quan_tri } from './quan_tri_vien/danh_gia/trang.js?v=20261207-v4';
-import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261207-v4';
+} from './dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261217-rc1';
+import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261217-rc1';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261217-rc1';
+import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261217-rc1';
+import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261217-rc1';
+import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261217-rc1';
+import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261217-rc1';
+import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261217-rc1';
+import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261217-rc1';
+import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261217-rc1';
+import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261217-rc1';
+import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261217-rc1';
+import { bieu_tuong } from './dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { khoi_tao_danh_gia_quan_tri } from './quan_tri_vien/danh_gia/trang.js?v=20261217-rc1';
+import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261217-rc1';
 import {
   danh_muc_dieu_huong,
   cac_giao_dien,
-} from './dung_chung/khung_trang/giao_dien.js?v=20261207-nav-label-v1';
-import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261207-v4';
-import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261207-v4';
-import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
+} from './dung_chung/khung_trang/giao_dien.js?v=20261217-rc1';
+import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261217-rc1';
+import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261217-rc1';
+import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
+import {
+  mo_hop_thoai_doi_mat_khau,
+  mo_hop_thoai_cap_lai_mat_khau,
+} from './dung_chung/xac_thuc/doi_mat_khau.js?v=20261217-rc1';
+import { khoi_tao_phong_tro } from './sinh_vien/phong_tro/trang.js?v=20261217-rc1';
+import { khoi_tao_cam_nang } from './sinh_vien/cam_nang/trang.js?v=20261217-rc1';
+import {
+  dung_nhac_nho,
+  khoi_dong_nhac_nho,
+  mo_hop_thoai_nhac_nho,
+} from './sinh_vien/cai_dat/nhac_nho.js?v=20261217-rc1';
+import { khoi_tao_tro_ly_ai } from './sinh_vien/tro_ly_ai/hop_thoai.js?v=20261217-rc1';
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+let da_khoi_dong_nhac_nho = false;
+let huy_sheet_listeners = null;
+window.addEventListener('hashchange', () => {
+  document.querySelectorAll('body > dialog[open]').forEach((d) => {
+    try {
+      d.close();
+    } catch {
+      /* ignore */
+    }
+  });
+});
 function cai_dat_o_nhap(vung_chua = document.body) {
   if (!vung_chua) return;
   vung_chua
@@ -54,6 +80,7 @@ const thu_lai = document.querySelector('#retry-connection');
 let ban_dau_hien_thi = true;
 let checking = false;
 let dau_cac_thong_bao = null;
+let hop_thoai_tro_ly_ai = null;
 let shellSession = null;
 let hien_thi_thu_tu = 0;
 let renderedPage = null;
@@ -171,6 +198,8 @@ const sinh_vien_cac_tuyen = new Set([
   'settings',
   'feedback',
   'about',
+  'room',
+  'guide',
 ]);
 function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
   const truoc_do = shellSession;
@@ -227,11 +256,22 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
     dau_cac_thong_bao.dispose();
     dau_cac_thong_bao = null;
   }
+  if (hop_thoai_tro_ly_ai) {
+    hop_thoai_tro_ly_ai.dispose();
+    hop_thoai_tro_ly_ai = null;
+  }
+  if (!phien || quan_tri) {
+    dung_nhac_nho();
+    da_khoi_dong_nhac_nho = false;
+  }
   const sinh_vien_cac_dung_cu = document.querySelector('#student-account-tools');
   sinh_vien_cac_dung_cu.replaceChildren();
   if (!phien && !dang_cho) sinh_vien_cac_dung_cu.replaceChildren();
   if (phien) {
     dau_cac_thong_bao = khoi_tao_thong_bao(document.querySelector('#header-notifications'), phien);
+    if (!quan_tri && !dang_cho) {
+      hop_thoai_tro_ly_ai = khoi_tao_tro_ly_ai(phien);
+    }
     const tai_khoan = document.createElement('div');
     tai_khoan.className = 'header-account-menu';
     const trigger = document.createElement('button');
@@ -278,6 +318,28 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
         trigger.setAttribute('aria-expanded', 'false');
       });
       hop_noi.append(cac_mon_an_lien_ket);
+    }
+    const doi_mk_nut = document.createElement('button');
+    doi_mk_nut.type = 'button';
+    doi_mk_nut.className = 'account-popover-action';
+    doi_mk_nut.innerHTML = `${bieu_tuong('settings')}<span>Đổi mật khẩu</span>`;
+    doi_mk_nut.addEventListener('click', () => {
+      hop_noi.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      mo_hop_thoai_doi_mat_khau(phien);
+    });
+    hop_noi.append(doi_mk_nut);
+    if (quan_tri) {
+      const cap_lai_mk_nut = document.createElement('button');
+      cap_lai_mk_nut.type = 'button';
+      cap_lai_mk_nut.className = 'account-popover-action';
+      cap_lai_mk_nut.innerHTML = `${bieu_tuong('profile')}<span>Cấp lại mật khẩu SV</span>`;
+      cap_lai_mk_nut.addEventListener('click', () => {
+        hop_noi.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        mo_hop_thoai_cap_lai_mat_khau(phien);
+      });
+      hop_noi.append(cap_lai_mk_nut);
     }
     const dang_xuat = document.createElement('button');
     dang_xuat.id = 'logout-button';
@@ -393,10 +455,23 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
       dieu_huong.classList.toggle('is-more-open', tiep_theo_mo);
     });
     sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheet));
-    document.addEventListener('click', (e) => {
+    if (huy_sheet_listeners) {
+      huy_sheet_listeners();
+      huy_sheet_listeners = null;
+    }
+    const onDocClick = (e) => {
       if (!sheet.hidden && !sheet.contains(e.target) && !them_nut.contains(e.target)) closeSheet();
-    });
+    };
+    document.addEventListener('click', onDocClick);
     window.addEventListener('hashchange', closeSheet);
+    huy_sheet_listeners = () => {
+      document.removeEventListener('click', onDocClick);
+      window.removeEventListener('hashchange', closeSheet);
+    };
+    if (!da_khoi_dong_nhac_nho) {
+      da_khoi_dong_nhac_nho = true;
+      khoi_dong_nhac_nho();
+    }
   }
   const syncMoreSheetActive = () => {
     const day_du = (window.location.hash || '').slice(2);
@@ -635,6 +710,18 @@ function hien_thi_trang(location, phien) {
             id: 'about',
             label: 'Về Comi',
           }
+        : null) ??
+      (tuyen === 'room'
+        ? {
+            id: 'room',
+            label: 'Phòng trọ dùng chung',
+          }
+        : null) ??
+      (tuyen === 'guide'
+        ? {
+            id: 'guide',
+            label: 'Cẩm nang đi chợ & Mẹo bếp',
+          }
         : null));
   if (!dang_chon) {
     ghi_nho_trang(phien);
@@ -665,6 +752,14 @@ function hien_thi_trang(location, phien) {
     } else if (tuyen === 'admin/proposals') {
       noi_dung.innerHTML = `<header class="admin-moderation-header"><a class="soft-link admin-back-btn" href="#/admin" aria-label="Quay lại">${bieu_tuong('arrow')}</a><h1>Duyệt đề xuất món ăn</h1></header><div id="moderation"></div>`;
       khoi_tao_duyet_de_xuat(noi_dung.querySelector('#moderation'), phien);
+    } else if (tuyen === 'room') {
+      noi_dung.innerHTML = '<div id="room-page"></div>';
+      khoi_tao_phong_tro(noi_dung.querySelector('#room-page'), phien);
+      document.title = 'Comi - Phòng trọ dùng chung';
+    } else if (tuyen === 'guide') {
+      noi_dung.innerHTML = '<div id="guide-page"></div>';
+      khoi_tao_cam_nang(noi_dung.querySelector('#guide-page'));
+      document.title = 'Comi - Cẩm nang đi chợ & Mẹo bếp';
     } else {
       noi_dung.innerHTML =
         tuyen === 'statistics'
@@ -691,6 +786,14 @@ function hien_thi_trang(location, phien) {
       }
       if (tuyen === 'feedback') {
         khoi_tao_danh_gia(noi_dung.querySelector('#app-feedback-form'), phien);
+      }
+      if (tuyen === 'settings') {
+        noi_dung
+          .querySelector('#settings-change-password')
+          ?.addEventListener('click', () => mo_hop_thoai_doi_mat_khau(phien));
+        noi_dung
+          .querySelector('#settings-reminders')
+          ?.addEventListener('click', () => mo_hop_thoai_nhac_nho());
       }
       if (tuyen === 'statistics') {
         khoi_tao_thong_ke(noi_dung.querySelector('#statistics'), phien);

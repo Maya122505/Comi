@@ -1,7 +1,7 @@
 """UC3.3: read immutable confirmed plans; only operational flags/favorites mutate."""
 
 import datetime as dt
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 import sqlalchemy as sa
 
@@ -94,11 +94,19 @@ class DichVuThucDon:
                     day_diet = "CHAY" if ho_so.DichVuHoSo.la_ngay_an_chay(prof, d) else "MAN"
                 except AuthError:
                     day_diet = None
-            cac_ngay.append({"date": d.isoformat(), "dayDiet": day_diet, "meals": []})
+            cac_ngay.append(
+                {
+                    "date": d.isoformat(),
+                    "dayDiet": day_diet,
+                    "meals": [],
+                    "nutrition": {"calo": 0, "dam": 0.0, "tinhBot": 0.0, "chatBeo": 0.0},
+                }
+            )
         eat_out_tbl = DichVuThucDon.lay_bang("BuaAnNgoai")
         ket_qua = {
             "start": ngay_bat_dau.isoformat(),
             "end": end_date.isoformat(),
+            "mucTieuCaloNgay": prof.get("mucTieuCaloNgay"),
             "plan": None,
             "days": cac_ngay,
             "eatOutMeals": [
@@ -175,6 +183,10 @@ class DichVuThucDon:
                     phien_ban.c.loaiChayMan,
                     phien_ban.c.loaiMon,
                     phien_ban.c.duongDanAnh,
+                    phien_ban.c.calo,
+                    phien_ban.c.dam,
+                    phien_ban.c.tinhBot,
+                    phien_ban.c.chatBeo,
                 )
                 .join(phien_ban, muc.c.maPhienBan == phien_ban.c.maPhienBan)
                 .where(muc.c.maBuaAn == one["maBuaAn"])
@@ -222,6 +234,14 @@ class DichVuThucDon:
                         "loaiChayMan": mon_an["loaiChayMan"],
                         "loaiMon": mon_an["loaiMon"],
                         "duongDanAnh": mon_an["duongDanAnh"],
+                        "calo": mon_an["calo"],
+                        "dam": float(mon_an["dam"]) if mon_an["dam"] is not None else None,
+                        "tinhBot": float(mon_an["tinhBot"])
+                        if mon_an["tinhBot"] is not None
+                        else None,
+                        "chatBeo": float(mon_an["chatBeo"])
+                        if mon_an["chatBeo"] is not None
+                        else None,
                         "chiPhiChot": str(chi_phi),
                         "isRice": rice,
                         "rice": rice_amount,
@@ -234,6 +254,12 @@ class DichVuThucDon:
                 )
             if not cac_mon_an:
                 raise AuthError(409, "INCOMPLETE_PLAN_SNAPSHOT", "Bữa đã lưu thiếu món ăn.")
+            day_nut = cac_ngay[vi_tri]["nutrition"]
+            for m_item in cac_mon_an:
+                day_nut["calo"] += int(m_item["calo"] or 0)
+                day_nut["dam"] = round(day_nut["dam"] + float(m_item["dam"] or 0), 1)
+                day_nut["tinhBot"] = round(day_nut["tinhBot"] + float(m_item["tinhBot"] or 0), 1)
+                day_nut["chatBeo"] = round(day_nut["chatBeo"] + float(m_item["chatBeo"] or 0), 1)
             cac_ngay[vi_tri]["meals"].append(
                 {
                     "maBuaAn": one["maBuaAn"],
@@ -621,7 +647,6 @@ class DichVuThucDon:
 
     def nau_gop(self, ma_tai_khoan, ma_bua_an, he_so=2, he_so_truoc=1):
         ket_noi = self.ket_noi
-        from decimal import Decimal
 
         self.khoa_tai_khoan(ma_tai_khoan, True)
         if he_so < 1 or he_so > 4 or he_so_truoc < 1 or (he_so_truoc > 4):
@@ -1649,3 +1674,492 @@ class DichVuThucDon:
         if ma_dot_mua is not None:
             self._dong_bo_dot_mua(ma_dot_mua)
         return {"maBuaAn": ma_bua_an, "maMon": tpl["maMon"], "tenMon": tpl["tenMon"]}
+
+    def nhan_ban_tuan(self, ma_tai_khoan, source_start: dt.date, target_start: dt.date):
+        ket_noi = self.ket_noi
+        self.khoa_tai_khoan(ma_tai_khoan, True)
+        src_monday = DichVuThucDon.dau_tuan(source_start)
+        dst_monday = DichVuThucDon.dau_tuan(target_start)
+        if src_monday == dst_monday:
+            raise AuthError(422, "SAME_WEEK", "Tuần nguồn và tuần đích phải khác nhau.")
+        self.kiem_tra_tuan_chua_khoa(dst_monday)
+        plan_tbl, meal_tbl, item_tbl, leaf_tbl, reused_tbl = (
+            DichVuThucDon.lay_bang(n)
+            for n in ("ThucDon", "BuaAn", "MonTrongBua", "NguyenLieuKeHoach", "BuaDungLai")
+        )
+        src_plan = (
+            ket_noi.execute(
+                sa.select(plan_tbl).where(
+                    plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+                    plan_tbl.c.ngayBatDauTuan == src_monday,
+                )
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if src_plan is None:
+            raise AuthError(
+                404, "SOURCE_PLAN_NOT_FOUND", "Không tìm thấy thực đơn ở tuần nguồn để sao chép."
+            )
+        existing_dst = ket_noi.execute(
+            sa.select(plan_tbl.c.maThucDon).where(
+                plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+                plan_tbl.c.ngayBatDauTuan == dst_monday,
+            )
+        ).first()
+        if existing_dst is not None:
+            raise AuthError(
+                409,
+                "TARGET_PLAN_EXISTS",
+                "Tuần đích đã có thực đơn. Vui lòng chọn một tuần chưa lập thực đơn.",
+            )
+        ngan_sach = self._ngan_sach_tuan_hien_tai(ma_tai_khoan)
+        if ngan_sach is None:
+            ngan_sach = Decimal(src_plan["nganSachChot"])
+        new_plan_id = ket_noi.execute(
+            plan_tbl.insert()
+            .returning(plan_tbl.c.maThucDon)
+            .values(
+                maTaiKhoan=ma_tai_khoan,
+                ngayBatDauTuan=dst_monday,
+                nganSachChot=ngan_sach,
+            )
+        ).scalar_one()
+        day_offset = dst_monday - src_monday
+        src_meals = (
+            ket_noi.execute(
+                sa.select(meal_tbl)
+                .where(meal_tbl.c.maThucDon == src_plan["maThucDon"])
+                .order_by(meal_tbl.c.ngayAn, meal_tbl.c.loaiBua)
+            )
+            .mappings()
+            .all()
+        )
+        old_to_new_meal = {}
+        for m in src_meals:
+            new_date = m["ngayAn"] + day_offset
+            new_meal_id = ket_noi.execute(
+                meal_tbl.insert()
+                .returning(meal_tbl.c.maBuaAn)
+                .values(
+                    maThucDon=new_plan_id,
+                    ngayAn=new_date,
+                    loaiBua=m["loaiBua"],
+                    daNau=False,
+                    maDotMua=None,
+                    heSoNauGop=m["heSoNauGop"],
+                )
+            ).scalar_one()
+            old_to_new_meal[m["maBuaAn"]] = new_meal_id
+            items = ket_noi.execute(
+                sa.select(item_tbl.c.maPhienBan).where(item_tbl.c.maBuaAn == m["maBuaAn"])
+            ).scalars().all()
+            for vid in items:
+                ket_noi.execute(item_tbl.insert().values(maBuaAn=new_meal_id, maPhienBan=vid))
+            leaves = (
+                ket_noi.execute(sa.select(leaf_tbl).where(leaf_tbl.c.maBuaAn == m["maBuaAn"]))
+                .mappings()
+                .all()
+            )
+            for lf in leaves:
+                ket_noi.execute(
+                    leaf_tbl.insert().values(
+                        maBuaAn=new_meal_id,
+                        maPhienBan=lf["maPhienBan"],
+                        maNguyenLieu=lf["maNguyenLieu"],
+                        tenNguyenLieuChot=lf["tenNguyenLieuChot"],
+                        soLuongChot=lf["soLuongChot"],
+                        kyHieuDonViChot=lf["kyHieuDonViChot"],
+                        thanhTienChot=lf["thanhTienChot"],
+                    )
+                )
+        if old_to_new_meal:
+            reused_rows = (
+                ket_noi.execute(
+                    sa.select(reused_tbl).where(
+                        reused_tbl.c.maBuaAnNguon.in_(list(old_to_new_meal.keys()))
+                    )
+                )
+                .mappings()
+                .all()
+            )
+            for rr in reused_rows:
+                ket_noi.execute(
+                    reused_tbl.insert().values(
+                        maTaiKhoan=ma_tai_khoan,
+                        maBuaAnNguon=old_to_new_meal[rr["maBuaAnNguon"]],
+                        ngayAn=rr["ngayAn"] + day_offset,
+                        loaiBua=rr["loaiBua"],
+                    )
+                )
+        return {
+            "maThucDon": new_plan_id,
+            "weekStart": dst_monday.isoformat(),
+            "copiedMeals": len(src_meals),
+            "message": f"Đã sao chép {len(src_meals)} bữa ăn sang tuần {dst_monday.isoformat()}!",
+        }
+
+    def chia_se_thuc_don_cong_dong(
+        self,
+        ma_tai_khoan: int,
+        ma_thuc_don: int,
+        tieu_de: str,
+        mo_ta: str | None = None,
+        muc_tieu: str | None = None,
+    ) -> dict:
+        ket_noi = self.ket_noi
+        self.khoa_tai_khoan(ma_tai_khoan, True)
+        plan_tbl = DichVuThucDon.lay_bang("ThucDon")
+        meal_tbl = DichVuThucDon.lay_bang("BuaAn")
+        leaf_tbl = DichVuThucDon.lay_bang("NguyenLieuKeHoach")
+        cd_tbl = DichVuThucDon.lay_bang("ThucDonCongDong")
+
+        src = (
+            ket_noi.execute(
+                sa.select(plan_tbl).where(
+                    plan_tbl.c.maThucDon == ma_thuc_don,
+                    plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+                )
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if src is None:
+            raise AuthError(404, "PLAN_NOT_FOUND", "Không tìm thấy thực đơn của bạn để chia sẻ.")
+        clean_title = (tieu_de or "").strip()[:150]
+        if not clean_title:
+            raise AuthError(422, "INVALID_TITLE", "Vui lòng nhập tiêu đề cho thực đơn mẫu.")
+
+        meal_ids = (
+            ket_noi.execute(
+                sa.select(meal_tbl.c.maBuaAn).where(meal_tbl.c.maThucDon == ma_thuc_don)
+            )
+            .scalars()
+            .all()
+        )
+        if not meal_ids:
+            raise AuthError(409, "EMPTY_PLAN", "Thực đơn chưa có bữa nấu nào để chia sẻ.")
+        item_tbl = DichVuThucDon.lay_bang("MonTrongBua")
+        pb_tbl = DichVuThucDon.lay_bang("PhienBanMon")
+        mon_tbl = DichVuThucDon.lay_bang("MonAn")
+        non_public = ket_noi.execute(
+            sa.select(mon_tbl.c.maMon)
+            .select_from(
+                item_tbl.join(pb_tbl, pb_tbl.c.maPhienBan == item_tbl.c.maPhienBan).join(
+                    mon_tbl, mon_tbl.c.maMon == pb_tbl.c.maMon
+                )
+            )
+            .where(item_tbl.c.maBuaAn.in_(meal_ids), mon_tbl.c.trangThai != "CONG_KHAI")
+            .limit(1)
+        ).first()
+        if non_public is not None:
+            raise AuthError(
+                409,
+                "PRIVATE_DISH_NOT_SHAREABLE",
+                "Không thể chia sẻ thực đơn cộng đồng khi có món ăn riêng tư hoặc ngừng phục vụ.",
+            )
+        tong = Decimal(
+            ket_noi.scalar(
+                sa.select(sa.func.coalesce(sa.func.sum(leaf_tbl.c.thanhTienChot), 0)).where(
+                    leaf_tbl.c.maBuaAn.in_(meal_ids)
+                )
+            )
+            or 0
+        )
+        now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        ma_mau = ket_noi.execute(
+            cd_tbl.insert()
+            .returning(cd_tbl.c.maMau)
+            .values(
+                maTaiKhoan=ma_tai_khoan,
+                maThucDonGoc=ma_thuc_don,
+                tieuDe=clean_title,
+                moTa=(mo_ta or "").strip()[:400] or None,
+                mucTieu=muc_tieu if muc_tieu in ("GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY") else None,
+                tongDuToan=tong,
+                soBuaNau=len(meal_ids),
+                luotApDung=0,
+                ngayTao=now,
+            )
+        ).scalar_one()
+        return {
+            "maMau": ma_mau,
+            "tieuDe": clean_title,
+            "tongDuToan": str(tong),
+            "soBuaNau": len(meal_ids),
+            "message": "Đã chia sẻ thực đơn tuần mẫu tới cộng đồng Comi!",
+        }
+
+    def danh_sach_thuc_don_cong_dong(self, muc_tieu: str | None = None) -> dict:
+        ket_noi = self.ket_noi
+        cd_tbl = DichVuThucDon.lay_bang("ThucDonCongDong")
+        tk_tbl = DichVuThucDon.lay_bang("TaiKhoan")
+        meal_tbl = DichVuThucDon.lay_bang("BuaAn")
+        item_tbl = DichVuThucDon.lay_bang("MonTrongBua")
+        pb_tbl = DichVuThucDon.lay_bang("PhienBanMon")
+
+        stmt = (
+            sa.select(
+                cd_tbl.c.maMau,
+                cd_tbl.c.maThucDonGoc,
+                cd_tbl.c.tieuDe,
+                cd_tbl.c.moTa,
+                cd_tbl.c.mucTieu,
+                cd_tbl.c.tongDuToan,
+                cd_tbl.c.soBuaNau,
+                cd_tbl.c.luotApDung,
+                cd_tbl.c.ngayTao,
+                tk_tbl.c.hoTen.label("tacGia"),
+            )
+            .join(tk_tbl, tk_tbl.c.maTaiKhoan == cd_tbl.c.maTaiKhoan)
+            .order_by(cd_tbl.c.luotApDung.desc(), cd_tbl.c.maMau.desc())
+            .limit(40)
+        )
+        if muc_tieu in ("GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY"):
+            stmt = stmt.where(cd_tbl.c.mucTieu == muc_tieu)
+        rows = ket_noi.execute(stmt).mappings().all()
+
+        plan_ids = [r["maThucDonGoc"] for r in rows]
+        preview_map: dict[int, list[str]] = {}
+        mon_tbl = DichVuThucDon.lay_bang("MonAn")
+        if plan_ids:
+            dish_rows = (
+                ket_noi.execute(
+                    sa.select(meal_tbl.c.maThucDon, pb_tbl.c.tenMon)
+                    .distinct()
+                    .select_from(
+                        meal_tbl.join(item_tbl, item_tbl.c.maBuaAn == meal_tbl.c.maBuaAn)
+                        .join(pb_tbl, pb_tbl.c.maPhienBan == item_tbl.c.maPhienBan)
+                        .join(mon_tbl, mon_tbl.c.maMon == pb_tbl.c.maMon)
+                    )
+                    .where(meal_tbl.c.maThucDon.in_(plan_ids), mon_tbl.c.trangThai == "CONG_KHAI")
+                )
+                .mappings()
+                .all()
+            )
+            for dr in dish_rows:
+                lst = preview_map.setdefault(dr["maThucDon"], [])
+                if len(lst) < 5 and dr["tenMon"] not in lst:
+                    lst.append(dr["tenMon"])
+
+        return {
+            "items": [
+                {
+                    "maMau": r["maMau"],
+                    "tieuDe": r["tieuDe"],
+                    "moTa": r["moTa"],
+                    "mucTieu": r["mucTieu"],
+                    "tongDuToan": str(r["tongDuToan"]),
+                    "soBuaNau": r["soBuaNau"],
+                    "luotApDung": r["luotApDung"],
+                    "tacGia": r["tacGia"],
+                    "ngayTao": str(r["ngayTao"]),
+                    "previewDishes": preview_map.get(r["maThucDonGoc"], []),
+                }
+                for r in rows
+            ]
+        }
+
+    def ap_dung_thuc_don_cong_dong(
+        self, ma_tai_khoan: int, ma_mau: int, target_week_start: dt.date
+    ) -> dict:
+        ket_noi = self.ket_noi
+        self.khoa_tai_khoan(ma_tai_khoan, True)
+        dst_monday = DichVuThucDon.dau_tuan(target_week_start)
+        DichVuThucDon.kiem_tra_tuan_chua_khoa(dst_monday)
+
+        cd_tbl = DichVuThucDon.lay_bang("ThucDonCongDong")
+        plan_tbl = DichVuThucDon.lay_bang("ThucDon")
+        meal_tbl = DichVuThucDon.lay_bang("BuaAn")
+        item_tbl = DichVuThucDon.lay_bang("MonTrongBua")
+        leaf_tbl = DichVuThucDon.lay_bang("NguyenLieuKeHoach")
+        pb_tbl = DichVuThucDon.lay_bang("PhienBanMon")
+        mon_tbl = DichVuThucDon.lay_bang("MonAn")
+        hs_tbl = DichVuThucDon.lay_bang("HoSoAnUong")
+        avoid_tbl = DichVuThucDon.lay_bang("NguyenLieuCanTranh")
+
+        mau = (
+            ket_noi.execute(sa.select(cd_tbl).where(cd_tbl.c.maMau == ma_mau))
+            .mappings()
+            .one_or_none()
+        )
+        if mau is None:
+            raise AuthError(404, "TEMPLATE_NOT_FOUND", "Không tìm thấy thực đơn cộng đồng này.")
+        src_plan = (
+            ket_noi.execute(
+                sa.select(plan_tbl).where(plan_tbl.c.maThucDon == mau["maThucDonGoc"])
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if src_plan is None:
+            raise AuthError(404, "SOURCE_PLAN_MISSING", "Thực đơn gốc không còn tồn tại.")
+        existing_dst = ket_noi.execute(
+            sa.select(plan_tbl.c.maThucDon).where(
+                plan_tbl.c.maTaiKhoan == ma_tai_khoan,
+                plan_tbl.c.ngayBatDauTuan == dst_monday,
+            )
+        ).first()
+        if existing_dst is not None:
+            raise AuthError(
+                409,
+                "TARGET_PLAN_EXISTS",
+                "Tuần đã chọn hiện đã có thực đơn. Vui lòng chọn một tuần trống để áp dụng mẫu này.",
+            )
+
+        src_meals = (
+            ket_noi.execute(
+                sa.select(meal_tbl)
+                .where(meal_tbl.c.maThucDon == src_plan["maThucDon"])
+                .order_by(meal_tbl.c.ngayAn, meal_tbl.c.loaiBua)
+            )
+            .mappings()
+            .all()
+        )
+        src_meal_ids = [m["maBuaAn"] for m in src_meals]
+        dst_hs = (
+            ket_noi.execute(
+                sa.select(hs_tbl.c.maHoSo, hs_tbl.c.cheDoAn, hs_tbl.c.soNguoiAn).where(
+                    hs_tbl.c.maTaiKhoan == ma_tai_khoan
+                )
+            )
+            .mappings()
+            .first()
+        )
+        src_hs = (
+            ket_noi.execute(
+                sa.select(hs_tbl.c.soNguoiAn).where(hs_tbl.c.maTaiKhoan == src_plan["maTaiKhoan"])
+            )
+            .mappings()
+            .first()
+        )
+        dst_people = max(int((dst_hs or {}).get("soNguoiAn") or 1), 1)
+        src_people = max(int((src_hs or {}).get("soNguoiAn") or 1), 1)
+        scale_ratio = Decimal(dst_people) / Decimal(src_people)
+
+        if src_meal_ids:
+            dish_checks = (
+                ket_noi.execute(
+                    sa.select(mon_tbl.c.trangThai, pb_tbl.c.loaiChayMan, pb_tbl.c.tenMon)
+                    .distinct()
+                    .select_from(
+                        item_tbl.join(pb_tbl, pb_tbl.c.maPhienBan == item_tbl.c.maPhienBan).join(
+                            mon_tbl, mon_tbl.c.maMon == pb_tbl.c.maMon
+                        )
+                    )
+                    .where(item_tbl.c.maBuaAn.in_(src_meal_ids))
+                )
+                .mappings()
+                .all()
+            )
+            for dc in dish_checks:
+                if dc["trangThai"] != "CONG_KHAI":
+                    raise AuthError(
+                        409,
+                        "PRIVATE_DISH_NOT_SHAREABLE",
+                        "Thực đơn mẫu này chứa món ăn riêng tư hoặc đã ngừng phục vụ.",
+                    )
+                if (dst_hs or {}).get("cheDoAn") == "CHAY_TRUONG" and dc["loaiChayMan"] != "CHAY":
+                    raise AuthError(
+                        409,
+                        "COMMUNITY_MENU_DIET_CONFLICT",
+                        f"Thực đơn mẫu có món mặn ({dc['tenMon']}) không phù hợp với chế độ Ăn chay trường của bạn.",
+                    )
+            if dst_hs is not None:
+                allergy_ids = set(
+                    ket_noi.execute(
+                        sa.select(avoid_tbl.c.maNguyenLieu).where(
+                            avoid_tbl.c.maHoSo == dst_hs["maHoSo"],
+                            avoid_tbl.c.loaiCanTranh == "DI_UNG",
+                        )
+                    )
+                    .scalars()
+                    .all()
+                )
+                if allergy_ids:
+                    conflict_leaf = (
+                        ket_noi.execute(
+                            sa.select(leaf_tbl.c.tenNguyenLieuChot)
+                            .where(
+                                leaf_tbl.c.maBuaAn.in_(src_meal_ids),
+                                leaf_tbl.c.maNguyenLieu.in_(allergy_ids),
+                            )
+                            .limit(1)
+                        )
+                        .mappings()
+                        .first()
+                    )
+                    if conflict_leaf is not None:
+                        raise AuthError(
+                            409,
+                            "COMMUNITY_MENU_ALLERGY_CONFLICT",
+                            f"Thực đơn mẫu có chứa nguyên liệu bạn bị dị ứng ({conflict_leaf['tenNguyenLieuChot']}).",
+                        )
+
+        ngan_sach = self._ngan_sach_tuan_hien_tai(ma_tai_khoan) or Decimal(src_plan["nganSachChot"])
+        new_plan_id = ket_noi.execute(
+            plan_tbl.insert()
+            .returning(plan_tbl.c.maThucDon)
+            .values(
+                maTaiKhoan=ma_tai_khoan,
+                ngayBatDauTuan=dst_monday,
+                nganSachChot=ngan_sach,
+            )
+        ).scalar_one()
+
+        day_offset = dst_monday - src_plan["ngayBatDauTuan"]
+        for m in src_meals:
+            new_meal_id = ket_noi.execute(
+                meal_tbl.insert()
+                .returning(meal_tbl.c.maBuaAn)
+                .values(
+                    maThucDon=new_plan_id,
+                    ngayAn=m["ngayAn"] + day_offset,
+                    loaiBua=m["loaiBua"],
+                    daNau=False,
+                    maDotMua=None,
+                    heSoNauGop=m["heSoNauGop"],
+                )
+            ).scalar_one()
+            items = (
+                ket_noi.execute(
+                    sa.select(item_tbl.c.maPhienBan).where(item_tbl.c.maBuaAn == m["maBuaAn"])
+                )
+                .scalars()
+                .all()
+            )
+            for vid in items:
+                ket_noi.execute(item_tbl.insert().values(maBuaAn=new_meal_id, maPhienBan=vid))
+            leaves = (
+                ket_noi.execute(sa.select(leaf_tbl).where(leaf_tbl.c.maBuaAn == m["maBuaAn"]))
+                .mappings()
+                .all()
+            )
+            for lf in leaves:
+                qty = Decimal(str(lf["soLuongChot"]))
+                amt = Decimal(str(lf["thanhTienChot"]))
+                if scale_ratio != 1:
+                    qty = (qty * scale_ratio).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+                    amt = (amt * scale_ratio).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+                ket_noi.execute(
+                    leaf_tbl.insert().values(
+                        maBuaAn=new_meal_id,
+                        maPhienBan=lf["maPhienBan"],
+                        maNguyenLieu=lf["maNguyenLieu"],
+                        tenNguyenLieuChot=lf["tenNguyenLieuChot"],
+                        soLuongChot=qty,
+                        kyHieuDonViChot=lf["kyHieuDonViChot"],
+                        thanhTienChot=amt,
+                    )
+                )
+        ket_noi.execute(
+            cd_tbl.update()
+            .where(cd_tbl.c.maMau == ma_mau)
+            .values(luotApDung=cd_tbl.c.luotApDung + 1)
+        )
+        return {
+            "maThucDon": new_plan_id,
+            "weekStart": dst_monday.isoformat(),
+            "copiedMeals": len(src_meals),
+            "message": f"Đã áp dụng thực đơn mẫu \"{mau['tieuDe']}\" cho tuần {dst_monday.isoformat()}!",
+        }

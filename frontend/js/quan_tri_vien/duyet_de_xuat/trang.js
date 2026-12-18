@@ -5,27 +5,27 @@ import {
   thong_bao_quan_tri,
   cai_dat_lua_chon,
   phan_trang_quan_tri,
-} from '../dung_chung/giao_dien.js?v=20261207-v4';
+} from '../dung_chung/giao_dien.js?v=20261217-rc1';
 import {
   gui_kem_phien,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
   nhom_bat_buoc,
-} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261207-v4';
+} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261217-rc1';
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261207-v4';
-import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
-import { mo_nhap_excel } from '../dung_chung/nhap_tep.js?v=20261207-v4';
-import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261207-v4';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261207-v4';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { mo_nhap_excel } from '../dung_chung/nhap_tep.js?v=20261217-rc1';
+import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261217-rc1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -113,89 +113,137 @@ export { dinh_dang_luong_goc };
         body: noi_dung,
         csrf: trang.phien.csrfToken,
       });
+    const hashQuery = window.location.hash.includes('?')
+      ? new URLSearchParams(window.location.hash.split('?', 2)[1])
+      : new URLSearchParams();
+    trang.trang_thai_hien_tai = hashQuery.get('state') === 'TU_CHOI' ? 'TU_CHOI' : 'CHO_DUYET';
     await trang.danh_sach();
     trang.dang_cho = ban_nhap('moderation-editor').read();
-    if (trang.dang_cho?.meta?.identity) await trang.chinh_sua(trang.dang_cho.meta.identity);
+    if (trang.trang_thai_hien_tai === 'CHO_DUYET' && trang.dang_cho?.meta?.identity)
+      await trang.chinh_sua(trang.dang_cho.meta.identity);
   }
+  tao_thanh_tab = () => {
+    const trang = this;
+    const thanh = tao_phan_tu('div', undefined, 'moderation-tabs');
+    thanh.setAttribute('role', 'tablist');
+    thanh.setAttribute('aria-label', 'Lọc trạng thái đề xuất');
+    for (const [ma_tt, nhan] of [
+      ['CHO_DUYET', 'Chờ duyệt'],
+      ['TU_CHOI', 'Đã từ chối'],
+    ]) {
+      const dang_chon = trang.trang_thai_hien_tai === ma_tt;
+      const nut = tao_phan_tu(
+        'button',
+        nhan,
+        dang_chon ? 'moderation-tab is-active' : 'moderation-tab',
+      );
+      nut.type = 'button';
+      nut.setAttribute('role', 'tab');
+      nut.setAttribute('aria-selected', dang_chon ? 'true' : 'false');
+      nut.onclick = () => {
+        if (trang.trang_thai_hien_tai === ma_tt) return;
+        trang.trang_thai_hien_tai = ma_tt;
+        const nextHash = ma_tt === 'TU_CHOI' ? '#/admin/proposals?state=TU_CHOI' : '#/admin/proposals';
+        if (window.location.hash !== nextHash) history.replaceState(history.state, '', nextHash);
+        trang.danh_sach();
+      };
+      thanh.append(nut);
+    }
+    return thanh;
+  };
   danh_sach = async () => {
     const trang = this;
     const yeu_cau = ++trang.thu_tu;
-    trang.vung_chua.textContent = 'Đang tải đề xuất chờ duyệt…';
+    const la_tu_choi = trang.trang_thai_hien_tai === 'TU_CHOI';
+    trang.vung_chua.textContent = la_tu_choi
+      ? 'Đang tải lịch sử đề xuất bị từ chối…'
+      : 'Đang tải đề xuất chờ duyệt…';
     try {
-      const cac_dong = await trang.api('/proposals');
+      const cac_dong = await trang.api(
+        la_tu_choi ? '/proposals?state=TU_CHOI' : '/proposals',
+      );
       if (!trang.vung_chua.isConnected || yeu_cau !== trang.thu_tu) return;
       trang.vung_chua.replaceChildren();
-      const excelToolbar = tao_phan_tu('div', undefined, 'moderation-excel-toolbar');
-      const downloadButton = tao_nut('Xuất đề xuất', async () => {
-        downloadButton.disabled = true;
-        try {
-          const phan_hoi = await gui_kem_phien('/api/admin/proposals/excel', {
-            credentials: 'same-origin',
-            cache: 'no-store',
-            headers: {
-              Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            },
-          });
-          if (!phan_hoi.ok) {
-            const du_lieu = await phan_hoi.json().catch(() => null);
-            throw new Error(
-              du_lieu?.error?.message || `Chưa thể tải file Excel (HTTP ${phan_hoi.status}).`,
-            );
-          }
-          const dia_chi = URL.createObjectURL(await phan_hoi.blob());
-          const lien_ket = document.createElement('a');
-          lien_ket.href = dia_chi;
-          lien_ket.download = 'comi-de-xuat.xlsx';
-          lien_ket.click();
-          setTimeout(() => URL.revokeObjectURL(dia_chi), 1000);
-        } catch (loi) {
-          thong_bao_quan_tri(loi.message);
-        } finally {
-          downloadButton.disabled = false;
-        }
-      });
-      const tai_len_nut = tao_nut(
-        'Nhập bản cập nhật',
-        () => {
-          mo_nhap_excel({
-            root: trang.vung_chua,
-            title: 'Nhập duyệt đề xuất',
-            label: 'Chọn file Excel (.xlsx)',
-            onSubmit: async (tep) => {
-              const phan_hoi = await gui_kem_phien('/api/admin/proposals/excel', {
-                method: 'POST',
-                credentials: 'same-origin',
-                cache: 'no-store',
-                headers: {
-                  Accept: 'application/json',
-                  'Content-Type':
-                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                  'X-CSRF-Token': trang.phien.csrfToken,
-                },
-                body: tep,
-              });
+      const topBar = tao_phan_tu('div', undefined, 'moderation-topbar');
+      topBar.append(trang.tao_thanh_tab());
+      if (!la_tu_choi) {
+        const excelToolbar = tao_phan_tu('div', undefined, 'moderation-excel-toolbar');
+        const downloadButton = tao_nut('Xuất đề xuất', async () => {
+          downloadButton.disabled = true;
+          try {
+            const phan_hoi = await gui_kem_phien('/api/admin/proposals/excel', {
+              credentials: 'same-origin',
+              cache: 'no-store',
+              headers: {
+                Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+              },
+            });
+            if (!phan_hoi.ok) {
               const du_lieu = await phan_hoi.json().catch(() => null);
-              if (!phan_hoi.ok)
-                throw new Error(
-                  du_lieu?.error?.message || `Chưa thể xử lý file Excel (HTTP ${phan_hoi.status}).`,
-                );
-              await trang.danh_sach();
-              if (!(du_lieu.failed > 0)) {
-                thong_bao_quan_tri(
-                  `Đã xử lý: duyệt ${du_lieu.approved}, từ chối ${du_lieu.rejected}, bỏ qua ${du_lieu.skipped}.`,
-                );
-              }
-              return du_lieu;
-            },
-          });
-        },
-        true,
-      );
-      excelToolbar.append(downloadButton, tai_len_nut);
-      trang.vung_chua.append(excelToolbar);
+              throw new Error(
+                du_lieu?.error?.message || `Chưa thể tải file Excel (HTTP ${phan_hoi.status}).`,
+              );
+            }
+            const dia_chi = URL.createObjectURL(await phan_hoi.blob());
+            const lien_ket = document.createElement('a');
+            lien_ket.href = dia_chi;
+            lien_ket.download = 'comi-de-xuat.xlsx';
+            lien_ket.click();
+            setTimeout(() => URL.revokeObjectURL(dia_chi), 1000);
+          } catch (loi) {
+            thong_bao_quan_tri(loi.message);
+          } finally {
+            downloadButton.disabled = false;
+          }
+        });
+        const tai_len_nut = tao_nut(
+          'Nhập bản cập nhật',
+          () => {
+            mo_nhap_excel({
+              root: trang.vung_chua,
+              title: 'Nhập duyệt đề xuất',
+              label: 'Chọn file Excel (.xlsx)',
+              onSubmit: async (tep) => {
+                const phan_hoi = await gui_kem_phien('/api/admin/proposals/excel', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  cache: 'no-store',
+                  headers: {
+                    Accept: 'application/json',
+                    'Content-Type':
+                      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'X-CSRF-Token': trang.phien.csrfToken,
+                  },
+                  body: tep,
+                });
+                const du_lieu = await phan_hoi.json().catch(() => null);
+                if (!phan_hoi.ok)
+                  throw new Error(
+                    du_lieu?.error?.message || `Chưa thể xử lý file Excel (HTTP ${phan_hoi.status}).`,
+                  );
+                await trang.danh_sach();
+                if (!(du_lieu.failed > 0)) {
+                  thong_bao_quan_tri(
+                    `Đã xử lý: duyệt ${du_lieu.approved}, từ chối ${du_lieu.rejected}, bỏ qua ${du_lieu.skipped}.`,
+                  );
+                }
+                return du_lieu;
+              },
+            });
+          },
+          true,
+        );
+        excelToolbar.append(downloadButton, tai_len_nut);
+        topBar.append(excelToolbar);
+      }
+      trang.vung_chua.append(topBar);
       if (!cac_dong.length) {
         trang.vung_chua.append(
-          tao_phan_tu('p', 'Không có đề xuất đang chờ duyệt.', 'card shopping-card'),
+          tao_phan_tu(
+            'p',
+            la_tu_choi ? 'Chưa có đề xuất nào bị từ chối.' : 'Không có đề xuất đang chờ duyệt.',
+            'card shopping-card',
+          ),
         );
       } else {
         const danh_sach_phan_tu = tao_phan_tu('div', undefined, 'moderation-grid');
@@ -205,7 +253,13 @@ export { dinh_dang_luong_goc };
           danh_sach_phan_tu,
           cac_dong,
           (dong) => {
-            const the = tao_phan_tu('section', undefined, 'card catalog-dish admin-proposal-card');
+            const the = tao_phan_tu(
+              'section',
+              undefined,
+              la_tu_choi
+                ? 'card catalog-dish admin-proposal-card is-rejected-card'
+                : 'card catalog-dish admin-proposal-card',
+            );
             const anh_khung = tao_phan_tu(
               'div',
               undefined,
@@ -231,14 +285,34 @@ export { dinh_dang_luong_goc };
             const noi_dung = tao_phan_tu('div', undefined, 'dish-card-body admin-dish-info');
             const tieu_de_dong = tao_phan_tu('div', undefined, 'dish-title-row');
             tieu_de_dong.append(tao_phan_tu('h2', dong.tenMon));
+            if (la_tu_choi) {
+              tieu_de_dong.append(tao_phan_tu('span', 'Đã từ chối', 'report-badge state-rejected'));
+            }
             const senderP = tao_phan_tu('p', `Người gửi: ${dong.nguoiGui}`, 'proposal-sender');
-            const thao_tac_nut = tao_nut(
-              'Xem xét đề xuất',
-              () => trang.chinh_sua(dong.maDeXuat),
-              true,
-            );
-            thao_tac_nut.className = 'auth-primary catalog-view-btn';
-            noi_dung.append(tieu_de_dong, senderP, thao_tac_nut);
+            noi_dung.append(tieu_de_dong, senderP);
+            if (la_tu_choi) {
+              if (dong.nguoiDuyet) {
+                noi_dung.append(
+                  tao_phan_tu('p', `Người duyệt: ${dong.nguoiDuyet}`, 'proposal-reviewer'),
+                );
+              }
+              const hop_ly_do = tao_phan_tu('div', undefined, 'proposal-rejection-box');
+              hop_ly_do.append(
+                tao_phan_tu('strong', 'Lý do từ chối: '),
+                tao_phan_tu('span', dong.lyDoTuChoi || 'Không ghi nhận lý do.'),
+              );
+              const xem_nut = tao_nut('Xem chi tiết', () => trang.xem_tu_choi(dong.maDeXuat));
+              xem_nut.className = 'auth-secondary catalog-view-btn';
+              noi_dung.append(hop_ly_do, xem_nut);
+            } else {
+              const thao_tac_nut = tao_nut(
+                'Xem xét đề xuất',
+                () => trang.chinh_sua(dong.maDeXuat),
+                true,
+              );
+              thao_tac_nut.className = 'auth-primary catalog-view-btn';
+              noi_dung.append(thao_tac_nut);
+            }
             the.append(anh_khung, noi_dung);
             danh_sach_phan_tu.append(the);
           },
@@ -252,6 +326,70 @@ export { dinh_dang_luong_goc };
           tao_nut('Thử lại', () => trang.danh_sach()),
         );
     }
+  };
+  xem_tu_choi = async (ma) => {
+    const trang = this;
+    const yeu_cau = ++trang.thu_tu;
+    trang.vung_chua.textContent = 'Đang tải chi tiết đề xuất đã từ chối…';
+    let du_lieu;
+    try {
+      du_lieu = await trang.api(`/proposals/${ma}?allowRejected=true`);
+    } catch (loi) {
+      if (trang.vung_chua.isConnected)
+        trang.vung_chua.replaceChildren(
+          tao_phan_tu('p', loi.message),
+          tao_nut('Về danh sách', () => trang.danh_sach()),
+        );
+      return;
+    }
+    if (!trang.vung_chua.isConnected || yeu_cau !== trang.thu_tu) return;
+    trang.vung_chua.replaceChildren();
+    const khung = tao_phan_tu('section', undefined, 'card shopping-card proposal-rejected-detail');
+    const hero = tao_phan_tu('div', undefined, 'recipe-hero admin-proposal-hero');
+    const anh_wrap = tao_phan_tu('div', undefined, 'recipe-hero-image-wrap');
+    const anh = document.createElement('img');
+    anh.className = 'recipe-hero-img';
+    anh.src = lay_anh_mon(
+      du_lieu.tenMon,
+      du_lieu.loaiChayMan || 'MAN',
+      du_lieu.loaiMon || '',
+      du_lieu.duongDanAnh || '',
+    );
+    anh.alt = du_lieu.tenMon;
+    anh_wrap.append(anh);
+    const hero_info = tao_phan_tu('div', undefined, 'recipe-hero-info');
+    hero_info.append(
+      tao_phan_tu('h2', du_lieu.tenMon),
+      tao_phan_tu('p', `Người gửi: ${du_lieu.nguoiGui || 'Không rõ'}`, 'proposal-sender'),
+    );
+    if (du_lieu.nguoiDuyet) {
+      hero_info.append(tao_phan_tu('p', `Người từ chối: ${du_lieu.nguoiDuyet}`, 'proposal-reviewer'));
+    }
+    hero.append(anh_wrap, hero_info);
+    const hop_ly_do = tao_phan_tu('div', undefined, 'proposal-rejection-box is-detail');
+    hop_ly_do.append(
+      tao_phan_tu('strong', 'Lý do từ chối: '),
+      tao_phan_tu('span', du_lieu.lyDoTuChoi || 'Không ghi nhận lý do.'),
+    );
+    khung.append(hero, hop_ly_do);
+    const nl_tieu_de = tao_phan_tu('h3', 'Nguyên liệu sinh viên đề xuất');
+    const nl_ds = tao_phan_tu('ul', undefined, 'rejected-ingredient-list');
+    for (const tp of du_lieu.ingredients || []) {
+      const dong = tao_phan_tu(
+        'li',
+        `${tp.tenNguyenLieuDeXuat}: ${dinh_dang_luong_goc(tp.soLuong)} ${tp.donViDeXuat}`,
+      );
+      nl_ds.append(dong);
+    }
+    khung.append(nl_tieu_de, nl_ds);
+    const noi_dung_ct = tao_phan_tu('div', undefined, 'rejected-recipe-content');
+    hien_noi_dung_cong_thuc(noi_dung_ct, du_lieu);
+    khung.append(noi_dung_ct);
+    const quay_lai = tao_nut('Quay lại danh sách đã từ chối', () => trang.danh_sach());
+    const thanh_nut = tao_phan_tu('div', undefined, 'editor-actions');
+    thanh_nut.append(quay_lai);
+    khung.append(thanh_nut);
+    trang.vung_chua.append(khung);
   };
   chinh_sua = async (ma) => {
     const trang = this;

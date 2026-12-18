@@ -19,7 +19,7 @@ from backend.app.quan_tri_vien.quan_ly_nguyen_lieu import dich_vu as catalog
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, Id, Price, ProposalRoute
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
-from backend.app.validation import BIGINT_MAX
+from backend.app.validation import BIGINT_MAX, PathId
 
 router = APIRouter(
     prefix="/api/admin/ingredients", tags=["Ingredient management"], route_class=ProposalRoute
@@ -65,6 +65,18 @@ class Update(Create):
 class Stop(Body):
     __module__ = "backend.app.routers.ingredient_catalog"
     expectedToken: str = Field(min_length=64, max_length=64)
+
+
+class BulkPriceBody(Body):
+    __module__ = "backend.app.routers.ingredient_catalog"
+    phanTram: Decimal = Field(ge=Decimal("-50"), le=Decimal("100"))
+    maNhom: Id | None = None
+    lyDo: str | None = Field(default=None, max_length=200)
+
+
+class ReviewPriceReportBody(Body):
+    __module__ = "backend.app.routers.ingredient_catalog"
+    chapNhan: bool
 
 
 @router.get("/meta")
@@ -588,11 +600,60 @@ def listing(
     return ket_qua
 
 
+@router.post("/bulk-price")
+def bulk_price(body: BulkPriceBody, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
+        ket_qua = catalog.DichVuNguyenLieu(ket_noi).cap_nhat_gia_hang_loat(
+            phien["maTaiKhoan"], body.phanTram, body.maNhom, body.lyDo
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.get("/price-reports")
+def list_price_reports(
+    request: Request,
+    response: Response,
+    state: Literal["CHO_DUYET", "DA_DUYET", "TU_CHOI"] | None = None,
+):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        lay_phien(ket_noi, request, False, role=auth.ADMIN)
+        ket_qua = catalog.DichVuNguyenLieu(ket_noi).danh_sach_bao_gia(state)
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.post("/price-reports/{report_id}/review")
+def review_price_report(
+    report_id: PathId,
+    body: ReviewPriceReportBody,
+    request: Request,
+    response: Response,
+):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
+        ket_qua = catalog.DichVuNguyenLieu(ket_noi).duyet_bao_gia(
+            phien["maTaiKhoan"], report_id, body.chapNhan
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
 @router.get("/{identity}")
 def detail(identity: IngredientId, request: Request, response: Response):
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).lay_chi_tiet(identity)
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.get("/{identity}/price-history")
+def price_history(identity: IngredientId, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        lay_phien(ket_noi, request, False, role=auth.ADMIN)
+        ket_qua = catalog.DichVuNguyenLieu(ket_noi).lich_su_gia(identity)
     response.headers["Cache-Control"] = "no-store"
     return ket_qua
 

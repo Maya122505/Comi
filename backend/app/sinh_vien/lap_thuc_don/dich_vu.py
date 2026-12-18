@@ -176,6 +176,10 @@ class DichVuLapThucDon:
                 )
             ).scalars()
         )
+        from backend.app.sinh_vien.gia_ca_nhan.dich_vu import DichVuGiaCaNhan
+
+        he_so_gia = Decimal(str(p.get("heSoGiaKhuVuc") or "1.00"))
+        gia_ca_nhan_map = DichVuGiaCaNhan(ket_noi).lay_ban_do_gia_ca_nhan(ma_tai_khoan)
         catalog = {
             ten: self.doc_cac_dong(ten)
             for ten in (
@@ -278,9 +282,12 @@ class DichVuLapThucDon:
                             or (q >= Decimal("1000000000000000"))
                         ):
                             raise ValueError()
-                        chi_phi = QuyTacCongThuc.tinh_tien_dong_da_chot(
-                            q, ing["giaThamChieu"], factor
+                        don_gia = DichVuGiaCaNhan.tinh_gia_hieu_luc(
+                            ing["giaThamChieu"],
+                            gia_ca_nhan_map.get(ing["maNguyenLieu"]),
+                            he_so_gia,
                         )
+                        chi_phi = QuyTacCongThuc.tinh_tien_dong_da_chot(q, don_gia, factor)
                     leaves.append(
                         {
                             "maNguyenLieu": ing["maNguyenLieu"],
@@ -291,7 +298,7 @@ class DichVuLapThucDon:
                             "kyHieuDonViChot": cac_don_vi[thanh_phan["maDonVi"]]["kyHieu"],
                             "maDonViTinhGiaChot": priced,
                             "soLuongChot": source_q,
-                            "donGiaChot": ing["giaThamChieu"],
+                            "donGiaChot": don_gia,
                             "heSoQuyDoiChot": factor,
                             "kyHieuDonViTinhGiaChot": cac_don_vi[priced]["kyHieu"],
                             "thanhTienChot": Decimal(0)
@@ -309,6 +316,15 @@ class DichVuLapThucDon:
                 "meals": suitable,
                 "loaiMon": phien_ban.get("loaiMon"),
                 "duongDanAnh": phien_ban.get("duongDanAnh"),
+                "calo": phien_ban.get("calo"),
+                "dam": float(phien_ban["dam"]) if phien_ban.get("dam") is not None else None,
+                "tinhBot": float(phien_ban["tinhBot"])
+                if phien_ban.get("tinhBot") is not None
+                else None,
+                "chatBeo": float(phien_ban["chatBeo"])
+                if phien_ban.get("chatBeo") is not None
+                else None,
+                "mucTieuDinhDuong": phien_ban.get("mucTieuDinhDuong"),
                 "leaves": leaves,
                 "cost": sum((v["thanhTienChot"] for v in leaves)),
                 "toolSnapshots": [(v["maDungCu"], v["tenDungCuChot"]) for v in bat_buoc],
@@ -340,6 +356,22 @@ class DichVuLapThucDon:
                 )
             ).scalars()
         )
+        blocked_set = set()
+        try:
+            blocked_tbl = DichVuLapThucDon.lay_bang("MonKhongThich")
+            blocked_set = set(
+                ket_noi.execute(
+                    sa.select(blocked_tbl.c.maMon).where(
+                        blocked_tbl.c.maTaiKhoan == ma_tai_khoan
+                    )
+                ).scalars()
+            )
+        except Exception:
+            blocked_set = set()
+        if blocked_set:
+            templates = {
+                vid: tpl for vid, tpl in templates.items() if tpl["maMon"] not in blocked_set
+            }
         return {
             "profile": p,
             "profileBasis": profile_basis,
@@ -360,6 +392,27 @@ class DichVuLapThucDon:
     @staticmethod
     def mon_hop_le(ngu_canh, bua_an):
         vegetarian = ho_so.DichVuHoSo.la_ngay_an_chay(ngu_canh["profile"], bua_an["date"])
+        target_goal = ngu_canh["profile"].get("mucTieuDinhDuong")
+        target_cal = ngu_canh["profile"].get("mucTieuCaloNgay")
+        health_mode = ngu_canh["profile"].get("cheDoSucKhoe") or "BINH_THUONG"
+        meal_cal_cap = int(target_cal * 0.55) if target_cal else None
+
+        def _sort_key(v):
+            goal_rank = 0 if (not target_goal or v.get("mucTieuDinhDuong") == target_goal) else 1
+            cal_rank = (
+                0
+                if (not meal_cal_cap or v.get("calo") is None or v["calo"] <= meal_cal_cap)
+                else 1
+            )
+            health_rank = 0
+            if health_mode == "IT_TINH_BOT" and v.get("tinhBot") is not None:
+                health_rank = 0 if v["tinhBot"] <= 25 else 1
+            elif health_mode == "GIAU_DAM" and v.get("dam") is not None:
+                health_rank = 0 if v["dam"] >= 20 else 1
+            elif health_mode == "IT_BEO" and v.get("chatBeo") is not None:
+                health_rank = 0 if v["chatBeo"] <= 12 else 1
+            return (goal_rank, health_rank, cal_rank, v["cost"], v["maMon"])
+
         return sorted(
             (
                 ngu_canh["templates"][phien_ban]
@@ -367,7 +420,7 @@ class DichVuLapThucDon:
                 if bua_an["loaiBua"] in v["meals"]
                 and (not vegetarian or v["loaiChayMan"] == "CHAY")
             ),
-            key=lambda v: (v["cost"], v["maMon"]),
+            key=_sort_key,
         )
 
     @staticmethod

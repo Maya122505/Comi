@@ -1,16 +1,17 @@
 import {
   sap_xep_hop_thoai,
   dinh_dang_so_luong,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
-import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261207-v4';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
+import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261217-rc1';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -781,6 +782,12 @@ const displayBatchName = (ten) => {
         loc_cac_nut.set(khoa, b);
         filters.append(b);
       }
+      const autoPantryLabel = tao_phan_tu('label', undefined, 'shopping-auto-pantry-toggle');
+      const autoPantryChk = document.createElement('input');
+      autoPantryChk.type = 'checkbox';
+      autoPantryChk.checked = true;
+      autoPantryLabel.append(autoPantryChk, document.createTextNode(' Tự cộng Tủ lạnh khi Đã mua'));
+      filters.append(autoPantryLabel);
       const cac_phan = new Map();
       for (const nguyen_lieu of [...dot.ingredients].sort(
         (a, b) =>
@@ -824,7 +831,10 @@ const displayBatchName = (ten) => {
         nhan.classList.add('shopping-ingredient-name');
         nhan.append(tao_phan_tu('strong', nguyen_lieu.displayLabel));
         if (nguyen_lieu.trongTuLanh) {
-          nhan.append(tao_phan_tu('span', 'Trong tủ lạnh', 'shopping-pantry-badge'));
+          const nhan_kho = nguyen_lieu.soLuongTrongKho
+            ? `Trong tủ lạnh (${nguyen_lieu.soLuongTrongKho})`
+            : 'Trong tủ lạnh';
+          nhan.append(tao_phan_tu('span', nhan_kho, 'shopping-pantry-badge'));
         }
         const dau = tao_phan_tu('div', undefined, 'shopping-item-head');
         const goc_chi_phi = Number(nguyen_lieu.thanhTienDuKien || 0);
@@ -866,6 +876,26 @@ const displayBatchName = (ten) => {
           nhan.append(den_kho_nguyen_lieu_nut);
         }
         thao_tac_nhom.append(khung);
+        if (!nguyen_lieu.isAggregateLabel && nguyen_lieu.displayLabel) {
+          const buyLinks = tao_phan_tu('span', undefined, 'shopping-online-links');
+          const qEnc = encodeURIComponent(nguyen_lieu.displayLabel);
+          const bhx = document.createElement('a');
+          bhx.href = `https://www.bachhoaxanh.com/tim-kiem?key=${qEnc}`;
+          bhx.target = '_blank';
+          bhx.rel = 'noopener noreferrer';
+          bhx.className = 'shopping-online-chip';
+          bhx.textContent = 'BHX';
+          bhx.title = `Tìm mua "${nguyen_lieu.displayLabel}" trên Bách Hóa Xanh`;
+          const wm = document.createElement('a');
+          wm.href = `https://winmart.vn/search/${qEnc}`;
+          wm.target = '_blank';
+          wm.rel = 'noopener noreferrer';
+          wm.className = 'shopping-online-chip';
+          wm.textContent = 'WinMart';
+          wm.title = `Tìm mua "${nguyen_lieu.displayLabel}" trên WinMart`;
+          buyLinks.append(bhx, wm);
+          thao_tac_nhom.append(buyLinks);
+        }
         the.append(dong);
         cai_dat_lua_chon(khung);
         if (nguyen_lieu.isAggregateLabel)
@@ -927,6 +957,7 @@ const displayBatchName = (ten) => {
             const noi_dung_gui = {
               daMua: khung.value === 'PURCHASED',
               daCoSan: khung.value === 'AVAILABLE',
+              addToPantry: khung.value === 'PURCHASED' && autoPantryChk.checked,
             };
             if (la_tat_ca) {
               const cac_ket_qua = await Promise.all(
@@ -960,6 +991,13 @@ const displayBatchName = (ten) => {
                 noi_dung_gui,
               );
               dot.done += Number(ket_qua.daMua) - Number(nguyen_lieu.daMua);
+              if (ket_qua.addedToPantry) {
+                nguyen_lieu.trongTuLanh = true;
+                nhan.querySelector('.shopping-to-pantry-btn')?.remove();
+                if (!nhan.querySelector('.shopping-pantry-badge')) {
+                  nhan.append(tao_phan_tu('span', 'Trong tủ lạnh', 'shopping-pantry-badge'));
+                }
+              }
               dot.available += Number(ket_qua.daCoSan) - Number(nguyen_lieu.daCoSan);
               nguyen_lieu.daMua = ket_qua.daMua;
               nguyen_lieu.daCoSan = ket_qua.daCoSan;
@@ -1036,7 +1074,194 @@ const displayBatchName = (ten) => {
     const [ngay_khung, ngay] = o_nhap('Ngày mua', 'date', 'ngayMuaThucTe');
     ngay.max = vietnamToday();
     ngay.value = dot.ngayMuaThucTe || '';
-    d.content.prepend(tao_phan_tu('p', displayBatchName(dot.tenDot)), so_tien_khung, ngay_khung);
+
+    // Hóa đơn đi chợ: đính kèm ảnh, quét chữ OCR offline (0đ) & bóc tách đa định dạng
+    const receiptBox = document.createElement('details');
+    receiptBox.className = 'shopping-item-prices-details';
+    receiptBox.innerHTML = `
+      <summary>Ảnh hóa đơn &amp; Bóc tách văn bản đa định dạng</summary>
+      <div class="shopping-receipt-tools">
+        <label class="shopping-receipt-upload-label">
+          <span>Chọn ảnh hóa đơn để lưu trữ (JPG/PNG/WebP):</span>
+          <input type="file" accept="image/*" id="shopping-receipt-file">
+        </label>
+        <div id="shopping-receipt-preview"></div>
+        <label>
+          <span>Nội dung hóa đơn (dán trực tiếp từ BHX / WinMart / ghi chú để bóc tách tự động):</span>
+          <textarea id="shopping-receipt-text" rows="4" placeholder="Ví dụ:\nTHIT BA CHI HEO 500G  1  65,000  65,000\nRAU MUONG\n  1 x 12,000  12,000\nTONG THANH TOAN: 77,000"></textarea>
+        </label>
+        <div class="shopping-receipt-btn-row">
+          <button type="button" class="auth-secondary" id="shopping-receipt-parse">Bóc tách đa định dạng</button>
+        </div>
+        <span id="shopping-receipt-msg" class="auth-copy" role="status" aria-live="polite"></span>
+      </div>
+    `;
+    let uploadedReceiptPath = dot.anhHoaDon || null;
+    const fileInp = receiptBox.querySelector('#shopping-receipt-file');
+    const previewEl = receiptBox.querySelector('#shopping-receipt-preview');
+    const renderReceiptPreview = (src) => {
+      previewEl.replaceChildren();
+      const safe = duong_dan_anh_an_toan(src);
+      if (!safe) return;
+      const img = document.createElement('img');
+      img.src = safe;
+      img.alt = 'Ảnh hóa đơn';
+      img.className = 'shopping-receipt-img';
+      previewEl.append(img);
+    };
+    renderReceiptPreview(dot.anhHoaDon);
+    const receiptTextEl = receiptBox.querySelector('#shopping-receipt-text');
+    const receiptMsg = receiptBox.querySelector('#shopping-receipt-msg');
+    const applyParsedResult = (parsed, sourceLabel = '') => {
+      if (parsed.rawText && !receiptTextEl.value.trim()) {
+        receiptTextEl.value = parsed.rawText;
+      }
+      const byCode = new Map((parsed.items || []).map((it) => [it.maNguyenLieu, it]));
+      let matchedCount = 0;
+      for (const entry of itemInputs) {
+        const hit = byCode.get(entry.item.maNguyenLieu);
+        if (hit && hit.soTien != null) {
+          entry.input.value = String(hit.soTien);
+          matchedCount += 1;
+        }
+      }
+      if (matchedCount > 0) {
+        itemDetails.open = true;
+        if (syncCheckbox && !syncCheckbox.dataset.userTouched) syncCheckbox.checked = true;
+      }
+      if (parsed.tongTien != null) {
+        so_tien.value = String(parsed.tongTien);
+        receiptMsg.textContent = `${sourceLabel}Bóc tách nháp: tổng ${dinh_dang_tien(String(parsed.tongTien))}${matchedCount ? ` · khớp ${matchedCount} nguyên liệu` : ''}. Hãy kiểm tra lại trước khi bấm Lưu.`;
+      } else if (matchedCount > 0) {
+        receiptMsg.textContent = `${sourceLabel}Khớp nháp ${matchedCount} nguyên liệu. Hãy kiểm tra lại trước khi bấm Lưu.`;
+      } else {
+        receiptMsg.textContent = `${sourceLabel}Chưa nhận diện được số tiền rõ ràng. Bạn có thể chỉnh text phía trên hoặc nhập tay.`;
+      }
+    };
+    fileInp.onchange = async () => {
+      const f = fileInp.files?.[0];
+      if (!f || !trang.phien?.csrfToken) return;
+      receiptMsg.textContent = 'Đang tải ảnh hóa đơn…';
+      const parseJsonSafe = async (resp) => {
+        try {
+          return await resp.json();
+        } catch {
+          return null;
+        }
+      };
+      try {
+        const upResp = await fetch('/api/images', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'X-CSRF-Token': trang.phien.csrfToken,
+            'Content-Type': f.type || 'application/octet-stream',
+          },
+          body: f,
+        });
+        const up = await parseJsonSafe(upResp);
+        if (upResp.ok && (up?.path || up?.url)) {
+          uploadedReceiptPath = up.path || up.url;
+          await trang.api(`/batches/${dot.maDotMua}/receipt`, 'PUT', {
+            anhHoaDon: uploadedReceiptPath,
+          });
+          dot.anhHoaDon = uploadedReceiptPath;
+          renderReceiptPreview(uploadedReceiptPath);
+          receiptMsg.textContent =
+            'Đã lưu ảnh hóa đơn! Bạn có thể dán nội dung hóa đơn bên dưới để bóc tách tự động.';
+        } else {
+          receiptMsg.textContent = up?.error?.message || 'Chưa tải được ảnh hóa đơn.';
+        }
+      } catch (err) {
+        receiptMsg.textContent = err.message || 'Chưa tải được ảnh hóa đơn.';
+      }
+    };
+
+    const buyableItems = (dot.ingredients || []).filter((it) => !it.daCoSan);
+    const itemInputs = [];
+    let syncCheckbox = null;
+    const itemDetails = document.createElement('details');
+    itemDetails.className = 'shopping-item-prices-details';
+    if (buyableItems.length) {
+      const sumEl = document.createElement('summary');
+      sumEl.textContent = `Nhập giá thực tế từng món (${buyableItems.length} nguyên liệu · tùy chọn)`;
+      itemDetails.append(sumEl);
+      const listBox = tao_phan_tu('div', undefined, 'shopping-item-prices-list');
+      const recomputeSum = () => {
+        let total = 0;
+        let filled = 0;
+        for (const entry of itemInputs) {
+          const v = Number(entry.input.value.trim());
+          if (entry.input.value.trim() !== '' && Number.isFinite(v) && v >= 0) {
+            total += Math.round(v);
+            filled += 1;
+          }
+        }
+        if (filled > 0) {
+          so_tien.value = String(total);
+          if (syncCheckbox && !syncCheckbox.dataset.userTouched) syncCheckbox.checked = true;
+        }
+      };
+      for (const item of buyableItems) {
+        const row = tao_phan_tu('div', undefined, 'shopping-item-price-row');
+        const qtyTxt = item.quantitySummary
+          ? ` (${item.quantitySummary.soLuong} ${item.quantitySummary.donVi})`
+          : '';
+        const estTxt = dinh_dang_tien(item.thanhTienDuKien);
+        const lbl = tao_phan_tu('span', `${item.displayLabel}${qtyTxt}`, 'sip-name');
+        const est = tao_phan_tu('small', `Dự kiến: ${estTxt}`, 'auth-copy sip-est');
+        const left = tao_phan_tu('div', undefined, 'sip-left');
+        left.append(lbl, est);
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.min = '0';
+        inp.step = '1000';
+        inp.placeholder = 'Thực trả (đ)';
+        inp.className = 'sip-input';
+        inp.setAttribute('aria-label', `Tiền thực trả cho ${item.displayLabel} (VNĐ)`);
+        inp.oninput = recomputeSum;
+        row.append(left, inp);
+        listBox.append(row);
+        itemInputs.push({ item, input: inp });
+      }
+      const syncWrap = document.createElement('label');
+      syncWrap.className = 'shopping-sync-personal-prices';
+      syncCheckbox = document.createElement('input');
+      syncCheckbox.type = 'checkbox';
+      syncCheckbox.onchange = () => {
+        syncCheckbox.dataset.userTouched = '1';
+      };
+      syncWrap.append(
+        syncCheckbox,
+        document.createTextNode(' Cập nhật đơn giá thực tế vào Giá cá nhân cho tuần sau'),
+      );
+      itemDetails.append(listBox, syncWrap);
+    }
+
+    receiptBox.querySelector('#shopping-receipt-parse').onclick = async () => {
+      const rawText = (receiptTextEl.value || '').trim();
+      if (!rawText) {
+        receiptMsg.textContent = 'Vui lòng dán nội dung hóa đơn hoặc chọn ảnh hóa đơn trước.';
+        return;
+      }
+      receiptMsg.textContent = 'Đang phân tích hóa đơn…';
+      try {
+        const parsed = await trang.api(`/batches/${dot.maDotMua}/receipt/parse`, 'POST', {
+          rawText,
+        });
+        applyParsedResult(parsed);
+      } catch (err) {
+        receiptMsg.textContent = err.message || 'Chưa phân tích được hóa đơn.';
+      }
+    };
+
+    d.content.prepend(
+      tao_phan_tu('p', displayBatchName(dot.tenDot)),
+      so_tien_khung,
+      ngay_khung,
+      receiptBox,
+      ...(buyableItems.length ? [itemDetails] : []),
+    );
     d.form.onsubmit = async (su_kien) => {
       su_kien.preventDefault();
       d.feedback.textContent = '';
@@ -1069,10 +1294,43 @@ const displayBatchName = (ten) => {
           tongThucChi: so_tien.value,
           ngayMuaThucTe: ngay.value,
         });
+        let syncedCount = 0;
+        if (syncCheckbox?.checked && trang.phien?.csrfToken) {
+          const batchPriceItems = [];
+          for (const { item, input } of itemInputs) {
+            const raw = input.value.trim();
+            if (raw === '') continue;
+            const actualAmt = Number(raw);
+            const estAmt = Number(item.thanhTienDuKien || 0);
+            const donGiaChot = Number(item.giaHieuLuc || 0);
+            if (actualAmt >= 0 && estAmt > 0 && donGiaChot > 0) {
+              const newUnitPrice = Math.round((donGiaChot * actualAmt) / estAmt);
+              batchPriceItems.push({
+                maNguyenLieu: item.maNguyenLieu,
+                giaCaNhan: String(newUnitPrice),
+              });
+            }
+          }
+          if (batchPriceItems.length) {
+            try {
+              const res = await yeu_cau_du_lieu('/personal-prices/batch', {
+                method: 'PUT',
+                body: { items: batchPriceItems },
+                csrf: trang.phien.csrfToken,
+              });
+              syncedCount = res.updated || batchPriceItems.length;
+            } catch {
+              /* Actual spend already saved; personal price sync is best-effort. */
+            }
+          }
+        }
         da_luu_ban_nhap.clear();
         d.el.close();
-        const thong_bao_text =
-          dot.tongThucChi === null ? 'Ghi nhận tổng tiền thành công!' : 'Cập nhật thành công!';
+        const thong_bao_text = syncedCount
+          ? `Ghi nhận tổng tiền & đã cập nhật giá cá nhân cho ${syncedCount} nguyên liệu!`
+          : dot.tongThucChi === null
+            ? 'Ghi nhận tổng tiền thành công!'
+            : 'Cập nhật thành công!';
         await trang.tai(trang.bo_chon.value, dot.maDotMua);
         trang.thong_bao.textContent = thong_bao_text;
       } catch (loi) {

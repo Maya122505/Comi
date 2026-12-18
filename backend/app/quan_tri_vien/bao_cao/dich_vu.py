@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import hmac
 import json
+import os
 import secrets
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -14,8 +15,16 @@ from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.sinh_vien.di_cho.dich_vu import VIETNAM_TIMEZONE
 from backend.app.sinh_vien.ho_so.dich_vu import DichVuHoSo
 
-# Process-local, independent from planning/auth secrets.
-KEY = secrets.token_bytes(32)
+_REPORT_SECRET_RAW = (
+    os.getenv("COMI_REPORT_SECRET")
+    or os.getenv("COMI_AUTH_SECRET")
+    or os.getenv("MAMPLAN_AUTH_SECRET", "")
+)
+KEY = (
+    hmac.new(_REPORT_SECRET_RAW.encode(), b"comi-admin-report-export", hashlib.sha256).digest()
+    if _REPORT_SECRET_RAW
+    else secrets.token_bytes(32)
+)
 
 
 def _tien_nguyen(value):

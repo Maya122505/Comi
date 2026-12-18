@@ -27,6 +27,16 @@ class DichVuMonAn:
     def lay_danh_sach(self, q="", state=None):
         ket_noi = self.ket_noi
         mon_an, ver = (DichVuHoSo.lay_bang("MonAn"), DichVuHoSo.lay_bang("PhienBanMon"))
+        de_xuat = DichVuHoSo.lay_bang("DeXuatMon")
+        cong_khai_nguon = sa.or_(
+            mon_an.c.maDeXuatNguon.is_(None),
+            sa.exists(
+                sa.select(de_xuat.c.maDeXuat).where(
+                    de_xuat.c.maDeXuat == mon_an.c.maDeXuatNguon,
+                    de_xuat.c.trangThaiDuyet == "DA_DUYET",
+                )
+            ),
+        )
         stmt = (
             sa.select(
                 mon_an.c.maMon,
@@ -38,7 +48,11 @@ class DichVuMonAn:
                 ver.c.duongDanAnh,
             )
             .join(ver, ver.c.maMon == mon_an.c.maMon)
-            .where(ver.c.trangThaiPhienBan == "HIEU_LUC", mon_an.c.trangThai != "RIENG_TU")
+            .where(
+                ver.c.trangThaiPhienBan == "HIEU_LUC",
+                mon_an.c.trangThai != "RIENG_TU",
+                cong_khai_nguon,
+            )
         )
         if state:
             stmt = stmt.where(mon_an.c.trangThai == state)
@@ -56,7 +70,16 @@ class DichVuMonAn:
         if write:
             stmt = stmt.with_hint(mon_an, "WITH (UPDLOCK,HOLDLOCK)", dialect_name="mssql")
         dong = ket_noi.execute(stmt).mappings().one_or_none()
-        if dong is None or dong["trangThai"] == "RIENG_TU":
+        la_mon_rieng_bi_an = False
+        if dong is not None and dong["maDeXuatNguon"] is not None:
+            de_xuat = DichVuHoSo.lay_bang("DeXuatMon")
+            trang_thai_dx = ket_noi.scalar(
+                sa.select(de_xuat.c.trangThaiDuyet).where(
+                    de_xuat.c.maDeXuat == dong["maDeXuatNguon"]
+                )
+            )
+            la_mon_rieng_bi_an = trang_thai_dx != "DA_DUYET"
+        if dong is None or dong["trangThai"] == "RIENG_TU" or la_mon_rieng_bi_an:
             raise auth.AuthError(
                 404, "DISH_NOT_FOUND", "Món ăn không còn tồn tại. Vui lòng tải lại danh sách."
             )

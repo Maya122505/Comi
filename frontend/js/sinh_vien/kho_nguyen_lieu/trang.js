@@ -1,10 +1,11 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
-import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261207-v4';
-import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261217-rc1';
+import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 const kho_nguyen_lieu_cac_tu_khoa = [
   'Trứng',
   'Đậu phụ',
@@ -88,6 +89,71 @@ class TrangKhoNguyenLieu {
       the.append(chan);
     }
     trang.tai_da_luu_kho_nguyen_lieu();
+    if (!trang.thiet_lap_che_do) {
+      const zwCard = document.createElement('section');
+      zwCard.className = 'card pantry-zero-waste-card';
+      zwCard.innerHTML = `
+        <div class="room-shopping-head">
+          <div>
+            <h2>🍳 Tủ lạnh có gì nấu nấy</h2>
+            <p class="auth-copy">Gợi ý món nấu được ngay từ đồ đang có &amp; ưu tiên giải cứu thực phẩm sắp hết hạn.</p>
+          </div>
+          <button type="button" class="auth-secondary" id="pantry-zw-refresh">Làm mới gợi ý</button>
+        </div>
+        <div id="pantry-zw-body" class="auth-copy">Đang phân tích tủ lạnh…</div>
+      `;
+      const pageCard = trang.vung_chua.querySelector('.pantry-page-card') || trang.vung_chua;
+      pageCard.append(zwCard);
+      const zwBody = zwCard.querySelector('#pantry-zw-body');
+      const loadZeroWaste = async () => {
+        if (!zwCard.isConnected) return;
+        zwBody.textContent = 'Đang phân tích món ăn từ tủ lạnh…';
+        try {
+          const data = await yeu_cau_du_lieu('/pantry/suggestions');
+          if (!zwCard.isConnected) return;
+          if (!data.pantryCount) {
+            zwBody.textContent = 'Hãy thêm vài nguyên liệu vào Tủ lạnh phía trên để Comi gợi ý món nấu ngay!';
+            return;
+          }
+          const renderGroup = (title, list, isReady) => {
+            if (!list.length) return '';
+            return `<div class="zw-group">
+              <h3>${title} (${list.length})</h3>
+              <div class="zw-grid">
+                ${list
+                  .map(
+                    (d) => `<article class="zw-dish-card${d.giaiCuuSapHetHan?.length ? ' is-rescue' : ''}">
+                      <div class="zw-dish-head">
+                        <strong>${d.tenMon}</strong>
+                        <span class="zw-match-pill ${isReady ? 'is-ready' : ''}">${isReady ? 'Nấu ngay · 0đ' : `Thiếu ${d.conThieu.length} món`}</span>
+                      </div>
+                      ${
+                        d.giaiCuuSapHetHan?.length
+                          ? `<p class="zw-rescue-tag">🆘 Giải cứu sắp hết hạn: <strong>${d.giaiCuuSapHetHan.join(', ')}</strong></p>`
+                          : ''
+                      }
+                      <p class="auth-copy">Đã có: ${d.daCo.join(', ')}${d.conThieu?.length ? ` · <strong>Cần thêm:</strong> ${d.conThieu.join(', ')}` : ''}</p>
+                      <a class="soft-link" href="#/dishes">Xem công thức trong Kho món →</a>
+                    </article>`,
+                  )
+                  .join('')}
+              </div>
+            </div>`;
+          };
+          const html =
+            renderGroup('✅ Nấu được luôn (không cần đi chợ)', data.readyNow || [], true) +
+            renderGroup('🛒 Chỉ cần mua thêm 1–2 nguyên liệu', data.almostReady || [], false);
+          zwBody.innerHTML =
+            html ||
+            'Chưa có món nào khớp đủ nguyên liệu chính trong tủ lạnh hiện tại. Thử thêm thịt/cá/trứng/rau vào tủ lạnh nhé!';
+        } catch (err) {
+          if (zwCard.isConnected) zwBody.textContent = err.message || 'Chưa tải được gợi ý.';
+        }
+      };
+      zwCard.querySelector('#pantry-zw-refresh').onclick = loadZeroWaste;
+      trang.tai_goi_y_tu_lanh = loadZeroWaste;
+      loadZeroWaste();
+    }
     trang.them_co_ban_nut = trang.vung_chua.querySelector('#pantry-seed-basics');
     if (trang.them_co_ban_nut) {
       trang.them_co_ban_nut.onclick = async () => {
@@ -313,6 +379,10 @@ class TrangKhoNguyenLieu {
   };
   hien_thi_da_luu_kho_nguyen_lieu = () => {
     const trang = this;
+    if (trang.tai_goi_y_tu_lanh) {
+      clearTimeout(trang._zwTimer);
+      trang._zwTimer = setTimeout(() => trang.tai_goi_y_tu_lanh?.(), 250);
+    }
     trang.cap_nhat_thiet_lap_trang_thai();
     const kho_nguyen_lieu_trang_so_luong = trang.vung_chua.querySelector('#pantry-page-count');
     if (kho_nguyen_lieu_trang_so_luong)
@@ -332,6 +402,20 @@ class TrangKhoNguyenLieu {
       trang.kho_nguyen_lieu_da_luu_cac_the_nho.textContent =
         'Chưa có nguyên liệu nào trong tủ lạnh.';
       return;
+    }
+    const het_han = trang.da_luu_kho_nguyen_lieu.filter((m) => m.trangThaiHan === 'HET_HAN');
+    const sap_het = trang.da_luu_kho_nguyen_lieu.filter((m) => m.trangThaiHan === 'SAP_HET_HAN');
+    if (het_han.length || sap_het.length) {
+      const alertBox = document.createElement('p');
+      alertBox.className = 'pantry-expiry-alert';
+      alertBox.setAttribute('role', 'status');
+      const parts = [];
+      if (het_han.length)
+        parts.push(`${het_han.length} đã hết hạn (${het_han.map((x) => x.tenNguyenLieu).slice(0, 3).join(', ')})`);
+      if (sap_het.length)
+        parts.push(`${sap_het.length} sắp hết hạn (${sap_het.map((x) => x.tenNguyenLieu).slice(0, 3).join(', ')})`);
+      alertBox.textContent = `Cảnh báo hạn sử dụng: ${parts.join('; ')} — ưu tiên nấu sớm để tránh lãng phí.`;
+      trang.kho_nguyen_lieu_da_luu_cac_the_nho.append(alertBox);
     }
     const grouped = new Map();
     for (const muc of trang.da_luu_kho_nguyen_lieu) {
@@ -368,8 +452,28 @@ class TrangKhoNguyenLieu {
       for (const muc of cac_muc) {
         const nhan_tron = document.createElement('span');
         nhan_tron.className = 'pantry-saved-chip';
-        const van_ban = document.createElement('span');
-        van_ban.textContent = muc.tenNguyenLieu;
+        const van_ban = document.createElement('button');
+        van_ban.type = 'button';
+        van_ban.className = 'pantry-chip-edit';
+        const so_luong_gon = muc.soLuong
+          ? String(Number(muc.soLuong)).replace('.', ',')
+          : '';
+        const hsd_nhan =
+          muc.trangThaiHan === 'HET_HAN'
+            ? ' · Hết hạn!'
+            : muc.trangThaiHan === 'SAP_HET_HAN'
+              ? ' · Sắp hết hạn'
+              : muc.hanSuDung
+                ? ` · HSD ${muc.hanSuDung}`
+                : '';
+        van_ban.textContent =
+          (so_luong_gon
+            ? `${muc.tenNguyenLieu} · ${so_luong_gon}${muc.kyHieu ? ' ' + muc.kyHieu : ''}`
+            : muc.tenNguyenLieu) + hsd_nhan;
+        if (muc.trangThaiHan === 'HET_HAN') nhan_tron.classList.add('is-expired');
+        else if (muc.trangThaiHan === 'SAP_HET_HAN') nhan_tron.classList.add('is-expiring');
+        van_ban.title = 'Bấm để cập nhật số lượng và hạn sử dụng';
+        van_ban.onclick = () => trang.mo_sua_so_luong_kho(muc);
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'pantry-chip-del';
@@ -413,6 +517,79 @@ class TrangKhoNguyenLieu {
       trang.kho_nguyen_lieu_da_luu_cac_the_nho.append(chi_tiet);
     }
     trang.hien_thi_kho_nguyen_lieu_cac_the_nho();
+  };
+  mo_sua_so_luong_kho = (muc) => {
+    const trang = this;
+    if (!trang.phien?.csrfToken) return;
+    const hop_thoai = document.createElement('dialog');
+    hop_thoai.className = 'profile-dialog';
+    hop_thoai.setAttribute('aria-label', `Cập nhật số lượng ${muc.tenNguyenLieu}`);
+    const cac_dv = Array.isArray(muc.units) && muc.units.length ? muc.units : [];
+    const dv_options = cac_dv
+      .map(
+        (u) =>
+          `<option value="${thoat_html(u.maDonVi)}"${Number(u.maDonVi) === Number(muc.maDonVi) ? ' selected' : ''}>${thoat_html(u.kyHieu)}</option>`,
+      )
+      .join('');
+    const bieu_mau = document.createElement('form');
+    bieu_mau.className = 'pantry-qty-form';
+    bieu_mau.innerHTML = `
+      <h2>${thoat_html(muc.tenNguyenLieu)}</h2>
+      <p>Nhập số lượng đang có để Comi hiển thị đối chiếu khi đi chợ và tự trừ khi bạn đánh dấu đã nấu (để trống nếu chỉ muốn ghi nhớ là đang có).</p>
+      <label>Số lượng (tùy chọn)
+        <input type="number" name="soLuong" step="0.001" min="0.001" placeholder="Ví dụ: 500" value="${muc.soLuong ? Number(muc.soLuong) : ''}">
+      </label>
+      ${
+        cac_dv.length
+          ? `<label>Đơn vị<select name="maDonVi">${dv_options}</select></label>`
+          : ''
+      }
+      <label>Hạn sử dụng (tùy chọn)
+        <input type="date" name="hanSuDung" value="${thoat_html(muc.hanSuDung || '')}">
+      </label>
+      <p class="pantry-qty-feedback" role="status"></p>
+      <div class="editor-actions">
+        <button type="button" class="auth-secondary" data-close>Đóng</button>
+        <button type="submit" class="auth-primary">Lưu số lượng</button>
+      </div>
+    `;
+    const feedback = bieu_mau.querySelector('.pantry-qty-feedback');
+    const submitBtn = bieu_mau.querySelector('button[type="submit"]');
+    bieu_mau.querySelector('[data-close]').onclick = () => hop_thoai.close();
+    bieu_mau.onsubmit = async (e) => {
+      e.preventDefault();
+      const rawQty = bieu_mau.soLuong.value.trim();
+      const soLuong = rawQty === '' ? null : rawQty;
+      const maDonViEl = bieu_mau.querySelector('[name="maDonVi"]');
+      const maDonVi = soLuong !== null && maDonViEl ? Number(maDonViEl.value) : null;
+      const hanSuDung = bieu_mau.hanSuDung?.value?.trim() || null;
+      submitBtn.disabled = true;
+      feedback.textContent = 'Đang lưu…';
+      try {
+        const phan_hoi = await yeu_cau_du_lieu('/pantry', {
+          method: 'PUT',
+          csrf: trang.phien.csrfToken,
+          body: {
+            maNguyenLieu: muc.maNguyenLieu,
+            soLuong,
+            maDonVi,
+            ghiChu: muc.ghiChu || null,
+            hanSuDung,
+          },
+        });
+        trang.da_luu_kho_nguyen_lieu = phan_hoi.items || [];
+        trang.hien_thi_da_luu_kho_nguyen_lieu();
+        hop_thoai.close();
+      } catch (loi) {
+        feedback.textContent = loi.message || 'Chưa lưu được số lượng.';
+        submitBtn.disabled = false;
+      }
+    };
+    hop_thoai.append(bieu_mau);
+    document.body.append(hop_thoai);
+    hop_thoai.onclose = () => hop_thoai.remove();
+    sap_xep_hop_thoai(hop_thoai, { size: 'compact' });
+    hop_thoai.showModal();
   };
   tai_da_luu_kho_nguyen_lieu = async () => {
     const trang = this;

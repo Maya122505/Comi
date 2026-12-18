@@ -5025,3 +5025,64 @@ body[data-role=admin] .commercial-pipeline-section .table-action-btn:focus-visib
   outline: 2px solid var(--primary) !important;
   outline-offset: 3px;
 }
+
+body[data-role=admin] .moderation-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+body[data-role=admin] .moderation-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px;
+  background: var(--page, #fffaf5);
+  border: 1px solid var(--line, #e6dccf);
+  border-radius: 12px;
+}
+body[data-role=admin] .moderation-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink, #2d241e);
+  font-weight: 600;
+  cursor: pointer;
+}
+body[data-role=admin] .moderation-tab.is-active {
+  background: var(--primary, #cc010a);
+  color: var(--card, #ffffff);
+}
+body[data-role=admin] .proposal-reviewer {
+  margin: 2px 0 8px;
+  font-size: var(--workspace-secondary, 15px);
+  color: var(--muted, #6f6053);
+}
+body[data-role=admin] .proposal-rejection-box {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary, #cc010a) 8%, var(--card, #ffffff));
+  border: 1px solid color-mix(in srgb, var(--primary, #cc010a) 24%, var(--line, #e6dccf));
+  color: var(--ink, #2d241e);
+  font-size: var(--workspace-secondary, 15px);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+body[data-role=admin] .proposal-rejection-box strong {
+  color: var(--primary-dark, #9e0008);
+}
+body[data-role=admin] .rejected-ingredient-list {
+  margin: 8px 0 16px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+body[data-role=admin] .dish-nutrition-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}

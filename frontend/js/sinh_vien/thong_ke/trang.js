@@ -1,13 +1,16 @@
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
-} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
+} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261217-rc1';
+import { hien_thi_gamification } from './wrapped.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;
@@ -78,6 +81,7 @@ export class TrangThongKe {
     }
     if (!trang.vung_chua.isConnected) return;
     trang.vung_chua.innerHTML = `
+    <div id="statistics-gamification"></div>
     <!-- Modern Balanced Toolbar: Segmented Switcher + Period Navigator -->
     <section class="card statistics-toolbar stats-clean-toolbar">
       <!-- Left: Segmented Switcher (Tuần / Tháng) -->
@@ -113,11 +117,18 @@ export class TrangThongKe {
     </section>
 
     <div id="statistics-body" aria-live="polite"></div>
+    <section class="card stats-living-card" id="statistics-living-expenses"></section>
   `;
     trang.che_do = trang.vung_chua.querySelector('#statistics-mode');
     trang.tuan = trang.vung_chua.querySelector('#statistics-week');
     trang.thang = trang.vung_chua.querySelector('#statistics-month');
     trang.noi_dung = trang.vung_chua.querySelector('#statistics-body');
+    const phien_hien_tai = trang.phien_da_xac_minh || (await yeu_cau_xac_thuc('me').catch(() => null));
+    hien_thi_gamification(trang.vung_chua.querySelector('#statistics-gamification'), phien_hien_tai);
+    trang.hien_thi_chi_tieu_sinh_hoat(
+      trang.vung_chua.querySelector('#statistics-living-expenses'),
+      phien_hien_tai,
+    );
     trang.segButtons = trang.vung_chua.querySelectorAll('.stats-seg-btn');
     trang.tuan_nhan = trang.vung_chua.querySelector('#statistics-week-label');
     trang.thang_nhan = trang.vung_chua.querySelector('#statistics-month-label');
@@ -202,7 +213,11 @@ export class TrangThongKe {
       trang.cap_nhat_nut_chuyen_che_do();
       trang.tai();
     };
-    trang.tuan.onchange = trang.thang.onchange = () => trang.tai();
+    trang.tuan.onchange = () => trang.tai();
+    trang.thang.onchange = () => {
+      trang.tai();
+      trang.tai_lai_chi_tieu_sinh_hoat?.();
+    };
     gan_ban_nhap(trang.vung_chua.querySelector('.statistics-toolbar'), 'statistics-filters');
     await trang.tai();
   }
@@ -582,6 +597,7 @@ export class TrangThongKe {
           thanh.value = Math.min(percent, 100);
           thanh.setAttribute('aria-label', 'Tỷ lệ ngân sách đã dùng');
           ngan_sach_bang.append(thanh);
+          kiem_tra_canh_bao_ngan_sach(du_lieu.start || 'current', percent);
         }
         ngan_sach_bang.append(
           phan_tu(
@@ -821,6 +837,106 @@ export class TrangThongKe {
         thang_cac_cot,
       ),
     );
+  };
+  hien_thi_chi_tieu_sinh_hoat = async (box, phien) => {
+    const trang = this;
+    if (!box) return;
+    const catLabels = {
+      DIEN_NUOC: 'Điện nước',
+      TIEN_NHA: 'Tiền nhà / Trọ',
+      WIFI: 'Wifi / 4G',
+      DO_DUNG: 'Đồ dùng sinh hoạt',
+      DI_LAI: 'Đi lại / Xăng xe',
+      KHAC: 'Khác',
+    };
+    const fmt = (v) => `${new Intl.NumberFormat('vi-VN').format(Number(v || 0))} VNĐ`;
+    const load = async () => {
+      try {
+        const targetMonth = trang.thang?.value || '';
+        const data = await yeu_cau_du_lieu(
+          `/statistics/living-expenses${targetMonth ? `?month=${encodeURIComponent(targetMonth)}` : ''}`,
+        );
+        if (!box.isConnected) return;
+        const cats = Object.entries(data.categoryTotals || {})
+          .map(
+            ([k, v]) =>
+              `<span class="recipe-sub-chip">${catLabels[k] || k}: <strong>${fmt(v)}</strong></span>`,
+          )
+          .join('');
+        box.innerHTML = `
+          <h2>📒 Sổ chi tiêu sinh hoạt tháng ${thoat_html(data.month)}</h2>
+          <p class="auth-copy">Theo dõi thêm tiền trọ, điện nước, wifi, đi lại… ngoài tiền ăn uống. Tổng tháng này: <strong>${thoat_html(fmt(data.total))}</strong></p>
+          ${cats ? `<div class="room-cat-pills">${cats}</div>` : ''}
+          <form id="living-exp-form" class="room-expense-form">
+            <select name="danhMuc" aria-label="Danh mục">
+              ${Object.entries(catLabels)
+                .map(([k, l]) => `<option value="${thoat_html(k)}">${thoat_html(l)}</option>`)
+                .join('')}
+            </select>
+            <input name="moTa" required maxlength="200" placeholder="Nội dung (vd: Tiền điện tháng 12)">
+            <input name="soTien" type="number" min="1000" step="1000" required placeholder="Số tiền (VNĐ)">
+            <button type="submit" class="auth-primary">+ Ghi chi tiêu</button>
+          </form>
+          <p id="living-exp-fb" role="alert"></p>
+          <ul class="room-expense-list">
+            ${
+              (data.items || []).length
+                ? data.items
+                    .map(
+                      (it) =>
+                        `<li><span><strong>[${thoat_html(catLabels[it.danhMuc] || it.danhMuc)}]</strong> ${thoat_html(it.moTa)} — <strong>${thoat_html(fmt(it.soTien))}</strong> <small class="auth-copy">(${thoat_html(it.ngayChi)})</small></span><button type="button" class="auth-secondary" data-del-liv="${thoat_html(it.maChiTieu)}">Xóa</button></li>`,
+                    )
+                    .join('')
+                : '<li class="auth-copy">Chưa có khoản chi tiêu sinh hoạt nào trong tháng này.</li>'
+            }
+          </ul>
+        `;
+        box.querySelector('#living-exp-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector('button[type="submit"]');
+          const fb = box.querySelector('#living-exp-fb');
+          fb.textContent = '';
+          if (btn) btn.disabled = true;
+          try {
+            await yeu_cau_du_lieu('/statistics/living-expenses', {
+              method: 'POST',
+              csrf: phien?.csrfToken,
+              body: {
+                danhMuc: e.target.danhMuc.value,
+                moTa: e.target.moTa.value.trim(),
+                soTien: Number(e.target.soTien.value),
+              },
+            });
+            await load();
+          } catch (err) {
+            fb.textContent = err.message;
+          } finally {
+            if (btn) btn.disabled = false;
+          }
+        };
+        box.querySelectorAll('[data-del-liv]').forEach((btn) => {
+          btn.onclick = async () => {
+            btn.disabled = true;
+            const fb = box.querySelector('#living-exp-fb');
+            try {
+              await yeu_cau_du_lieu(`/statistics/living-expenses/${btn.dataset.delLiv}`, {
+                method: 'DELETE',
+                csrf: phien?.csrfToken,
+              });
+              await load();
+            } catch (err) {
+              if (fb) fb.textContent = err.message;
+              btn.disabled = false;
+            }
+          };
+        });
+      } catch {
+        if (box.isConnected)
+          box.innerHTML = '<p class="auth-copy">Chưa tải được sổ chi tiêu sinh hoạt.</p>';
+      }
+    };
+    trang.tai_lai_chi_tieu_sinh_hoat = load;
+    await load();
   };
 }
 function khoi_tao_thong_ke(...tham_so) {

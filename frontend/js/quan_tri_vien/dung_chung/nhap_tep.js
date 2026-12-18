@@ -1,4 +1,4 @@
-import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
+import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 
 const HEADER_ALIASES = {
   'Mã món': 'maMon',

@@ -1,20 +1,22 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+  hien_goi_y,
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261207-v5';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
+} from '../de_xuat_mon/trang.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -43,7 +45,15 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       <option value="XAO">Xào</option><option value="CHIEN_RAN">Chiên/rán</option><option value="LUOC_HAP">Luộc/hấp</option>
       <option value="MON_NUOC">Món nước</option><option value="MON_TINH_BOT">Cơm/bún/mì</option><option value="KHAC">Khác</option>
     </select>
+    <select id="catalog-nutrition-goal" aria-label="Mục tiêu dinh dưỡng">
+      <option value="">Tất cả mục tiêu</option>
+      <option value="GIAM_CAN">Giảm cân</option>
+      <option value="TANG_CAN">Tăng cân</option>
+      <option value="CAN_BANG">Cân bằng</option>
+      <option value="HEALTHY">Healthy</option>
+    </select>
     <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false"><span class="catalog-favorite-heart" aria-hidden="true">♥</span> Yêu thích</button>
+    <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false">Món riêng</button>
   </div><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
     trang.trang_thai = trang.vung_chua.querySelector('#student-catalog-status');
     trang.danh_sach = trang.vung_chua.querySelector('#student-catalog-list');
@@ -51,6 +61,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
     trang.thu_tu = 0;
     trang.trang = 1;
     trang.yeu_thich_tap = new Set();
+    trang.chan_mon_tap = new Set();
     trang.csrf_ma_xac_thuc = null;
     trang.phien_yeu_cau = trang.phien_da_xac_minh
       ? Promise.resolve(trang.phien_da_xac_minh)
@@ -60,8 +71,14 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       yeu_cau_du_lieu('/favorites').catch(() => ({
         favorites: [],
       })),
-    ]).then(([me, yeu_thich_phan_hoi]) => {
+      yeu_cau_du_lieu('/blocked-dishes').catch(() => ({
+        blocked: [],
+      })),
+    ]).then(([me, yeu_thich_phan_hoi, chan_phan_hoi]) => {
       if (me?.csrfToken) trang.csrf_ma_xac_thuc = me.csrfToken;
+      if (Array.isArray(chan_phan_hoi?.blocked)) {
+        trang.chan_mon_tap = new Set(chan_phan_hoi.blocked);
+      }
       if (Array.isArray(yeu_thich_phan_hoi?.favorites)) {
         trang.yeu_thich_tap = new Set(yeu_thich_phan_hoi.favorites);
         if (trang.chi_yeu_thich) trang.tai();
@@ -75,9 +92,13 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
     trang.ban_dau_yeu_thich =
       trang.tham_so?.get('fav') === '1' || trang.tham_so?.get('type') === 'FAVORITE';
     trang.chi_yeu_thich = trang.ban_dau_yeu_thich;
+    trang.chi_mon_rieng = false;
     trang.dang_chon_loai = '';
+    trang.dang_chon_muc_tieu = '';
     trang.loai_loc = trang.vung_chua.querySelector('#catalog-dish-type');
+    trang.muc_tieu_loc = trang.vung_chua.querySelector('#catalog-nutrition-goal');
     trang.yeu_thich_loc = trang.vung_chua.querySelector('#catalog-favorite-filter');
+    trang.mon_rieng_loc = trang.vung_chua.querySelector('#catalog-private-filter');
     if (trang.chi_yeu_thich) {
       trang.yeu_thich_loc.setAttribute('aria-pressed', 'true');
       trang.yeu_thich_loc.classList.add('is-active');
@@ -87,10 +108,22 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       trang.trang = 1;
       trang.tai();
     };
+    trang.muc_tieu_loc.onchange = () => {
+      trang.dang_chon_muc_tieu = trang.muc_tieu_loc.value;
+      trang.trang = 1;
+      trang.tai();
+    };
     trang.yeu_thich_loc.onclick = () => {
       trang.chi_yeu_thich = !trang.chi_yeu_thich;
       trang.yeu_thich_loc.setAttribute('aria-pressed', String(trang.chi_yeu_thich));
       trang.yeu_thich_loc.classList.toggle('is-active', trang.chi_yeu_thich);
+      trang.trang = 1;
+      trang.tai();
+    };
+    trang.mon_rieng_loc.onclick = () => {
+      trang.chi_mon_rieng = !trang.chi_mon_rieng;
+      trang.mon_rieng_loc.setAttribute('aria-pressed', String(trang.chi_mon_rieng));
+      trang.mon_rieng_loc.classList.toggle('is-active', trang.chi_mon_rieng);
       trang.trang = 1;
       trang.tai();
     };
@@ -211,6 +244,218 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         const du_lieu = await yeu_cau_du_lieu('/catalog/dishes/' + ma);
         if (!hop_thoai.isConnected) return;
         hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu);
+        if (du_lieu.laMonRiengCuaToi) {
+          const hop_rieng = tao_phan_tu('section', undefined, 'private-dish-manage-box');
+          const tt = du_lieu.trangThaiDuyetNguon;
+          const ghi_chu = tao_phan_tu(
+            'p',
+            tt === 'TU_CHOI'
+              ? `Món riêng của bạn (đề xuất công khai bị từ chối: ${du_lieu.lyDoTuChoiNguon || 'không ghi rõ lý do'}).`
+              : tt === 'CHO_DUYET'
+                ? 'Món riêng của bạn — đang chờ Quản trị viên duyệt công khai.'
+                : 'Món riêng của bạn.',
+            'private-dish-status-note',
+          );
+          const phan_hoi_rieng = tao_phan_tu('p', '', 'private-dish-feedback');
+          phan_hoi_rieng.setAttribute('role', 'status');
+          const thanh_nut = tao_phan_tu('div', undefined, 'private-dish-actions');
+
+          const sua_nut = tao_phan_tu('button', 'Sửa món riêng', 'auth-primary');
+          sua_nut.type = 'button';
+          sua_nut.onclick = () => {
+            hop_thoai.close();
+            mo_sua_de_xuat(du_lieu, 'private-edit', () => trang.tai());
+          };
+          thanh_nut.append(sua_nut);
+
+          if (tt === 'TU_CHOI') {
+            const gui_lai_nut = tao_phan_tu('button', 'Gửi duyệt lại công khai', 'auth-secondary');
+            gui_lai_nut.type = 'button';
+            gui_lai_nut.onclick = async () => {
+              if (!trang.csrf_ma_xac_thuc) return;
+              gui_lai_nut.disabled = true;
+              phan_hoi_rieng.textContent = 'Đang gửi lại đề xuất công khai…';
+              try {
+                const kq = await yeu_cau_du_lieu(`/catalog/dishes/${ma}/private/resubmit`, {
+                  method: 'POST',
+                  csrf: trang.csrf_ma_xac_thuc,
+                });
+                hien_goi_y({
+                  title: 'Đã gửi duyệt lại công khai',
+                  body: kq.message || 'Đề xuất mới đã được gửi tới Quản trị viên.',
+                });
+                tai_chi_tiet();
+              } catch (loi) {
+                phan_hoi_rieng.textContent = loi.message;
+                gui_lai_nut.disabled = false;
+              }
+            };
+            thanh_nut.append(gui_lai_nut);
+          }
+
+          const an_nut = tao_phan_tu('button', 'Ẩn món này', 'auth-secondary is-danger-outline');
+          an_nut.type = 'button';
+          an_nut.onclick = async () => {
+            if (!trang.csrf_ma_xac_thuc) return;
+            const ok = window.confirm(
+              'Ẩn món riêng này khỏi Kho món ăn và ngừng gợi ý cho thực đơn mới? Thực đơn đã lập trước đó vẫn được giữ nguyên.',
+            );
+            if (!ok) return;
+            an_nut.disabled = true;
+            phan_hoi_rieng.textContent = 'Đang ẩn món riêng…';
+            try {
+              const kq = await yeu_cau_du_lieu(`/catalog/dishes/${ma}/private`, {
+                method: 'DELETE',
+                csrf: trang.csrf_ma_xac_thuc,
+              });
+              hop_thoai.close();
+              hien_goi_y({
+                title: 'Đã ẩn món riêng',
+                body: kq.message || 'Món riêng đã được ẩn khỏi kho món ăn.',
+              });
+              trang.tai();
+            } catch (loi) {
+              phan_hoi_rieng.textContent = loi.message;
+              an_nut.disabled = false;
+            }
+          };
+          thanh_nut.append(an_nut);
+
+          hop_rieng.append(ghi_chu, thanh_nut, phan_hoi_rieng);
+          bang_noi_dung.append(hop_rieng);
+        }
+
+        // Chặn món (không gợi ý lại khi lập thực đơn)
+        if (trang.csrf_ma_xac_thuc) {
+          const hop_chan = tao_phan_tu('div', undefined, 'dish-block-bar');
+          const dang_chan = trang.chan_mon_tap.has(ma);
+          const chan_nut = tao_phan_tu(
+            'button',
+            dang_chan ? 'Đã chặn món này (bấm để bỏ chặn)' : 'Không gợi ý lại món này',
+            'auth-secondary',
+          );
+          chan_nut.type = 'button';
+          chan_nut.onclick = async () => {
+            chan_nut.disabled = true;
+            try {
+              const kq = await yeu_cau_du_lieu(`/blocked-dishes/${ma}/toggle`, {
+                method: 'POST',
+                csrf: trang.csrf_ma_xac_thuc,
+              });
+              trang.chan_mon_tap = new Set(kq.blockedDishes || []);
+              chan_nut.textContent = kq.blocked
+                ? 'Đã chặn món này (bấm để bỏ chặn)'
+                : 'Không gợi ý lại món này';
+              hien_goi_y({ title: 'Cập nhật gợi ý món', body: kq.message });
+            } finally {
+              if (chan_nut.isConnected) chan_nut.disabled = false;
+            }
+          };
+          hop_chan.append(chan_nut);
+          bang_noi_dung.append(hop_chan);
+        }
+
+        // Đánh giá & Mẹo cộng đồng cho từng món
+        const khu_dg = tao_phan_tu('section', undefined, 'dish-reviews-section');
+        khu_dg.innerHTML = '<h4>Đánh giá &amp; Mẹo cộng đồng</h4><p role="status">Đang tải đánh giá…</p>';
+        bang_noi_dung.append(khu_dg);
+        const tai_danh_gia = async () => {
+          try {
+            const dg = await yeu_cau_du_lieu(`/dishes/${ma}/reviews`);
+            if (!khu_dg.isConnected) return;
+            khu_dg.replaceChildren();
+            const tieu_de = tao_phan_tu(
+              'h4',
+              dg.totalReviews
+                ? `Đánh giá & Mẹo cộng đồng (${dg.averageRating}★ / ${dg.totalReviews} lượt)`
+                : 'Đánh giá & Mẹo cộng đồng',
+            );
+            khu_dg.append(tieu_de);
+            if (trang.csrf_ma_xac_thuc) {
+              const form = tao_phan_tu('form', undefined, 'dish-review-form');
+              const curStar = dg.myReview?.soSao || 5;
+              const curText = dg.myReview?.binhLuan || '';
+              form.innerHTML = `
+                <div class="dish-review-inputs">
+                  <label>Số sao
+                    <select name="soSao">
+                      ${[5, 4, 3, 2, 1].map((s) => `<option value="${s}"${s === curStar ? ' selected' : ''}>${'★'.repeat(s)} (${s} sao)</option>`).join('')}
+                    </select>
+                  </label>
+                  <label>Ảnh thành phẩm (tùy chọn)
+                    <input type="file" name="anhThanhPham" accept="image/jpeg,image/png,image/webp">
+                  </label>
+                </div>
+                <label>Bình luận / Mẹo biến tấu
+                  <textarea name="binhLuan" rows="2" maxlength="1000" placeholder="Chia sẻ cảm nhận hoặc mẹo nấu ngon hơn…"></textarea>
+                </label>
+                <p class="dish-review-status" role="status"></p>
+                <button type="submit" class="auth-primary">${dg.myReview ? 'Cập nhật đánh giá' : 'Gửi đánh giá'}</button>
+              `;
+              form.binhLuan.value = curText;
+              const st = form.querySelector('.dish-review-status');
+              const btn = form.querySelector('button[type="submit"]');
+              form.onsubmit = async (e) => {
+                e.preventDefault();
+                btn.disabled = true;
+                st.textContent = 'Đang lưu đánh giá…';
+                try {
+                  let photoUrl = dg.myReview?.duongDanAnh || null;
+                  const file = form.anhThanhPham.files?.[0];
+                  if (file) {
+                    const dataUrl = await new Promise((resolve, reject) => {
+                      const reader = new FileReader();
+                      reader.onload = () => resolve(reader.result);
+                      reader.onerror = () => reject(new Error('Không đọc được tệp ảnh.'));
+                      reader.readAsDataURL(file);
+                    });
+                    photoUrl = await luu_anh(dataUrl, trang.csrf_ma_xac_thuc);
+                  }
+                  await yeu_cau_du_lieu(`/dishes/${ma}/reviews`, {
+                    method: 'PUT',
+                    csrf: trang.csrf_ma_xac_thuc,
+                    body: {
+                      soSao: Number(form.soSao.value),
+                      binhLuan: form.binhLuan.value.trim() || null,
+                      duongDanAnh: photoUrl,
+                    },
+                  });
+                  await tai_danh_gia();
+                } catch (err) {
+                  st.textContent = err.message || 'Chưa lưu được đánh giá.';
+                  btn.disabled = false;
+                }
+              };
+              khu_dg.append(form);
+            }
+            if (dg.items?.length) {
+              const ul = tao_phan_tu('ul', undefined, 'dish-review-list');
+              for (const item of dg.items) {
+                const li = tao_phan_tu('li', undefined, 'dish-review-item');
+                li.append(
+                  tao_phan_tu('strong', `${item.hoTen} · ${'★'.repeat(item.soSao)}`),
+                );
+                if (item.binhLuan) li.append(tao_phan_tu('p', item.binhLuan));
+                if (item.duongDanAnh) {
+                  const img = document.createElement('img');
+                  img.src = item.duongDanAnh;
+                  img.alt = `Ảnh thành phẩm từ ${item.hoTen}`;
+                  img.className = 'dish-review-photo';
+                  img.loading = 'lazy';
+                  li.append(img);
+                }
+                ul.append(li);
+              }
+              khu_dg.append(ul);
+            } else {
+              khu_dg.append(tao_phan_tu('p', 'Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ!'));
+            }
+          } catch {
+            if (khu_dg.isConnected)
+              khu_dg.replaceChildren(tao_phan_tu('p', 'Chưa tải được đánh giá món ăn.'));
+          }
+        };
+        tai_danh_gia();
       } catch (loi) {
         if (!hop_thoai.isConnected) return;
         bang_noi_dung.textContent = loi.message;
@@ -231,7 +476,12 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
     try {
       const q = trang.vung_chua.querySelector('[name=q]').value;
       let du_lieu;
-      if (trang.chi_yeu_thich || trang.dang_chon_loai) {
+      if (
+        trang.chi_yeu_thich ||
+        trang.chi_mon_rieng ||
+        trang.dang_chon_loai ||
+        trang.dang_chon_muc_tieu
+      ) {
         const dau = await yeu_cau_du_lieu(`/catalog/dishes?q=${encodeURIComponent(q)}&page=1`);
         if (!trang.vung_chua.isConnected || yeu_cau !== trang.thu_tu) return;
         const lon_nhat_cac_trang = dau.totalPages || 1;
@@ -251,7 +501,9 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         const tat_ca_cac_muc = [...dau.items, ...rest.flatMap((r) => r.items)].filter(
           (dong) =>
             (!trang.chi_yeu_thich || trang.yeu_thich_tap.has(dong.maMon)) &&
-            (!trang.dang_chon_loai || dong.loaiMon === trang.dang_chon_loai),
+            (!trang.chi_mon_rieng || dong.trangThai === 'RIENG_TU') &&
+            (!trang.dang_chon_loai || dong.loaiMon === trang.dang_chon_loai) &&
+            (!trang.dang_chon_muc_tieu || dong.mucTieuDinhDuong === trang.dang_chon_muc_tieu),
         );
         const trang_kich_thuoc = 21;
         const tong_cac_trang = Math.max(1, Math.ceil(tat_ca_cac_muc.length / trang_kich_thuoc));
@@ -291,7 +543,8 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         anh.loading = 'lazy';
         const isChay = dong.loaiChayMan === 'CHAY';
         const la_rieng = dong.trangThai === 'RIENG_TU';
-        const nhan = (isChay ? 'Chay' : 'Mặn') + (la_rieng ? ' / Món riêng' : '');
+        const calo_nhan = dong.calo != null ? ` · ${dong.calo} kcal` : '';
+        const nhan = (isChay ? 'Chay' : 'Mặn') + (la_rieng ? ' / Món riêng' : '') + calo_nhan;
         const loai_nhan = tao_phan_tu(
           'span',
           nhan,

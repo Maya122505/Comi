@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from decimal import Decimal
 
 import sqlalchemy as sa
 
@@ -220,12 +221,16 @@ class DichVuNguyenLieu:
         if validate_only:
             return None
         if old:
+            old_price = Decimal(str(old["giaThamChieu"])) if old.get("giaThamChieu") is not None else None
+            new_price = Decimal(str(cac_gia_tri["giaThamChieu"]))
             ket_noi.execute(
                 DichVuHoSo.lay_bang("NguyenLieu")
                 .update()
                 .where(DichVuHoSo.lay_bang("NguyenLieu").c.maNguyenLieu == identity)
                 .values(**cac_gia_tri)
             )
+            if old_price is not None and old_price != new_price:
+                self._ghi_lich_su_gia(identity, old_price, new_price, None, "Cập nhật đơn lẻ từ QTV")
         else:
             identity = ket_noi.execute(
                 DichVuHoSo.lay_bang("NguyenLieu")
@@ -264,3 +269,199 @@ class DichVuNguyenLieu:
             .values(trangThai="NGUNG_SU_DUNG")
         )
         return self.lay_chi_tiet(identity)
+
+    def _ghi_lich_su_gia(self, ma_nguyen_lieu, gia_cu, gia_moi, ma_nguoi_sua=None, ly_do=None):
+        import datetime as dt
+
+        ls = DichVuHoSo.lay_bang("LichSuGiaNguyenLieu")
+        self.ket_noi.execute(
+            ls.insert().values(
+                maNguyenLieu=ma_nguyen_lieu,
+                giaCu=gia_cu,
+                giaMoi=gia_moi,
+                maNguoiSua=ma_nguoi_sua,
+                lyDo=(ly_do or "").strip()[:200] or None,
+                ngayCapNhat=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None),
+            )
+        )
+
+    def cap_nhat_gia_hang_loat(self, ma_nguoi_sua, phan_tram, ma_nhom=None, ly_do=None):
+        from decimal import ROUND_HALF_UP
+
+        ket_noi = self.ket_noi
+        pct = Decimal(str(phan_tram))
+        if pct < Decimal("-50") or pct > Decimal("100") or pct == 0:
+            raise auth.AuthError(
+                422,
+                "INVALID_PERCENT",
+                "Phần trăm điều chỉnh phải khác 0 và nằm trong khoảng -50% đến +100%.",
+            )
+        nl = DichVuHoSo.lay_bang("NguyenLieu")
+        stmt = sa.select(nl.c.maNguyenLieu, nl.c.giaThamChieu).where(
+            nl.c.trangThai == "DANG_SU_DUNG", nl.c.giaThamChieu.is_not(None)
+        )
+        if ma_nhom is not None:
+            stmt = stmt.where(nl.c.maNhom == ma_nhom)
+        rows = ket_noi.execute(stmt).mappings().all()
+        factor = Decimal("1") + (pct / Decimal("100"))
+        reason_txt = (ly_do or "").strip() or f"Điều chỉnh hàng loạt {pct:+}%"
+        updated = 0
+        for r in rows:
+            old_p = Decimal(str(r["giaThamChieu"]))
+            raw_new = old_p * factor
+            if raw_new >= Decimal("1000"):
+                new_p = (raw_new / Decimal("1000")).quantize(
+                    Decimal("1"), rounding=ROUND_HALF_UP
+                ) * Decimal("1000")
+            else:
+                new_p = raw_new.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+            if new_p < 0:
+                new_p = Decimal("0")
+            if new_p != old_p:
+                ket_noi.execute(
+                    nl.update()
+                    .where(nl.c.maNguyenLieu == r["maNguyenLieu"])
+                    .values(giaThamChieu=new_p)
+                )
+                self._ghi_lich_su_gia(r["maNguyenLieu"], old_p, new_p, ma_nguoi_sua, reason_txt)
+                updated += 1
+        return {
+            "updated": updated,
+            "percent": str(pct),
+            "message": f"Đã cập nhật giá cho {updated} nguyên liệu ({pct:+}%).",
+        }
+
+    def lich_su_gia(self, ma_nguyen_lieu):
+        ls = DichVuHoSo.lay_bang("LichSuGiaNguyenLieu")
+        tk = DichVuHoSo.lay_bang("TaiKhoan")
+        rows = (
+            self.ket_noi.execute(
+                sa.select(
+                    ls.c.maLichSu,
+                    ls.c.giaCu,
+                    ls.c.giaMoi,
+                    ls.c.lyDo,
+                    ls.c.ngayCapNhat,
+                    tk.c.hoTen.label("nguoiSua"),
+                )
+                .select_from(ls.outerjoin(tk, tk.c.maTaiKhoan == ls.c.maNguoiSua))
+                .where(ls.c.maNguyenLieu == ma_nguyen_lieu)
+                .order_by(ls.c.maLichSu.desc())
+                .limit(30)
+            )
+            .mappings()
+            .all()
+        )
+        return {
+            "maNguyenLieu": ma_nguyen_lieu,
+            "items": [
+                {
+                    "maLichSu": r["maLichSu"],
+                    "giaCu": str(r["giaCu"]) if r["giaCu"] is not None else None,
+                    "giaMoi": str(r["giaMoi"]),
+                    "lyDo": r["lyDo"],
+                    "nguoiSua": r["nguoiSua"] or "Quản trị viên",
+                    "ngayCapNhat": str(r["ngayCapNhat"]),
+                }
+                for r in rows
+            ],
+        }
+
+    def danh_sach_bao_gia(self, trang_thai=None):
+        bg = DichVuHoSo.lay_bang("BaoGiaThiTruong")
+        nl = DichVuHoSo.lay_bang("NguyenLieu")
+        dv = DichVuHoSo.lay_bang("DonVi")
+        tk = DichVuHoSo.lay_bang("TaiKhoan")
+        stmt = (
+            sa.select(
+                bg.c.maBaoGia,
+                bg.c.maNguyenLieu,
+                nl.c.tenNguyenLieu,
+                nl.c.giaThamChieu.label("giaHienTai"),
+                dv.c.kyHieu.label("donViTinhGia"),
+                bg.c.giaDeXuat,
+                bg.c.khuVuc,
+                bg.c.ghiChu,
+                bg.c.trangThai,
+                bg.c.ngayTao,
+                tk.c.hoTen.label("nguoiGui"),
+            )
+            .select_from(
+                bg.join(nl, nl.c.maNguyenLieu == bg.c.maNguyenLieu)
+                .join(dv, dv.c.maDonVi == nl.c.maDonViTinhGia)
+                .join(tk, tk.c.maTaiKhoan == bg.c.maTaiKhoan)
+            )
+            .order_by(bg.c.maBaoGia.desc())
+            .limit(100)
+        )
+        if trang_thai in ("CHO_DUYET", "DA_DUYET", "TU_CHOI"):
+            stmt = stmt.where(bg.c.trangThai == trang_thai)
+        rows = self.ket_noi.execute(stmt).mappings().all()
+        return {
+            "items": [
+                {
+                    "maBaoGia": r["maBaoGia"],
+                    "maNguyenLieu": r["maNguyenLieu"],
+                    "tenNguyenLieu": r["tenNguyenLieu"],
+                    "giaHienTai": str(r["giaHienTai"]) if r["giaHienTai"] is not None else None,
+                    "donViTinhGia": r["donViTinhGia"],
+                    "giaDeXuat": str(r["giaDeXuat"]),
+                    "khuVuc": r["khuVuc"],
+                    "ghiChu": r["ghiChu"],
+                    "trangThai": r["trangThai"],
+                    "nguoiGui": r["nguoiGui"],
+                    "ngayTao": str(r["ngayTao"]),
+                }
+                for r in rows
+            ]
+        }
+
+    def duyet_bao_gia(self, ma_qtv, ma_bao_gia, chap_nhan: bool):
+        import datetime as dt
+
+        ket_noi = self.ket_noi
+        bg = DichVuHoSo.lay_bang("BaoGiaThiTruong")
+        nl = DichVuHoSo.lay_bang("NguyenLieu")
+        dong = (
+            ket_noi.execute(sa.select(bg).where(bg.c.maBaoGia == ma_bao_gia))
+            .mappings()
+            .one_or_none()
+        )
+        if dong is None or dong["trangThai"] != "CHO_DUYET":
+            raise auth.AuthError(
+                404, "REPORT_NOT_FOUND", "Không tìm thấy báo giá đang chờ duyệt."
+            )
+        now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+        new_state = "DA_DUYET" if chap_nhan else "TU_CHOI"
+        updated = ket_noi.execute(
+            bg.update()
+            .where(bg.c.maBaoGia == ma_bao_gia, bg.c.trangThai == "CHO_DUYET")
+            .values(trangThai=new_state, maNguoiDuyet=ma_qtv, ngayDuyet=now)
+        )
+        if updated.rowcount == 0:
+            raise auth.AuthError(
+                404, "REPORT_NOT_FOUND", "Không tìm thấy báo giá đang chờ duyệt."
+            )
+        if chap_nhan:
+            old_price = ket_noi.execute(
+                sa.select(nl.c.giaThamChieu).where(nl.c.maNguyenLieu == dong["maNguyenLieu"])
+            ).scalar_one_or_none()
+            new_price = Decimal(str(dong["giaDeXuat"]))
+            ket_noi.execute(
+                nl.update()
+                .where(nl.c.maNguyenLieu == dong["maNguyenLieu"])
+                .values(giaThamChieu=new_price)
+            )
+            ly_do = f"Duyệt báo giá chợ #{ma_bao_gia}" + (
+                f" ({dong['khuVuc']})" if dong.get("khuVuc") else ""
+            )
+            self._ghi_lich_su_gia(dong["maNguyenLieu"], old_price, new_price, ma_qtv, ly_do)
+        return {
+            "maBaoGia": ma_bao_gia,
+            "trangThai": new_state,
+            "message": (
+                "Đã duyệt báo giá và cập nhật giá tham chiếu hệ thống!"
+                if chap_nhan
+                else "Đã từ chối báo giá."
+            ),
+        }

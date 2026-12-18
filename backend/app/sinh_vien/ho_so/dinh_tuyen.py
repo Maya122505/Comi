@@ -70,6 +70,13 @@ class Avoid(Body):
     khongMuonAn: list[IngredientId]
 
 
+class Nutrition(Body):
+    mucTieuDinhDuong: Literal["GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY"] | None = None
+    mucTieuCaloNgay: Annotated[int, Field(strict=True, ge=800, le=6000)] | None = None
+    doiTuongSuDung: Literal["SINH_VIEN", "VAN_PHONG", "GIA_DINH", "TAP_GYM"] | None = None
+    cheDoSucKhoe: Literal["BINH_THUONG", "IT_TINH_BOT", "GIAU_DAM", "IT_BEO"] | None = None
+
+
 @router.get("/profile")
 def get_profile(request: Request, response: Response):
     with lay_bo_ket_noi(request).begin() as cn:
@@ -105,6 +112,11 @@ def diet(body: Diet, request: Request, response: Response):
 @router.put("/profile/avoid")
 def avoid(body: Avoid, request: Request, response: Response):
     return update_profile(request, response, "avoid", body)
+
+
+@router.put("/profile/nutrition")
+def nutrition(body: Nutrition, request: Request, response: Response):
+    return update_profile(request, response, "nutrition", body)
 
 
 @router.get("/catalog/tools")

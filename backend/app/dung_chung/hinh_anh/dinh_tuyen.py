@@ -68,7 +68,7 @@ def store_image(data):
 @router.post("/api/images", status_code=201)
 async def upload(request: Request):
     with lay_bo_ket_noi(request).begin() as cn:
-        lay_phien(cn, request, True)
+        lay_phien(cn, request, True, role=None)
     data = bytearray()
     async for chunk in request.stream():
         data.extend(chunk)

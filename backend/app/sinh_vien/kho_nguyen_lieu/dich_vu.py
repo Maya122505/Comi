@@ -1,5 +1,6 @@
 """Student persistent pantry inventory (TuLanhSinhVien) and favorite dishes (MonYeuThich)."""
 
+import datetime as dt
 from collections import defaultdict
 from decimal import Decimal
 from fractions import Fraction
@@ -76,6 +77,7 @@ class DichVuKhoNguyenLieu:
                     p.c.maDonVi,
                     u.c.kyHieu,
                     p.c.ghiChu,
+                    p.c.hanSuDung,
                     p.c.ngayCapNhat,
                 )
                 .select_from(
@@ -89,6 +91,35 @@ class DichVuKhoNguyenLieu:
             .mappings()
             .all()
         )
+        cac_ma = [r["maNguyenLieu"] for r in cac_dong]
+        units_by_ing = defaultdict(list)
+        if cac_ma:
+            nldv = DichVuKhoNguyenLieu.lay_bang("NguyenLieuDonVi")
+            for ur in (
+                ket_noi.execute(
+                    sa.select(nldv.c.maNguyenLieu, u.c.maDonVi, u.c.kyHieu)
+                    .select_from(nldv.join(u, u.c.maDonVi == nldv.c.maDonVi))
+                    .where(nldv.c.maNguyenLieu.in_(cac_ma))
+                    .order_by(u.c.maDonVi)
+                )
+                .mappings()
+                .all()
+            ):
+                units_by_ing[ur["maNguyenLieu"]].append(
+                    {"maDonVi": ur["maDonVi"], "kyHieu": ur["kyHieu"]}
+                )
+        today = dt.datetime.now(dt.timezone.utc).date()
+
+        def _expiry_state(d):
+            if d is None:
+                return None
+            days = (d - today).days
+            if days < 0:
+                return "HET_HAN"
+            if days <= 3:
+                return "SAP_HET_HAN"
+            return "CON_HAN"
+
         return [
             {
                 "maNguyenLieu": r["maNguyenLieu"],
@@ -98,6 +129,9 @@ class DichVuKhoNguyenLieu:
                 "maDonVi": r["maDonVi"],
                 "kyHieu": r["kyHieu"],
                 "ghiChu": r["ghiChu"],
+                "hanSuDung": r["hanSuDung"].isoformat() if r.get("hanSuDung") else None,
+                "trangThaiHan": _expiry_state(r.get("hanSuDung")),
+                "units": units_by_ing.get(r["maNguyenLieu"], []),
             }
             for r in cac_dong
         ]
@@ -109,6 +143,7 @@ class DichVuKhoNguyenLieu:
         so_luong: Decimal | None = None,
         ma_don_vi: int | None = None,
         ghi_chu: str | None = None,
+        han_su_dung: dt.date | None = None,
     ) -> dict:
         ket_noi = self.ket_noi
         ing = (
@@ -151,6 +186,7 @@ class DichVuKhoNguyenLieu:
                     soLuong=so_luong,
                     maDonVi=ma_don_vi,
                     ghiChu=clean_note,
+                    hanSuDung=han_su_dung,
                     ngayCapNhat=thoi_diem_hien_tai,
                 )
             )
@@ -162,6 +198,7 @@ class DichVuKhoNguyenLieu:
                     soLuong=so_luong,
                     maDonVi=ma_don_vi,
                     ghiChu=clean_note,
+                    hanSuDung=han_su_dung,
                     ngayCapNhat=thoi_diem_hien_tai,
                 )
             )
@@ -224,6 +261,51 @@ class DichVuKhoNguyenLieu:
             "maMon": ma_mon,
             "favorite": added,
             "favorites": self.lay_mon_yeu_thich(ma_tai_khoan),
+            "message": msg,
+        }
+
+    def lay_mon_khong_thich(self, ma_tai_khoan: int) -> list[int]:
+        ket_noi = self.ket_noi
+        b = DichVuKhoNguyenLieu.lay_bang("MonKhongThich")
+        return list(
+            ket_noi.execute(
+                sa.select(b.c.maMon)
+                .where(b.c.maTaiKhoan == ma_tai_khoan)
+                .order_by(b.c.ngayTao.desc())
+            ).scalars()
+        )
+
+    def doi_chan_mon(self, ma_tai_khoan: int, ma_mon: int) -> dict:
+        ket_noi = self.ket_noi
+        mon_an = ket_noi.execute(
+            sa.select(DichVuKhoNguyenLieu.lay_bang("MonAn").c.maMon).where(
+                DichVuKhoNguyenLieu.lay_bang("MonAn").c.maMon == ma_mon
+            )
+        ).one_or_none()
+        if mon_an is None:
+            raise auth.AuthError(404, "DISH_NOT_FOUND", "Không tìm thấy món ăn.")
+        b = DichVuKhoNguyenLieu.lay_bang("MonKhongThich")
+        hien_co = ket_noi.execute(
+            sa.select(b.c.maMon).where(b.c.maTaiKhoan == ma_tai_khoan, b.c.maMon == ma_mon)
+        ).one_or_none()
+        if hien_co is None:
+            ket_noi.execute(
+                b.insert().values(
+                    maTaiKhoan=ma_tai_khoan, maMon=ma_mon, ngayTao=auth.DichVuXacThuc.gio_utc()
+                )
+            )
+            f = DichVuKhoNguyenLieu.lay_bang("MonYeuThich")
+            ket_noi.execute(f.delete().where(f.c.maTaiKhoan == ma_tai_khoan, f.c.maMon == ma_mon))
+            blocked = True
+            msg = "Đã chặn món này — Comi sẽ không gợi ý lại khi lập thực đơn."
+        else:
+            ket_noi.execute(b.delete().where(b.c.maTaiKhoan == ma_tai_khoan, b.c.maMon == ma_mon))
+            blocked = False
+            msg = "Đã bỏ chặn món này."
+        return {
+            "maMon": ma_mon,
+            "blocked": blocked,
+            "blockedDishes": self.lay_mon_khong_thich(ma_tai_khoan),
             "message": msg,
         }
 
@@ -561,4 +643,168 @@ class DichVuKhoNguyenLieu:
             "message": f"Đã đánh dấu sẵn {len(added_names)} gia vị & gạo cơ bản trong tủ lạnh!"
             if added_names
             else "Các gia vị & gạo cơ bản đều đã có sẵn trong tủ lạnh của bạn.",
+        }
+
+    def goi_y_mon_tu_tu_lanh(self, ma_tai_khoan: int) -> dict:
+        """Zero-Waste Cooking: suggest dishes cookable right now or missing only 1-2 main ingredients,
+        prioritizing recipes that rescue expiring pantry items."""
+        from backend.app.dung_chung.com_kem import com_kem as rice_side
+        from backend.app.dung_chung.cong_thuc import quyen_xem as private_recipes
+
+        ket_noi = self.ket_noi
+        pantry_items = self.lay_kho(ma_tai_khoan)
+        if not pantry_items:
+            return {"pantryCount": 0, "expiringCount": 0, "readyNow": [], "almostReady": []}
+
+        pantry_codes = {it["maNguyenLieu"] for it in pantry_items}
+        expiring_map = {
+            it["maNguyenLieu"]: it["tenNguyenLieu"]
+            for it in pantry_items
+            if it.get("trangThaiHan") in ("SAP_HET_HAN", "HET_HAN")
+        }
+
+        ho_so_tbl = DichVuKhoNguyenLieu.lay_bang("HoSoAnUong")
+        avoid_tbl = DichVuKhoNguyenLieu.lay_bang("NguyenLieuCanTranh")
+        avoid_codes = set(
+            ket_noi.execute(
+                sa.select(avoid_tbl.c.maNguyenLieu)
+                .join(ho_so_tbl, ho_so_tbl.c.maHoSo == avoid_tbl.c.maHoSo)
+                .where(ho_so_tbl.c.maTaiKhoan == ma_tai_khoan)
+            ).scalars()
+        )
+        blocked_dishes = set(self.lay_mon_khong_thich(ma_tai_khoan))
+
+        nhom_tbl = DichVuKhoNguyenLieu.lay_bang("NhomNguyenLieu")
+        seasoning_groups = set(
+            ket_noi.execute(
+                sa.select(nhom_tbl.c.maNhom).where(nhom_tbl.c.tenNhom == "Gia vị")
+            ).scalars()
+        )
+
+        mon_tbl = DichVuKhoNguyenLieu.lay_bang("MonAn")
+        pb_tbl = DichVuKhoNguyenLieu.lay_bang("PhienBanMon")
+        ct_tbl = DichVuKhoNguyenLieu.lay_bang("CongThucNguyenLieu")
+        nl_tbl = DichVuKhoNguyenLieu.lay_bang("NguyenLieu")
+        rice_ids = {r["maMon"] for r in rice_side.ComKem.danh_sach_ma()}
+
+        dishes = (
+            ket_noi.execute(
+                sa.select(
+                    mon_tbl.c.maMon,
+                    pb_tbl.c.maPhienBan,
+                    pb_tbl.c.tenMon,
+                    pb_tbl.c.loaiChayMan,
+                    pb_tbl.c.loaiMon,
+                    pb_tbl.c.duongDanAnh,
+                    pb_tbl.c.calo,
+                    pb_tbl.c.thoiGianNau,
+                )
+                .join(pb_tbl, pb_tbl.c.maMon == mon_tbl.c.maMon)
+                .where(
+                    private_recipes.QuyenXemMonAn.dieu_kien_duoc_xem(mon_tbl, ma_tai_khoan),
+                    pb_tbl.c.trangThaiPhienBan == "HIEU_LUC",
+                )
+            )
+            .mappings()
+            .all()
+        )
+        pb_ids = [
+            d["maPhienBan"]
+            for d in dishes
+            if d["maMon"] not in rice_ids and d["maMon"] not in blocked_dishes
+        ]
+        if not pb_ids:
+            return {
+                "pantryCount": len(pantry_items),
+                "expiringCount": len(expiring_map),
+                "readyNow": [],
+                "almostReady": [],
+            }
+
+        recipe_rows = (
+            ket_noi.execute(
+                sa.select(
+                    ct_tbl.c.maPhienBan,
+                    ct_tbl.c.maNguyenLieu,
+                    nl_tbl.c.tenNguyenLieu,
+                    nl_tbl.c.maNhom,
+                )
+                .join(nl_tbl, nl_tbl.c.maNguyenLieu == ct_tbl.c.maNguyenLieu)
+                .where(ct_tbl.c.maPhienBan.in_(pb_ids))
+            )
+            .mappings()
+            .all()
+        )
+        by_pb: dict[int, list] = {}
+        for r in recipe_rows:
+            by_pb.setdefault(r["maPhienBan"], []).append(r)
+
+        ready_now = []
+        almost_ready = []
+        for d in dishes:
+            if d["maMon"] in rice_ids or d["maMon"] in blocked_dishes:
+                continue
+            ings = by_pb.get(d["maPhienBan"], [])
+            if not ings:
+                continue
+            if any(r["maNguyenLieu"] in avoid_codes for r in ings):
+                continue
+
+            main_ings = [
+                r
+                for r in ings
+                if r["maNhom"] not in seasoning_groups
+                and (r["tenNguyenLieu"] or "").strip().lower() != "nước lọc"
+            ]
+            if not main_ings:
+                continue
+
+            have_names = []
+            missing_names = []
+            rescued_names = []
+            for r in main_ings:
+                code = r["maNguyenLieu"]
+                if code in pantry_codes:
+                    have_names.append(r["tenNguyenLieu"])
+                    if code in expiring_map:
+                        rescued_names.append(r["tenNguyenLieu"])
+                else:
+                    missing_names.append(r["tenNguyenLieu"])
+
+            if not have_names:
+                continue
+
+            card = {
+                "maMon": d["maMon"],
+                "tenMon": d["tenMon"],
+                "loaiChayMan": d["loaiChayMan"],
+                "loaiMon": d["loaiMon"],
+                "duongDanAnh": d["duongDanAnh"],
+                "calo": d["calo"],
+                "thoiGianNau": d["thoiGianNau"],
+                "soDaCo": len(have_names),
+                "tongChinh": len(main_ings),
+                "daCo": have_names,
+                "conThieu": missing_names,
+                "giaiCuuSapHetHan": rescued_names,
+            }
+            if len(missing_names) == 0:
+                ready_now.append(card)
+            elif len(missing_names) <= 2:
+                almost_ready.append(card)
+
+        ready_now.sort(key=lambda x: (-len(x["giaiCuuSapHetHan"]), -x["soDaCo"], x["tenMon"]))
+        almost_ready.sort(
+            key=lambda x: (
+                -len(x["giaiCuuSapHetHan"]),
+                len(x["conThieu"]),
+                -x["soDaCo"],
+                x["tenMon"],
+            )
+        )
+        return {
+            "pantryCount": len(pantry_items),
+            "expiringCount": len(expiring_map),
+            "readyNow": ready_now[:12],
+            "almostReady": almost_ready[:12],
         }

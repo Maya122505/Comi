@@ -1,4 +1,24 @@
-import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261207-v4';
+import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261217-rc1';
+
+const _activePickers = new Set();
+let _pickerDocBound = false;
+function _dang_ky_dong_ngoai(khung, dong_hop_noi) {
+  _activePickers.add({ khung, dong_hop_noi });
+  if (!_pickerDocBound && typeof document !== 'undefined') {
+    _pickerDocBound = true;
+    document.addEventListener('click', (e) => {
+      for (const entry of _activePickers) {
+        if (!entry.khung.isConnected) {
+          _activePickers.delete(entry);
+          continue;
+        }
+        if (!entry.khung.contains(e.target)) {
+          entry.dong_hop_noi();
+        }
+      }
+    });
+  }
+}
 
 // Comi Custom Datepicker Component
 // Replaces ugly native browser datepicker popup with a warm, elegant Comi calendar dropdown.
@@ -269,11 +289,7 @@ function cai_dat_chon_ngay(o_nhap) {
   };
 
   // Close when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!khung.contains(e.target)) {
-      dong_hop_noi();
-    }
-  });
+  _dang_ky_dong_ngoai(khung, dong_hop_noi);
 
   // Close on Escape key
   khung.addEventListener('keydown', (e) => {
@@ -493,9 +509,7 @@ function cai_dat_chon_thang(o_nhap) {
     if (hop_noi.hidden) mo_hop_noi();
     else dong_hop_noi();
   };
-  document.addEventListener('click', (e) => {
-    if (!khung.contains(e.target)) dong_hop_noi();
-  });
+  _dang_ky_dong_ngoai(khung, dong_hop_noi);
   khung.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !hop_noi.hidden) {
       e.stopPropagation();

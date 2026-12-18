@@ -1276,3 +1276,46 @@ input[type="file"]::file-selector-button:hover {
   background: #f3e3d1;
   border-color: #d6b491;
 }
+
+.account-popover-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink, #2d241e);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.account-popover-action:hover {
+  background: var(--page, #fffaf5);
+}
+.temp-password-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+.temp-password-value {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--page, #fffaf5);
+  border: 1px solid var(--line, #e6dccf);
+  font-weight: 700;
+  user-select: all;
+}
+.pantry-expiry-alert {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary, #cc010a) 8%, var(--card, #ffffff));
+  border: 1px solid color-mix(in srgb, var(--primary, #cc010a) 28%, var(--line, #e6dccf));
+  color: var(--ink, #2d241e);
+  font-size: var(--workspace-secondary, 15px);
+}

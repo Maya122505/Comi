@@ -1,5 +1,5 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261207-v4';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261217-rc1';
 let tiep_theo_hop_thoai_ma = 0;
 
 // Shared presentation for existing student dialogs; native modal/focus behavior stays intact.
@@ -71,13 +71,13 @@ function dinh_dang_so_luong(goc, don_vi = '') {
   if (isNaN(gia_tri) || gia_tri <= 0) return `${goc} ${u}`.trim();
   const uLower = u.toLowerCase();
 
-  // Grams / Milliliters: round decimals to natural approximate values
+  // Grams / Milliliters: round decimals cleanly without verbose prefixes
   if (uLower === 'g' || uLower === 'ml') {
     if (Math.abs(gia_tri - Math.round(gia_tri)) < 0.01) {
       return `${Math.round(gia_tri)} ${u}`;
     }
     const da_lam_tron = Math.max(1, Math.round(gia_tri / 5) * 5);
-    return `khoảng ${da_lam_tron} ${u}`;
+    return `${da_lam_tron} ${u}`;
   }
 
   // Exact integers
@@ -87,7 +87,7 @@ function dinh_dang_so_luong(goc, don_vi = '') {
   const phan_nguyen = Math.floor(gia_tri);
   const phan_le = gia_tri - phan_nguyen;
 
-  // Map fraction to common cooking ratios
+  // Compact friendly fractions (e.g. 1/2 quả, 1/4 mcf, 1,5 mc)
   let phan_le_van_ban = '';
   if (phan_le >= 0.44 && phan_le <= 0.56) {
     phan_le_van_ban = '1/2';
@@ -99,39 +99,24 @@ function dinh_dang_so_luong(goc, don_vi = '') {
     phan_le_van_ban = '1/4';
   } else if (phan_le >= 0.73 && phan_le <= 0.79) {
     phan_le_van_ban = '3/4';
-  } else if (phan_le >= 0.18 && phan_le <= 0.22) {
-    phan_le_van_ban = '1/5';
-  } else if (phan_le >= 0.1 && phan_le <= 0.16) {
-    phan_le_van_ban = '1/8';
   } else if (phan_le >= 0.88) {
     return `${phan_nguyen + 1} ${u}`.trim();
   } else if (phan_le <= 0.06) {
     return `${phan_nguyen || 1} ${u}`.trim();
   }
-  const isCountable =
-    /^(quả|trái|củ|bó|miếng|cây|bắp|tép|nhánh|con|lát|bát|chén|lon|bìa|nải)$/i.test(uLower);
-  const isKg = /^(kg|kí|ký)$/i.test(uLower);
-  const isLang = /^(lạng)$/i.test(uLower);
   if (phan_le_van_ban) {
     if (phan_nguyen === 0) {
-      if (phan_le_van_ban === '1/2') {
-        if (isCountable) return `1/2 (nửa) ${u}`.trim();
-        if (isKg) return `1/2 kg (nửa ký)`;
-        if (isLang) return `1/2 lạng (nửa lạng)`;
-        return `1/2 ${u}`.trim();
-      }
       return `${phan_le_van_ban} ${u}`.trim();
-    } else {
-      if (phan_le_van_ban === '1/2') {
-        if (phan_nguyen === 1 && (isCountable || isKg || isLang))
-          return `1 1/2 (1 rưỡi) ${u}`.trim();
-        return `${phan_nguyen} 1/2 ${u}`.trim();
-      }
-      return `${phan_nguyen} ${phan_le_van_ban} ${u}`.trim();
     }
+    if (phan_le_van_ban === '1/2') {
+      return `${phan_nguyen},5 ${u}`.trim();
+    }
+    return `${phan_nguyen} ${phan_le_van_ban} ${u}`.trim();
   }
-  const clean = String(Math.round(gia_tri * 10) / 10).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
-  return `khoảng ${clean} ${u}`.trim();
+  const clean = String(Math.round(gia_tri * 10) / 10)
+    .replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1')
+    .replace('.', ',');
+  return `${clean} ${u}`.trim();
 }
 export { dinh_dang_so_luong };
 function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
@@ -229,6 +214,27 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
       iconName: 'clock',
       text: thoi_gian,
     });
+  const muc_tieu_cac_ten = {
+    GIAM_CAN: 'Giảm cân',
+    TANG_CAN: 'Tăng cân',
+    CAN_BANG: 'Cân bằng',
+    HEALTHY: 'Healthy',
+  };
+  const dinh_duong_cac_muc = [];
+  if (du_lieu.calo != null) dinh_duong_cac_muc.push(`${du_lieu.calo} kcal`);
+  if (du_lieu.dam != null) dinh_duong_cac_muc.push(`Đạm ${Number(du_lieu.dam)}g`);
+  if (du_lieu.tinhBot != null) dinh_duong_cac_muc.push(`Tinh bột ${Number(du_lieu.tinhBot)}g`);
+  if (du_lieu.chatBeo != null) dinh_duong_cac_muc.push(`Béo ${Number(du_lieu.chatBeo)}g`);
+  if (du_lieu.mucTieuDinhDuong) {
+    dinh_duong_cac_muc.push(
+      `Mục tiêu: ${muc_tieu_cac_ten[du_lieu.mucTieuDinhDuong] || du_lieu.mucTieuDinhDuong}`,
+    );
+  }
+  if (dinh_duong_cac_muc.length) {
+    thong_tin_cac_muc.push({
+      text: dinh_duong_cac_muc.join(' · '),
+    });
+  }
   if (difficulty)
     thong_tin_cac_muc.push({
       iconName: 'gauge',
@@ -247,19 +253,143 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
   }
   hero.append(heroInfo);
   bang_noi_dung.append(hero);
+  if (du_lieu.coNguyenLieuCanTranh) {
+    const warn = n(
+      'div',
+      `⚠️ Món này có ${du_lieu.soNguyenLieuCanTranh || 1} nguyên liệu nằm trong danh sách Cần tránh của bạn. Hãy xem đánh dấu và gợi ý thay thế bên dưới.`,
+      'recipe-avoid-banner',
+    );
+    warn.setAttribute('role', 'alert');
+    bang_noi_dung.append(warn);
+  }
   const cac_cot = n('div', '', 'student-recipe-columns');
   const facts = n('div', '', 'student-recipe-facts');
   const cac_nguyen_lieu = n('section', '', 'recipe-section-ingredients');
-  cac_nguyen_lieu.append(n('h4', 'Nguyên liệu'));
-  const danh_sach = n('ul', '', 'recipe-ingredients-list');
-  for (const muc of du_lieu.ingredients || []) {
-    const dong = n('li', '', 'recipe-ingredient');
-    const don_vi_van_ban = muc.donVi || '';
-    const ten_van_ban = muc.tenNguyenLieu || muc.name || '';
-    const so_luong_van_ban = dinh_dang_so_luong(muc.soLuong, don_vi_van_ban);
-    dong.append(n('span', ten_van_ban), n('strong', so_luong_van_ban, 'recipe-quantity'));
-    danh_sach.append(dong);
+  const nl_head = n('div', '', 'recipe-ing-header');
+  nl_head.append(n('h4', 'Nguyên liệu'));
+  const cost_pill = n('span', '', 'recipe-cost-pill');
+  const base_dish_cost = Number(du_lieu.chiPhiDuKien || 0);
+  if (base_dish_cost > 0) {
+    nl_head.append(cost_pill);
   }
+  let khau_phan = 1;
+  const scaler = n('div', '', 'recipe-serving-scaler');
+  const btn_giam = n('button', '−', 'scaler-btn');
+  btn_giam.type = 'button';
+  btn_giam.setAttribute('aria-label', 'Giảm khẩu phần');
+  const nhan_kp = n('span', '1 người', 'scaler-label');
+  const btn_tang = n('button', '+', 'scaler-btn');
+  btn_tang.type = 'button';
+  btn_tang.setAttribute('aria-label', 'Tăng khẩu phần');
+  scaler.append(btn_giam, nhan_kp, btn_tang);
+  nl_head.append(scaler);
+  cac_nguyen_lieu.append(nl_head);
+
+  const danh_sach = n('ul', '', 'recipe-ingredients-list');
+  const selectedSubs = new Map();
+  const calc_line_cost = (muc, sub) => {
+    const base_cost = Number(muc.thanhTienDuKien || 0);
+    if (!sub) return base_cost;
+    const orig_p = Number(muc.giaHieuLuc || muc.giaThamChieu || 0);
+    const sub_p = Number(sub.giaHieuLuc || 0);
+    if (base_cost > 0 && orig_p > 0 && sub_p > 0) {
+      return Math.round((base_cost * sub_p) / orig_p);
+    }
+    return base_cost;
+  };
+  const render_nguyen_lieu = () => {
+    danh_sach.replaceChildren();
+    nhan_kp.textContent = `${khau_phan} người`;
+    btn_giam.disabled = khau_phan <= 1;
+    btn_tang.disabled = khau_phan >= 6;
+    let live_total = 0;
+    for (const muc of du_lieu.ingredients || []) {
+      const activeSub = selectedSubs.get(muc.maNguyenLieu) || null;
+      const eff_cost = calc_line_cost(muc, activeSub);
+      live_total += eff_cost;
+      const eff_avoid = activeSub ? Boolean(activeSub.canTranh) : Boolean(muc.canTranh);
+      const dong = n('li', '', `recipe-ingredient${eff_avoid ? ' is-avoided' : ''}${activeSub ? ' is-substituted' : ''}`);
+      const main_row = n('div', '', 'recipe-ing-main');
+      const left_wrap = n('span', '', 'recipe-ing-name-wrap');
+      const don_vi_van_ban = muc.donVi || '';
+      const ten_van_ban = activeSub ? activeSub.tenNguyenLieu : muc.tenNguyenLieu || muc.name || '';
+      left_wrap.append(n('span', ten_van_ban));
+      if (activeSub) {
+        left_wrap.append(n('span', `Thay cho ${muc.tenNguyenLieu}`, 'recipe-sub-active-badge'));
+        const undoBtn = n('button', 'Hoàn tác', 'recipe-sub-undo-btn');
+        undoBtn.type = 'button';
+        undoBtn.onclick = () => {
+          selectedSubs.delete(muc.maNguyenLieu);
+          render_nguyen_lieu();
+        };
+        left_wrap.append(undoBtn);
+      } else if (muc.canTranh) {
+        const badge_text = muc.loaiCanTranh === 'DI_UNG' ? '⚠️ Dị ứng' : '⚠️ Không muốn ăn';
+        left_wrap.append(n('span', badge_text, 'recipe-avoid-badge'));
+      }
+      if (!activeSub && muc.daTuyChinhGia) {
+        left_wrap.append(n('span', 'Giá riêng', 'recipe-own-price-badge'));
+      }
+      const right_wrap = n('span', '', 'recipe-ing-right');
+      const base_num = parseFloat(String(muc.soLuong ?? ''));
+      const scaled = Number.isFinite(base_num) ? base_num * khau_phan : muc.soLuong;
+      const so_luong_van_ban = dinh_dang_so_luong(scaled, don_vi_van_ban);
+      right_wrap.append(n('strong', so_luong_van_ban, 'recipe-quantity'));
+      if (eff_cost > 0) {
+        const line_cost = Math.round(eff_cost * khau_phan);
+        right_wrap.append(
+          n('span', `~${new Intl.NumberFormat('vi-VN').format(line_cost)}đ`, 'recipe-line-cost'),
+        );
+      }
+      main_row.append(left_wrap, right_wrap);
+      dong.append(main_row);
+      if (muc.thayThe?.length) {
+        const sub_row = n('div', '', 'recipe-sub-row');
+        sub_row.append(n('span', 'Đổi nhanh:', 'recipe-sub-label'));
+        for (const sub of muc.thayThe) {
+          const isPicked = activeSub?.maNguyenLieu === sub.maNguyenLieu;
+          const price_txt =
+            sub.giaHieuLuc != null
+              ? ` (${new Intl.NumberFormat('vi-VN').format(Number(sub.giaHieuLuc))}đ/${sub.donViTinhGia || 'đv'})`
+              : '';
+          const chip = n(
+            'button',
+            `${sub.tenNguyenLieu}${price_txt}`,
+            `recipe-sub-chip${sub.canTranh ? ' is-avoided' : ''}${isPicked ? ' is-selected' : ''}`,
+          );
+          chip.type = 'button';
+          chip.title = sub.canTranh
+            ? 'Nguyên liệu này cũng nằm trong danh sách Cần tránh'
+            : 'Bấm để thay thế nguyên liệu này và tính lại chi phí';
+          chip.onclick = () => {
+            if (isPicked) selectedSubs.delete(muc.maNguyenLieu);
+            else selectedSubs.set(muc.maNguyenLieu, sub);
+            render_nguyen_lieu();
+          };
+          sub_row.append(chip);
+        }
+        dong.append(sub_row);
+      }
+      danh_sach.append(dong);
+    }
+    if (base_dish_cost > 0 || live_total > 0) {
+      const shown = live_total > 0 ? live_total : base_dish_cost;
+      cost_pill.textContent = `~${new Intl.NumberFormat('vi-VN').format(Math.round(shown * khau_phan))}đ / ${khau_phan} người${selectedSubs.size ? ' (đã đổi)' : ''}`;
+    }
+  };
+  btn_giam.onclick = () => {
+    if (khau_phan > 1) {
+      khau_phan -= 1;
+      render_nguyen_lieu();
+    }
+  };
+  btn_tang.onclick = () => {
+    if (khau_phan < 6) {
+      khau_phan += 1;
+      render_nguyen_lieu();
+    }
+  };
+  render_nguyen_lieu();
   cac_nguyen_lieu.append(danh_sach);
   const cac_dung_cu = n('section', '', 'recipe-section-tools');
   cac_dung_cu.append(n('h4', 'Dụng cụ'));
@@ -274,7 +404,19 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
   cac_dung_cu.append(cac_nhan);
   facts.append(cac_nguyen_lieu, cac_dung_cu);
   const phuong_thuc = n('section', '', 'student-recipe-method');
-  phuong_thuc.append(n('h4', 'Cách chế biến'));
+  const method_head = n('div', '', 'recipe-method-header');
+  method_head.append(n('h4', 'Cách chế biến'));
+  const paragraphs = cleanText
+    .split(/\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (paragraphs.length) {
+    const cookBtn = n('button', 'Chế độ nấu & Hẹn giờ', 'auth-secondary cooking-mode-btn');
+    cookBtn.type = 'button';
+    cookBtn.onclick = () => mo_che_do_nau(du_lieu.tenMon || 'Món ăn', paragraphs, du_lieu.thoiGianNau);
+    method_head.append(cookBtn);
+  }
+  phuong_thuc.append(method_head);
   if (meo) {
     const meo_khung = n('div', '', 'proposal-recipe-tip');
     meo_khung.insertAdjacentHTML('beforeend', bieu_tuong('lightbulb', 'proposal-recipe-tip-icon'));
@@ -284,10 +426,6 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
     phuong_thuc.append(meo_khung);
   }
   const stepsContainer = n('div', '', 'recipe-steps');
-  const paragraphs = cleanText
-    .split(/\n+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
   if (paragraphs.length > 1) {
     paragraphs.forEach((pText, vi_tri) => {
       const stepItem = n('div', '', 'recipe-step-item');
@@ -315,5 +453,155 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
       'recipe-reference-note',
     ),
   );
+}
+
+function phat_chuong_hen_gio() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [0, 0.25, 0.5].forEach((delay) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.2);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.22);
+    });
+  } catch {}
+}
+
+function mo_che_do_nau(tenMon, cacBuoc, thoiGianNauMacDinh) {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'profile-dialog cooking-mode-dialog';
+  dlg.setAttribute('aria-label', `Chế độ nấu: ${tenMon}`);
+  let idx = 0;
+  let remaining = Math.max(1, Number(thoiGianNauMacDinh) || 10) * 60;
+  let timerId = null;
+  let wakeLock = null;
+  if (navigator.wakeLock?.request) {
+    navigator.wakeLock.request('screen').then((wl) => {
+      wakeLock = wl;
+    }).catch(() => {});
+  }
+  const fmt = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+  dlg.innerHTML = `
+    <h2 data-cooking-title></h2>
+    <div class="cooking-mode-wrap">
+      <div class="cooking-step-box">
+        <span class="step-badge" data-step-label></span>
+        <p class="cooking-step-text" data-step-text></p>
+        <div class="cooking-step-nav">
+          <button type="button" class="auth-secondary" data-prev>← Bước trước</button>
+          <button type="button" class="auth-primary" data-next>Bước tiếp →</button>
+        </div>
+      </div>
+      <section class="cooking-timer-box">
+        <h3>Hẹn giờ nấu</h3>
+        <div class="cooking-timer-display" data-timer>${fmt(remaining)}</div>
+        <div class="cooking-timer-presets">
+          <button type="button" class="auth-secondary" data-min="5">5 phút</button>
+          <button type="button" class="auth-secondary" data-min="10">10 phút</button>
+          <button type="button" class="auth-secondary" data-min="15">15 phút</button>
+          <button type="button" class="auth-secondary" data-min="20">20 phút</button>
+        </div>
+        <div class="cooking-timer-actions">
+          <button type="button" class="auth-primary" data-start>Bắt đầu</button>
+          <button type="button" class="auth-secondary" data-reset>Đặt lại</button>
+        </div>
+        <p class="cooking-timer-status" role="status" data-status></p>
+      </section>
+    </div>
+  `;
+  dlg.querySelector('[data-cooking-title]').textContent = String(tenMon || '');
+  const stepLabel = dlg.querySelector('[data-step-label]');
+  const stepText = dlg.querySelector('[data-step-text]');
+  const prevBtn = dlg.querySelector('[data-prev]');
+  const nextBtn = dlg.querySelector('[data-next]');
+  const timerEl = dlg.querySelector('[data-timer]');
+  const startBtn = dlg.querySelector('[data-start]');
+  const statusEl = dlg.querySelector('[data-status]');
+  let defaultSec = remaining;
+
+  const renderStep = () => {
+    stepLabel.textContent = `Bước ${idx + 1} / ${cacBuoc.length}`;
+    stepText.textContent = cacBuoc[idx];
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx >= cacBuoc.length - 1;
+  };
+  prevBtn.onclick = () => {
+    if (idx > 0) {
+      idx -= 1;
+      renderStep();
+    }
+  };
+  nextBtn.onclick = () => {
+    if (idx < cacBuoc.length - 1) {
+      idx += 1;
+      renderStep();
+    }
+  };
+  const stopTimer = () => {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    startBtn.textContent = 'Bắt đầu';
+  };
+  dlg.querySelectorAll('[data-min]').forEach((b) => {
+    b.onclick = () => {
+      stopTimer();
+      defaultSec = Number(b.dataset.min) * 60;
+      remaining = defaultSec;
+      timerEl.textContent = fmt(remaining);
+      statusEl.textContent = '';
+    };
+  });
+  startBtn.onclick = () => {
+    if (timerId) {
+      stopTimer();
+      return;
+    }
+    if (remaining <= 0) remaining = defaultSec;
+    statusEl.textContent = 'Đang đếm ngược…';
+    startBtn.textContent = 'Tạm dừng';
+    timerId = setInterval(() => {
+      remaining -= 1;
+      timerEl.textContent = fmt(Math.max(0, remaining));
+      if (remaining <= 0) {
+        stopTimer();
+        statusEl.textContent = 'Hết giờ nấu rồi!';
+        phat_chuong_hen_gio();
+      }
+    }, 1000);
+  };
+  dlg.querySelector('[data-reset]').onclick = () => {
+    stopTimer();
+    remaining = defaultSec;
+    timerEl.textContent = fmt(remaining);
+    statusEl.textContent = '';
+  };
+  const closeOnRoute = () => {
+    if (dlg.open) dlg.close();
+  };
+  window.addEventListener('hashchange', closeOnRoute);
+  dlg.onclose = () => {
+    window.removeEventListener('hashchange', closeOnRoute);
+    stopTimer();
+    wakeLock?.release?.().catch(() => {});
+    dlg.remove();
+  };
+  renderStep();
+  document.body.append(dlg);
+  sap_xep_hop_thoai(dlg, { size: 'wide' });
+  dlg.showModal();
 }
 export { hien_noi_dung_cong_thuc };

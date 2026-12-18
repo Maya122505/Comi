@@ -2,12 +2,17 @@
 
 import datetime as dt
 from decimal import Decimal
+from email.parser import BytesParser
+from email.policy import default as email_default_policy
 
 from fastapi import APIRouter, Request, Response
 from pydantic import Field, StrictBool, field_validator, model_validator
+from starlette.concurrency import run_in_threadpool
 
+from backend.app.dung_chung.xac_thuc import dich_vu as auth
 from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
 from backend.app.sinh_vien.di_cho import dich_vu as shopping
+from backend.app.sinh_vien.di_cho import hoa_don as receipt_parser
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 from backend.app.validation import Id as PositiveId
@@ -42,6 +47,7 @@ class Purchased(Body):
     __module__ = "backend.app.routers.shopping"
     daMua: StrictBool
     daCoSan: StrictBool = False
+    addToPantry: StrictBool = False
 
     @model_validator(mode="after")
     def exclusive_state(self):
@@ -111,11 +117,31 @@ def purchased(
 ):
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
-        ket_qua = shopping.DichVuDiCho(ket_noi).cap_nhat_trang_thai_mua(
-            phien["maTaiKhoan"], batch_id, ingredient_id, body.daMua, body.daCoSan
+        svc = shopping.DichVuDiCho(ket_noi)
+        ket_qua = (
+            svc.cap_nhat_trang_thai_mua(
+                phien["maTaiKhoan"],
+                batch_id,
+                ingredient_id,
+                body.daMua,
+                body.daCoSan,
+                cong_tu_lanh=True,
+            )
+            if body.addToPantry
+            else svc.cap_nhat_trang_thai_mua(
+                phien["maTaiKhoan"], batch_id, ingredient_id, body.daMua, body.daCoSan
+            )
         )
     response.headers["Cache-Control"] = "no-store"
     return ket_qua
+
+
+class ReceiptBody(Body):
+    anhHoaDon: str | None = Field(default=None, max_length=500)
+
+
+class ReceiptParseBody(Body):
+    rawText: str = Field(min_length=1, max_length=15000)
 
 
 @router.put("/batches/{batch_id}/actual")
@@ -125,5 +151,78 @@ def actual(batch_id: PathId, body: Actual, request: Request, response: Response)
         ket_qua = shopping.DichVuDiCho(ket_noi).ghi_thuc_chi(
             phien["maTaiKhoan"], batch_id, body.tongThucChi, body.ngayMuaThucTe
         )
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.put("/batches/{batch_id}/receipt")
+def save_receipt(batch_id: PathId, body: ReceiptBody, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, True)
+        ket_qua = shopping.DichVuDiCho(ket_noi).luu_anh_hoa_don(
+            phien["maTaiKhoan"], batch_id, body.anhHoaDon
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.post("/batches/{batch_id}/receipt/parse")
+def parse_receipt_text(
+    batch_id: PathId, body: ReceiptParseBody, request: Request, response: Response
+):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, True)
+        detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
+    buyable = [i for i in detail.get("ingredients", []) if not i.get("daCoSan")]
+    ket_qua = receipt_parser.phan_tich_hoa_don(body.rawText, buyable)
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+MAX_RECEIPT_BYTES = 8 * 1024 * 1024
+
+
+def _extract_receipt_bytes(raw_body: bytes, content_type: str) -> bytes:
+    """Extract raw image bytes from either direct image/* body or multipart/form-data."""
+    ct = (content_type or "").lower()
+    if ct.startswith("multipart/form-data"):
+        header = f"Content-Type: {content_type}\r\nMIME-Version: 1.0\r\n\r\n".encode("latin-1", "replace")
+        msg = BytesParser(policy=email_default_policy).parsebytes(header + raw_body)
+        if msg.is_multipart():
+            for part in msg.iter_parts():
+                part_ct = (part.get_content_type() or "").lower()
+                if part.get_filename() or part_ct.startswith("image/"):
+                    if part_ct and not part_ct.startswith("image/") and part_ct != "application/octet-stream":
+                        raise auth.AuthError(
+                            422, "INVALID_IMAGE", "Vui lòng chọn tệp ảnh hóa đơn (JPG/PNG/WebP)."
+                        )
+                    payload = part.get_payload(decode=True)
+                    if payload:
+                        return payload
+        raise auth.AuthError(422, "INVALID_IMAGE", "Vui lòng chọn tệp ảnh hóa đơn (JPG/PNG/WebP).")
+    if ct and not ct.startswith("image/") and ct != "application/octet-stream":
+        raise auth.AuthError(422, "INVALID_IMAGE", "Vui lòng chọn tệp ảnh hóa đơn (JPG/PNG/WebP).")
+    return raw_body
+
+
+@router.post("/batches/{batch_id}/receipt/ocr")
+async def ocr_receipt_image(
+    batch_id: PathId,
+    request: Request,
+    response: Response,
+):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, True)
+        detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
+    data = bytearray()
+    async for chunk in request.stream():
+        data.extend(chunk)
+        if len(data) > MAX_RECEIPT_BYTES:
+            raise auth.AuthError(413, "IMAGE_TOO_LARGE", "Ảnh hóa đơn không được vượt quá 8 MB.")
+    image_bytes = _extract_receipt_bytes(bytes(data), request.headers.get("content-type", ""))
+    buyable = [i for i in detail.get("ingredients", []) if not i.get("daCoSan")]
+    raw_text = await run_in_threadpool(receipt_parser.doc_chu_tu_anh, image_bytes)
+    ket_qua = receipt_parser.phan_tich_hoa_don(raw_text, buyable)
+    ket_qua["ocrEngine"] = "rapidocr-offline"
     response.headers["Cache-Control"] = "no-store"
     return ket_qua

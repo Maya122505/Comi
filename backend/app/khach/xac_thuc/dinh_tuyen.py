@@ -7,7 +7,7 @@ from fastapi import APIRouter, Request, Response
 from pydantic import Field, SecretStr, field_validator, model_validator
 
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import kiem_tra_cung_nguon, lay_bo_ket_noi
+from backend.app.dung_chung.xac_thuc.phien import kiem_tra_cung_nguon, lay_bo_ket_noi, lay_phien
 from backend.app.validation import RequestBody
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -123,3 +123,55 @@ def logout(request: Request):
         samesite="strict",
     )
     return response
+
+
+class ChangePasswordBody(RequestBody):
+    currentPassword: SecretStr
+    newPassword: SecretStr
+    confirmPassword: SecretStr
+
+    @model_validator(mode="after")
+    def validate_passwords(self):
+        cur = self.currentPassword.get_secret_value()
+        new = self.newPassword.get_secret_value()
+        if not 1 <= len(cur) <= 128:
+            raise ValueError("Vui lòng nhập mật khẩu hiện tại.")
+        if not 15 <= len(new) <= 128:
+            raise ValueError("Mật khẩu mới phải có từ 15 đến 128 ký tự.")
+        if new != self.confirmPassword.get_secret_value():
+            raise ValueError("Xác nhận mật khẩu mới không khớp.")
+        return self
+
+
+class AdminResetPasswordBody(RequestBody):
+    email: str = Field(min_length=3, max_length=255)
+
+    @field_validator("email")
+    @classmethod
+    def email_format(cls, value):
+        value = value.strip()
+        if not value.isascii() or not re.fullmatch("[^\\s@]+@[^\\s@]+\\.[^\\s@]+", value):
+            raise ValueError("Email không đúng định dạng.")
+        return value
+
+
+@router.put("/password")
+def change_password(body: ChangePasswordBody, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        phien = lay_phien(ket_noi, request, write=True, role=None)
+        ket_qua = auth.DichVuXacThuc(ket_noi).doi_mat_khau(
+            phien["maTaiKhoan"],
+            body.currentPassword.get_secret_value(),
+            body.newPassword.get_secret_value(),
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua
+
+
+@router.post("/admin/reset-password")
+def admin_reset_password(body: AdminResetPasswordBody, request: Request, response: Response):
+    with lay_bo_ket_noi(request).begin() as ket_noi:
+        lay_phien(ket_noi, request, write=True, role=auth.ADMIN)
+        ket_qua = auth.DichVuXacThuc(ket_noi).cap_lai_mat_khau_tam(body.email)
+    response.headers["Cache-Control"] = "no-store"
+    return ket_qua

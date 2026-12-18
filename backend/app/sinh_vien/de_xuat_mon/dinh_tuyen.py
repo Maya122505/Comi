@@ -129,6 +129,11 @@ class Submit(Quote):
     thoiGianNau: Annotated[int, Field(strict=True, ge=0, le=2147483647)] | None = None
     doKho: str | None = Field(default=None, max_length=100)
     meoNau: str | None = None
+    calo: Annotated[int, Field(strict=True, ge=0, le=10000)] | None = None
+    dam: Annotated[Decimal, Field(ge=0, max_digits=8, decimal_places=1)] | None = None
+    tinhBot: Annotated[Decimal, Field(ge=0, max_digits=8, decimal_places=1)] | None = None
+    chatBeo: Annotated[Decimal, Field(ge=0, max_digits=8, decimal_places=1)] | None = None
+    mucTieuDinhDuong: Literal["GIAM_CAN", "TANG_CAN", "CAN_BANG", "HEALTHY"] | None = None
     tenMon: str
     loaiMon: (
         Literal["CANH", "KHO", "XAO", "CHIEN_RAN", "LUOC_HAP", "MON_NUOC", "MON_TINH_BOT", "KHAC"]

@@ -69,7 +69,55 @@ class DichVuDuyetDeXuat:
             )
         }
 
-    def lay_de_xuat(self, identity, write=False):
+    def da_tu_choi(self):
+        ket_noi = self.ket_noi
+        obj = DichVuHoSo.lay_bang("DeXuatMon")
+        tai_khoan = DichVuHoSo.lay_bang("TaiKhoan")
+        nguoi_gui = tai_khoan.alias("nguoi_gui")
+        nguoi_duyet = tai_khoan.alias("nguoi_duyet")
+        return [
+            dict(
+                maDeXuat=r["maDeXuat"],
+                tenMon=r["tenMon"],
+                nguoiGui=r["nguoiGui"],
+                nguoiDuyet=r["nguoiDuyet"],
+                loaiChayMan=r["loaiChayMan"],
+                loaiMon=r["loaiMon"],
+                duongDanAnh=r["duongDanAnh"],
+                lyDoTuChoi=r["lyDoTuChoi"],
+            )
+            for r in ket_noi.execute(
+                sa.select(
+                    obj.c.maDeXuat,
+                    obj.c.tenMon,
+                    nguoi_gui.c.hoTen.label("nguoiGui"),
+                    nguoi_duyet.c.hoTen.label("nguoiDuyet"),
+                    obj.c.loaiChayMan,
+                    obj.c.loaiMon,
+                    obj.c.duongDanAnh,
+                    obj.c.lyDoTuChoi,
+                )
+                .join(nguoi_gui, nguoi_gui.c.maTaiKhoan == obj.c.maNguoiGui)
+                .outerjoin(nguoi_duyet, nguoi_duyet.c.maTaiKhoan == obj.c.maNguoiDuyet)
+                .where(obj.c.trangThaiDuyet == "TU_CHOI")
+                .order_by(sa.desc(obj.c.maDeXuat))
+            )
+            .mappings()
+            .all()
+        ]
+
+    def dem_da_tu_choi(self):
+        ket_noi = self.ket_noi
+        obj = DichVuHoSo.lay_bang("DeXuatMon")
+        return {
+            "count": ket_noi.scalar(
+                sa.select(sa.func.count())
+                .select_from(obj)
+                .where(obj.c.trangThaiDuyet == "TU_CHOI")
+            )
+        }
+
+    def lay_de_xuat(self, identity, write=False, allow_rejected=False):
         ket_noi = self.ket_noi
         stmt = sa.select(DichVuHoSo.lay_bang("DeXuatMon")).where(
             DichVuHoSo.lay_bang("DeXuatMon").c.maDeXuat == identity
@@ -81,7 +129,8 @@ class DichVuDuyetDeXuat:
         dong = ket_noi.execute(stmt).mappings().one_or_none()
         if dong is None:
             raise auth.AuthError(404, "PROPOSAL_NOT_FOUND", "Không tìm thấy đề xuất.")
-        if dong["trangThaiDuyet"] != "CHO_DUYET":
+        allowed = ("CHO_DUYET", "TU_CHOI") if (allow_rejected and not write) else ("CHO_DUYET",)
+        if dong["trangThaiDuyet"] not in allowed:
             raise auth.AuthError(
                 409,
                 "PROPOSAL_ALREADY_PROCESSED",
@@ -93,13 +142,22 @@ class DichVuDuyetDeXuat:
             )
         return dong
 
-    def lay_chi_tiet(self, identity):
+    def lay_chi_tiet(self, identity, allow_rejected=False):
         ket_noi = self.ket_noi
-        dong = self.lay_de_xuat(identity)
+        dong = self.lay_de_xuat(identity, allow_rejected=allow_rejected)
         sender = ket_noi.scalar(
             sa.select(DichVuHoSo.lay_bang("TaiKhoan").c.hoTen).where(
                 DichVuHoSo.lay_bang("TaiKhoan").c.maTaiKhoan == dong["maNguoiGui"]
             )
+        )
+        reviewer = (
+            ket_noi.scalar(
+                sa.select(DichVuHoSo.lay_bang("TaiKhoan").c.hoTen).where(
+                    DichVuHoSo.lay_bang("TaiKhoan").c.maTaiKhoan == dong["maNguoiDuyet"]
+                )
+            )
+            if dong.get("maNguoiDuyet") is not None
+            else None
         )
         cac_thanh_phan = [
             dict(r)
@@ -206,6 +264,9 @@ class DichVuDuyetDeXuat:
             loaiChayMan=dong["loaiChayMan"],
             loaiMon=dong["loaiMon"],
             duongDanAnh=dong["duongDanAnh"],
+            trangThaiDuyet=dong["trangThaiDuyet"],
+            lyDoTuChoi=dong.get("lyDoTuChoi"),
+            nguoiDuyet=reviewer,
             **NoiDungCongThuc.cac_truong(dong),
             nguoiGui=sender,
             ingredients=cac_thanh_phan,

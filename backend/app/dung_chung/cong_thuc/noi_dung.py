@@ -2,7 +2,18 @@
 
 import re
 
-FIELDS = ("moTaNgan", "thoiGianChuanBi", "thoiGianNau", "doKho", "meoNau")
+FIELDS = (
+    "moTaNgan",
+    "thoiGianChuanBi",
+    "thoiGianNau",
+    "doKho",
+    "meoNau",
+    "calo",
+    "dam",
+    "tinhBot",
+    "chatBeo",
+    "mucTieuDinhDuong",
+)
 LABELS = {
     "MÔ TẢ": "moTaNgan",
     "CHUẨN BỊ": "thoiGianChuanBi",

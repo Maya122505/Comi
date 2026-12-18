@@ -73,6 +73,11 @@ class DichVuHoSo:
             "nganSachTuan": None,
             "soNguoiAn": 1,
             "cheDoAn": None,
+            "mucTieuDinhDuong": None,
+            "mucTieuCaloNgay": None,
+            "doiTuongSuDung": "SINH_VIEN",
+            "cheDoSucKhoe": "BINH_THUONG",
+            "heSoGiaKhuVuc": "1.00",
             "ngayAnChay": [],
             "ngayKhongAnChay": [],
             "dungCu": [],
@@ -86,6 +91,13 @@ class DichVuHoSo:
             nganSachTuan=str(ho_so["nganSachTuan"]) if ho_so["nganSachTuan"] is not None else None,
             cheDoAn=ho_so["cheDoAn"],
             soNguoiAn=ho_so["soNguoiAn"],
+            mucTieuDinhDuong=ho_so.get("mucTieuDinhDuong"),
+            mucTieuCaloNgay=ho_so.get("mucTieuCaloNgay"),
+            doiTuongSuDung=ho_so.get("doiTuongSuDung") or "SINH_VIEN",
+            cheDoSucKhoe=ho_so.get("cheDoSucKhoe") or "BINH_THUONG",
+            heSoGiaKhuVuc=f"{ho_so['heSoGiaKhuVuc']:.2f}"
+            if ho_so.get("heSoGiaKhuVuc") is not None
+            else "1.00",
         )
         khoa = ho_so["maHoSo"]
         for ngay in (
@@ -219,4 +231,16 @@ class DichVuHoSo:
             ]
             if avoid_rows:
                 ket_noi.execute(AVOID.insert().values(avoid_rows))
+        elif loai == "nutrition":
+            vals = {
+                "mucTieuDinhDuong": du_lieu_gui.get("mucTieuDinhDuong"),
+                "mucTieuCaloNgay": du_lieu_gui.get("mucTieuCaloNgay"),
+            }
+            if du_lieu_gui.get("doiTuongSuDung"):
+                vals["doiTuongSuDung"] = du_lieu_gui["doiTuongSuDung"]
+            if du_lieu_gui.get("cheDoSucKhoe"):
+                vals["cheDoSucKhoe"] = du_lieu_gui["cheDoSucKhoe"]
+            ket_noi.execute(
+                PROFILE.update().where(PROFILE.c.maHoSo == khoa).values(**vals)
+            )
         return self.lay_hien_tai(ma_tai_khoan)

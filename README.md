@@ -2,11 +2,11 @@
 
 Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơn tuần theo ràng buộc ngân sách, dụng cụ nấu nướng, chế độ ăn và nguyên liệu sẵn có trong Tủ lạnh; đồng thời tổng hợp danh sách đi chợ theo đợt, theo dõi thực chi và cung cấp bộ công cụ quản trị danh mục, kiểm duyệt đề xuất món ăn và báo cáo tổng hợp cho Quản trị viên.
 
-## Tổng quan quy mô hệ thống (cập nhật 04/12/2026)
+## Tổng quan quy mô hệ thống (cập nhật 15/12/2026)
 
-- **Cơ sở dữ liệu:** 32 bảng nghiệp vụ (SQLAlchemy Core trong `backend/app/models/schema.py`), 21 bản Alembic migrations (revision mới nhất: `20261202_0021`).
-- **Backend:** FastAPI với 18 routers, 23 class dịch vụ/hỗ trợ, 80 API paths / 89 endpoints; hỗ trợ nén `GZipMiddleware` và `Cache-Control` cho tài nguyên tĩnh.
-- **Frontend:** HTML5, CSS3 (6 file CSS) và JavaScript ES Modules thuần (46 file JS), thiết kế responsive tối ưu cho di động (Sinh viên) và máy tính (Quản trị viên).
+- **Cơ sở dữ liệu:** 45 bảng nghiệp vụ / 254 cột (SQLAlchemy Core trong `backend/app/models/schema.py`), 27 bản Alembic migrations (revision mới nhất: `20261215_0027`).
+- **Backend:** FastAPI với 22 routers, 124 API paths / 139 endpoints; hỗ trợ nén `GZipMiddleware`, security headers, fail-fast secret trên production (`COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET` >= 32 bytes) và `Cache-Control` cho tài nguyên tĩnh.
+- **Frontend:** HTML5, CSS3 (6 file CSS) và JavaScript ES Modules thuần (53 file JS) kèm PWA (`manifest.webmanifest`, `sw.js`), thiết kế responsive tối ưu cho di động (Sinh viên) và máy tính (Quản trị viên).
 
 ## Chức năng chính
 

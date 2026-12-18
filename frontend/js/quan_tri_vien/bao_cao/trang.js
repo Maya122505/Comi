@@ -1,9 +1,10 @@
-import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261207-v4';
+import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 import {
   gui_kem_phien,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 const trang_thai_thong_tin = {
   CHO_DUYET: {
     label: 'Chờ duyệt',
@@ -21,6 +22,7 @@ const trang_thai_thong_tin = {
     label: 'Từ chối',
     class: 'state-rejected',
     actionText: 'Xem lý do',
+    actionHref: '#/admin/proposals?state=TU_CHOI',
   },
   NGUNG_PHUC_VU: {
     label: 'Ngừng phục vụ',
@@ -427,9 +429,9 @@ export class TrangBaoCao {
                   .map(
                     (nguyen_lieu) => `
                   <tr>
-                    <td>${dinh_dang_nguyen_lieu_ten(nguyen_lieu.name)}</td>
-                    <td class="col-num">${dinh_dang_nguyen_lieu_so_luong(nguyen_lieu.quantity, nguyen_lieu.unit)}</td>
-                    <td class="col-num"><strong>${dinh_dang_tien_dong(nguyen_lieu.amount)}</strong></td>
+                    <td>${thoat_html(dinh_dang_nguyen_lieu_ten(nguyen_lieu.name))}</td>
+                    <td class="col-num">${thoat_html(dinh_dang_nguyen_lieu_so_luong(nguyen_lieu.quantity, nguyen_lieu.unit))}</td>
+                    <td class="col-num"><strong>${thoat_html(dinh_dang_tien_dong(nguyen_lieu.amount))}</strong></td>
                   </tr>
                 `,
                   )
@@ -450,13 +452,13 @@ export class TrangBaoCao {
           'commercial-demand-card admin-insights-card',
         );
         const hien_thi_thanh_danh_sach = (cac_muc, rong_thong_bao) => {
-          if (!cac_muc || !cac_muc.length) return `<p class="auth-copy">${rong_thong_bao}</p>`;
+          if (!cac_muc || !cac_muc.length) return `<p class="auth-copy">${thoat_html(rong_thong_bao)}</p>`;
           const lon_nhat_gia_tri = Math.max(...cac_muc.map((x) => Number(x.count || 0)), 1);
           return cac_muc
             .map((x) => {
               const pct = Math.round((Number(x.count || 0) / lon_nhat_gia_tri) * 100);
               return `<div class="insight-bar-item">
-              <div class="insight-kv-row"><span>${x.label || x.name}</span><strong>${x.count}</strong></div>
+              <div class="insight-kv-row"><span>${thoat_html(x.label || x.name)}</span><strong>${thoat_html(x.count)}</strong></div>
               <progress class="insight-progress" value="${pct}" max="100"></progress>
             </div>`;
             })
@@ -590,13 +592,8 @@ export class TrangBaoCao {
           nut.href = muc.meta.actionHref;
           tdAction.append(nut);
         } else if (muc.state === 'TU_CHOI') {
-          // Báo cáo hiện chỉ có số lượng; API quản trị chưa có màn hình lịch sử
-          // để lấy chi tiết/lý do của các đề xuất đã từ chối.
-          const nut = tao_phan_tu('button', muc.meta.actionText, 'auth-secondary table-action-btn');
-          nut.type = 'button';
-          nut.disabled = true;
-          nut.title = 'Chưa có màn hình quản trị xem lịch sử lý do từ chối.';
-          nut.setAttribute('aria-label', 'Chưa có màn hình xem lý do từ chối');
+          const nut = tao_phan_tu('a', muc.meta.actionText, 'auth-secondary table-action-btn');
+          nut.href = muc.meta.actionHref;
           tdAction.append(nut);
         } else {
           const nut = tao_phan_tu('a', muc.meta.actionText, 'auth-secondary table-action-btn');

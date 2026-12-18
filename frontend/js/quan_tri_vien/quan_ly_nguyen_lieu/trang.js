@@ -5,23 +5,24 @@ import {
   tieu_de_quan_tri,
   thong_bao_quan_tri,
   cai_dat_lua_chon,
-} from '../dung_chung/giao_dien.js?v=20261207-v4';
+} from '../dung_chung/giao_dien.js?v=20261217-rc1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
-import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
+import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
-} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261207-v4';
+} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261217-rc1';
 import {
   lay_anh_nguyen_lieu,
   lay_bieu_tuong_nhom,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261207-v4';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261207-v4';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 function gia_van_ban(gia_tri) {
   const [phan_nguyen, phan_le] = String(gia_tri).split('.');
   const tail = (phan_le || '').replace(/0+$/, '');
@@ -71,6 +72,8 @@ function gia_van_ban(gia_tri) {
       <div class="admin-bulk-bar">
         <a id="ingredient-export" class="auth-secondary" href="/api/admin/ingredients/export" title="Tải danh sách nguyên liệu dạng Excel" download="nguyen-lieu-comi.xlsx">Xuất nguyên liệu</a>
         <button type="button" id="ingredient-bulk-import" class="auth-secondary">Nhập bản cập nhật</button>
+        <button type="button" id="ingredient-bulk-price" class="auth-secondary">Điều chỉnh giá (%)</button>
+        <button type="button" id="ingredient-price-reports" class="auth-secondary">Báo giá chợ từ SV</button>
       </div>
       <p role="status" id="ingredient-status"></p>
       <div id="ingredient-list"></div>
@@ -104,6 +107,10 @@ function gia_van_ban(gia_tri) {
       cha.append(b);
       return b;
     };
+    trang.vung_chua.querySelector('#ingredient-bulk-price').onclick = () =>
+      trang.mo_dieu_chinh_gia_hang_loat();
+    trang.vung_chua.querySelector('#ingredient-price-reports').onclick = () =>
+      trang.mo_bao_gia_thi_truong();
     trang.vung_chua.querySelector('#ingredient-search').onsubmit = (su_kien) => {
       su_kien.preventDefault();
       trang.tai();
@@ -343,13 +350,13 @@ function gia_van_ban(gia_tri) {
         tieu_de_dong.append(ten_phan_tu, codeEl);
         const nhom_dong = document.createElement('div');
         nhom_dong.className = 'ingredient-meta-row';
-        nhom_dong.innerHTML = `Nhóm: <span class="ingredient-group-badge">${nhom_ten}</span>`;
+        nhom_dong.innerHTML = `Nhóm: <span class="ingredient-group-badge">${thoat_html(nhom_ten)}</span>`;
         const don_vi_dong = document.createElement('div');
         don_vi_dong.className = 'ingredient-meta-row';
-        don_vi_dong.innerHTML = `Đơn vị chuẩn: <strong>${chuan_don_vi}</strong>`;
+        don_vi_dong.innerHTML = `Đơn vị chuẩn: <strong>${thoat_html(chuan_don_vi)}</strong>`;
         const gia_dong = document.createElement('div');
         gia_dong.className = 'ingredient-price-row';
-        gia_dong.innerHTML = `Giá tham chiếu: <span class="ingredient-fact-value price">${priceDisplay}</span>`;
+        gia_dong.innerHTML = `Giá tham chiếu: <span class="ingredient-fact-value price">${thoat_html(priceDisplay)}</span>`;
         const cac_thao_tac = document.createElement('div');
         cac_thao_tac.className = 'admin-card-actions ingredient-actions';
         const editBtn = trang.tao_nut(cac_thao_tac, 'Cập nhật', () =>
@@ -574,6 +581,139 @@ function gia_van_ban(gia_tri) {
     } catch (e) {
       trang.trang_thai.textContent = e.message;
     }
+  };
+  mo_dieu_chinh_gia_hang_loat = () => {
+    const trang = this;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    const groups = trang.thong_tin?.groups || [];
+    dlg.innerHTML = `<form>
+      <h2>Điều chỉnh giá hàng loạt (%)</h2>
+      <p class="auth-copy">Tăng hoặc giảm nhanh giá tham chiếu theo nhóm nguyên liệu (mọi thay đổi đều lưu vào lịch sử giá).</p>
+      <label>Nhóm nguyên liệu
+        <select name="maNhom">
+          <option value="">Tất cả nguyên liệu đang sử dụng</option>
+          ${groups.map((g) => `<option value="${thoat_html(g.maNhom)}">${thoat_html(g.tenNhom)}</option>`).join('')}
+        </select>
+      </label>
+      <label>Phần trăm điều chỉnh (-50 đến +100, vd: 10 hoặc -15)
+        <input type="number" name="phanTram" min="-50" max="100" step="1" required placeholder="10">
+      </label>
+      <label>Lý do (tùy chọn)
+        <input type="text" name="lyDo" maxlength="200" placeholder="Ví dụ: Giá rau củ tăng mùa mưa">
+      </label>
+      <p role="alert" class="editor-error"></p>
+      <div class="profile-dialog-actions">
+        <button type="button" class="auth-secondary" data-close>Hủy</button>
+        <button type="submit" class="auth-primary">Áp dụng điều chỉnh</button>
+      </div>
+    </form>`;
+    trang.vung_chua.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    const form = dlg.querySelector('form');
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = form.querySelector('[role="alert"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      errEl.textContent = '';
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await yeu_cau_du_lieu('/admin/ingredients/bulk-price', {
+          method: 'POST',
+          csrf: trang.phien.csrfToken,
+          body: {
+            phanTram: Number(form.phanTram.value),
+            maNhom: form.maNhom.value ? Number(form.maNhom.value) : null,
+            lyDo: form.lyDo.value.trim() || null,
+          },
+        });
+        if (!dlg.isConnected) return;
+        dlg.close();
+        await trang.tai();
+        thong_bao_quan_tri(res.message);
+      } catch (err) {
+        if (errEl.isConnected) errEl.textContent = err.message;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    };
+    dlg.showModal();
+  };
+  mo_bao_gia_thi_truong = async () => {
+    const trang = this;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    dlg.innerHTML = `
+      <h2>Báo giá chợ thực tế từ sinh viên</h2>
+      <p id="pr-status" class="auth-copy" role="status">Đang tải…</p>
+      <div id="pr-list" class="personal-price-list"></div>
+      <div class="profile-dialog-actions">
+        <button type="button" class="auth-secondary" data-close>Đóng</button>
+      </div>
+    `;
+    trang.vung_chua.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    const statusEl = dlg.querySelector('#pr-status');
+    const listEl = dlg.querySelector('#pr-list');
+    const fmt = (v) => new Intl.NumberFormat('vi-VN').format(Number(v || 0));
+    const loadReports = async () => {
+      try {
+        const data = await yeu_cau_du_lieu('/admin/ingredients/price-reports?state=CHO_DUYET');
+        if (!dlg.isConnected) return;
+        const items = data.items || [];
+        statusEl.textContent = items.length
+          ? `Có ${items.length} báo giá đang chờ duyệt.`
+          : 'Hiện chưa có báo giá chợ nào đang chờ duyệt.';
+        listEl.replaceChildren();
+        for (const r of items) {
+          const row = document.createElement('div');
+          row.className = 'personal-price-row';
+          row.innerHTML = `
+            <div class="pp-info">
+              <strong>${thoat_html(r.tenNguyenLieu)}</strong>
+              <span class="auth-copy">Hiện tại: ${thoat_html(fmt(r.giaHienTai))}đ/${thoat_html(r.donViTinhGia)} → Đề xuất: <strong>${thoat_html(fmt(r.giaDeXuat))}đ/${thoat_html(r.donViTinhGia)}</strong></span>
+              <span class="auth-copy">Người gửi: ${thoat_html(r.nguoiGui)}${r.khuVuc ? ` · Khu vực: ${thoat_html(r.khuVuc)}` : ''}</span>
+            </div>
+            <div class="pp-controls">
+              <button type="button" class="auth-primary" data-ok>Duyệt &amp; Cập nhật</button>
+              <button type="button" class="auth-secondary" data-no>Từ chối</button>
+            </div>
+          `;
+          const okBtn = row.querySelector('[data-ok]');
+          const noBtn = row.querySelector('[data-no]');
+          const review = async (ok) => {
+            okBtn.disabled = true;
+            noBtn.disabled = true;
+            try {
+              const res = await yeu_cau_du_lieu(
+                `/admin/ingredients/price-reports/${r.maBaoGia}/review`,
+                {
+                  method: 'POST',
+                  csrf: trang.phien.csrfToken,
+                  body: { chapNhan: ok },
+                },
+              );
+              thong_bao_quan_tri(res.message);
+              await loadReports();
+              if (ok) await trang.tai();
+            } catch (err) {
+              if (statusEl.isConnected) statusEl.textContent = err.message;
+              okBtn.disabled = false;
+              noBtn.disabled = false;
+            }
+          };
+          okBtn.onclick = () => review(true);
+          noBtn.onclick = () => review(false);
+          listEl.append(row);
+        }
+      } catch (err) {
+        statusEl.textContent = err.message;
+      }
+    };
+    dlg.showModal();
+    await loadReports();
   };
 }
 function khoi_tao_quan_ly_nguyen_lieu(...tham_so) {

@@ -1,16 +1,16 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
 import {
   hien_goi_y,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261207-v4';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261207-v4';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 const mealLabels = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -117,13 +117,14 @@ function doc_huong_dan_nau(van_ban) {
 export { doc_huong_dan_nau };
 let activeEditorLoader = null;
 let dang_cho_mo_de_xuat = null;
-function mo_sua_de_xuat(de_xuat_du_lieu, che_do = 'create') {
+function mo_sua_de_xuat(de_xuat_du_lieu, che_do = 'create', onSaved = null) {
   if (activeEditorLoader) {
-    activeEditorLoader(de_xuat_du_lieu, che_do);
+    activeEditorLoader(de_xuat_du_lieu, che_do, onSaved);
   } else {
     dang_cho_mo_de_xuat = {
       proposalData: de_xuat_du_lieu,
       mode: che_do,
+      onSaved,
     };
     if (!location.hash.startsWith('#/dishes')) {
       location.hash = '#/dishes';
@@ -268,8 +269,8 @@ export class TrangDeXuatMon {
     trang.mo = trang.vung_chua.querySelector('#proposal-open');
     trang.mo.onclick = () => trang.mo_bieu_mau(null, 'create');
     trang.khi_san_sang(trang.mo, trang.vung_chua.querySelector('section'));
-    activeEditorLoader = (de_xuat_du_lieu, che_do) => {
-      trang.mo_bieu_mau(de_xuat_du_lieu, che_do);
+    activeEditorLoader = (de_xuat_du_lieu, che_do, onSaved = null) => {
+      trang.mo_bieu_mau(de_xuat_du_lieu, che_do, onSaved);
       setTimeout(() => {
         trang.bo_soan_thao.scrollIntoView({
           behavior: 'smooth',
@@ -278,16 +279,17 @@ export class TrangDeXuatMon {
       }, 50);
     };
     if (dang_cho_mo_de_xuat) {
-      const { proposalData: de_xuat_du_lieu, mode: che_do } = dang_cho_mo_de_xuat;
+      const { proposalData: de_xuat_du_lieu, mode: che_do, onSaved } = dang_cho_mo_de_xuat;
       dang_cho_mo_de_xuat = null;
-      activeEditorLoader(de_xuat_du_lieu, che_do);
+      activeEditorLoader(de_xuat_du_lieu, che_do, onSaved);
     } else if (ban_nhap('proposal-editor').read()) {
       trang.mo_bieu_mau();
     }
   }
-  mo_bieu_mau = (de_xuat_du_lieu = null, che_do = 'create') => {
+  mo_bieu_mau = (de_xuat_du_lieu = null, che_do = 'create', onSaved = null) => {
     const trang = this;
     const isEditMode = che_do === 'edit';
+    const la_sua_mon_rieng = che_do === 'private-edit';
     const la_giao_dien_che_do = che_do === 'view';
     const la_tuy_chon_che_do = Boolean(de_xuat_du_lieu);
     const dang_cho = la_tuy_chon_che_do ? null : ban_nhap('proposal-editor').read();
@@ -305,7 +307,11 @@ export class TrangDeXuatMon {
     const tren_thanh = tao_phan_tu('div', undefined, 'proposal-top-bar');
     const topBack = tao_phan_tu(
       'button',
-      la_tuy_chon_che_do ? '← Quay lại Đề xuất của tôi' : '← Quay lại danh sách món',
+      la_sua_mon_rieng
+        ? '← Quay lại kho món ăn'
+        : la_tuy_chon_che_do
+          ? '← Quay lại Đề xuất của tôi'
+          : '← Quay lại danh sách món',
       'soft-link proposal-top-back-btn',
     );
     topBack.type = 'button';
@@ -313,10 +319,23 @@ export class TrangDeXuatMon {
     tren_thanh.append(topBack);
     bieu_mau.append(tren_thanh);
 
-    // 1. Top status banner for review or editing rejected proposals
+    // 1. Top status banner for review or editing rejected proposals / private dishes
     if (de_xuat_du_lieu) {
       const bang_nhac = tao_phan_tu('div', undefined, 'proposal-status-banner');
-      if (isEditMode) {
+      if (la_sua_mon_rieng) {
+        bang_nhac.classList.add('banner-pending');
+        const nhan_dong = tao_phan_tu('div', undefined, 'banner-badge-row');
+        nhan_dong.append(
+          tao_phan_tu('span', 'Món riêng của bạn', 'proposal-status-badge badge-pending'),
+          tao_phan_tu('strong', 'Chỉnh sửa công thức món riêng'),
+        );
+        const goi_y = tao_phan_tu(
+          'p',
+          'Khi lưu, Comi tạo phiên bản công thức mới để bảo toàn thực đơn bạn đã lập trước đó.',
+          'banner-tip',
+        );
+        bang_nhac.append(nhan_dong, goi_y);
+      } else if (isEditMode) {
         bang_nhac.classList.add('banner-rejected');
         const nhan_dong = tao_phan_tu('div', undefined, 'banner-badge-row');
         nhan_dong.append(
@@ -781,7 +800,7 @@ export class TrangDeXuatMon {
     const cac_thao_tac = tao_phan_tu('div', undefined, 'editor-actions');
     const gui = tao_phan_tu(
       'button',
-      isEditMode ? 'Gửi lại đề xuất' : 'Gửi đề xuất',
+      la_sua_mon_rieng ? 'Lưu thay đổi' : isEditMode ? 'Gửi lại đề xuất' : 'Gửi đề xuất',
       'auth-primary',
     );
     gui.type = 'submit';
@@ -795,7 +814,7 @@ export class TrangDeXuatMon {
       trang.bo_soan_thao.replaceChildren();
       trang.cac_dong = [];
       trang.mo.disabled = false;
-      if (la_tuy_chon_che_do) {
+      if (la_tuy_chon_che_do && !la_sua_mon_rieng) {
         mo_lich_su_de_xuat(trang.vung_chua);
       } else {
         trang.vung_chua.querySelector('.catalog-heading')?.scrollIntoView({
@@ -805,7 +824,11 @@ export class TrangDeXuatMon {
       }
     };
     const cancel = tao_nut(
-      la_giao_dien_che_do ? '← Quay lại Đề xuất của tôi' : isEditMode ? 'Hủy sửa' : 'Hủy',
+      la_giao_dien_che_do
+        ? '← Quay lại Đề xuất của tôi'
+        : isEditMode || la_sua_mon_rieng
+          ? 'Hủy sửa'
+          : 'Hủy',
       dong_bo_soan_thao,
     );
     cac_thao_tac.append(cancel);
@@ -1310,19 +1333,29 @@ export class TrangDeXuatMon {
       if (parsed.difficulty) difficulty.value = parsed.difficulty;
       huong_dan.value = parsed.instructions || '';
       nau_nuong_meo.value = parsed.tip || '';
+      const bua_nguon = de_xuat_du_lieu.meals || de_xuat_du_lieu.buaAn || [];
       for (const khung of cac_bua_an.querySelectorAll('input[type="checkbox"]')) {
-        khung.checked = (de_xuat_du_lieu.meals || []).includes(khung.value);
+        khung.checked = bua_nguon.includes(khung.value);
       }
       for (const khung of dung_cu_cac_lua_chon.querySelectorAll('input[type="checkbox"]')) {
         const toolObj = trang.danh_muc.tools.find((t) => String(t.maDungCu) === khung.value);
-        khung.checked = toolObj && (de_xuat_du_lieu.tools || []).includes(toolObj.tenDungCu);
+        khung.checked =
+          (de_xuat_du_lieu.dungCuIds || []).includes(Number(khung.value)) ||
+          (toolObj && (de_xuat_du_lieu.tools || []).includes(toolObj.tenDungCu));
+      }
+      if (Array.isArray(de_xuat_du_lieu.dungCuMoi)) {
+        for (const ten_dc of de_xuat_du_lieu.dungCuMoi) {
+          them_dung_cu(ten_dc);
+        }
       }
       if (de_xuat_du_lieu.ingredients?.length) {
         for (const nguyen_lieu of de_xuat_du_lieu.ingredients) {
-          const la_danh_muc = trang.danh_muc.ingredients.some(
-            (ci) =>
-              ci.tenNguyenLieu.toLowerCase() === (nguyen_lieu.tenNguyenLieu || '').toLowerCase(),
-          );
+          const la_danh_muc =
+            !nguyen_lieu.laNguyenLieuRieng &&
+            trang.danh_muc.ingredients.some(
+              (ci) =>
+                ci.tenNguyenLieu.toLowerCase() === (nguyen_lieu.tenNguyenLieu || '').toLowerCase(),
+            );
           if (la_danh_muc) {
             them_dong(null, nguyen_lieu);
           } else {
@@ -1330,7 +1363,7 @@ export class TrangDeXuatMon {
               {
                 tenNguyenLieuMoi: nguyen_lieu.tenNguyenLieu,
                 tenDonViDeXuat: nguyen_lieu.donVi,
-                giaUocTinh: nguyen_lieu.giaUocTinh || '10000',
+                giaUocTinh: nguyen_lieu.giaUocTinh || nguyen_lieu.giaThamChieu || '10000',
                 anhNguyenLieu: nguyen_lieu.duongDanAnh,
               },
               nguyen_lieu,
@@ -1418,11 +1451,17 @@ export class TrangDeXuatMon {
           if (anh)
             noi_dung.ingredients[vi_tri].duongDanAnh = await luu_anh(anh, trang.phien.csrfToken);
         }
-        const ket_qua = await yeu_cau_du_lieu('/proposals', {
-          method: 'POST',
-          csrf: trang.phien.csrfToken,
-          body: noi_dung,
-        });
+        const ket_qua = la_sua_mon_rieng
+          ? await yeu_cau_du_lieu(`/catalog/dishes/${de_xuat_du_lieu.maMon}/private`, {
+              method: 'PUT',
+              csrf: trang.phien.csrfToken,
+              body: noi_dung,
+            })
+          : await yeu_cau_du_lieu('/proposals', {
+              method: 'POST',
+              csrf: trang.phien.csrfToken,
+              body: noi_dung,
+            });
         if (!trang.vung_chua.isConnected) return;
         if (!la_tuy_chon_che_do) {
           da_luu_ban_nhap?.clear();
@@ -1432,7 +1471,15 @@ export class TrangDeXuatMon {
         trang.cac_dong = [];
         trang.mo.disabled = false;
         trang.thanh_cong.replaceChildren();
-        if (ket_qua.privateReady) {
+        if (la_sua_mon_rieng) {
+          hien_goi_y({
+            title: 'Đã cập nhật món riêng',
+            body:
+              ket_qua.message ||
+              'Công thức món riêng đã được cập nhật với phiên bản mới. Thực đơn cũ không bị thay đổi.',
+          });
+          onSaved?.();
+        } else if (ket_qua.privateReady) {
           hien_goi_y({
             title: 'Đã gửi đề xuất món ăn',
             body: 'Bạn đã có thể dùng riêng món này. Comi vẫn đang chờ duyệt để chia sẻ món với mọi người.',
@@ -1454,7 +1501,11 @@ export class TrangDeXuatMon {
         cac_o_nhap.forEach((x) => {
           x.disabled = false;
         });
-        gui.textContent = isEditMode ? 'Gửi lại đề xuất' : 'Gửi đề xuất';
+        gui.textContent = la_sua_mon_rieng
+          ? 'Lưu thay đổi'
+          : isEditMode
+            ? 'Gửi lại đề xuất'
+            : 'Gửi đề xuất';
         if (bieu_mau.isConnected) {
           hien_thi_chua_xac_dinh();
           if (!la_tuy_chon_che_do) da_luu_ban_nhap?.save();

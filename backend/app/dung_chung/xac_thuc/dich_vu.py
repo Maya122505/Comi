@@ -118,7 +118,81 @@ class DichVuXacThuc:
                     409, "EMAIL_IN_USE", "Email đã được sử dụng để đăng ký tài khoản."
                 ) from None
             raise
-        return {"maTaiKhoan": khoa, "message": "Đăng ký tài khoản thành công. Vui lòng đăng nhập."}
+        return {
+            "maTaiKhoan": khoa,
+            "message": "Đăng ký tài khoản thành công. Vui lòng đăng nhập.",
+        }
+
+    def doi_mat_khau(self, ma_tai_khoan, mat_khau_cu, mat_khau_moi):
+        ket_noi = self.ket_noi
+        dong = (
+            ket_noi.execute(
+                sa.select(ACCOUNT)
+                .where(ACCOUNT.c.maTaiKhoan == ma_tai_khoan, ACCOUNT.c.trangThai == ACTIVE)
+                .with_hint(ACCOUNT, "WITH (UPDLOCK, HOLDLOCK)", dialect_name="mssql")
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if dong is None:
+            raise AuthError(404, "ACCOUNT_NOT_FOUND", "Không tìm thấy tài khoản.")
+        if not DichVuXacThuc.kiem_tra_mat_khau(mat_khau_cu, dong["matKhauHash"]):
+            raise AuthError(
+                401, "INVALID_CURRENT_PASSWORD", "Mật khẩu hiện tại không chính xác."
+            )
+        if mat_khau_cu == mat_khau_moi:
+            raise AuthError(
+                422, "SAME_PASSWORD", "Mật khẩu mới phải khác mật khẩu hiện tại."
+            )
+        ket_noi.execute(
+            ACCOUNT.update()
+            .where(ACCOUNT.c.maTaiKhoan == ma_tai_khoan)
+            .values(
+                matKhauHash=DichVuXacThuc.bam_mat_khau(mat_khau_moi),
+                soLanDangNhapSai=0,
+                khoaDangNhapDen=None,
+            )
+        )
+        return {"message": "Đổi mật khẩu thành công."}
+
+    def cap_lai_mat_khau_tam(self, email):
+        ket_noi = self.ket_noi
+        email_chuan = DichVuXacThuc.chuan_hoa_email(email)
+        dong = (
+            ket_noi.execute(
+                sa.select(ACCOUNT)
+                .where(
+                    ACCOUNT.c.email == email_chuan,
+                    ACCOUNT.c.vaiTro == STUDENT,
+                    ACCOUNT.c.trangThai == ACTIVE,
+                )
+                .with_hint(ACCOUNT, "WITH (UPDLOCK, HOLDLOCK)", dialect_name="mssql")
+            )
+            .mappings()
+            .one_or_none()
+        )
+        if dong is None:
+            raise AuthError(
+                404,
+                "ACCOUNT_NOT_FOUND",
+                "Không tìm thấy tài khoản sinh viên đang hoạt động với email này.",
+            )
+        mat_khau_tam = "Comi-" + secrets.token_urlsafe(12)
+        ket_noi.execute(
+            ACCOUNT.update()
+            .where(ACCOUNT.c.maTaiKhoan == dong["maTaiKhoan"])
+            .values(
+                matKhauHash=DichVuXacThuc.bam_mat_khau(mat_khau_tam),
+                soLanDangNhapSai=0,
+                khoaDangNhapDen=None,
+            )
+        )
+        return {
+            "email": dong["email"],
+            "hoTen": dong["hoTen"],
+            "temporaryPassword": mat_khau_tam,
+            "message": "Đã cấp lại mật khẩu tạm thời và mở khóa đăng nhập (nếu bị khóa). Hãy gửi mật khẩu này cho sinh viên và nhắc đổi mật khẩu sau khi đăng nhập.",
+        }
 
     @staticmethod
     def cap_ma_phien(ma_tai_khoan, thoi_diem_hien_tai=None):

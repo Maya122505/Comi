@@ -318,7 +318,7 @@ class DichVuDiCho:
             .where(DichVuHoSo.lay_bang("BuaAn").c.maBuaAn.in_(cac_ma_bua_an))
             .values(maDotMua=dot_mua)
         )
-        pantry_set = self._tap_tu_lanh(ma_tai_khoan)
+        pantry_set = self._ban_do_tu_lanh(ma_tai_khoan)
         for dong in cac_nguyen_lieu:
             ket_noi.execute(
                 DichVuHoSo.lay_bang("NguyenLieuDot")
@@ -333,15 +333,37 @@ class DichVuDiCho:
         del ings, units, factors
         return Decimal(nguon["thanhTienChot"] or 0)
 
-    def _tap_tu_lanh(self, ma_tai_khoan):
+    def _ban_do_tu_lanh(self, ma_tai_khoan):
         tu_lanh_tbl = DichVuHoSo.lay_bang("TuLanhSinhVien")
-        return set(
+        don_vi_tbl = DichVuHoSo.lay_bang("DonVi")
+        ket_qua = {}
+        for r in (
             self.ket_noi.execute(
-                sa.select(tu_lanh_tbl.c.maNguyenLieu).where(
-                    tu_lanh_tbl.c.maTaiKhoan == ma_tai_khoan
+                sa.select(
+                    tu_lanh_tbl.c.maNguyenLieu,
+                    tu_lanh_tbl.c.soLuong,
+                    don_vi_tbl.c.kyHieu,
                 )
-            ).scalars()
-        )
+                .select_from(
+                    tu_lanh_tbl.outerjoin(
+                        don_vi_tbl, don_vi_tbl.c.maDonVi == tu_lanh_tbl.c.maDonVi
+                    )
+                )
+                .where(tu_lanh_tbl.c.maTaiKhoan == ma_tai_khoan)
+            )
+            .mappings()
+            .all()
+        ):
+            qty = r["soLuong"]
+            sym = r["kyHieu"] or ""
+            label = None
+            if qty is not None:
+                norm = format(Decimal(str(qty)).normalize(), "f")
+                if "." in norm:
+                    norm = norm.rstrip("0").rstrip(".")
+                label = f"{norm} {sym}".strip()
+            ket_qua[r["maNguyenLieu"]] = label
+        return ket_qua
 
     def lay_chi_tiet(self, ma_tai_khoan, ma_dot_mua):
         ket_noi = self.ket_noi
@@ -367,6 +389,7 @@ class DichVuDiCho:
             "tenDot": dong["tenDot"],
             "ngayMuaThucTe": str(dong["ngayMuaThucTe"]) if dong["ngayMuaThucTe"] else None,
             "tongThucChi": str(dong["tongThucChi"]) if dong["tongThucChi"] is not None else None,
+            "anhHoaDon": dong.get("anhHoaDon"),
             "tongDuToan": str(
                 sum(
                     (
@@ -406,11 +429,27 @@ class DichVuDiCho:
             DichVuHoSo.lay_bang("NguyenLieu"),
             DichVuHoSo.lay_bang("NhomNguyenLieu"),
         )
+        from backend.app.sinh_vien.gia_ca_nhan.dich_vu import DichVuGiaCaNhan
+
+        gia_sv = DichVuGiaCaNhan(ket_noi)
+        he_so_gia = gia_sv.lay_he_so_khu_vuc(ma_tai_khoan)
+        gia_ca_nhan_map = gia_sv.lay_ban_do_gia_ca_nhan(ma_tai_khoan)
         cac_nhan = {
-            muc["maNguyenLieu"]: (muc["maNhom"], muc["tenNhom"])
+            muc["maNguyenLieu"]: (
+                muc["maNhom"],
+                muc["tenNhom"],
+                DichVuGiaCaNhan.tinh_gia_hieu_luc(
+                    muc["giaThamChieu"],
+                    gia_ca_nhan_map.get(muc["maNguyenLieu"]),
+                    he_so_gia,
+                ),
+            )
             for muc in ket_noi.execute(
                 sa.select(
-                    ingredient_table.c.maNguyenLieu, group_table.c.maNhom, group_table.c.tenNhom
+                    ingredient_table.c.maNguyenLieu,
+                    group_table.c.maNhom,
+                    group_table.c.tenNhom,
+                    ingredient_table.c.giaThamChieu,
                 )
                 .select_from(
                     ingredient_table.join(
@@ -422,7 +461,7 @@ class DichVuDiCho:
             .mappings()
             .all()
         }
-        pantry_set = self._tap_tu_lanh(ma_tai_khoan)
+        pantry_map = self._ban_do_tu_lanh(ma_tai_khoan)
         for r in checklist:
             cac_nguon = cac_nhom[r["maNguyenLieu"]]
             names = {s["tenNguyenLieuChot"] for s in cac_nguon}
@@ -440,9 +479,13 @@ class DichVuDiCho:
                     "thanhTienDuKien": str(
                         sum((DichVuDiCho._gia_goc_nguon(s, ings, units, factors) for s in cac_nguon))
                     ),
+                    "giaHieuLuc": str(cac_nhan[r["maNguyenLieu"]][2])
+                    if cac_nhan[r["maNguyenLieu"]][2] is not None
+                    else None,
                     "daMua": r["daMua"],
                     "daCoSan": r["daCoSan"],
-                    "trongTuLanh": r["maNguyenLieu"] in pantry_set,
+                    "trongTuLanh": r["maNguyenLieu"] in pantry_map,
+                    "soLuongTrongKho": pantry_map.get(r["maNguyenLieu"]),
                     "sources": [
                         {
                             k: str(v) if isinstance(v, (Decimal, dt.date)) else v
@@ -454,7 +497,9 @@ class DichVuDiCho:
             )
         return du_lieu
 
-    def cap_nhat_trang_thai_mua(self, ma_tai_khoan, ma_dot_mua, nguyen_lieu, gia_tri, san_co=False):
+    def cap_nhat_trang_thai_mua(
+        self, ma_tai_khoan, ma_dot_mua, nguyen_lieu, gia_tri, san_co=False, cong_tu_lanh=False
+    ):
         ket_noi = self.ket_noi
         if gia_tri and san_co:
             raise auth.AuthError(
@@ -473,7 +518,93 @@ class DichVuDiCho:
             raise auth.AuthError(
                 404, "INGREDIENT_NOT_FOUND", "Không tìm thấy nguyên liệu trong đợt mua."
             )
-        return {"maNguyenLieu": nguyen_lieu, "daMua": gia_tri, "daCoSan": san_co}
+        added_pantry = False
+        if gia_tri and cong_tu_lanh:
+            self._cong_vao_tu_lanh_sau_mua(ma_tai_khoan, ma_dot_mua, nguyen_lieu)
+            added_pantry = True
+        return {
+            "maNguyenLieu": nguyen_lieu,
+            "daMua": gia_tri,
+            "daCoSan": san_co,
+            "addedToPantry": added_pantry,
+        }
+
+    def _cong_vao_tu_lanh_sau_mua(self, ma_tai_khoan, ma_dot_mua, ma_nguyen_lieu):
+        ket_noi = self.ket_noi
+        tu_lanh = DichVuHoSo.lay_bang("TuLanhSinhVien")
+        nl_tbl = DichVuHoSo.lay_bang("NguyenLieu")
+        dv_tbl = DichVuHoSo.lay_bang("DonVi")
+        nldv_tbl = DichVuHoSo.lay_bang("NguyenLieuDonVi")
+        nguon = [s for s in self.nguon_dot_mua(ma_dot_mua) if s["maNguyenLieu"] == ma_nguyen_lieu]
+        std_unit = ket_noi.scalar(
+            sa.select(nl_tbl.c.maDonViChuan).where(nl_tbl.c.maNguyenLieu == ma_nguyen_lieu)
+        )
+        if std_unit is None:
+            return
+        factors = {
+            r["kyHieu"]: (r["maDonVi"], Decimal(str(r["heSoQuyDoi"])))
+            for r in ket_noi.execute(
+                sa.select(dv_tbl.c.maDonVi, dv_tbl.c.kyHieu, nldv_tbl.c.heSoQuyDoi)
+                .select_from(nldv_tbl.join(dv_tbl, dv_tbl.c.maDonVi == nldv_tbl.c.maDonVi))
+                .where(nldv_tbl.c.maNguyenLieu == ma_nguyen_lieu)
+            ).mappings()
+        }
+        tong_chuan = Decimal(0)
+        can_sum = True
+        for s in nguon:
+            f_info = factors.get(s["kyHieuDonViChot"])
+            if not f_info or f_info[1] <= 0:
+                can_sum = False
+                break
+            tong_chuan += Decimal(str(s["soLuongChot"])) * f_info[1]
+        hien_co = (
+            ket_noi.execute(
+                sa.select(tu_lanh).where(
+                    tu_lanh.c.maTaiKhoan == ma_tai_khoan,
+                    tu_lanh.c.maNguyenLieu == ma_nguyen_lieu,
+                )
+            )
+            .mappings()
+            .one_or_none()
+        )
+        now = auth.DichVuXacThuc.gio_utc()
+        if hien_co is None:
+            qty_val = tong_chuan.quantize(Decimal("0.001")) if (can_sum and tong_chuan > 0) else None
+            ket_noi.execute(
+                tu_lanh.insert().values(
+                    maTaiKhoan=ma_tai_khoan,
+                    maNguyenLieu=ma_nguyen_lieu,
+                    soLuong=qty_val,
+                    maDonVi=std_unit if qty_val is not None else None,
+                    ghiChu=None,
+                    hanSuDung=None,
+                    ngayCapNhat=now,
+                )
+            )
+        elif can_sum and tong_chuan > 0:
+            if hien_co["soLuong"] is not None and hien_co["maDonVi"] == std_unit:
+                new_qty = (Decimal(str(hien_co["soLuong"])) + tong_chuan).quantize(Decimal("0.001"))
+                ket_noi.execute(
+                    tu_lanh.update()
+                    .where(
+                        tu_lanh.c.maTaiKhoan == ma_tai_khoan,
+                        tu_lanh.c.maNguyenLieu == ma_nguyen_lieu,
+                    )
+                    .values(soLuong=new_qty, ngayCapNhat=now)
+                )
+            elif hien_co["soLuong"] is None:
+                ket_noi.execute(
+                    tu_lanh.update()
+                    .where(
+                        tu_lanh.c.maTaiKhoan == ma_tai_khoan,
+                        tu_lanh.c.maNguyenLieu == ma_nguyen_lieu,
+                    )
+                    .values(
+                        soLuong=tong_chuan.quantize(Decimal("0.001")),
+                        maDonVi=std_unit,
+                        ngayCapNhat=now,
+                    )
+                )
 
     def ghi_thuc_chi(self, ma_tai_khoan, ma_dot_mua, so_tien, ngay):
         ket_noi = self.ket_noi
@@ -488,3 +619,26 @@ class DichVuDiCho:
             .values(tongThucChi=so_tien, ngayMuaThucTe=ngay)
         )
         return {"maDotMua": ma_dot_mua, "tongThucChi": str(so_tien), "ngayMuaThucTe": str(ngay)}
+
+    def luu_anh_hoa_don(self, ma_tai_khoan, ma_dot_mua, anh_hoa_don):
+        ket_noi = self.ket_noi
+        menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, True)
+        dot_mua = self.dot_mua_cua_tai_khoan(ma_tai_khoan, ma_dot_mua)
+        menus.DichVuThucDon.kiem_tra_tuan_chua_khoa(dot_mua["ngayBatDauTuan"])
+        clean_path = (anh_hoa_don or "").strip() or None
+        if clean_path:
+            import re
+
+            is_upload = bool(re.fullmatch(r"/uploads/[0-9a-f]{64}\.(jpg|png|webp)", clean_path))
+            is_asset = clean_path.startswith("/assets/") and ".." not in clean_path
+            if not (is_upload or is_asset):
+                raise auth.AuthError(
+                    422, "INVALID_RECEIPT_PATH", "Đường dẫn ảnh hóa đơn không hợp lệ."
+                )
+        ket_noi.execute(
+            DichVuHoSo.lay_bang("DotMua")
+            .update()
+            .where(DichVuHoSo.lay_bang("DotMua").c.maDotMua == ma_dot_mua)
+            .values(anhHoaDon=clean_path)
+        )
+        return {"maDotMua": ma_dot_mua, "anhHoaDon": clean_path, "message": "Đã lưu ảnh hóa đơn!"}

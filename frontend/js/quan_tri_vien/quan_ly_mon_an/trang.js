@@ -5,30 +5,30 @@ import {
   tieu_de_quan_tri,
   thong_bao_quan_tri,
   cai_dat_lua_chon,
-} from '../dung_chung/giao_dien.js?v=20261207-v4';
+} from '../dung_chung/giao_dien.js?v=20261217-rc1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
-import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
+import { mo_nhap_hang_loat } from '../dung_chung/nhap_tep.js?v=20261217-rc1';
 import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
   nhom_bat_buoc,
-} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261207-v4';
+} from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261217-rc1';
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261207-v4';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261207-v4';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261207-v4';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
-import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261207-v4';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261207-v4';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
 const mon_an_cac_loai = {
   CANH: 'Canh',
   KHO: 'Kho',
@@ -1100,6 +1100,69 @@ const fold = (gia_tri) =>
       difficulty.value = parsed.difficulty || '';
       cai_dat_lua_chon(difficulty);
       nau_nuong_thong_tin.append(prepWrap, nau_khung, chenh_lech_khung);
+      const dinh_duong_nhom = tao_phan_tu('div', undefined, 'dish-nutrition-fields');
+      const [calo_khung, calo_o] = tao_truong(
+        'Calo / khẩu phần (kcal)',
+        'input',
+        'calo',
+        du_lieu?.calo != null ? String(du_lieu.calo) : '',
+        false,
+      );
+      calo_o.type = 'number';
+      calo_o.min = '0';
+      calo_o.max = '10000';
+      calo_o.step = '1';
+      const [dam_khung, dam_o] = tao_truong(
+        'Đạm (g)',
+        'input',
+        'dam',
+        du_lieu?.dam != null ? String(du_lieu.dam) : '',
+        false,
+      );
+      dam_o.type = 'number';
+      dam_o.min = '0';
+      dam_o.step = '0.1';
+      const [tb_khung, tb_o] = tao_truong(
+        'Tinh bột (g)',
+        'input',
+        'tinhBot',
+        du_lieu?.tinhBot != null ? String(du_lieu.tinhBot) : '',
+        false,
+      );
+      tb_o.type = 'number';
+      tb_o.min = '0';
+      tb_o.step = '0.1';
+      const [beo_khung, beo_o] = tao_truong(
+        'Chất béo (g)',
+        'input',
+        'chatBeo',
+        du_lieu?.chatBeo != null ? String(du_lieu.chatBeo) : '',
+        false,
+      );
+      beo_o.type = 'number';
+      beo_o.min = '0';
+      beo_o.step = '0.1';
+      const [muc_tieu_khung, muc_tieu_o] = tao_truong(
+        'Mục tiêu dinh dưỡng',
+        'select',
+        'mucTieuDinhDuong',
+        du_lieu?.mucTieuDinhDuong || '',
+        false,
+      );
+      for (const [gt, nh] of [
+        ['', 'Chưa phân loại'],
+        ['GIAM_CAN', 'Giảm cân'],
+        ['TANG_CAN', 'Tăng cân'],
+        ['CAN_BANG', 'Cân bằng'],
+        ['HEALTHY', 'Healthy'],
+      ]) {
+        const opt = tao_phan_tu('option', nh);
+        opt.value = gt;
+        muc_tieu_o.append(opt);
+      }
+      muc_tieu_o.value = du_lieu?.mucTieuDinhDuong || '';
+      cai_dat_lua_chon(muc_tieu_o);
+      dinh_duong_nhom.append(calo_khung, dam_khung, tb_khung, beo_khung, muc_tieu_khung);
       const [meo_khung, nau_nuong_meo] = tao_truong(
         'Mẹo nấu ngon',
         'textarea',
@@ -1128,6 +1191,7 @@ const fold = (gia_tri) =>
         tao_phan_tu('h3', '4. Thêm chi tiết'),
         mon_an_anh_bo_tai_anh.element,
         nau_nuong_thong_tin,
+        dinh_duong_nhom,
         mo_ta_khung,
         meo_khung,
       );
@@ -1145,6 +1209,11 @@ const fold = (gia_tri) =>
           thoiGianNau: nau_thoi_gian.value.trim() === '' ? null : Number(nau_thoi_gian.value),
           doKho: difficulty.value,
           meoNau: nau_nuong_meo.value.trim(),
+          calo: calo_o.value.trim() === '' ? null : Number(calo_o.value),
+          dam: dam_o.value.trim() === '' ? null : dam_o.value.trim(),
+          tinhBot: tb_o.value.trim() === '' ? null : tb_o.value.trim(),
+          chatBeo: beo_o.value.trim() === '' ? null : beo_o.value.trim(),
+          mucTieuDinhDuong: muc_tieu_o.value || null,
           duongDanAnh: anh_gia_tri || null,
           buaAn: [...bua_an_khung.querySelectorAll('input:checked')].map((x) => x.value),
           dungCu: [...dung_cu_khung.querySelectorAll('input:checked')].map((x) => Number(x.value)),

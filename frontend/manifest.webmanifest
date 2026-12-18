@@ -1,0 +1,18 @@
+{
+  "name": "Comi — Bữa cơm sinh viên",
+  "short_name": "Comi",
+  "description": "Tự động lập thực đơn tuần, tối ưu ngân sách, quản lý tủ lạnh và đi chợ cho sinh viên.",
+  "start_url": "/#/home",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#cc010a",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/assets/brand.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

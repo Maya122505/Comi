@@ -1,9 +1,10 @@
-import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261207-v4';
+import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { thoat_html } from '../van_ban/thoat_html.js?v=20261217-rc1';
 import {
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261207-v4';
+} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261217-rc1';
 function doc_thong_bao(van_ban) {
   const la_bi_tu_choi = /từ chối/i.test(van_ban);
   const la_da_duyet = /được duyệt|phê duyệt/i.test(van_ban);
@@ -350,9 +351,10 @@ function doc_thong_bao(van_ban) {
       const prose = document.createElement('p');
       prose.className = 'notif-prose';
       if (parsed.dishName) {
+        const safeDish = thoat_html(parsed.dishName);
         prose.innerHTML = parsed.isApproved
-          ? `Món <strong>“${parsed.dishName}”</strong> của bạn đã được công khai vào kho món.`
-          : `Món <strong>“${parsed.dishName}”</strong> cần bổ sung trước khi công khai.`;
+          ? `Món <strong>“${safeDish}”</strong> của bạn đã được công khai vào kho món.`
+          : `Món <strong>“${safeDish}”</strong> cần bổ sung trước khi công khai.`;
       } else {
         prose.textContent = dong.noiDung;
       }

@@ -2,10 +2,11 @@ import {
   yeu_cau_du_lieu,
   hien_goi_y,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261207-v4';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',
@@ -172,10 +173,442 @@ const dinh_dang_tien = (gia_tri) => {
       the.querySelector('button').onclick = () => trang.mo_bo_soan_thao(kind, tieu_de);
       trang.grid.append(the);
     }
+    // Thẻ 5: Mục tiêu Calo & BMI/TDEE (miễn phí 100%, tính ngay trên trình duyệt)
+    const goalLabels = {
+      GIAM_CAN: 'Giảm cân',
+      TANG_CAN: 'Tăng cân',
+      CAN_BANG: 'Cân bằng',
+      HEALTHY: 'Healthy',
+    };
+    const audienceLabels = {
+      SINH_VIEN: 'Sinh viên ở trọ',
+      VAN_PHONG: 'Nhân viên văn phòng',
+      GIA_DINH: 'Gia đình',
+      TAP_GYM: 'Người tập gym',
+    };
+    const healthLabels = {
+      BINH_THUONG: 'Bình thường',
+      IT_TINH_BOT: 'Ít tinh bột / Tiểu đường',
+      GIAU_DAM: 'Giàu đạm / Tăng cơ',
+      IT_BEO: 'Ít béo / Tim mạch',
+    };
+    const the_dd = document.createElement('section');
+    the_dd.className = 'card profile-card';
+    const dd_goal = trang.ho_so.mucTieuDinhDuong
+      ? goalLabels[trang.ho_so.mucTieuDinhDuong] || trang.ho_so.mucTieuDinhDuong
+      : 'Chưa đặt mục tiêu';
+    const dd_calo = trang.ho_so.mucTieuCaloNgay
+      ? `${trang.ho_so.mucTieuCaloNgay.toLocaleString('vi-VN')} kcal/ngày`
+      : 'Tự do';
+    const dd_aud = audienceLabels[trang.ho_so.doiTuongSuDung] || 'Sinh viên ở trọ';
+    const dd_hlth = healthLabels[trang.ho_so.cheDoSucKhoe] || 'Bình thường';
+    the_dd.innerHTML = `
+      <div class="profile-card-head">
+        <h3>Đối tượng, Dinh dưỡng &amp; BMI/TDEE</h3>
+        <button type="button" class="auth-secondary" id="profile-nutrition-edit">Tính &amp; Cấu hình</button>
+      </div>
+      <p class="profile-summary-line">Đối tượng: <strong>${dd_aud}</strong> · Sức khỏe: <strong>${dd_hlth}</strong></p>
+      <p class="profile-summary-line">Mục tiêu: <strong>${dd_goal}</strong> · Calo ngày: <strong>${dd_calo}</strong></p>
+    `;
+    the_dd.querySelector('#profile-nutrition-edit').onclick = () => trang.mo_tinh_tdee();
+    trang.grid.append(the_dd);
+
+    // Thẻ 6: Giá nguyên liệu cá nhân & Mặt bằng giá khu vực
+    const factorNum = Number(trang.ho_so.heSoGiaKhuVuc || 1);
+    const regionLabel =
+      factorNum <= 0.9
+        ? `Chợ bình dân (${Math.round((factorNum - 1) * 100)}%)`
+        : factorNum >= 1.1
+          ? `Siêu thị / TP lớn (+${Math.round((factorNum - 1) * 100)}%)`
+          : factorNum === 1
+            ? 'Mặt bằng tiêu chuẩn (0%)'
+            : `Tùy chỉnh (${factorNum.toFixed(2)}x)`;
+    const the_gia = document.createElement('section');
+    the_gia.className = 'card profile-card';
+    the_gia.innerHTML = `
+      <div class="profile-card-head">
+        <h3>Giá chợ &amp; Khu vực</h3>
+        <button type="button" class="auth-secondary" id="profile-personal-prices-edit">Tùy chỉnh giá</button>
+      </div>
+      <p class="profile-summary-line">Mặt bằng giá: <strong id="profile-region-label">${regionLabel}</strong></p>
+      <p class="auth-copy">Chỉnh giá nguyên liệu theo chợ gần nhà — chỉ áp dụng riêng cho tài khoản của bạn.</p>
+    `;
+    the_gia.querySelector('#profile-personal-prices-edit').onclick = () => trang.mo_gia_ca_nhan();
+    trang.grid.append(the_gia);
+
+    // Thẻ 7: Theo dõi Cân nặng & Uống nước (khép kín vòng lặp sức khỏe)
+    const the_sk = document.createElement('section');
+    the_sk.className = 'card profile-card';
+    the_sk.innerHTML = `
+      <div class="profile-card-head">
+        <h3>💧 Uống nước &amp; Cân nặng</h3>
+        <button type="button" class="auth-primary" id="health-add-water">+1 ly nước</button>
+      </div>
+      <div id="health-tracker-body" class="auth-copy">Đang tải nhật ký sức khỏe…</div>
+    `;
+    trang.grid.append(the_sk);
+    const loadHealth = async () => {
+      const bodyEl = the_sk.querySelector('#health-tracker-body');
+      const addWaterBtn = the_sk.querySelector('#health-add-water');
+      try {
+        const h = await yeu_cau_du_lieu('/statistics/health-tracker');
+        if (!the_sk.isConnected) return;
+        const pts = (h.history || []).filter((x) => x.canNang != null);
+        let spark = '';
+        if (pts.length >= 2) {
+          const vals = pts.map((p) => p.canNang);
+          const mn = Math.min(...vals) - 0.5;
+          const mx = Math.max(...vals) + 0.5;
+          const coords = vals
+            .map((v, idx) => {
+              const x = Math.round((idx / (vals.length - 1)) * 180) + 10;
+              const y = Math.round(36 - ((v - mn) / Math.max(0.1, mx - mn)) * 28) + 4;
+              return `${x},${y}`;
+            })
+            .join(' ');
+          spark = `<svg class="health-sparkline" viewBox="0 0 200 44" width="200" height="44" aria-label="Biểu đồ xu hướng cân nặng"><polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="${coords}"/></svg>`;
+        }
+        const deltaTxt =
+          h.weightDelta != null
+            ? ` (${h.weightDelta > 0 ? '+' : ''}${h.weightDelta} kg)`
+            : '';
+        bodyEl.innerHTML = `
+          <p class="profile-summary-line">Hôm nay: <strong>💧 ${h.todayWater}/${h.waterTarget} ly</strong> · Cân nặng: <strong>${h.latestWeight != null ? `${h.latestWeight} kg${deltaTxt}` : 'Chưa ghi'}</strong></p>
+          ${spark}
+          <form id="health-weight-form" class="health-inline-form">
+            <input type="number" step="0.1" min="25" max="250" name="canNang" placeholder="Ghi cân nặng (kg)" value="${h.latestWeight ?? ''}" aria-label="Cân nặng hôm nay (kg)">
+            <button type="submit" class="auth-secondary">Lưu cân nặng</button>
+          </form>
+        `;
+        addWaterBtn.onclick = async () => {
+          addWaterBtn.disabled = true;
+          try {
+            await yeu_cau_du_lieu('/statistics/health-tracker/today', {
+              method: 'PUT',
+              csrf: trang.phien.csrfToken,
+              body: { soLyNuoc: Math.min(30, (h.todayWater || 0) + 1) },
+            });
+            await loadHealth();
+          } finally {
+            addWaterBtn.disabled = false;
+          }
+        };
+        bodyEl.querySelector('#health-weight-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const w = e.target.canNang.value.trim();
+          if (!w) return;
+          await yeu_cau_du_lieu('/statistics/health-tracker/today', {
+            method: 'PUT',
+            csrf: trang.phien.csrfToken,
+            body: { canNang: Number(w) },
+          });
+          await loadHealth();
+        };
+      } catch {
+        if (the_sk.isConnected) bodyEl.textContent = 'Chưa tải được nhật ký sức khỏe.';
+      }
+    };
+    loadHealth();
+
     trang.dang_cho = ban_nhap('profile-editor').read();
     if (trang.dang_cho?.meta?.kind in editorTitles)
       trang.mo_bo_soan_thao(trang.dang_cho.meta.kind, '');
   }
+  mo_gia_ca_nhan = async () => {
+    const trang = this;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog personal-prices-dialog';
+    dlg.setAttribute('aria-label', 'Giá nguyên liệu cá nhân & Khu vực');
+    dlg.innerHTML = `
+      <h2>Giá chợ &amp; Nguyên liệu cá nhân</h2>
+      <div class="personal-price-region-box">
+        <p class="auth-copy">Chọn nhanh mặt bằng giá khu vực (áp dụng cho nguyên liệu chưa đặt giá riêng):</p>
+        <div class="personal-price-presets" id="pp-presets"></div>
+      </div>
+      <div class="personal-price-toolbar">
+        <input type="search" id="pp-search" placeholder="Tìm tên nguyên liệu (vd: thịt ba chỉ, trứng gà…)">
+        <button type="button" class="auth-secondary" id="pp-reset-all">Khôi phục mặc định</button>
+      </div>
+      <p id="pp-status" class="auth-copy" role="status" aria-live="polite">Đang tải bảng giá…</p>
+      <div id="pp-list" class="personal-price-list"></div>
+      <div class="profile-dialog-actions">
+        <button type="button" class="auth-secondary" id="pp-close">Đóng</button>
+      </div>
+    `;
+    trang.vung_chua.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    sap_xep_hop_thoai(dlg, { size: 'wide' });
+    dlg.showModal();
+    dlg.querySelector('#pp-close').onclick = () => dlg.close();
+
+    const presetsEl = dlg.querySelector('#pp-presets');
+    const searchEl = dlg.querySelector('#pp-search');
+    const statusEl = dlg.querySelector('#pp-status');
+    const listEl = dlg.querySelector('#pp-list');
+    const resetBtn = dlg.querySelector('#pp-reset-all');
+
+    let data = null;
+    const fmt = (v) => new Intl.NumberFormat('vi-VN').format(Number(v || 0));
+
+    const renderList = () => {
+      if (!data) return;
+      presetsEl.replaceChildren();
+      for (const p of data.presets || []) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          Number(data.heSoGiaKhuVuc) === Number(p.heSo) ? 'auth-primary' : 'auth-secondary';
+        btn.textContent = p.label;
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            await yeu_cau_du_lieu('/personal-prices/region', {
+              method: 'PUT',
+              body: { heSoGiaKhuVuc: p.heSo },
+              csrf: trang.phien.csrfToken,
+            });
+            trang.ho_so.heSoGiaKhuVuc = p.heSo;
+            const lbl = trang.vung_chua.querySelector('#profile-region-label');
+            if (lbl) lbl.textContent = p.label;
+            await loadData(searchEl.value);
+            statusEl.textContent = `Đã áp dụng mặt bằng: ${p.label}`;
+          } catch (err) {
+            statusEl.textContent = err.message;
+          } finally {
+            btn.disabled = false;
+          }
+        };
+        presetsEl.append(btn);
+      }
+
+      const q = (searchEl.value || '').trim().toLowerCase();
+      const filtered = (data.items || []).filter(
+        (it) => !q || it.tenNguyenLieu.toLowerCase().includes(q) || it.tenNhom.toLowerCase().includes(q),
+      );
+      statusEl.textContent = `Đang hiện ${filtered.length} nguyên liệu · Đã tùy chỉnh riêng: ${data.soLuongDaTuyChinh || 0}`;
+      listEl.replaceChildren();
+      for (const item of filtered.slice(0, 60)) {
+        const row = document.createElement('div');
+        row.className = `personal-price-row${item.daTuyChinh ? ' is-custom' : ''}`;
+        row.innerHTML = `
+          <div class="pp-info">
+            <strong>${thoat_html(item.tenNguyenLieu)}</strong>
+            <span class="auth-copy">Giá hệ thống: ${thoat_html(fmt(item.giaThamChieu))}đ/${thoat_html(item.donViTinhGia)} · Đang dùng: <strong>${thoat_html(fmt(item.giaHieuLuc))}đ/${thoat_html(item.donViTinhGia)}</strong></span>
+          </div>
+          <div class="pp-controls">
+            <input type="number" min="0" step="1000" class="pp-input" value="${thoat_html(item.giaCaNhan ?? '')}" placeholder="${thoat_html(item.giaHieuLuc)}" aria-label="Giá cá nhân cho ${thoat_html(item.tenNguyenLieu)} (đ/${thoat_html(item.donViTinhGia)})">
+            <button type="button" class="auth-primary pp-save">Lưu</button>
+            <button type="button" class="auth-secondary pp-report" title="Gửi báo giá thị trường cho QTV">Báo giá</button>
+            ${item.daTuyChinh ? '<button type="button" class="auth-secondary pp-clear" title="Khôi phục giá hệ thống">✕</button>' : ''}
+          </div>
+        `;
+        const inp = row.querySelector('.pp-input');
+        const saveBtn = row.querySelector('.pp-save');
+        const reportBtn = row.querySelector('.pp-report');
+        reportBtn.onclick = async () => {
+          const val = (inp.value.trim() || String(item.giaHieuLuc || '')).trim();
+          const khuVuc = window.prompt(
+            `Báo giá thực tế ${fmt(val)}đ/${item.donViTinhGia} cho "${item.tenNguyenLieu}".\nNhập khu vực / tên chợ (tùy chọn):`,
+            '',
+          );
+          if (khuVuc === null) return;
+          reportBtn.disabled = true;
+          try {
+            const res = await yeu_cau_du_lieu('/personal-prices/report', {
+              method: 'POST',
+              body: { maNguyenLieu: item.maNguyenLieu, giaDeXuat: val, khuVuc: khuVuc.trim() || null },
+              csrf: trang.phien.csrfToken,
+            });
+            statusEl.textContent = res.message;
+          } catch (err) {
+            statusEl.textContent = err.message;
+          } finally {
+            reportBtn.disabled = false;
+          }
+        };
+        saveBtn.onclick = async () => {
+          const val = inp.value.trim();
+          saveBtn.disabled = true;
+          try {
+            await yeu_cau_du_lieu(`/personal-prices/${encodeURIComponent(item.maNguyenLieu)}`, {
+              method: 'PUT',
+              body: { giaCaNhan: val === '' ? null : val },
+              csrf: trang.phien.csrfToken,
+            });
+            await loadData(searchEl.value);
+            statusEl.textContent = `Đã lưu giá cá nhân cho ${item.tenNguyenLieu}.`;
+          } catch (err) {
+            statusEl.textContent = err.message;
+          } finally {
+            saveBtn.disabled = false;
+          }
+        };
+        const clearBtn = row.querySelector('.pp-clear');
+        if (clearBtn) {
+          clearBtn.onclick = async () => {
+            clearBtn.disabled = true;
+            try {
+              await yeu_cau_du_lieu(`/personal-prices/${encodeURIComponent(item.maNguyenLieu)}`, {
+                method: 'PUT',
+                body: { giaCaNhan: null },
+                csrf: trang.phien.csrfToken,
+              });
+              await loadData(searchEl.value);
+              statusEl.textContent = `Đã khôi phục giá mặc định cho ${item.tenNguyenLieu}.`;
+            } catch (err) {
+              statusEl.textContent = err.message;
+            }
+          };
+        }
+        listEl.append(row);
+      }
+      if (filtered.length > 60) {
+        const more = document.createElement('p');
+        more.className = 'auth-copy';
+        more.textContent = `Còn ${filtered.length - 60} nguyên liệu khác — hãy gõ tên vào ô tìm kiếm để lọc nhanh.`;
+        listEl.append(more);
+      }
+    };
+
+    const loadData = async (q = '') => {
+      try {
+        data = await yeu_cau_du_lieu(`/personal-prices${q ? `?q=${encodeURIComponent(q)}` : ''}`);
+        if (!dlg.isConnected) return;
+        renderList();
+      } catch (err) {
+        statusEl.textContent = err.message || 'Chưa tải được bảng giá.';
+      }
+    };
+
+    searchEl.oninput = () => renderList();
+    resetBtn.onclick = async () => {
+      resetBtn.disabled = true;
+      try {
+        await yeu_cau_du_lieu('/personal-prices', {
+          method: 'DELETE',
+          csrf: trang.phien.csrfToken,
+        });
+        await loadData(searchEl.value);
+        statusEl.textContent = 'Đã khôi phục toàn bộ nguyên liệu về giá tham chiếu hệ thống.';
+      } catch (err) {
+        statusEl.textContent = err.message;
+      } finally {
+        resetBtn.disabled = false;
+      }
+    };
+
+    await loadData();
+  };
+  mo_tinh_tdee = () => {
+    const trang = this;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    dlg.setAttribute('aria-label', 'Tính BMI/TDEE & Mục tiêu Calo');
+    const curGoal = trang.ho_so.mucTieuDinhDuong || '';
+    const curCal = trang.ho_so.mucTieuCaloNgay || '';
+    const curAud = trang.ho_so.doiTuongSuDung || 'SINH_VIEN';
+    const curHlth = trang.ho_so.cheDoSucKhoe || 'BINH_THUONG';
+    dlg.innerHTML = `<form class="tdee-form">
+      <h2>Đối tượng, Dinh dưỡng &amp; BMI / TDEE</h2>
+      <p class="auth-copy">Chọn đối tượng sử dụng, chế độ sức khỏe chuyên sâu và tính nhu cầu năng lượng TDEE (công thức Mifflin-St Jeor).</p>
+      <div class="tdee-calc-grid">
+        <label>Đối tượng sử dụng<select name="doiTuongSuDung">
+          <option value="SINH_VIEN"${curAud === 'SINH_VIEN' ? ' selected' : ''}>Sinh viên ở trọ</option>
+          <option value="VAN_PHONG"${curAud === 'VAN_PHONG' ? ' selected' : ''}>Nhân viên văn phòng</option>
+          <option value="GIA_DINH"${curAud === 'GIA_DINH' ? ' selected' : ''}>Gia đình</option>
+          <option value="TAP_GYM"${curAud === 'TAP_GYM' ? ' selected' : ''}>Người tập gym / thể thao</option>
+        </select></label>
+        <label>Chế độ sức khỏe<select name="cheDoSucKhoe">
+          <option value="BINH_THUONG"${curHlth === 'BINH_THUONG' ? ' selected' : ''}>Bình thường</option>
+          <option value="IT_TINH_BOT"${curHlth === 'IT_TINH_BOT' ? ' selected' : ''}>Ít tinh bột / Tiểu đường</option>
+          <option value="GIAU_DAM"${curHlth === 'GIAU_DAM' ? ' selected' : ''}>Giàu đạm / Tăng cơ</option>
+          <option value="IT_BEO"${curHlth === 'IT_BEO' ? ' selected' : ''}>Ít béo / Tim mạch</option>
+        </select></label>
+        <label>Giới tính<select name="gender"><option value="NAM">Nam</option><option value="NU">Nữ</option></select></label>
+        <label>Tuổi<input type="number" name="age" min="15" max="80" value="20"></label>
+        <label>Chiều cao (cm)<input type="number" name="height" min="120" max="220" value="165"></label>
+        <label>Cân nặng (kg)<input type="number" name="weight" min="30" max="180" value="55"></label>
+        <label>Vận động<select name="activity">
+          <option value="1.2">Ít vận động (ngồi học nhiều)</option>
+          <option value="1.375" selected>Nhẹ (tập 1–3 buổi/tuần)</option>
+          <option value="1.55">Vừa (tập 3–5 buổi/tuần)</option>
+          <option value="1.725">Nhiều (tập hằng ngày)</option>
+        </select></label>
+        <label>Mục tiêu dinh dưỡng<select name="mucTieuDinhDuong">
+          <option value=""${curGoal === '' ? ' selected' : ''}>Không giới hạn</option>
+          <option value="GIAM_CAN"${curGoal === 'GIAM_CAN' ? ' selected' : ''}>Giảm cân (−400 kcal)</option>
+          <option value="CAN_BANG"${curGoal === 'CAN_BANG' ? ' selected' : ''}>Cân bằng (giữ cân)</option>
+          <option value="HEALTHY"${curGoal === 'HEALTHY' ? ' selected' : ''}>Healthy (giàu đạm/rau)</option>
+          <option value="TANG_CAN"${curGoal === 'TANG_CAN' ? ' selected' : ''}>Tăng cân (+350 kcal)</option>
+        </select></label>
+      </div>
+      <div class="tdee-preview-box" data-tdee-preview></div>
+      <label>Mục tiêu Calo / ngày (kcal, để trống nếu không đặt)
+        <input type="number" name="mucTieuCaloNgay" min="800" max="6000" step="10" value="${curCal}">
+      </label>
+      <p class="editor-error" role="alert"></p>
+      <div class="editor-actions">
+        <button type="button" class="auth-secondary" data-close>Đóng</button>
+        <button type="button" class="auth-secondary" data-apply-tdee>Áp dụng calo gợi ý</button>
+        <button type="submit" class="auth-primary">Lưu mục tiêu</button>
+      </div>
+    </form>`;
+    const form = dlg.querySelector('form');
+    const preview = form.querySelector('[data-tdee-preview]');
+    const errEl = form.querySelector('.editor-error');
+    let suggestedCal = 2000;
+    const recalc = () => {
+      const h = Number(form.height.value) || 165;
+      const w = Number(form.weight.value) || 55;
+      const age = Number(form.age.value) || 20;
+      const act = Number(form.activity.value) || 1.375;
+      const bmi = w / ((h / 100) * (h / 100));
+      const bmr =
+        10 * w + 6.25 * h - 5 * age + (form.gender.value === 'NAM' ? 5 : -161);
+      const tdee = Math.round(bmr * act);
+      const goal = form.mucTieuDinhDuong.value;
+      const adj = goal === 'GIAM_CAN' ? -400 : goal === 'TANG_CAN' ? 350 : 0;
+      suggestedCal = Math.max(1100, Math.min(4500, Math.round((tdee + adj) / 10) * 10));
+      const bmiLabel =
+        bmi < 18.5 ? 'Thiếu cân' : bmi < 23 ? 'Bình thường' : bmi < 25 ? 'Thừa cân nhẹ' : 'Thừa cân';
+      preview.textContent = `BMI: ${bmi.toFixed(1)} (${bmiLabel}) · TDEE: ~${tdee.toLocaleString('vi-VN')} kcal/ngày · Gợi ý: ${suggestedCal.toLocaleString('vi-VN')} kcal/ngày`;
+    };
+    ['gender', 'age', 'height', 'weight', 'activity', 'mucTieuDinhDuong'].forEach((k) => {
+      form[k].addEventListener('input', recalc);
+      form[k].addEventListener('change', recalc);
+    });
+    recalc();
+    form.querySelector('[data-apply-tdee]').onclick = () => {
+      form.mucTieuCaloNgay.value = String(suggestedCal);
+    };
+    form.querySelector('[data-close]').onclick = () => dlg.close();
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      errEl.textContent = '';
+      const rawCal = form.mucTieuCaloNgay.value.trim();
+      const body = {
+        mucTieuDinhDuong: form.mucTieuDinhDuong.value || null,
+        mucTieuCaloNgay: rawCal === '' ? null : Number(rawCal),
+        doiTuongSuDung: form.doiTuongSuDung.value || 'SINH_VIEN',
+        cheDoSucKhoe: form.cheDoSucKhoe.value || 'BINH_THUONG',
+      };
+      try {
+        trang.ho_so = await yeu_cau_du_lieu('/profile/nutrition', {
+          method: 'PUT',
+          csrf: trang.phien.csrfToken,
+          body,
+        });
+        dlg.close();
+        hien_thi_ho_so(trang.vung_chua, { ...trang.phien, profile: trang.ho_so });
+      } catch (err) {
+        errEl.textContent = err.message || 'Chưa lưu được mục tiêu dinh dưỡng.';
+      }
+    };
+    document.body.append(dlg);
+    dlg.onclose = () => dlg.remove();
+    sap_xep_hop_thoai(dlg, { size: 'compact' });
+    dlg.showModal();
+  };
   mo_nhanh_thiet_lap = async () => {
     const trang = this;
     const dau_thiet_lap = !trang.ho_so.complete;

@@ -1,8 +1,8 @@
 import {
   yeu_cau_xac_thuc,
   lay_thong_bao_xac_thuc,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261207-v4';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261207-v4';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangXacThuc {
   constructor(
     vung_chua_noi_dung,
@@ -72,8 +72,9 @@ import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=
       ${dang_ky ? '<label>Họ tên<input name="hoTen" autocomplete="name" required maxlength="200"></label>' : ''}
       <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@example.com" autocapitalize="none" spellcheck="false" required maxlength="255"></label>
       <label>Mật khẩu<input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="15" aria-describedby="password-help"' : ''}></label>
-      ${dang_ky ? '<p class="auth-copy" id="password-help">Mật khẩu dài từ 15 đến 128 ký tự; có thể dùng cụm từ dễ nhớ.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required maxlength="128"></label>' : ''}
+      ${dang_ky ? '<p class="auth-copy" id="password-help">Mật khẩu dài từ 15 đến 128 ký tự; có thể dùng cụm từ dễ nhớ.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>' : ''}
       <label class="auth-checkbox"><input type="checkbox" id="show-password">Hiện mật khẩu</label>
+      ${!dang_ky ? '<p class="auth-forgot-row"><button type="button" id="forgot-password-btn" class="soft-link">Quên mật khẩu?</button></p>' : ''}
       <p id="auth-message" role="${loi ? 'alert' : 'status'}" aria-live="polite"></p>
       <button class="auth-primary" type="submit">${dang_ky ? 'Đăng ký' : 'Đăng nhập'}</button>
       <button class="auth-secondary" id="toggle-auth" type="button">${dang_ky ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}</button>
@@ -110,6 +111,12 @@ import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=
             o_nhap.type = su_kien.target.checked ? 'text' : 'password';
           });
       });
+    trang.vung_chua_noi_dung.querySelector('#forgot-password-btn')?.addEventListener('click', () => {
+      const danh_gia = trang.vung_chua_noi_dung.querySelector('#auth-message');
+      danh_gia.setAttribute('role', 'status');
+      danh_gia.textContent =
+        'Nếu quên mật khẩu, hãy liên hệ Quản trị viên Comi kèm email đăng ký để được cấp lại mật khẩu tạm thời miễn phí, sau đó đăng nhập và đổi mật khẩu trong mục Cài đặt.';
+    });
     trang.vung_chua_noi_dung.querySelector('#toggle-auth').addEventListener('click', () => {
       trang.che_do = dang_ky ? 'login' : 'register';
       che_do_kho_luu.write({
