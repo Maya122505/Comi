@@ -10,10 +10,18 @@ from pydantic import Field
 
 from backend.app.dung_chung.cong_thuc.noi_dung import FIELDS, NoiDungCongThuc
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.models import metadata
 from backend.app.quan_tri_vien.duyet_de_xuat.tap_tin_excel import TapTinDuyetDeXuat
 from backend.app.quan_tri_vien.quan_ly_mon_an import dich_vu as dish_catalog
+from backend.app.quan_tri_vien.quan_ly_mon_an.firestore_repository import (
+    FirestoreAdminDishRepository,
+)
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, ProposalRoute, Submit
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 from backend.app.validation import PathId
@@ -39,6 +47,83 @@ class State(Body):
     expectedToken: str = Field(min_length=64, max_length=64)
 
 
+def _export_response(data_rows, format):
+    headers = [
+        "maMon",
+        "tenMon",
+        "loaiMon",
+        "loaiChayMan",
+        "trangThai",
+        "moTaNgan",
+        "thoiGianChuanBi",
+        "thoiGianNau",
+        "doKho",
+        "huongDanCheBien",
+        "meoNau",
+        "duongDanAnh",
+        "dungCu",
+        "buaPhuHop",
+        "tenNguyenLieu",
+        "soLuong",
+        "donVi",
+    ]
+    if format.lower() == "csv":
+        buf = io.StringIO()
+        writer = csv.writer(buf)
+        writer.writerow(headers)
+        writer.writerows(data_rows)
+        return Response(
+            content=("\ufeff" + buf.getvalue()).encode("utf-8"),
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="mon-an-comi.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+
+    xlsx_headers = [
+        "Mã món",
+        "Tên món",
+        "Phân loại",
+        "Chế độ",
+        "Trạng thái",
+        "Mô tả ngắn",
+        "Chuẩn bị (phút)",
+        "Nấu (phút)",
+        "Độ khó",
+        "Cách chế biến",
+        "Mẹo nấu",
+        "Hình ảnh",
+        "Dụng cụ",
+        "Bữa phù hợp",
+        "Nguyên liệu",
+        "Số lượng",
+        "Đơn vị",
+    ]
+    last_row = max(2, len(data_rows) + 1)
+    merge_refs = TapTinDuyetDeXuat.gop_o_theo_nhom(data_rows, 0, range(1, 15))
+    xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
+        {"Món ăn": [xlsx_headers, *data_rows]},
+        freeze_sheets={"Món ăn"},
+        status_cols={"Món ăn": 5},
+        merge_ranges={"Món ăn": merge_refs},
+        validations={
+            "Món ăn": [
+                (f"D2:D{last_row}", '"CHAY,MAN"'),
+                (f"E2:E{last_row}", '"CONG_KHAI,NGUNG_PHUC_VU"'),
+            ]
+        },
+    )
+    return Response(
+        content=xlsx_bytes,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={
+            "Content-Disposition": 'attachment; filename="mon-an-comi.xlsx"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
 @router.get("")
 def listing(
     request: Request,
@@ -46,6 +131,12 @@ def listing(
     q: str = "",
     state: Literal["CONG_KHAI", "NGUNG_PHUC_VU"] | None = None,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).list(q, state)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = dish_catalog.DichVuMonAn(ket_noi).lay_danh_sach(q, state)
@@ -55,6 +146,11 @@ def listing(
 
 @router.get("/export")
 def export_csv(request: Request, format: str = "xlsx"):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        rows = FirestoreAdminDishRepository(repository.client).export_rows()
+        return _export_response(rows, format)
     with lay_bo_ket_noi(request).begin() as cn:
         lay_phien(cn, request, False, role=auth.ADMIN)
         ma = metadata.tables["dbo.MonAn"]
@@ -130,25 +226,6 @@ def export_csv(request: Request, format: str = "xlsx"):
             .mappings()
             .all()
         )
-    headers = [
-        "maMon",
-        "tenMon",
-        "loaiMon",
-        "loaiChayMan",
-        "trangThai",
-        "moTaNgan",
-        "thoiGianChuanBi",
-        "thoiGianNau",
-        "doKho",
-        "huongDanCheBien",
-        "meoNau",
-        "duongDanAnh",
-        "dungCu",
-        "buaPhuHop",
-        "tenNguyenLieu",
-        "soLuong",
-        "donVi",
-    ]
     data_rows = []
     for r in rows:
         dc_str = ", ".join(dungcu_map.get(r["maMon"], []))
@@ -175,61 +252,7 @@ def export_csv(request: Request, format: str = "xlsx"):
                 r["kyHieu"] or r["tenDonVi"],
             ]
         )
-    if format.lower() == "csv":
-        buf = io.StringIO()
-        w = csv.writer(buf)
-        w.writerow(headers)
-        w.writerows(data_rows)
-        content = "\ufeff" + buf.getvalue()
-        return Response(
-            content=content.encode("utf-8"),
-            media_type="text/csv; charset=utf-8",
-            headers={
-                "Content-Disposition": 'attachment; filename="mon-an-comi.csv"',
-                "Cache-Control": "no-store",
-            },
-        )
-    xlsx_headers = [
-        "Mã món",
-        "Tên món",
-        "Phân loại",
-        "Chế độ",
-        "Trạng thái",
-        "Mô tả ngắn",
-        "Chuẩn bị (phút)",
-        "Nấu (phút)",
-        "Độ khó",
-        "Cách chế biến",
-        "Mẹo nấu",
-        "Hình ảnh",
-        "Dụng cụ",
-        "Bữa phù hợp",
-        "Nguyên liệu",
-        "Số lượng",
-        "Đơn vị",
-    ]
-    last_row = max(2, len(data_rows) + 1)
-    merge_refs = TapTinDuyetDeXuat.gop_o_theo_nhom(data_rows, 0, range(1, 15))
-    xlsx_bytes = TapTinDuyetDeXuat.tao_so_excel(
-        {"Món ăn": [xlsx_headers, *data_rows]},
-        freeze_sheets={"Món ăn"},
-        status_cols={"Món ăn": 5},
-        merge_ranges={"Món ăn": merge_refs},
-        validations={
-            "Món ăn": [
-                (f"D2:D{last_row}", '"CHAY,MAN"'),
-                (f"E2:E{last_row}", '"CONG_KHAI,NGUNG_PHUC_VU"'),
-            ]
-        },
-    )
-    return Response(
-        content=xlsx_bytes,
-        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={
-            "Content-Disposition": 'attachment; filename="mon-an-comi.xlsx"',
-            "Cache-Control": "no-store",
-        },
-    )
+    return _export_response(data_rows, format)
 
 
 class BulkDishRow(Body):
@@ -263,6 +286,11 @@ class BulkDishImport(Body):
 
 @router.post("/bulk-import")
 def bulk_import(body: BulkDishImport, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, write=True, role=auth.ADMIN, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestoreAdminDishRepository(repository.client).bulk_import([row.model_dump() for row in body.rows])
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -275,6 +303,12 @@ def bulk_import(body: BulkDishImport, request: Request, response: Response):
 
 @router.post("/quote")
 def quote(body: DishSubmit, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).quote(body.model_dump())
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -290,6 +324,12 @@ class ToolCreate(Body):
 
 @router.post("/tools", status_code=201)
 def create_tool(body: ToolCreate, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).create_tool(body.tenDungCu)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -300,6 +340,12 @@ def create_tool(body: ToolCreate, request: Request, response: Response):
 
 @router.get("/{identity}")
 def detail(identity: PathId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).detail(identity)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = dish_catalog.DichVuMonAn(ket_noi).lay_chi_tiet(identity)
@@ -309,6 +355,12 @@ def detail(identity: PathId, request: Request, response: Response):
 
 @router.post("", status_code=201)
 def create(body: DishSubmit, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).save(body.model_dump())
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -319,6 +371,14 @@ def create(body: DishSubmit, request: Request, response: Response):
 
 @router.put("/{identity}")
 def update(identity: PathId, body: Update, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).save(
+            body.model_dump(exclude_unset=True), identity
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -331,6 +391,14 @@ def update(identity: PathId, body: Update, request: Request, response: Response)
 
 @router.post("/{identity}/stop")
 def stop(identity: PathId, body: State, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).change_state(
+            identity, body.expectedToken, False
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -343,6 +411,14 @@ def stop(identity: PathId, body: State, request: Request, response: Response):
 
 @router.post("/{identity}/activate")
 def activate(identity: PathId, body: State, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreAdminDishRepository(repository.client).change_state(
+            identity, body.expectedToken, True
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)

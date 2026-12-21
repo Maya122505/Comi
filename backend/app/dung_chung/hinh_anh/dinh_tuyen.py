@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse
 from PIL import Image, UnidentifiedImageError
 
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien, lay_phien_firestore
 
 router = APIRouter(tags=["Images"])
 MAX_BYTES = 5 * 1024 * 1024
@@ -67,8 +67,11 @@ def store_image(data):
 
 @router.post("/api/images", status_code=201)
 async def upload(request: Request):
-    with lay_bo_ket_noi(request).begin() as cn:
-        lay_phien(cn, request, True, role=None)
+    if request.app.state.settings.storage_backend == "firestore":
+        lay_phien_firestore(request, write=True, role=None)
+    else:
+        with lay_bo_ket_noi(request).begin() as cn:
+            lay_phien(cn, request, True, role=None)
     data = bytearray()
     async for chunk in request.stream():
         data.extend(chunk)

@@ -65,10 +65,10 @@ $RECYCLE.BIN/
 # Local-only settings and credential material; do not ignore shared config.py.
 /cloudflared.exe
 /May
-/.dockerignore
 *.local
 *.local.*
 *.credentials.json
+*firebase-adminsdk*.json
 credentials.json
 credentials.*.json
 secrets.json

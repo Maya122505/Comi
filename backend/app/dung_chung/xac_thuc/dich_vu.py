@@ -214,8 +214,9 @@ class DichVuXacThuc:
         )
         return noi_dung + "." + hmac.new(SIGNING_KEY, noi_dung.encode(), hashlib.sha256).hexdigest()
 
-    def tim_phien(self, ma_phien_goc, thoi_diem_hien_tai=None):
-        ket_noi = self.ket_noi
+    @staticmethod
+    def giai_ma_phien(ma_phien_goc, thoi_diem_hien_tai=None):
+        """Verify the signed stateless cookie independently of the account store."""
         thoi_diem_hien_tai = thoi_diem_hien_tai or DichVuXacThuc.gio_utc()
         try:
             if not ma_phien_goc or len(ma_phien_goc) > 1024 or (not ma_phien_goc.isascii()):
@@ -241,6 +242,11 @@ class DichVuXacThuc:
                 "SESSION_REQUIRED",
                 "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
             ) from None
+        return claims
+
+    def tim_phien(self, ma_phien_goc, thoi_diem_hien_tai=None):
+        ket_noi = self.ket_noi
+        claims = self.giai_ma_phien(ma_phien_goc, thoi_diem_hien_tai)
         dong = (
             ket_noi.execute(
                 sa.select(

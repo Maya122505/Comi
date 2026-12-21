@@ -7,7 +7,14 @@ from fastapi import APIRouter, Request, Response
 from pydantic import Field, SecretStr, field_validator, model_validator
 
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import kiem_tra_cung_nguon, lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.firestore_repository import DuplicateEmailError
+from backend.app.dung_chung.xac_thuc.phien import (
+    kiem_tra_cung_nguon,
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.validation import RequestBody
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -59,6 +66,27 @@ class RegisterBody(LoginBody):
 @router.post("/register", status_code=201)
 def register(body: RegisterBody, request: Request):
     kiem_tra_cung_nguon(request)
+    if request.app.state.settings.storage_backend == "firestore":
+        account = {
+            "hoTen": body.hoTen.strip(),
+            "email": auth.DichVuXacThuc.chuan_hoa_email(body.email),
+            "matKhauHash": auth.DichVuXacThuc.bam_mat_khau(body.password.get_secret_value()),
+            "vaiTro": auth.STUDENT,
+            "trangThai": auth.ACTIVE,
+            "soLanDangNhapSai": 0,
+            "khoaDangNhapDen": None,
+            "ngayTao": auth.DichVuXacThuc.gio_utc(),
+        }
+        try:
+            account_id = lay_firestore(request).register(account)
+        except DuplicateEmailError:
+            raise auth.AuthError(
+                409, "EMAIL_IN_USE", "Email đã được sử dụng để đăng ký tài khoản."
+            ) from None
+        return {
+            "maTaiKhoan": account_id,
+            "message": "Đăng ký tài khoản thành công. Vui lòng đăng nhập.",
+        }
     return auth.DichVuXacThuc.dang_ky(
         lay_bo_ket_noi(request), body.hoTen, body.email, body.password.get_secret_value()
     )
@@ -67,13 +95,21 @@ def register(body: RegisterBody, request: Request):
 @router.post("/login")
 def login(body: LoginBody, request: Request, response: Response):
     kiem_tra_cung_nguon(request)
-    engine = lay_bo_ket_noi(request)
     old = request.cookies.get(auth.COOKIE)
-    session, new = auth.DichVuXacThuc.dang_nhap(
-        engine, body.email, body.password.get_secret_value(), old
-    )
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session, new = repository.authenticate(body.email, body.password.get_secret_value(), old)
+    else:
+        engine = lay_bo_ket_noi(request)
+        session, new = auth.DichVuXacThuc.dang_nhap(
+            engine, body.email, body.password.get_secret_value(), old
+        )
     token = new or old
-    result = auth.DichVuXacThuc.du_lieu_phien(engine, session, token)
+    result = (
+        repository.session_response(token)
+        if request.app.state.settings.storage_backend == "firestore"
+        else auth.DichVuXacThuc.du_lieu_phien(engine, session, token)
+    )
     if new:
         response.set_cookie(
             auth.COOKIE,
@@ -90,8 +126,12 @@ def login(body: LoginBody, request: Request, response: Response):
 
 @router.get("/me")
 def me(request: Request, response: Response):
-    engine = lay_bo_ket_noi(request)
     raw = request.cookies.get(auth.COOKIE)
+    if request.app.state.settings.storage_backend == "firestore":
+        result = lay_firestore(request).session_response(raw)
+        response.headers["Cache-Control"] = "no-store"
+        return result
+    engine = lay_bo_ket_noi(request)
     with engine.connect() as cn:
         session = auth.DichVuXacThuc(cn).tim_phien(raw)
     response.headers["Cache-Control"] = "no-store"
@@ -113,7 +153,8 @@ def logout(request: Request):
             raise auth.AuthError(
                 403, "CSRF_REJECTED", "Yêu cầu không hợp lệ. Vui lòng tải lại trang."
             )
-        auth.DichVuXacThuc.dang_xuat(lay_bo_ket_noi(request), raw)
+        if request.app.state.settings.storage_backend != "firestore":
+            auth.DichVuXacThuc.dang_xuat(lay_bo_ket_noi(request), raw)
     response = Response(status_code=204, headers={"Cache-Control": "no-store"})
     response.delete_cookie(
         auth.COOKIE,
@@ -157,6 +198,16 @@ class AdminResetPasswordBody(RequestBody):
 
 @router.put("/password")
 def change_password(body: ChangePasswordBody, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, role=None, repository=repository)
+        result = repository.change_password(
+            session["maTaiKhoan"],
+            body.currentPassword.get_secret_value(),
+            body.newPassword.get_secret_value(),
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, write=True, role=None)
         ket_qua = auth.DichVuXacThuc(ket_noi).doi_mat_khau(
@@ -170,6 +221,12 @@ def change_password(body: ChangePasswordBody, request: Request, response: Respon
 
 @router.post("/admin/reset-password")
 def admin_reset_password(body: AdminResetPasswordBody, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, write=True, role=auth.ADMIN, repository=repository)
+        result = repository.reset_student_password(body.email)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, write=True, role=auth.ADMIN)
         ket_qua = auth.DichVuXacThuc(ket_noi).cap_lai_mat_khau_tam(body.email)

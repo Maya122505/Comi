@@ -4,8 +4,14 @@ import sqlalchemy as sa
 from fastapi import APIRouter, Request, Response
 
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.ho_so.dich_vu import DichVuHoSo
+from backend.app.sinh_vien.thong_bao.firestore_repository import FirestoreNotificationRepository
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 from backend.app.validation import PathId
 
@@ -14,6 +20,14 @@ router = APIRouter(prefix="/api/notifications", tags=["In-app notifications"])
 
 @router.post("/{identity}/read")
 def mark_read(identity: PathId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreNotificationRepository(repository.client).mark_read(
+            session["maTaiKhoan"], identity
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         menus.DichVuThucDon(cn).khoa_tai_khoan(session["maTaiKhoan"], True)
@@ -36,6 +50,11 @@ def mark_read(identity: PathId, request: Request, response: Response):
 
 @router.get("")
 def list_notifications(request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestoreNotificationRepository(repository.client).list(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request)
         rows = [

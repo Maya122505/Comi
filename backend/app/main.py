@@ -55,6 +55,8 @@ def create_app():
             raise RuntimeError(
                 "Production requires COMI_AUTH_SECRET and COMI_PREVIEW_SECRET (>= 32 bytes)."
             )
+        if settings.storage_backend == "firestore" and not all((settings.firebase_project_id, settings.firebase_client_email, settings.firebase_private_key)):
+            raise RuntimeError("Production Firestore requires Firebase service account credentials.")
 
     @asynccontextmanager
     async def lifespan(app):

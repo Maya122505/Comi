@@ -852,8 +852,21 @@ class DichVuLapThucDon:
                 loai = "TRUA"
             yield (ngay, loai)
 
+    def _lock_account(self, account_id, write=False):
+        menus.DichVuThucDon(self.ket_noi).khoa_tai_khoan(account_id, write)
+
+    def _existing_eatout(self, account_id, start, end):
+        tbl = DichVuLapThucDon.lay_bang("BuaAnNgoai")
+        return {
+            (row.ngayAn, row.loaiBua): (int(row.chiPhi), row.ghiChu)
+            for row in self.ket_noi.execute(
+                sa.select(tbl.c.ngayAn, tbl.c.loaiBua, tbl.c.chiPhi, tbl.c.ghiChu).where(
+                    tbl.c.maTaiKhoan == account_id, tbl.c.ngayAn.between(start, end)
+                )
+            )
+        }
+
     def nhap_an_ngoai(self, ma_tai_khoan, ngay_bat_dau, cac_bua_an, entries):
-        ket_noi = self.ket_noi
         ngay_ket_thuc = ngay_bat_dau + dt.timedelta(days=6)
         cook = {(dt.date.fromisoformat(m["date"]), m["loaiBua"]) for m in cac_bua_an}
         reused = set()
@@ -870,18 +883,7 @@ class DichVuLapThucDon:
                     "Một bữa đang được chọn tự nấu hoặc dùng lại từ nhiều bữa. Vui lòng chỉnh nấu gộp.",
                 )
             reused.update(targets)
-        tbl = DichVuLapThucDon.lay_bang("BuaAnNgoai")
-        hien_co = {
-            (dong.ngayAn, dong.loaiBua): (int(dong.chiPhi), dong.ghiChu)
-            for dong in ket_noi.execute(
-                sa.select(tbl.c.ngayAn, tbl.c.loaiBua, tbl.c.chiPhi, tbl.c.ghiChu).where(
-                    tbl.c.maTaiKhoan == ma_tai_khoan,
-                    tbl.c.ngayAn.between(
-                        ngay_bat_dau, max({ngay_ket_thuc, *(d for d, _ in reused)})
-                    ),
-                )
-            )
-        }
+        hien_co = self._existing_eatout(ma_tai_khoan, ngay_bat_dau, max({ngay_ket_thuc, *(d for d, _ in reused)}))
         dang_cho = {}
         for entry in entries:
             ngay = dt.date.fromisoformat(entry["ngayAn"])
@@ -930,7 +932,7 @@ class DichVuLapThucDon:
         ket_noi = self.ket_noi
         han_xu_ly = time.monotonic() + SEARCH_SECONDS
         ngay_bat_dau = DichVuLapThucDon.kiem_tra_ngay_bat_dau(ngay_bat_dau)
-        menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan)
+        self._lock_account(ma_tai_khoan)
         ngu_canh = self.tao_ngu_canh(ma_tai_khoan, han_xu_ly)
         if ket_noi is not None or eat_out_meals is not None:
             draft_entries = eat_out_meals if eat_out_meals is not None else []
@@ -1175,13 +1177,12 @@ class DichVuLapThucDon:
         return DichVuLapThucDon.du_lieu_xem_truoc(ngu_canh, ma_tai_khoan, ngay_bat_dau, cac_bua_an)
 
     def kiem_tra_ban_chon(self, ma_tai_khoan, ma_xac_nhan, write=False):
-        ket_noi = self.ket_noi
         han_xu_ly = time.monotonic() + SEARCH_SECONDS
         claims = DichVuLapThucDon.giai_ma(ma_xac_nhan, ma_tai_khoan)
         ngay_bat_dau = DichVuLapThucDon.kiem_tra_ngay_bat_dau(
             dt.date.fromisoformat(claims["start"])
         )
-        menus.DichVuThucDon(ket_noi).khoa_tai_khoan(ma_tai_khoan, write)
+        self._lock_account(ma_tai_khoan, write)
         ngu_canh = self.tao_ngu_canh(ma_tai_khoan, han_xu_ly)
         claimed_eat_out_total = Decimal(claims.get("eatOutTotal", "0"))
         eat_out_total = Decimal(0)

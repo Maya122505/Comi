@@ -4,11 +4,19 @@ import hmac
 
 from backend.app.database import build_engine
 from backend.app.development_db import development_engine
+from backend.app.dung_chung.firebase import get_firestore_client
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
+from backend.app.dung_chung.xac_thuc.firestore_repository import FirestoreAccountRepository
 from backend.app.sinh_vien.ho_so import dich_vu as profile
 
 
 def lay_bo_ket_noi(request):
+    if request.app.state.settings.storage_backend == "firestore":
+        raise auth.AuthError(
+            503,
+            "FIRESTORE_ROUTE_NOT_READY",
+            "Chức năng này chưa được chuyển sang Firestore.",
+        )
     engine = getattr(request.app.state, "db_engine", None)
     if engine is None:
         settings = request.app.state.settings
@@ -25,6 +33,18 @@ def lay_bo_ket_noi(request):
     return engine
 
 
+def lay_firestore(request):
+    settings = request.app.state.settings
+    if settings.storage_backend != "firestore":
+        raise ValueError("Firestore is not the selected storage backend")
+    client = get_firestore_client(
+        settings.firebase_project_id,
+        settings.firebase_client_email,
+        settings.firebase_private_key,
+    )
+    return FirestoreAccountRepository(client)
+
+
 def kiem_tra_cung_nguon(request):
     origin = request.headers.get("origin")
     expected = str(request.base_url).rstrip("/")
@@ -35,6 +55,17 @@ def kiem_tra_cung_nguon(request):
 def lay_phien(cn, request, write=False, *, role=auth.STUDENT):
     raw = request.cookies.get(auth.COOKIE)
     session = auth.DichVuXacThuc(cn).tim_phien(raw)
+    return kiem_tra_phien(session, request, write, role=role, raw=raw)
+
+
+def lay_phien_firestore(request, write=False, *, role=auth.STUDENT, repository=None):
+    raw = request.cookies.get(auth.COOKIE)
+    repository = repository or lay_firestore(request)
+    session = repository.session(raw)
+    return kiem_tra_phien(session, request, write, role=role, raw=raw)
+
+
+def kiem_tra_phien(session, request, write=False, *, role=auth.STUDENT, raw=None):
     if role == auth.ADMIN:
         if session["vaiTro"] != auth.ADMIN:
             raise auth.AuthError(403, "ADMIN_REQUIRED", "Chức năng này dành cho Quản trị viên.")

@@ -12,10 +12,18 @@ from sqlalchemy.exc import IntegrityError
 
 from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.models import metadata
 from backend.app.quan_tri_vien.duyet_de_xuat.tap_tin_excel import TapTinDuyetDeXuat
 from backend.app.quan_tri_vien.quan_ly_nguyen_lieu import dich_vu as catalog
+from backend.app.quan_tri_vien.quan_ly_nguyen_lieu.firestore_repository import (
+    FirestoreIngredientCatalogRepository,
+)
 from backend.app.sinh_vien.de_xuat_mon.dinh_tuyen import Body, Id, Price, ProposalRoute
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
@@ -81,6 +89,12 @@ class ReviewPriceReportBody(Body):
 
 @router.get("/meta")
 def meta(request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).meta()
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).lay_danh_muc()
@@ -90,6 +104,21 @@ def meta(request: Request, response: Response):
 
 @router.get("/export")
 def export_csv(request: Request, format: str = "xlsx"):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        store = FirestoreIngredientCatalogRepository(repository.client)
+        meta_info = store.meta()
+        groups = {row["maNhom"]: row["tenNhom"] for row in meta_info["groups"]}
+        units = {row["maDonVi"]: row["kyHieu"] for row in meta_info["units"]}
+        rows = []
+        factors_map = {}
+        for ingredient in sorted(store._catalog()["ingredients"], key=lambda row: row["maNguyenLieu"]):
+            rows.append(ingredient | {"tenNhom": groups.get(ingredient.get("maNhom")),
+                                      "donViChuan": units.get(ingredient.get("maDonViChuan")),
+                                      "donViTinhGia": units.get(ingredient.get("maDonViTinhGia"))})
+            factors_map[ingredient["maNguyenLieu"]] = [factor | {"kyHieu": units.get(factor["maDonVi"], "")} for factor in ingredient.get("donViQuyDoi", [])]
+        return _export_ingredient_rows(rows, factors_map, meta_info, format)
     with lay_bo_ket_noi(request).begin() as cn:
         lay_phien(cn, request, False, role=auth.ADMIN)
         nl = metadata.tables["dbo.NguyenLieu"]
@@ -144,6 +173,10 @@ def export_csv(request: Request, format: str = "xlsx"):
         for f in factor_rows:
             factors_map[f["maNguyenLieu"]].append(f)
         meta_info = catalog.DichVuNguyenLieu(cn).lay_danh_muc()
+    return _export_ingredient_rows(rows, factors_map, meta_info, format)
+
+
+def _export_ingredient_rows(rows, factors_map, meta_info, format):
     headers = [
         "maNguyenLieu",
         "tenNguyenLieu",
@@ -440,6 +473,14 @@ def _bulk_create_ingredients(cn, create_rows):
 
 @router.post("/bulk-import")
 def bulk_import(body: BulkIngredientImport, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, True, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).bulk_import(
+            [row.model_dump() for row in body.rows]
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
 
     def _apply(cn):
         nl = metadata.tables["dbo.NguyenLieu"]
@@ -593,6 +634,12 @@ def listing(
     group: Annotated[int | None, Query(gt=0, le=BIGINT_MAX)] = None,
     state: Literal["DANG_SU_DUNG", "NGUNG_SU_DUNG"] | None = None,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).list(q, group, state)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).lay_danh_sach(q, group, state)
@@ -602,6 +649,16 @@ def listing(
 
 @router.post("/bulk-price")
 def bulk_price(body: BulkPriceBody, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(
+            request, True, role=auth.ADMIN, repository=repository
+        )
+        result = FirestoreIngredientCatalogRepository(repository.client).bulk_price(
+            session["maTaiKhoan"], body.phanTram, body.maNhom, body.lyDo
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).cap_nhat_gia_hang_loat(
@@ -617,6 +674,14 @@ def list_price_reports(
     response: Response,
     state: Literal["CHO_DUYET", "DA_DUYET", "TU_CHOI"] | None = None,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(
+            repository.client
+        ).list_price_reports(state)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).danh_sach_bao_gia(state)
@@ -631,6 +696,16 @@ def review_price_report(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(
+            request, True, role=auth.ADMIN, repository=repository
+        )
+        result = FirestoreIngredientCatalogRepository(
+            repository.client
+        ).review_price_report(session["maTaiKhoan"], report_id, body.chapNhan)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).duyet_bao_gia(
@@ -642,6 +717,12 @@ def review_price_report(
 
 @router.get("/{identity}")
 def detail(identity: IngredientId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).detail(identity)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).lay_chi_tiet(identity)
@@ -651,6 +732,12 @@ def detail(identity: IngredientId, request: Request, response: Response):
 
 @router.get("/{identity}/price-history")
 def price_history(identity: IngredientId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).price_history(identity)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).lich_su_gia(identity)
@@ -660,6 +747,12 @@ def price_history(identity: IngredientId, request: Request, response: Response):
 
 @router.get("/{identity}/impact")
 def impact(identity: IngredientId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).impact(identity)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         lay_phien(ket_noi, request, False, role=auth.ADMIN)
         ket_qua = catalog.DichVuNguyenLieu(ket_noi).kiem_tra_anh_huong(identity)
@@ -668,6 +761,17 @@ def impact(identity: IngredientId, request: Request, response: Response):
 
 
 def saving(body, request, response, identity=None):
+    if request.app.state.settings.storage_backend == "firestore":
+        payload = body.model_dump()
+        if "duongDanAnh" not in body.model_fields_set:
+            payload.pop("duongDanAnh", None)
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, True, role=auth.ADMIN, repository=repository)
+        result = FirestoreIngredientCatalogRepository(repository.client).save(
+            payload, identity
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     try:
         payload = body.model_dump()
         if "duongDanAnh" not in body.model_fields_set:
@@ -700,6 +804,16 @@ def update(identity: IngredientId, body: Update, request: Request, response: Res
 
 @router.post("/{identity}/stop")
 def stop(identity: IngredientId, body: Stop, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(
+            request, True, role=auth.ADMIN, repository=repository
+        )
+        result = FirestoreIngredientCatalogRepository(repository.client).stop(
+            identity, body.expectedToken
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True, role=auth.ADMIN)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)

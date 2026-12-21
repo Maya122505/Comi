@@ -8,8 +8,14 @@ from fastapi import APIRouter, Request
 from pydantic import Field
 
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.kho_nguyen_lieu import dich_vu as pantry
+from backend.app.sinh_vien.kho_nguyen_lieu.firestore_repository import FirestorePantryRepository
 from backend.app.validation import PathId, RequestBody
 
 router = APIRouter(tags=["Pantry & Favorites"])
@@ -26,6 +32,12 @@ class PantryUpsertBody(RequestBody):
 
 @router.get("/api/pantry")
 def get_pantry(request: Request):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
+        return {"items": FirestorePantryRepository(repository.client).list(session["maTaiKhoan"])}
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, False)
         if session["vaiTro"] != auth.STUDENT:
@@ -36,6 +48,15 @@ def get_pantry(request: Request):
 
 @router.put("/api/pantry")
 def put_pantry(request: Request, body: PantryUpsertBody):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
+        return FirestorePantryRepository(repository.client).save(
+            session["maTaiKhoan"], body.maNguyenLieu, body.soLuong, body.maDonVi,
+            body.ghiChu, body.hanSuDung
+        )
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         if session["vaiTro"] != auth.STUDENT:
@@ -52,6 +73,12 @@ def put_pantry(request: Request, body: PantryUpsertBody):
 
 @router.delete("/api/pantry/{ma_nguyen_lieu}")
 def delete_pantry(request: Request, ma_nguyen_lieu: str):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
+        return FirestorePantryRepository(repository.client).delete(session["maTaiKhoan"], ma_nguyen_lieu)
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         if session["vaiTro"] != auth.STUDENT:
@@ -61,6 +88,14 @@ def delete_pantry(request: Request, ma_nguyen_lieu: str):
 
 @router.get("/api/favorites")
 def get_favorites(request: Request):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách yêu thích.")
+        return {"favorites": FirestorePantryRepository(repository.client).preferences(
+            session["maTaiKhoan"], "legacy_MonYeuThich"
+        )}
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, False)
         if session["vaiTro"] != auth.STUDENT:
@@ -71,6 +106,12 @@ def get_favorites(request: Request):
 
 @router.post("/api/favorites/{ma_mon}/toggle")
 def post_toggle_favorite(request: Request, ma_mon: int):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách yêu thích.")
+        return FirestorePantryRepository(repository.client).toggle_favorite(session["maTaiKhoan"], ma_mon)
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         if session["vaiTro"] != auth.STUDENT:
@@ -80,6 +121,14 @@ def post_toggle_favorite(request: Request, ma_mon: int):
 
 @router.get("/api/blocked-dishes")
 def get_blocked_dishes(request: Request):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách chặn món.")
+        return {"blocked": FirestorePantryRepository(repository.client).preferences(
+            session["maTaiKhoan"], "legacy_MonKhongThich"
+        )}
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, False)
         if session["vaiTro"] != auth.STUDENT:
@@ -90,6 +139,12 @@ def get_blocked_dishes(request: Request):
 
 @router.post("/api/blocked-dishes/{ma_mon}/toggle")
 def post_toggle_blocked_dish(request: Request, ma_mon: int):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng danh sách chặn món.")
+        return FirestorePantryRepository(repository.client).toggle_blocked(session["maTaiKhoan"], ma_mon)
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         if session["vaiTro"] != auth.STUDENT:
@@ -123,6 +178,10 @@ class EmptyPantryItemsBody(RequestBody):
 
 @router.get("/api/meals/{meal_id}/pantry-items")
 def get_saved_meal_pantry_items(request: Request, meal_id: PathId):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        return {"items": FirestorePantryRepository(repository.client).meal_pantry_items(session["maTaiKhoan"], meal_id)}
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request)
         return {
@@ -136,6 +195,10 @@ def get_saved_meal_pantry_items(request: Request, meal_id: PathId):
 def post_saved_meal_pantry_items_empty(
     request: Request, meal_id: PathId, body: EmptyPantryItemsBody
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        return FirestorePantryRepository(repository.client).empty_meal_items(session["maTaiKhoan"], meal_id, body.ingredients)
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         return pantry.DichVuKhoNguyenLieu(cn).danh_dau_nguyen_lieu_het(
@@ -145,6 +208,10 @@ def post_saved_meal_pantry_items_empty(
 
 @router.post("/api/meals/{meal_id}/cook-and-consume")
 def post_cook_and_consume(request: Request, meal_id: PathId):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        return FirestorePantryRepository(repository.client).cook_and_consume(session["maTaiKhoan"], meal_id)
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         return pantry.DichVuKhoNguyenLieu(cn).tru_kho_bua_da_luu(session["maTaiKhoan"], meal_id)
@@ -152,6 +219,10 @@ def post_cook_and_consume(request: Request, meal_id: PathId):
 
 @router.post("/api/pantry/seed-basics")
 def post_seed_basics(request: Request):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        return FirestorePantryRepository(repository.client).seed_basics(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, True)
         if session["vaiTro"] != auth.STUDENT:
@@ -161,6 +232,12 @@ def post_seed_basics(request: Request):
 
 @router.get("/api/pantry/suggestions")
 def get_pantry_suggestions(request: Request):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        if session["vaiTro"] != auth.STUDENT:
+            raise auth.AuthError(403, "FORBIDDEN", "Chỉ sinh viên mới dùng Tủ lạnh.")
+        return FirestorePantryRepository(repository.client).suggestions(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, False)
         if session["vaiTro"] != auth.STUDENT:

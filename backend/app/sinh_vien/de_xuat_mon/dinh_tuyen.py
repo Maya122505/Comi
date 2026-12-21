@@ -9,8 +9,14 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import Field, field_validator, model_validator
 
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.de_xuat_mon import dich_vu as proposals
+from backend.app.sinh_vien.de_xuat_mon.firestore_repository import FirestoreProposalRepository
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 from backend.app.validation import BIGINT_MAX, Id, RequestBody
@@ -154,6 +160,12 @@ class Submission(Submit):
 
 @router.get("/options")
 def options(request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        del session
+        response.headers["Cache-Control"] = "no-store"
+        return FirestoreProposalRepository(repository.client).options()
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, False)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], False)
@@ -168,6 +180,11 @@ def history(
     response: Response,
     before: Annotated[int | None, Query(gt=0, le=BIGINT_MAX)] = None,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestoreProposalRepository(repository.client).history(session["maTaiKhoan"], before)
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, False)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], False)
@@ -178,6 +195,12 @@ def history(
 
 @router.post("/quote")
 def quote(body: Quote, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreProposalRepository(repository.client).quote([row.model_dump() for row in body.ingredients], body.soNguoiCongThuc)
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)
@@ -190,6 +213,14 @@ def quote(body: Quote, request: Request, response: Response):
 
 @router.post("", status_code=201)
 def submit(body: Submission, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreProposalRepository(repository.client).submit_pending(
+            session["maTaiKhoan"], body.model_dump()
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         menus.DichVuThucDon(ket_noi).khoa_tai_khoan(phien["maTaiKhoan"], True)

@@ -8,8 +8,14 @@ from fastapi import APIRouter, Request, Response
 from pydantic import Field, StrictInt, field_validator
 
 from backend.app.dung_chung.com_kem import com_kem as rice_side
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.lap_thuc_don import dich_vu as planning
+from backend.app.sinh_vien.lap_thuc_don.firestore_repository import FirestorePlanningRepository
 from backend.app.validation import RequestBody, calendar_date_input
 
 router = APIRouter(prefix="/api/planning", tags=["Create menu"])
@@ -106,6 +112,16 @@ class Swap(Slot):
 
 @router.post("/preview")
 def preview(body: Generate, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestorePlanningRepository(repository.client).preview(
+            session["maTaiKhoan"], body.start, [meal.model_dump() for meal in body.meals],
+            body.preferPantry, body.preferFavorites, body.priorityOrder,
+            body.eatOutTotal, [m.model_dump(mode="json") for m in body.eatOutMeals] if body.eatOutMeals is not None else None,
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = planning.DichVuLapThucDon(ket_noi).xem_truoc(
@@ -126,6 +142,14 @@ def preview(body: Generate, request: Request, response: Response):
 
 @router.post("/alternatives")
 def alternatives(body: Slot, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestorePlanningRepository(repository.client).alternatives(
+            session["maTaiKhoan"], body.proof, body.mealIndex, body.slotIndex
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = planning.DichVuLapThucDon(ket_noi).mon_thay_the(
@@ -148,6 +172,14 @@ def alternatives(body: Slot, request: Request, response: Response):
 
 @router.post("/swap")
 def swap(body: Swap, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestorePlanningRepository(repository.client).swap(
+            session["maTaiKhoan"], body.proof, body.mealIndex, body.slotIndex, body.maPhienBan
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = planning.DichVuLapThucDon(ket_noi).doi_mon(
@@ -159,6 +191,14 @@ def swap(body: Swap, request: Request, response: Response):
 
 @router.post("/confirm", status_code=201)
 def confirm(body: Proof, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestorePlanningRepository(repository.client).confirm(
+            session["maTaiKhoan"], body.proof
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = planning.DichVuLapThucDon(ket_noi).xac_nhan(phien["maTaiKhoan"], body.proof)
@@ -168,6 +208,14 @@ def confirm(body: Proof, request: Request, response: Response):
 
 @router.post("/restore")
 def restore(body: Proof, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestorePlanningRepository(repository.client).restore(
+            session["maTaiKhoan"], body.proof
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
 
     def checked(cn, account, proof):
         ctx, start, meals = planning.DichVuLapThucDon(cn).kiem_tra_ban_chon(account, proof)

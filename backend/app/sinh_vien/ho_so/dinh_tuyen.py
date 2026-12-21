@@ -9,9 +9,16 @@ from fastapi import APIRouter, Request, Response
 from pydantic import Field, field_validator, model_validator
 
 from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
+from backend.app.dung_chung.firebase import get_firestore_client
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.ho_so import dich_vu as profile
+from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRepository
 from backend.app.validation import Id, RequestBody, calendar_date_input
 
 router = APIRouter(prefix="/api", tags=["Eating profile"])
@@ -79,14 +86,36 @@ class Nutrition(Body):
 
 @router.get("/profile")
 def get_profile(request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestoreProfileRepository(repository.client).read(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request)
-        result = profile.DichVuHoSo(cn).lay_hien_tai(session["maTaiKhoan"])
+        if not request.app.state.settings.firestore_profile_reads:
+            result = profile.DichVuHoSo(cn).lay_hien_tai(session["maTaiKhoan"])
+    if request.app.state.settings.firestore_profile_reads:
+        settings = request.app.state.settings
+        client = get_firestore_client(
+            settings.firebase_project_id,
+            settings.firebase_client_email,
+            settings.firebase_private_key,
+        )
+        result = FirestoreProfileRepository(client).read(session["maTaiKhoan"])
     response.headers["Cache-Control"] = "no-store"
     return result
 
 
 def update_profile(request, response, kind, body):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreProfileRepository(repository.client).save(
+            session["maTaiKhoan"], kind, body.model_dump()
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as cn:
         session = lay_phien(cn, request, write=True)
         result = profile.DichVuHoSo(cn).luu(session["maTaiKhoan"], kind, body.model_dump())
@@ -121,34 +150,79 @@ def nutrition(body: Nutrition, request: Request, response: Response):
 
 @router.get("/catalog/tools")
 def catalog_tools(request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return firestore_catalog_items(request, "tools")
     with lay_bo_ket_noi(request).begin() as cn:
         lay_phien(cn, request)
-        obj = profile.DichVuHoSo.lay_bang("DungCu")
-        result = [
-            dict(r)
-            for r in cn.execute(
-                sa.select(obj.c.maDungCu, obj.c.tenDungCu, obj.c.trangThai).order_by(obj.c.maDungCu)
-            ).mappings()
-        ]
+        if not request.app.state.settings.firestore_catalog_reads:
+            obj = profile.DichVuHoSo.lay_bang("DungCu")
+            result = [
+                dict(r)
+                for r in cn.execute(
+                    sa.select(obj.c.maDungCu, obj.c.tenDungCu, obj.c.trangThai).order_by(obj.c.maDungCu)
+                ).mappings()
+            ]
+    if request.app.state.settings.firestore_catalog_reads:
+        result = firestore_catalog_items(request, "tools")
     response.headers["Cache-Control"] = "no-store"
     return result
 
 
+def firestore_catalog_items(request: Request, kind: str):
+    settings = request.app.state.settings
+    client = get_firestore_client(
+        settings.firebase_project_id,
+        settings.firebase_client_email,
+        settings.firebase_private_key,
+    )
+    snapshot = client.collection("catalog_profile_index").document(kind).get()
+    if not snapshot.exists:
+        raise auth.AuthError(503, "CATALOG_UNAVAILABLE", "Chưa thể tải danh mục. Vui lòng thử lại.")
+    return snapshot.to_dict()["items"]
+
+
 @router.get("/catalog/ingredients")
 def catalog_ingredients(request: Request, response: Response, q: str = ""):
-    with lay_bo_ket_noi(request).begin() as cn:
-        lay_phien(cn, request)
-        obj = profile.DichVuHoSo.lay_bang("NguyenLieu")
-        statement = sa.select(obj.c.maNguyenLieu, obj.c.tenNguyenLieu, obj.c.trangThai)
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        lay_phien_firestore(request, repository=repository)
+        rows = firestore_catalog_items(request, "ingredients")
         if q.strip():
             try:
-                search_key = QuyTacCongThuc.chuan_hoa_ten_nguyen_lieu(q).replace("[", "[[]")
+                search_key = QuyTacCongThuc.chuan_hoa_ten_nguyen_lieu(q)
             except ValueError:
                 raise auth.AuthError(
                     422, "INVALID_SEARCH", "Nội dung tìm kiếm không hợp lệ."
                 ) from None
-            statement = statement.where(obj.c.tenNguyenLieu.contains(search_key, autoescape=True))
-        result = [dict(r) for r in cn.execute(statement.order_by(obj.c.maNguyenLieu)).mappings()]
+            rows = [row for row in rows if search_key in row["tenNguyenLieu"]]
+        response.headers["Cache-Control"] = "no-store"
+        return rows
+    with lay_bo_ket_noi(request).begin() as cn:
+        lay_phien(cn, request)
+        firestore_mode = request.app.state.settings.firestore_catalog_reads
+        if not firestore_mode:
+            obj = profile.DichVuHoSo.lay_bang("NguyenLieu")
+            statement = sa.select(obj.c.maNguyenLieu, obj.c.tenNguyenLieu, obj.c.trangThai)
+        if q.strip():
+            try:
+                search_key = QuyTacCongThuc.chuan_hoa_ten_nguyen_lieu(q)
+            except ValueError:
+                raise auth.AuthError(
+                    422, "INVALID_SEARCH", "Nội dung tìm kiếm không hợp lệ."
+                ) from None
+            if not firestore_mode:
+                statement = statement.where(
+                    obj.c.tenNguyenLieu.contains(search_key.replace("[", "[[]"), autoescape=True)
+                )
+        if not firestore_mode:
+            result = [dict(r) for r in cn.execute(statement.order_by(obj.c.maNguyenLieu)).mappings()]
+    if firestore_mode:
+        result = firestore_catalog_items(request, "ingredients")
+        if q.strip():
+            result = [row for row in result if search_key in row["tenNguyenLieu"]]
     response.headers["Cache-Control"] = "no-store"
     return result
 
@@ -157,8 +231,11 @@ def catalog_ingredients(request: Request, response: Response, q: str = ""):
 def calendar_week(request: Request, response: Response, start: dt.date | None = None):
     from lunar_vn import solar_to_lunar
 
-    with lay_bo_ket_noi(request).begin() as cn:
-        lay_phien(cn, request)
+    if request.app.state.settings.storage_backend == "firestore":
+        lay_phien_firestore(request)
+    else:
+        with lay_bo_ket_noi(request).begin() as cn:
+            lay_phien(cn, request)
     day = start or dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
     monday = day - dt.timedelta(days=day.weekday())
     rows = []

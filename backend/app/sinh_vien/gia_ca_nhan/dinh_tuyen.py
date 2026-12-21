@@ -3,8 +3,14 @@
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.gia_ca_nhan.dich_vu import DichVuGiaCaNhan
+from backend.app.sinh_vien.gia_ca_nhan.firestore_repository import FirestorePersonalPriceRepository
 
 router = APIRouter(prefix="/api/personal-prices", tags=["PersonalPrices"])
 
@@ -44,6 +50,11 @@ def list_personal_prices(
     response: Response,
     q: str = Query(default="", max_length=120),
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).list(session["maTaiKhoan"], q)
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, False)
         ket_qua = DichVuGiaCaNhan(cn).lay_danh_sach(phien["maTaiKhoan"], q=q)
@@ -57,6 +68,13 @@ def update_region_factor(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).update_region(
+            session["maTaiKhoan"], body.heSoGiaKhuVuc
+        )
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, True)
         ket_qua = DichVuGiaCaNhan(cn).cap_nhat_he_so_khu_vuc(
@@ -72,6 +90,13 @@ def batch_update_personal_prices(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).update_batch(
+            session["maTaiKhoan"], [item.model_dump() for item in body.items]
+        )
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, True)
         ket_qua = DichVuGiaCaNhan(cn).cap_nhat_nhieu_gia(
@@ -86,6 +111,11 @@ def list_my_market_reports(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).market_reports(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, False)
         ket_qua = DichVuGiaCaNhan(cn).danh_sach_bao_gia_cua_toi(phien["maTaiKhoan"])
@@ -99,6 +129,11 @@ def submit_market_report(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).submit_market_report(session["maTaiKhoan"], body.maNguyenLieu, body.giaDeXuat, body.khuVuc, body.ghiChu)
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, True)
         ket_qua = DichVuGiaCaNhan(cn).gui_bao_gia(
@@ -119,6 +154,13 @@ def update_single_personal_price(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).update_one(
+            session["maTaiKhoan"], ma_nguyen_lieu, body.giaCaNhan
+        )
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, True)
         ket_qua = DichVuGiaCaNhan(cn).cap_nhat_gia(
@@ -133,6 +175,11 @@ def reset_personal_prices(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        response.headers["Cache-Control"] = "no-store"
+        return FirestorePersonalPriceRepository(repository.client).reset(session["maTaiKhoan"])
     with lay_bo_ket_noi(request).begin() as cn:
         phien = lay_phien(cn, request, True)
         ket_qua = DichVuGiaCaNhan(cn).xoa_tat_ca_gia_ca_nhan(phien["maTaiKhoan"])

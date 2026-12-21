@@ -10,9 +10,15 @@ from pydantic import Field, StrictBool, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from backend.app.dung_chung.xac_thuc import dich_vu as auth
-from backend.app.dung_chung.xac_thuc.phien import lay_bo_ket_noi, lay_phien
+from backend.app.dung_chung.xac_thuc.phien import (
+    lay_bo_ket_noi,
+    lay_firestore,
+    lay_phien,
+    lay_phien_firestore,
+)
 from backend.app.sinh_vien.di_cho import dich_vu as shopping
 from backend.app.sinh_vien.di_cho import hoa_don as receipt_parser
+from backend.app.sinh_vien.di_cho.firestore_repository import FirestoreShoppingRepository
 from backend.app.sinh_vien.ho_so.dinh_tuyen import IngredientId
 from backend.app.sinh_vien.thuc_don import dich_vu as menus
 from backend.app.validation import Id as PositiveId
@@ -78,6 +84,14 @@ class Actual(Body):
 
 @router.get("/week")
 def week(request: Request, response: Response, start: dt.date | None = None):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).week(
+            session["maTaiKhoan"], menus.DichVuThucDon.dau_tuan(start)
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, False)
         ket_qua = shopping.DichVuDiCho(ket_noi).theo_tuan(
@@ -89,6 +103,14 @@ def week(request: Request, response: Response, start: dt.date | None = None):
 
 @router.post("/batches", status_code=201)
 def create(body: Create, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).create(
+            session["maTaiKhoan"], body.maThucDon, body.tenDot, body.meals
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = shopping.DichVuDiCho(ket_noi).tao(
@@ -100,6 +122,14 @@ def create(body: Create, request: Request, response: Response):
 
 @router.get("/batches/{batch_id}")
 def detail(batch_id: PathId, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).detail(
+            session["maTaiKhoan"], batch_id
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, False)
         ket_qua = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
@@ -115,6 +145,15 @@ def purchased(
     request: Request,
     response: Response,
 ):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).update_ingredient(
+            session["maTaiKhoan"], batch_id, ingredient_id,
+            body.daMua, body.daCoSan, body.addToPantry,
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         svc = shopping.DichVuDiCho(ket_noi)
@@ -146,6 +185,14 @@ class ReceiptParseBody(Body):
 
 @router.put("/batches/{batch_id}/actual")
 def actual(batch_id: PathId, body: Actual, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).save_actual(
+            session["maTaiKhoan"], batch_id, body.tongThucChi, body.ngayMuaThucTe
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = shopping.DichVuDiCho(ket_noi).ghi_thuc_chi(
@@ -157,6 +204,14 @@ def actual(batch_id: PathId, body: Actual, request: Request, response: Response)
 
 @router.put("/batches/{batch_id}/receipt")
 def save_receipt(batch_id: PathId, body: ReceiptBody, request: Request, response: Response):
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        result = FirestoreShoppingRepository(repository.client).save_receipt(
+            session["maTaiKhoan"], batch_id, body.anhHoaDon
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return result
     with lay_bo_ket_noi(request).begin() as ket_noi:
         phien = lay_phien(ket_noi, request, True)
         ket_qua = shopping.DichVuDiCho(ket_noi).luu_anh_hoa_don(
@@ -170,9 +225,14 @@ def save_receipt(batch_id: PathId, body: ReceiptBody, request: Request, response
 def parse_receipt_text(
     batch_id: PathId, body: ReceiptParseBody, request: Request, response: Response
 ):
-    with lay_bo_ket_noi(request).begin() as ket_noi:
-        phien = lay_phien(ket_noi, request, True)
-        detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        detail = FirestoreShoppingRepository(repository.client).detail(session["maTaiKhoan"], batch_id)
+    else:
+        with lay_bo_ket_noi(request).begin() as ket_noi:
+            phien = lay_phien(ket_noi, request, True)
+            detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
     buyable = [i for i in detail.get("ingredients", []) if not i.get("daCoSan")]
     ket_qua = receipt_parser.phan_tich_hoa_don(body.rawText, buyable)
     response.headers["Cache-Control"] = "no-store"
@@ -211,9 +271,14 @@ async def ocr_receipt_image(
     request: Request,
     response: Response,
 ):
-    with lay_bo_ket_noi(request).begin() as ket_noi:
-        phien = lay_phien(ket_noi, request, True)
-        detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
+    if request.app.state.settings.storage_backend == "firestore":
+        repository = lay_firestore(request)
+        session = lay_phien_firestore(request, write=True, repository=repository)
+        detail = FirestoreShoppingRepository(repository.client).detail(session["maTaiKhoan"], batch_id)
+    else:
+        with lay_bo_ket_noi(request).begin() as ket_noi:
+            phien = lay_phien(ket_noi, request, True)
+            detail = shopping.DichVuDiCho(ket_noi).lay_chi_tiet(phien["maTaiKhoan"], batch_id)
     data = bytearray()
     async for chunk in request.stream():
         data.extend(chunk)

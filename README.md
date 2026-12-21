@@ -2,7 +2,7 @@
 
 Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơn tuần theo ràng buộc ngân sách, dụng cụ nấu nướng, chế độ ăn và nguyên liệu sẵn có trong Tủ lạnh; đồng thời tổng hợp danh sách đi chợ theo đợt, theo dõi thực chi và cung cấp bộ công cụ quản trị danh mục, kiểm duyệt đề xuất món ăn và báo cáo tổng hợp cho Quản trị viên.
 
-## Tổng quan quy mô hệ thống (cập nhật 15/12/2026)
+## Tổng quan quy mô hệ thống (baseline SQL ngày 15/12/2026)
 
 - **Cơ sở dữ liệu:** 45 bảng nghiệp vụ / 254 cột (SQLAlchemy Core trong `backend/app/models/schema.py`), 27 bản Alembic migrations (revision mới nhất: `20261215_0027`).
 - **Backend:** FastAPI với 22 routers, 124 API paths / 139 endpoints; hỗ trợ nén `GZipMiddleware`, security headers, fail-fast secret trên production (`COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET` >= 32 bytes) và `Cache-Control` cho tài nguyên tĩnh.
@@ -25,20 +25,55 @@ Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơ
 ## Công nghệ sử dụng
 
 - **Frontend:** HTML5, CSS3, JavaScript ES Modules.
-- **Backend:** Python 3.13, FastAPI, SQLAlchemy Core, Alembic.
-- **Cơ sở dữ liệu:** Microsoft SQL Server (cục bộ `Comi_Development` qua Windows Authentication; trên môi trường deploy dùng SQL Server từ xa qua `DATABASE_URL` với driver `pyodbc==5.3.0` + `msodbcsql18`).
+- **Backend:** Python 3.13, FastAPI, Firebase Admin SDK. SQLAlchemy Core còn được dùng trong các module tương thích dữ liệu cũ.
+- **Cơ sở dữ liệu:** Cloud Firestore (`comi-production`), với SQL Server local `Comi_Development` làm nguồn dữ liệu lịch sử.
 - **Triển khai thực tế (Production):** Đang chạy live trên **Render** (Web Service dùng `Dockerfile`).
+
+### Trạng thái chuyển đổi sang Firebase/Firestore
+
+Các router hiện có nhánh Firestore cho các thao tác nghiệp vụ. Khi đặt `COMI_STORAGE_BACKEND=firestore`, ứng dụng không tạo SQL engine. Nếu không đặt biến chọn backend nhưng có đủ Firebase credentials, ứng dụng tự chọn Firestore. Docker production mặc định chọn Firestore. Dữ liệu dự án `comi-production` đã được kiểm tra index, đồng bộ bộ đếm ID, chạy 22 API đọc sinh viên/admin và thử đăng ký, login, hồ sơ, tủ lạnh, lập thực đơn, đi chợ, vòng đời món riêng và transaction duyệt Excel tạo nguyên liệu mới trên Firebase thật. Chưa xác nhận toàn bộ nghiệp vụ trên cloud hoặc deploy Render.
+
+Firebase Admin credentials được đọc từ `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` và `FIREBASE_PRIVATE_KEY`; không lưu khóa dịch vụ trong source hoặc tài liệu. Dữ liệu kho món, công thức, nguyên liệu, giá, đơn vị, quy đổi và dụng cụ phải được bảo toàn trong quá trình chuyển đổi.
+
+Chạy Firestore cục bộ với file service account đã tải về (thay đường dẫn bằng file của bạn):
+
+```powershell
+$env:COMI_STORAGE_BACKEND = 'firestore'
+$env:GOOGLE_APPLICATION_CREDENTIALS = 'C:\path\firebase-service-account.json'
+.\.venv\Scripts\python.exe -m backend.app.firestore_readiness
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Trên Render, đặt `COMI_STORAGE_BACKEND=firestore`, ba biến Firebase credentials và các secret ký phiên (`COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`). `DATABASE_URL` không được dùng trong chế độ Firestore. Công cụ readiness mặc định chỉ đọc index và kiểm tra bộ đếm; tùy chọn `--initialize-sequences` cập nhật metadata ID theo mã lớn nhất đang tồn tại. Không đưa file JSON service account vào GitHub.
+
+### Checklist chuyển Render sang Firestore (21/12/2026)
+
+Trong Environment của Web Service Render, cấu hình các biến dưới đây trước khi triển khai phiên bản Docker mới.
+
+| Biến môi trường | Giá trị |
+| --- | --- |
+| `COMI_STORAGE_BACKEND` | `firestore` |
+| `FIREBASE_PROJECT_ID` | `comi-production` |
+| `FIREBASE_CLIENT_EMAIL` | Giá trị `client_email` trong file service account JSON |
+| `FIREBASE_PRIVATE_KEY` | Giá trị `private_key` trong file service account JSON, gồm cả BEGIN/END PRIVATE KEY |
+| `COMI_AUTH_SECRET` | Secret ký phiên hiện hành, tối thiểu 32 bytes |
+| `COMI_PREVIEW_SECRET` | Secret ký preview hiện hành, tối thiểu 32 bytes |
+| `GEMINI_API_KEY` | Key Gemini nếu sử dụng phản hồi từ Gemini |
+
+Lưu biến môi trường và triển khai commit mới nhất của nhánh `master`. Kiểm tra `/api/health`, đăng nhập, kho món, hồ sơ, tạo thực đơn và đi chợ trên điện thoại. Sau khi kiểm chứng ứng dụng đọc/ghi Firestore thành công, có thể ngắt kết nối SQL cũ. Giữ bản sao dữ liệu SQL để phục hồi khi cần.
+
+**Bằng chứng kiểm thử ngày 21/12/2026:** Ruff đạt, 374 bài pytest đạt trong bộ test khả dụng (1 skipped, ba test phụ thuộc script local bị loại khỏi lượt chạy). Các luồng đọc/ghi đã nêu ở trên được kiểm tra trên `comi-production` và dữ liệu thử đã được dọn. Khởi động production, health và frontend đạt khi chặn import `pyodbc` và `alembic`. Docker image chưa build trên máy này do Docker daemon chưa chạy. Trạng thái deploy Render và Gemini thật vẫn cần xác nhận độc lập.
 
 ## Triển khai thực tế (Production / Render)
 
 - **URL ứng dụng live:** `https://comi-1.onrender.com/`
 - **Kho mã nguồn & Auto-deploy:** `https://github.com/Maya122505/Comi` (nhánh `master`; Auto-Deploy phụ thuộc cài đặt của service trên Render, chưa kiểm tra Dashboard trong lượt dọn 03/12/2026).
 - **Cấu hình container (`Dockerfile`):**
-  - Base image `python:3.13-slim`, cài `msodbcsql18` (Microsoft ODBC Driver 18 for SQL Server) và `requirements.txt`.
+  - Base image `python:3.13-slim`, cài `requirements.firebase.txt` và chỉ copy backend runtime cùng frontend. Không cần Microsoft ODBC Driver hoặc Alembic trong image production.
   - Chạy `APP_ENV=production` với lệnh:
     `uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'`
 - **Cấu hình biến môi trường trên Render:**
-  - `DATABASE_URL`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR` được cấu hình trực tiếp trong Render Dashboard (không lưu secret trong Git).
+  - `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR` được cấu hình trực tiếp trong Render Dashboard (không lưu secret trong Git).
 - **Duy trì trạng thái hoạt động (Render Free):**
   - `GET /api/health` chỉ kiểm tra tiến trình còn hoạt động, không kiểm tra Database. Cấu hình cron ping và gói dịch vụ hiện tại chưa được xác minh trong lượt này; không bảo đảm thời gian tải dữ liệu nghiệp vụ.
 
@@ -46,18 +81,21 @@ Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơ
 
 1. Tạo môi trường ảo và cài dependencies:
    ```powershell
-   powershell -NoProfile -File .\scripts\setup.ps1
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.firebase.txt
    ```
 2. Khởi động server tại `http://127.0.0.1:8000`:
    ```powershell
-   powershell -NoProfile -File .\scripts\start.ps1
+   $env:COMI_STORAGE_BACKEND = 'firestore'
+   $env:GOOGLE_APPLICATION_CREDENTIALS = 'C:\path\firebase-service-account.json'
+   .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
    ```
-   *(Có thể đổi cổng với `-Port 8001`.)*
+   *(Có thể đổi cổng với `--port 8001`.)*
 3. Mở giao diện tại `http://127.0.0.1:8000` hoặc xem tài liệu OpenAPI tại `http://127.0.0.1:8000/api/docs` (khi `APP_ENV` khác `production`).
 
 ## Biến môi trường & An toàn dữ liệu
 
-Ứng dụng đọc cấu hình từ biến môi trường của tiến trình (`APP_ENV`, `DATABASE_URL`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR`; xem mẫu trong `.env.example`). Trong môi trường development mặc định, nếu `DATABASE_URL` trống, hệ thống kết nối `Comi_Development` cục bộ qua Windows Authentication.
+Ứng dụng đọc cấu hình từ biến môi trường của tiến trình (`APP_ENV`, `COMI_STORAGE_BACKEND`, Firebase credentials, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR`; xem mẫu trong `.env.example`). Chế độ Firestore là cấu hình production. Chế độ SQL cũ vẫn có thể được chọn rõ ràng để đối chiếu dữ liệu local.
 
 Ứng dụng **không tự động chạy migration khi khởi động** — luôn kiểm tra bản migration và sao lưu dữ liệu trước khi thay đổi schema.
 
@@ -132,7 +170,7 @@ Tên thư mục, class và nhiều tên nội bộ đã dùng tiếng Việt kh�
 
 ### Dữ liệu và kiểm thử
 
-API thật vẫn do FastAPI xử lý và truy vấn SQL Server. Chỉ bài kiểm thử giao diện mới dùng API fixture để không ghi dữ liệu thật. Bộ nhớ GET nằm trong tab, chuyển màn dùng lại, thao tác ghi liên quan hoặc F5 làm mới; backend vẫn kiểm tra phiên/quyền.
+API thật do FastAPI xử lý và truy vấn Firestore khi chạy chế độ Firestore. Bài kiểm thử giao diện dùng API fixture để tránh ghi dữ liệu thật. Bộ nhớ GET nằm trong tab, chuyển màn dùng lại, thao tác ghi liên quan hoặc F5 làm mới; backend vẫn kiểm tra phiên/quyền.
 
 Chạy kiểm thử backend bằng các lệnh ở trên. Kiểm thử màn hình bằng `.venv/Scripts/python.exe scripts/test_refactor_giao_dien.py` (cần Playwright và Microsoft Edge); bài này không nối SQL. Bản đồ đường dẫn cho công cụ nằm ở `scripts/ban_do_ma_nguon.json`.
 
