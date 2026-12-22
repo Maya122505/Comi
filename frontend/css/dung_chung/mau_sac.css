@@ -1234,7 +1234,7 @@ body[data-role=student] #main-content .home-hero-kicker {
   color: rgba(255, 255, 255, 0.88);
   margin-bottom: 6px;
 }
-body[data-role=student] #main-content .home-hero-content h2 {
+body[data-role=student] #main-content .home-hero-content :is(h1, h2) {
   font-size: var(--workspace-title);
   line-height: 1.3;
   color: #ffffff;
@@ -1539,4 +1539,55 @@ body[data-role=student] #main-content .stats-clean-row::before {
   border-radius: 999px;
   background: var(--primary);
   box-shadow: 0 0 0 3px rgba(224, 27, 36, 0.14);
+}
+
+/* 8. Thu gọn bảng ngân sách Trang chủ thành 1 dải 3 cột liền mạch, bỏ hộp lồng hộp */
+body[data-role=student] #main-content .home-budget-panel {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 14px 16px !important;
+  align-items: center !important;
+}
+body[data-role=student] #main-content .home-budget-panel .home-budget-item {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 12px !important;
+}
+body[data-role=student] #main-content .home-budget-panel .home-budget-item + .home-budget-item {
+  border-left: 1px solid rgba(224, 27, 36, 0.14) !important;
+}
+body[data-role=student] #main-content .home-budget-panel :is(.home-budget-note, .home-budget-actions) {
+  grid-column: 1 / -1 !important;
+  padding: 8px 12px 0 !important;
+  margin: 8px 0 0 !important;
+  border-top: 1px solid rgba(224, 27, 36, 0.1) !important;
+}
+@media (max-width: 640px) {
+  body[data-role=student] #main-content .home-budget-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 0 !important;
+    padding: 12px !important;
+  }
+  body[data-role=student] #main-content .home-budget-panel .home-budget-primary {
+    grid-column: 1 / -1 !important;
+    border-bottom: 1px solid rgba(224, 27, 36, 0.12) !important;
+    padding-bottom: 10px !important;
+  }
+  body[data-role=student] #main-content .home-budget-panel .home-budget-primary + .home-budget-item {
+    border-left: 0 !important;
+  }
+}
+
+/* 9. Căn hàng món ăn trong Trang chủ & Thực đơn thẳng tắp 3 cột: Ảnh - Tên - Nút */
+body[data-role=student] #main-content :is(.home-dish, .menu-dish) {
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+}
+body[data-role=student] #main-content .home-feature-card.pantry-card {
+  padding: 12px 16px !important;
+  border-radius: 16px !important;
 }

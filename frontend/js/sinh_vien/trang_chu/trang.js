@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261222-hero-recipe-ui';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-hero-recipe-ui';
-import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-hero-recipe-ui';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-hero-recipe-ui';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-hero-recipe-ui';
+} from '../thuc_don/cong_thuc.js?v=20261222-declutter-home';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-declutter-home';
+import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-declutter-home';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',

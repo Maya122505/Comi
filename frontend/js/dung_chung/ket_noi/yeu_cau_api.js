@@ -1,4 +1,4 @@
-import { dat_chu_so_huu_nhap, xoa_cac_ban_nhap } from '../bieu_mau/ban_nhap.js?v=20261222-hero-recipe-ui';
+import { dat_chu_so_huu_nhap, xoa_cac_ban_nhap } from '../bieu_mau/ban_nhap.js?v=20261222-declutter-home';
 let thong_bao_xac_thuc_cho = '';
 function lay_thong_bao_xac_thuc() {
   const thong_bao = thong_bao_xac_thuc_cho;

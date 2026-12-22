@@ -1,9 +1,9 @@
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
-} from '../ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
-import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-hero-recipe-ui';
-import { tao_phan_tu } from '../khung_trang/thanh_phan.js?v=20261222-hero-recipe-ui';
+} from '../ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-declutter-home';
+import { tao_phan_tu } from '../khung_trang/thanh_phan.js?v=20261222-declutter-home';
 
 export function mo_hop_thoai_doi_mat_khau(phien) {
   if (!phien?.csrfToken) return;

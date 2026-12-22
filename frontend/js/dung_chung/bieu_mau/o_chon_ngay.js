@@ -1,4 +1,4 @@
-import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261222-hero-recipe-ui';
+import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261222-declutter-home';
 
 const _activePickers = new Set();
 let _pickerDocBound = false;

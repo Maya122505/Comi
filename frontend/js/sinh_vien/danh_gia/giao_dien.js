@@ -1,5 +1,5 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-hero-recipe-ui';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-declutter-home';
 function danh_gia_giao_dien() {
   return `${backHeading('Góp ý & Đánh giá', 'feedback-back')}
     <section class="card app-feedback-card" aria-label="Góp ý và đánh giá ứng dụng">

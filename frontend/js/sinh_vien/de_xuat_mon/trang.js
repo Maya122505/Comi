@@ -1,18 +1,18 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-hero-recipe-ui';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-hero-recipe-ui';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-declutter-home';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-declutter-home';
 import {
   hien_goi_y,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-hero-recipe-ui';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-declutter-home';
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-hero-recipe-ui';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261222-hero-recipe-ui';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-hero-recipe-ui';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-hero-recipe-ui';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261222-declutter-home';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-declutter-home';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
 const mealLabels = {
   SANG: 'Sáng',
   TRUA: 'Trưa',

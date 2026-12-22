@@ -1,5 +1,5 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-hero-recipe-ui';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
 class TrangDanhGia extends TrangCoSo {
   constructor(bieu_mau, phien) {

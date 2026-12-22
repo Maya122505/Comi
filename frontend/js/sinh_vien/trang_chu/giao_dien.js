@@ -1,15 +1,10 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
 function giao_dien_trang_chu() {
-  return `<header class="home-intro">
-    <div class="home-intro-left">
-      <h1 id="welcome-title">Hôm nay mình ăn gì?</h1>
-    </div>
-  </header>
-  <section id="home-guide-banner" class="home-guide-banner card" hidden aria-live="polite"></section>
+  return `<section id="home-guide-banner" class="home-guide-banner card" hidden aria-live="polite"></section>
   <section class="home-hero-banner" aria-label="Gợi ý hôm nay">
     <div class="home-hero-content">
       <span class="home-hero-kicker">Cơm nhà mỗi ngày</span>
-      <h2>Nấu ngon, đủ chất, vừa túi tiền</h2>
+      <h1 id="welcome-title">Hôm nay mình ăn gì?</h1>
       <div class="home-hero-actions">
         <a href="#/menu?open=plan" class="home-hero-cta">Lập thực đơn</a>
         <a href="#/dishes" class="home-hero-sub-cta">Kho món</a>

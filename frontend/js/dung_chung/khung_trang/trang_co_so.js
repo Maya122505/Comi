@@ -1,5 +1,5 @@
-import { tao_phan_tu } from './thanh_phan.js?v=20261222-hero-recipe-ui';
-import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-hero-recipe-ui';
+import { tao_phan_tu } from './thanh_phan.js?v=20261222-declutter-home';
+import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-declutter-home';
 
 /**
  * Lớp cơ sở hướng đối tượng cho các màn hình (Trang*) trên Frontend.

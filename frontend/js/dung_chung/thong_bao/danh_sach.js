@@ -1,10 +1,10 @@
-import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
-import { thoat_html } from '../van_ban/thoat_html.js?v=20261222-hero-recipe-ui';
+import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
+import { thoat_html } from '../van_ban/thoat_html.js?v=20261222-declutter-home';
 import {
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261222-hero-recipe-ui';
+} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261222-declutter-home';
 function doc_thong_bao(van_ban) {
   const la_bi_tu_choi = /từ chối/i.test(van_ban);
   const la_da_duyet = /được duyệt|phê duyệt/i.test(van_ban);

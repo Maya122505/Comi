@@ -1,5 +1,5 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-hero-recipe-ui';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
 let tiep_theo_hop_thoai_ma = 0;
 
 // Shared presentation for existing student dialogs; native modal/focus behavior stays intact.
