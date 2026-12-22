@@ -22,25 +22,25 @@
   --avocado: #16a34a;
   --lime: #16a34a;
   --success: #16a34a;
-  --page: #fff4ea;
-  --nav-surface: #fffdfb;
-  --card: #fffbf7;
+  --page: #f5f2ed;
+  --nav-surface: #faf8f5;
+  --card: #fcfbf9;
   --surface-white: #ffffff;
-  --soft: #ffe3d3;
-  --soft-alt: #ffefe2;
-  --ink: #261612;
-  --muted: #7a6258;
-  --line: #f2dfd3;
-  --border: #f2dfd3;
+  --soft: #e8e4dc;
+  --soft-alt: #efece6;
+  --ink: #1f1916;
+  --muted: #6b625c;
+  --line: #e5dfd6;
+  --border: #e5dfd6;
   --on-primary: #ffffff;
-  --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
+  --danger-soft: #f5eceb;
+  --danger-border: #e2c6c3;
   --positive-ink: #15803d;
-  --positive-soft: #ecfdf3;
-  --warning-soft: #fef3c7;
-  --personal-soft: #fdf2f8;
-  --personal-border: #fbcfe8;
-  --backdrop: rgba(38, 22, 18, 0.42);
+  --positive-soft: #edf2ee;
+  --warning-soft: #f4efe6;
+  --personal-soft: #f1edf0;
+  --personal-border: #d8ccd4;
+  --backdrop: rgba(31, 25, 22, 0.42);
 }
 
 /* Inline feature icons use the same outline and color as the surrounding control. */
@@ -279,25 +279,25 @@ textarea:focus-visible,
 
 .meal-diet.is-man,
 .dish-type.is-man {
-  color: #9b1c1c;
-  background: var(--danger-soft);
-  border-color: var(--danger-border);
+  color: #b8141a;
+  background: var(--soft-alt);
+  border-color: transparent;
 }
 
 .meal-diet:not(.is-man):not(.is-mixed),
 .dish-type:not(.is-man):not(.is-private),
 .recipe-diet.diet-chay {
   color: var(--positive-ink);
-  background: var(--positive-soft);
-  border-color: #b7d9a4;
+  background: var(--soft-alt);
+  border-color: transparent;
 }
 
 .meal-not-cook-tag,
 .catalog-dish .dish-type.is-private,
 .plan-status-pill.is-modified {
-  color: #6e3050;
-  background: var(--personal-soft);
-  border-color: var(--personal-border);
+  color: var(--muted);
+  background: var(--soft-alt);
+  border-color: transparent;
 }
 
 /* 6. Progress & Meter */
@@ -1011,12 +1011,12 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ):hover:not(:disabled) {
-  background: #ffd4be !important;
+  background: #ddd7cd !important;
   color: var(--ink) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
-  background: #ffe6e2 !important;
+  background: #f0ece5 !important;
   border: 0 !important;
   color: var(--primary-hover) !important;
   justify-content: center !important;
@@ -1024,7 +1024,7 @@ body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link:hover:not(:disabled) {
-  background: #ffd4cd !important;
+  background: #e5dfd6 !important;
   color: var(--primary) !important;
 }
 
