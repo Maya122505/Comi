@@ -26,7 +26,7 @@
   --nav-surface: #ffffff;
   --card: #ffffff;
   --surface-white: #ffffff;
-  --soft: #f6f2f1;
+  --soft: #fff5f5;
   --soft-alt: #faf6f5;
   --ink: #241415;
   --muted: #6e5658;
@@ -851,10 +851,10 @@ body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .stu
   min-height: 38px !important;
   padding: 7px 16px !important;
   background: #ffffff !important;
-  color: var(--ink) !important;
-  border: 1px solid rgba(224, 27, 36, 0.24) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(224, 27, 36, 0.34) !important;
   font-weight: 600 !important;
-  box-shadow: 0 2px 8px rgba(20, 10, 10, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(224, 27, 36, 0.06) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) .soft-link {
@@ -991,9 +991,10 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ) {
-  background: var(--soft) !important;
-  color: var(--ink) !important;
-  border: 0 !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(224, 27, 36, 0.32) !important;
+  box-shadow: 0 2px 8px rgba(224, 27, 36, 0.06) !important;
   justify-content: center !important;
   text-align: center !important;
 }
@@ -1003,8 +1004,9 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ):hover:not(:disabled) {
-  background: #f5e6e4 !important;
-  color: var(--ink) !important;
+  background: #fff5f5 !important;
+  color: var(--primary-hover) !important;
+  border-color: var(--primary) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
