@@ -334,8 +334,8 @@ table td {
 /* 8. Notifications, Toasts & Alerts */
 .comi-toast {
   color: #6f6053;
-  background: #f7ecdb;
-  border: 1px solid #e7a545;
+  background: var(--soft-alt);
+  border: 1px solid var(--warning-soft);
 }
 
 .connection-alert,
@@ -365,7 +365,7 @@ body[data-role=student] .planner-quick {
   --ink: #4e070c;
   --muted: #74615a;
   --line: #e6d9ce;
-  --card: #fff7ee;
+  --card: var(--card);
   --nav-surface: #faf4ed;
   --soft-alt: #f7eadc;
   max-width: 760px;
@@ -606,7 +606,7 @@ body[data-role=student] .planner-quick .quick-chip {
 body[data-role=student] .planner-quick .quick-chip:hover,
 body[data-role=student] .planner-quick .quick-chip.is-selected {
   color: var(--primary) !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: var(--primary) !important;
 }
 
@@ -616,7 +616,7 @@ body[data-role=student] .planner-quick .planning-extra-opts > summary {
   justify-content: space-between;
   gap: 12px;
   color: var(--ink) !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border: 1px solid #e8c5ab;
   border-radius: 8px;
   box-sizing: border-box;
@@ -673,7 +673,7 @@ body[data-role=student] .planner-quick .planning-priority-rank:not(:empty) {
   min-height: 24px;
   margin-inline-start: auto;
   border-radius: 6px;
-  background: #fde4ce;
+  background: var(--soft);
   color: var(--ink);
   font-weight: 700;
 }
@@ -722,7 +722,7 @@ body[data-role=student] #planning-profile .profile-badge.badge-diet {
   justify-content: flex-start;
 }
 body[data-role=student] #planning-profile .profile-badge.badge-diet.is-veg {
-  border-color: #aad15f !important;
+  border-color: var(--positive-soft) !important;
   background: #eef6e2 !important;
   color: #45651a !important;
 }

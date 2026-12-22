@@ -90,7 +90,7 @@ body[data-role=student] #menus .menu-actions .menu-proposal-link {
   gap: 6px;
   background: var(--card);
   color: #cc010a;
-  border: 1.5px solid #f7ecdb;
+  border: 1.5px solid var(--soft-alt);
   border-radius: 999px;
   padding: 8px 18px;
   font-size: var(--workspace-secondary);
@@ -196,7 +196,7 @@ body[data-role=student] .statistics-batch p { margin: 4px 0; font-size: var(--wo
 @media (min-width: 1024px) {
   body[data-role=student] .main-nav {
     background: var(--card) !important;
-    border-right: 1px solid #d8cbb8 !important;
+    border-right: 1px solid var(--line) !important;
   }
   body[data-role=student] .main-nav a {
     max-width: none !important;
@@ -327,7 +327,7 @@ body[data-role=student] .notification-panel {
   padding: 0;
   overflow: hidden;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
   box-shadow: 0 20px 48px -6px rgba(78, 7, 12, 0.16), 0 8px 20px -4px rgba(78, 7, 12, 0.08);
   box-sizing: border-box;
@@ -344,7 +344,7 @@ body[data-role=student] .notification-heading {
   justify-content: space-between;
   padding: 14px 18px;
   background: var(--card);
-  border-bottom: 1px solid #d8cbb8;
+  border-bottom: 1px solid var(--line);
 }
 
 body[data-role=student] .notification-heading-left {
@@ -373,7 +373,7 @@ body[data-role=student] .notification-count-chip {
 body[data-role=student] .notification-count-chip.unread {
   background: var(--card);
   color: #cc010a;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
 }
 
 body[data-role=student] .notification-count-chip.all-read {
@@ -412,7 +412,7 @@ body[data-role=student] .notification-close {
   height: 44px;
   min-width: 44px;
   padding: 0 12px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
   color: #6f6053;
@@ -423,7 +423,7 @@ body[data-role=student] .notification-close {
 }
 
 body[data-role=student] .notification-close:hover {
-  background: #fde4ce;
+  background: var(--soft);
   border-color: #d22701;
   color: #cc010a;
 }
@@ -492,13 +492,13 @@ body[data-role=student] .notification-item {
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
   text-align: left;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
 }
 
 body[data-role=student] .notification-item[data-unread="true"] {
   background: var(--card);
-  border: 1.5px solid #f7ecdb;
+  border: 1.5px solid var(--soft-alt);
   box-shadow: 0 2px 8px rgba(210, 39, 1, 0.05);
 }
 
@@ -510,8 +510,8 @@ body[data-role=student] .notification-item[data-unread="true"]:hover {
 }
 
 body[data-role=student] .notification-item[data-unread="false"] {
-  background: #f7ecdb;
-  border: 1px solid #d8cbb8;
+  background: var(--soft-alt);
+  border: 1px solid var(--line);
 }
 
 body[data-role=student] .notification-item[data-unread="false"]:hover {
@@ -534,13 +534,13 @@ body[data-role=student] .notif-avatar {
 }
 
 body[data-role=student] .notif-avatar.avatar-approved {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
 }
 
 body[data-role=student] .notif-avatar.avatar-rejected {
-  background: #fde4ce;
+  background: var(--soft);
   color: #cc010a;
   border: 1px solid #cc010a;
 }
@@ -593,7 +593,7 @@ body[data-role=student] .notification-state {
 }
 
 body[data-role=student] .notification-state.unread {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #cc010a;
 }
 
@@ -628,7 +628,7 @@ body[data-role=student] .notification-item .notification-read {
   font-size: var(--workspace-secondary);
   font-weight: 650;
   border-radius: 6px;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   background: var(--card);
   color: #cc010a;
   cursor: pointer;
@@ -658,7 +658,7 @@ body[data-role=student] .notif-prose strong {
 body[data-role=student] .notif-quote-reason {
   margin: 6px 0 2px;
   padding: 6px 12px;
-  background: #fde4ce;
+  background: var(--soft);
   border-left: 3px solid #cc010a;
   border-radius: 0 8px 8px 0;
   font-size: var(--workspace-secondary);
@@ -799,7 +799,7 @@ body[data-role=student] #menus .meal-empty { display: block; }
 body[data-role=student] .meal-recipe-part + .meal-recipe-part { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 
 /* Recipe dialog: appetizing culinary presentation with real photography & step cards */
-body[data-role=student] dialog.recipe-dialog { width: min(780px, calc(100vw - 32px)); border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); border: 1px solid #f7ecdb; }
+body[data-role=student] dialog.recipe-dialog { width: min(780px, calc(100vw - 32px)); border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); border: 1px solid var(--soft-alt); }
 body[data-role=student] .recipe-dialog .student-dialog-header { padding: 12px 20px; border-bottom: 1px solid #fffaf5; display: flex; align-items: center; justify-content: space-between; }
 body[data-role=student] .recipe-dialog .student-dialog-header h2 { font-size: var(--workspace-text); font-weight: 700; color: #2d241e; margin: 0; outline: none; }
 body[data-role=student] .recipe-dialog .student-dialog-header h2:focus { outline: none; }
@@ -808,15 +808,15 @@ body[data-role=student] .recipe-dialog .student-dialog-close:hover { background:
 body[data-role=student] .recipe-dialog .student-recipe { font-size: var(--workspace-text); line-height: 1.6; }
 
 /* Recipe Hero */
-body[data-role=student] .recipe-hero { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; padding: 14px 18px; background: var(--card); border: 1px solid #f7ecdb; border-radius: 16px; }
-body[data-role=student] .recipe-hero-image-wrap { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(210, 39, 1, 0.12); border: 1.5px solid #f7ecdb; }
+body[data-role=student] .recipe-hero { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; padding: 14px 18px; background: var(--card); border: 1px solid var(--soft-alt); border-radius: 16px; }
+body[data-role=student] .recipe-hero-image-wrap { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(210, 39, 1, 0.12); border: 1.5px solid var(--soft-alt); }
 body[data-role=student] .recipe-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 body[data-role=student] .recipe-hero-info { flex: 1 1 auto; min-width: 0; }
 body[data-role=student] .recipe-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; min-width: 0; }
 body[data-role=student] .recipe-title-row h3 { margin: 0; font-size: var(--workspace-section); font-weight: 700; color: #2d241e; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
 body[data-role=student] .recipe-diet { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; font-size: var(--workspace-secondary); font-weight: 600; line-height: 1.4; }
 body[data-role=student] .recipe-diet.diet-chay { background: var(--avocado); color: var(--ink); border: 1px solid var(--success); }
-body[data-role=student] .recipe-diet.diet-man { background: var(--card); color: #cc010a; border: 1px solid #f7ecdb; }
+body[data-role=student] .recipe-diet.diet-man { background: var(--card); color: #cc010a; border: 1px solid var(--soft-alt); }
 body[data-role=student] .recipe-dialog .recipe-meta,
 .student-recipe .recipe-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; background: transparent; }
 .student-recipe .recipe-meta-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); font-size: var(--workspace-secondary); font-weight: 500; line-height: 1.35; }
@@ -829,7 +829,7 @@ body[data-role=student] .recipe-dialog .student-recipe h4 { font-size: var(--wor
 body[data-role=student] .recipe-dialog .student-recipe h4::before { content: ""; display: inline-block; width: 4px; height: 13px; background: #cc010a; border-radius: 2px; }
 
 /* Left Facts Column */
-body[data-role=student] .recipe-dialog .student-recipe-facts { background: var(--card); border: 1px solid #d8cbb8; border-radius: 14px; padding: 16px; align-self: start; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+body[data-role=student] .recipe-dialog .student-recipe-facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; align-self: start; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 body[data-role=student] .recipe-dialog .recipe-section-ingredients,
 body[data-role=student] .student-recipe .recipe-section-ingredients { min-height: 0; display: flex; flex-direction: column; }
 body[data-role=student] .recipe-dialog .recipe-ingredients-list,
@@ -855,7 +855,7 @@ body[data-role=student] .student-recipe .recipe-ingredients-list::-webkit-scroll
 }
 body[data-role=student] .recipe-dialog .recipe-ingredients-list::-webkit-scrollbar-thumb,
 body[data-role=student] .student-recipe .recipe-ingredients-list::-webkit-scrollbar-thumb {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border-radius: 999px;
 }
 body[data-role=student] .recipe-dialog .recipe-ingredient,
@@ -867,9 +867,9 @@ body[data-role=student] .student-recipe .recipe-ingredient:last-child { border-b
 body[data-role=student] .recipe-dialog .recipe-ingredient > span,
 body[data-role=student] .student-recipe .recipe-ingredient > span { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; word-break: normal; }
 body[data-role=student] .recipe-dialog .recipe-quantity,
-body[data-role=student] .student-recipe .recipe-quantity { flex: 0 0 auto; white-space: nowrap; text-align: right; font-size: var(--workspace-secondary); font-weight: 600; color: #cc010a; background: var(--card); padding: 2px 8px; border-radius: 6px; border: 1px solid #f7ecdb; }
+body[data-role=student] .student-recipe .recipe-quantity { flex: 0 0 auto; white-space: nowrap; text-align: right; font-size: var(--workspace-secondary); font-weight: 600; color: #cc010a; background: var(--card); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--soft-alt); }
 body[data-role=student] .recipe-dialog .recipe-tools { display: flex; flex-wrap: wrap; gap: 6px; }
-body[data-role=student] .recipe-dialog .recipe-tools span { padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid #d8cbb8; font-size: var(--workspace-secondary); font-weight: 500; color: #2d241e; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+body[data-role=student] .recipe-dialog .recipe-tools span { padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: var(--workspace-secondary); font-weight: 500; color: #2d241e; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
 
 /* Right Cooking Steps Column */
 body[data-role=student] .recipe-dialog .student-recipe-method,
@@ -896,20 +896,20 @@ body[data-role=student] .student-recipe .recipe-steps::-webkit-scrollbar-track {
 }
 body[data-role=student] .recipe-dialog .recipe-steps::-webkit-scrollbar-thumb,
 body[data-role=student] .student-recipe .recipe-steps::-webkit-scrollbar-thumb {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border-radius: 999px;
 }
-body[data-role=student] .recipe-dialog .recipe-step-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--card); border: 1px solid #d8cbb8; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: border-color 0.15s ease; }
-body[data-role=student] .recipe-dialog .recipe-step-item:hover { border-color: #6f6053; background: #fde4ce; }
+body[data-role=student] .recipe-dialog .recipe-step-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: border-color 0.15s ease; }
+body[data-role=student] .recipe-dialog .recipe-step-item:hover { border-color: #6f6053; background: var(--soft); }
 body[data-role=student] .recipe-dialog .step-badge { display: inline-block; align-self: flex-start; font-size: var(--workspace-secondary); font-weight: 700; text-transform: none !important;
-  letter-spacing: normal !important; letter-spacing: 0.05em; color: #cc010a; background: #f7ecdb; padding: 2px 8px; border-radius: 6px; }
+  letter-spacing: normal !important; letter-spacing: 0.05em; color: #cc010a; background: var(--soft-alt); padding: 2px 8px; border-radius: 6px; }
 body[data-role=student] .recipe-dialog .step-text { margin: 0; font-size: var(--workspace-secondary); line-height: 1.65; color: #2d241e; overflow-wrap: anywhere; word-break: break-word; }
 
 /* Reference Note & Dialog Container */
 body[data-role=student] dialog.recipe-dialog[data-arranged][open] { grid-template-rows: auto minmax(0,1fr) auto; }
 body[data-role=student] .recipe-dialog > .student-dialog-body { max-height: calc(100dvh - 200px); overflow-y: auto; padding: 18px 20px; }
 body[data-role=student] .recipe-dialog .student-dialog-footer { padding: 12px 20px; border-top: 1px solid #fffaf5; display: flex; justify-content: flex-end; }
-body[data-role=student] .recipe-dialog .student-dialog-footer button { padding: 8px 24px; border-radius: 999px; font-weight: 600; font-size: var(--workspace-secondary); background: var(--card); color: #6f6053; border: 1px solid #d8cbb8; cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+body[data-role=student] .recipe-dialog .student-dialog-footer button { padding: 8px 24px; border-radius: 999px; font-weight: 600; font-size: var(--workspace-secondary); background: var(--card); color: #6f6053; border: 1px solid var(--line); cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
 body[data-role=student] .recipe-dialog .student-dialog-footer button:hover { background: var(--card); color: #2d241e; border-color: #6f6053; }
 
 @media (max-width: 599px) {
@@ -960,7 +960,7 @@ body[data-role=student] .proposal-row > .proposal-remove {
   margin-bottom: 2px;
 }
 body[data-role=student] .proposal-row > .proposal-remove:hover {
-  background: #fde4ce;
+  background: var(--soft);
   color: #cc010a;
   border-color: #d22701;
 }
@@ -997,8 +997,8 @@ body[data-role=student] .proposal-not-found-prompt {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
-  background: #fde4ce;
-  border: 1px dashed #d8cbb8;
+  background: var(--soft);
+  border: 1px dashed var(--line);
   border-radius: 8px;
   padding: 8px 12px;
   margin-top: 6px;
@@ -1031,8 +1031,8 @@ body[data-role=student] .ingredient-matched-badge {
   font-size: var(--workspace-secondary);
   font-weight: 600;
   color: #6f6053;
-  background: #f7ecdb;
-  border: 1px solid #f7ecdb;
+  background: var(--soft-alt);
+  border: 1px solid var(--soft-alt);
   border-radius: 6px;
   padding: 3px 8px;
   margin-top: 4px;
@@ -1061,7 +1061,7 @@ body[data-role=student] .proposal-suggestion-chip {
   transition: all 0.15s ease;
 }
 body[data-role=student] .proposal-suggestion-chip:hover {
-  background: #fde4ce;
+  background: var(--soft);
   border-color: #d22701;
   color: #4e070c;
   transform: translateY(-1px);
@@ -1076,20 +1076,20 @@ body[data-role=student] .proposal-readiness-banner {
   margin: 10px 0;
 }
 body[data-role=student] .proposal-readiness-banner.is-ready {
-  background: #f7ecdb;
-  border: 1px solid #f7ecdb;
+  background: var(--soft-alt);
+  border: 1px solid var(--soft-alt);
   color: #6f6053;
   font-weight: 650;
 }
 body[data-role=student] .proposal-readiness-banner.is-pending {
   background: var(--card);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   color: #cc010a;
   font-weight: 550;
 }
 body[data-role=student] .proposal-dup-warning {
-  background: #fde4ce;
-  border: 1px solid #e7a545;
+  background: var(--soft);
+  border: 1px solid var(--warning-soft);
   border-radius: 8px;
   padding: 10px 12px;
   margin: 10px 0;
@@ -1393,20 +1393,20 @@ body[data-role=student] #planning-days { display: block; }
 /* Preview a day at a time, with labeled metrics and appetizing meal cards. */
 body[data-role=student] .planner-preview .preview-heading h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #2d241e; }
 body[data-role=student] .planner-preview .preview-heading p { margin: 0; color: #6f6053; font-size: var(--workspace-text); line-height: 1.5; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
-body[data-role=student] .planner-preview .preview-day-picker { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; padding: 6px; background: #6f6053; border: 1px solid #d8cbb8; border-radius: 16px; margin: 16px 0; }
-body[data-role=student] .planner-preview .preview-day-picker button { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; margin: 0; border: 1.5px solid #d8cbb8; border-radius: 12px; color: #2d241e; background: var(--card); font: inherit; font-size: var(--workspace-secondary); font-weight: 750; min-height: 42px; cursor: pointer; transition: all 0.15s ease; }
+body[data-role=student] .planner-preview .preview-day-picker { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; padding: 6px; background: #6f6053; border: 1px solid var(--line); border-radius: 16px; margin: 16px 0; }
+body[data-role=student] .planner-preview .preview-day-picker button { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; margin: 0; border: 1.5px solid var(--line); border-radius: 12px; color: #2d241e; background: var(--card); font: inherit; font-size: var(--workspace-secondary); font-weight: 750; min-height: 42px; cursor: pointer; transition: all 0.15s ease; }
 body[data-role=student] .planner-preview .preview-day-picker button:hover:not([aria-pressed=true]) span,
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] { background: #cc010a !important; color: #fffaf5; border-color: transparent; box-shadow: 0 2px 8px rgba(210, 39, 1, 0.22); transform: translateY(-1px); }
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] span,
 body[data-role=student] .planner-preview .preview-day-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 16px; }
 body[data-role=student] .planner-preview .preview-day-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
 body[data-role=student] .planner-preview #preview-meals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 16px; }
-body[data-role=student] .planner-preview .preview-meal { background: var(--card); border: 1.5px solid #d8cbb8; border-radius: 22px; padding: 22px; min-width: 0; margin: 0; box-shadow: 0 8px 24px rgba(40,25,10,0.04); display: flex; flex-direction: column; gap: 14px; }
+body[data-role=student] .planner-preview .preview-meal { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px; min-width: 0; margin: 0; box-shadow: 0 8px 24px rgba(40,25,10,0.04); display: flex; flex-direction: column; gap: 14px; }
 body[data-role=student] .planner-preview .preview-meal:hover { border-color: #6f6053; box-shadow: 0 12px 30px rgba(234,88,12,0.08); }
-body[data-role=student] .planner-preview .preview-meal-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #d8cbb8; width: 100%; }
+body[data-role=student] .planner-preview .preview-meal-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); width: 100%; }
 body[data-role=student] .planner-preview .preview-meal-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
-body[data-role=student] .planner-preview .preview-meal-heading > span { font-size: var(--workspace-secondary); font-weight: 750; color: #cc010a; background: var(--card); border: 1px solid #f7ecdb; border-radius: 999px; padding: 4px 10px; }
-body[data-role=student] .planner-preview .preview-actions { border-top: 1px solid #d8cbb8; margin-top: 24px; padding-top: 18px; }
+body[data-role=student] .planner-preview .preview-meal-heading > span { font-size: var(--workspace-secondary); font-weight: 750; color: #cc010a; background: var(--card); border: 1px solid var(--soft-alt); border-radius: 999px; padding: 4px 10px; }
+body[data-role=student] .planner-preview .preview-actions { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; }
 body[data-role=student] .planner-preview #planning-feedback:empty { display: none; }
 @media (max-width: 767px) {
 
@@ -1433,8 +1433,8 @@ body[data-role=student] .profile-toast:not(:empty) {
  display: flex; align-items: center; gap: 12px;
  width: max-content; max-width: min(420px, calc(100vw - 32px));
  box-sizing: border-box; padding: 14px 16px; margin: 0;
- border: 1px solid #f7ecdb; border-left: 4px solid #f7ecdb;
- border-radius: 12px; background: #f7ecdb; color: #6f6053;
+ border: 1px solid var(--soft-alt); border-left: 4px solid var(--soft-alt);
+ border-radius: 12px; background: var(--soft-alt); color: #6f6053;
  box-shadow: 0 6px 24px rgb(15 23 42 / 12%);
  font-size: var(--workspace-text); line-height: 1.5; overflow-wrap: anywhere;
 }
@@ -1443,12 +1443,12 @@ body[data-role=student] .profile-toast-close {
  border: 0; border-radius: 8px; background: transparent;
  color: inherit; font-size: var(--workspace-kpi) !important; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
-body[data-role=student] .profile-toast-close:hover { background: #f7ecdb; }
+body[data-role=student] .profile-toast-close:hover { background: var(--soft-alt); }
 body[data-role=student] .editor-error:not(:empty) { color: #cc010a; }
 @media (min-width: 1024px) {
   body[data-role=student] .main-nav {
     background: var(--card) !important;
-    border-right: 1px solid #d8cbb8 !important;
+    border-right: 1px solid var(--line) !important;
   }
   body[data-role=student] .main-nav a {
     max-width: none !important;
@@ -1501,7 +1501,7 @@ body[data-role=student] .diet-options label.auth-checkbox {
   justify-content: center !important;
   padding: 14px 12px !important;
   margin: 0 !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 14px !important;
   gap: 10px !important;
   min-width: 0 !important;
@@ -1519,7 +1519,7 @@ body[data-role=student] .diet-options label.auth-checkbox:hover {
 }
 body[data-role=student] .diet-options label.auth-checkbox:has(input:checked) {
   background: var(--card) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   color: #cc010a !important;
   font-weight: 700 !important;
   box-shadow: 0 2px 8px rgba(210, 39, 1, 0.1) !important;
@@ -1534,7 +1534,7 @@ body[data-role=student] .diet-options input[type=radio] {
 }
 body[data-role=student] .diet-calendar {
   min-width: 0;
-  border-top: 1px solid #d8cbb8;
+  border-top: 1px solid var(--line);
   padding-top: 18px;
   margin-top: 6px;
 }
@@ -1560,7 +1560,7 @@ body[data-role=student] .diet-calendar input.week-picker {
   min-height: 40px;
   height: 40px;
   padding: 6px 14px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
@@ -1586,8 +1586,8 @@ body[data-role=student] .diet-calendar .calendar-status {
 body[data-role=student] .diet-calendar .calendar-guide {
   margin: 0 0 16px;
   padding: 11px 16px;
-  border: 1px solid #d8cbb8;
-  border-left: 3.5px solid #d8cbb8;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   color: #6f6053;
@@ -1612,7 +1612,7 @@ body[data-role=student] .profile-dialog .diet-calendar label.calendar-day {
   min-height: 104px !important;
   border-radius: 14px !important;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   font-size: var(--workspace-secondary)!important;
   text-align: center !important;
   cursor: pointer !important;
@@ -1627,7 +1627,7 @@ body[data-role=student] .profile-dialog .diet-calendar label.calendar-day:hover 
 }
 body[data-role=student] .diet-calendar label.calendar-day:has(input:checked) {
   background: var(--card) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   box-shadow: 0 3px 10px rgba(210, 39, 1, 0.12) !important;
 }
 body[data-role=student] .diet-calendar .calendar-day input[type=checkbox] {
@@ -1652,7 +1652,7 @@ body[data-role=student] .diet-calendar .calendar-day small {
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   color: #4e070c !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   padding: 2px 6px !important;
   border-radius: 6px !important;
   white-space: nowrap !important;
@@ -1663,7 +1663,7 @@ body[data-role=student] .diet-calendar .calendar-day small {
   transition: all 0.15s ease !important;
 }
 body[data-role=student] .diet-calendar label.calendar-day:has(input:checked) small {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #cc010a !important;
   font-weight: 700 !important;
 }
@@ -1761,28 +1761,28 @@ body[data-role=student] .planner-quick .profile-badge {
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.04);
 }
 body[data-role=student] .planner-quick .badge-people {
-  background: #fde4ce;
-  border: 1.5px solid #d8cbb8;
+  background: var(--soft);
+  border: 1.5px solid var(--line);
   color: #4e070c;
 }
 body[data-role=student] .planner-quick .badge-budget {
   background: var(--card);
-  border: 1.5px solid #f7ecdb;
+  border: 1.5px solid var(--soft-alt);
   color: #cc010a;
 }
 body[data-role=student] .planner-quick .badge-daily {
   background: var(--card);
-  border: 1.5px solid #f7ecdb;
+  border: 1.5px solid var(--soft-alt);
   color: #cc010a;
 }
 body[data-role=student] .planner-quick .badge-diet {
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   color: #2d241e;
 }
 body[data-role=student] .planner-quick .badge-diet.is-veg {
-  background: #f7ecdb;
-  border: 1.5px solid #f7ecdb;
+  background: var(--soft-alt);
+  border: 1.5px solid var(--soft-alt);
   color: #6f6053;
 }
 body[data-role=student] .planner-quick .profile-badge strong {
@@ -1791,8 +1791,8 @@ body[data-role=student] .planner-quick .profile-badge strong {
 body[data-role=student] .planner-quick .planning-workflow-note {
   padding: 12px 18px;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
-  border-left: 4px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
+  border-left: 4px solid var(--line) !important;
   border-radius: 14px;
   color: #2d241e;
   font-size: var(--workspace-secondary);
@@ -1812,7 +1812,7 @@ body[data-role=student] .planner-quick .planning-day-picker {
   gap: 8px;
   padding: 6px;
   background: #6f6053;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 16px;
   margin: 14px 0 20px;
 }
@@ -1825,7 +1825,7 @@ body[data-role=student] .planner-quick .planning-day-picker button {
   padding: 8px 10px;
   min-height: 42px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
@@ -1919,8 +1919,8 @@ body[data-role=student] .planner-quick .planning-day-header .auth-copy {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  background: #f7ecdb;
-  border: 1px solid #d8cbb8;
+  background: var(--soft-alt);
+  border: 1px solid var(--line);
   border-radius: 999px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
@@ -1949,7 +1949,7 @@ body[data-role=student] .planner-quick .planning-meal {
   gap: 16px;
   padding: 24px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 22px;
   box-shadow: 0 10px 25px -4px rgba(78, 7, 12, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1961,7 +1961,7 @@ body[data-role=student] .planner-quick .planning-meal:hover {
   transform: translateY(-2px);
 }
 body[data-role=student] .planner-quick .planning-meal:has(input[data-meal]:checked) {
-  border-color: #d8cbb8;
+  border-color: var(--line);
   box-shadow: 0 12px 30px -4px rgba(210, 39, 1, 0.12), 0 4px 12px -2px rgba(78, 7, 12, 0.04);
 }
 
@@ -1971,7 +1971,7 @@ body[data-role=student] .planner-quick input[type=checkbox] {
   -webkit-appearance: none;
   width: 22px;
   height: 22px;
-  border: 2px solid #f7ecdb;
+  border: 2px solid var(--soft-alt);
   border-radius: 7px;
   background: var(--card);
   cursor: pointer;
@@ -1987,7 +1987,7 @@ body[data-role=student] .planner-quick input[type=checkbox]:hover {
 }
 body[data-role=student] .planner-quick input[type=checkbox]:checked {
   background: #cc010a;
-  border-color: #d8cbb8;
+  border-color: var(--line);
   box-shadow: 0 2px 6px rgba(210, 39, 1, 0.3);
 }
 body[data-role=student] .planner-quick input[type=checkbox]:checked::after {
@@ -2031,7 +2031,7 @@ body[data-role=student] .planner-quick .rice-amount-control {
   justify-content: center;
   gap: 8px;
   background: var(--card);
-  border: 1.5px solid #f7ecdb;
+  border: 1.5px solid var(--soft-alt);
   border-radius: 999px;
   padding: 5px 14px;
   box-shadow: 0 1px 3px rgba(210, 39, 1, 0.05);
@@ -2145,7 +2145,7 @@ body[data-role=student] .planner-quick .planning-type-slots {
   margin-top: 6px;
   padding: 8px 10px;
   background: var(--card);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   border-radius: 12px;
   display: grid;
   gap: 8px;
@@ -2165,7 +2165,7 @@ body[data-role=student] .planner-quick .planning-type-options select {
   box-sizing: border-box;
   min-height: 42px;
   padding: 8px 14px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   font: inherit;
@@ -2192,7 +2192,7 @@ body[data-role=student] .planner-quick .planning-rice {
   padding: 16px 20px;
   margin-top: auto;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
   box-shadow: 0 1px 3px rgba(245, 158, 11, 0.04);
 }
@@ -2249,7 +2249,7 @@ body[data-role=student] .planner-preview .preview-meal {
   flex-direction: column;
   padding: 16px 18px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
   box-shadow: 0 6px 20px rgba(78, 7, 12, 0.04);
   gap: 10px;
@@ -2266,7 +2266,7 @@ body[data-role=student] .planner-preview .preview-meal-heading {
   align-items: center;
   gap: 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #d8cbb8;
+  border-bottom: 1px solid var(--line);
   margin: 0;
   width: 100%;
 }
@@ -2282,7 +2282,7 @@ body[data-role=student] .planner-preview .preview-meal-heading > span {
   font-weight: 700;
   color: #cc010a;
   background: var(--card);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   border-radius: 999px;
   padding: 2px 8px;
   white-space: nowrap;
@@ -2326,7 +2326,7 @@ body[data-role=student] .planner-preview .preview-day-picker {
   gap: 8px;
   padding: 6px;
   background: #6f6053;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 16px;
   margin: 16px 0;
 }
@@ -2339,7 +2339,7 @@ body[data-role=student] .planner-preview .preview-day-picker button {
   padding: 8px 10px;
   min-height: 42px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
@@ -2417,7 +2417,7 @@ body[data-role=student] #main-content .planner-preview .preview-day-heading p {
 }
 body[data-role=student] .planner-preview .preview-meal-empty {
   background: var(--card);
-  border: 1.5px dashed #f7ecdb;
+  border: 1.5px dashed var(--soft-alt);
   border-radius: 22px;
   padding: 22px;
 }
@@ -2431,7 +2431,7 @@ body[data-role=student] .planner-preview .preview-meal-empty > .auth-copy {
 body[data-role=student] .planner-preview .preview-actions {
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid #d8cbb8;
+  border-top: 1px solid var(--line);
 }
 @media(max-width:780px){
   body[data-role=student] .planner-preview #preview-meals { grid-template-columns: minmax(0, 1fr); }
@@ -2474,7 +2474,7 @@ body[data-role=student] .stats-back-btn {
   height: 38px;
   border-radius: 10px;
   background: var(--card, #fffaf5);
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
   color: var(--ink, #2d241e);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -2532,14 +2532,14 @@ body[data-role=student] #statistics .statistics-toolbar.stats-clean-toolbar {
   padding: 10px 16px;
   background: var(--card, #fffaf5);
   border-radius: 14px;
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
 }
 
 /* Modern Segmented Control */
 body[data-role=student] .stats-segmented-control {
   display: inline-flex;
   align-items: center;
-  background: #e7a545;
+  background: var(--warning-soft);
   padding: 4px;
   border-radius: 10px;
   gap: 4px;
@@ -2578,7 +2578,7 @@ body[data-role=student] .stats-step-btn {
   align-items: center;
   justify-content: center;
   background: var(--card, #fffaf5);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 9px;
   color: #6f6053;
   cursor: pointer;
@@ -2595,7 +2595,7 @@ body[data-role=student] .stats-hero-card {
   border-radius: 16px;
   padding: 14px 18px;
   background: var(--card);
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
 }
 body[data-role=student] .stats-hero-card h2 {
   font-size: var(--workspace-text);
@@ -2663,14 +2663,14 @@ body[data-role=student] .stats-hero-subnote {
   margin-top: 3px;
   padding: 2px 9px;
   border-radius: 999px;
-  background: #fde4ce;
-  border: 1px solid #d8cbb8;
+  background: var(--soft);
+  border: 1px solid var(--line);
   font-size: var(--workspace-secondary);
   font-weight: 600;
   color: #4e070c;
 }
 body[data-role=student] .stats-hero-subnote.spending-incomplete {
-  background: #e7a545;
+  background: var(--warning-soft);
   border-color: #6f6053;
   color: #2d241e;
   font-weight: 600;
@@ -2681,7 +2681,7 @@ body[data-role=student] .stats-budget-progress-box {
   margin: 0;
   padding: 10px 14px;
   background: var(--card);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -2708,7 +2708,7 @@ body[data-role=student] .stats-progress-box-header .box-pct.is-over {
 body[data-role=student] .stats-progress-track {
   width: 100%;
   height: 6px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -2759,7 +2759,7 @@ body[data-role=student] .stats-month-tiles-grid {
 body[data-role=student] .stats-summary-tile {
   padding: 8px 10px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -2781,7 +2781,7 @@ body[data-role=student] .stats-chart-card {
   border-radius: 16px;
   margin-top: 16px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .stats-chart-card h2 {
   font-size: 18px;
@@ -2794,7 +2794,7 @@ body[data-role=student] .stats-human-chart-box {
   margin-top: 20px;
   padding: 24px 16px 12px 65px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 14px;
   overflow-x: auto;
 }
@@ -2810,7 +2810,7 @@ body[data-role=student] .stats-chart-guides {
   pointer-events: none;
 }
 body[data-role=student] .stats-guide-line {
-  border-bottom: 1px dashed #d8cbb8;
+  border-bottom: 1px dashed var(--line);
   height: 0;
   display: flex;
   align-items: flex-end;
@@ -2859,7 +2859,7 @@ body[data-role=student] .stats-bar-track {
 }
 body[data-role=student] .stats-bar-fill {
   width: 26px;
-  background: #e7a545;
+  background: var(--warning-soft);
   border-radius: 5px 5px 0 0;
   transition: all 0.2s ease;
 }
@@ -2891,7 +2891,7 @@ body[data-role=student] .stats-ledger-card {
   padding: clamp(18px, 2.5vw, 24px);
   margin-top: 16px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .stats-ledger-card h2 {
   font-size: 18px;
@@ -2909,7 +2909,7 @@ body[data-role=student] .stats-ledger-row {
   align-items: center;
   gap: 14px;
   padding: 14px 4px;
-  border-bottom: 1px solid #d8cbb8;
+  border-bottom: 1px solid var(--line);
   transition: background 0.15s ease;
 }
 body[data-role=student] .stats-ledger-row:last-child {
@@ -2981,7 +2981,7 @@ body[data-role=student] .stats-menu-details {
   padding: 14px 18px;
   margin-top: 16px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .stats-menu-details summary {
   font-weight: 650;
@@ -3143,7 +3143,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   transform: none;
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-row.is-expanded {
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   box-shadow: 0 4px 14px rgba(210, 39, 1, 0.08);
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-summary {
@@ -3203,7 +3203,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   padding: 6px 10px;
   border-left: 3px solid #cc010a;
   border-radius: 0 6px 6px 0;
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
   font-size: var(--workspace-secondary);
   line-height: 1.4;
@@ -3213,7 +3213,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   font-size: var(--workspace-secondary);
   font-weight: 650;
   border-radius: 8px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   color: #2d241e;
   cursor: pointer;
@@ -3222,13 +3222,13 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   transition: all 0.15s ease;
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-summary:hover .proposal-toggle-btn {
-  background: #e7a545;
+  background: var(--warning-soft);
   color: #2d241e;
   border-color: #6f6053;
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-detail-content {
   padding: 14px 16px 16px;
-  border-top: 1px solid #d8cbb8;
+  border-top: 1px solid var(--line);
   background: var(--card);
   display: flex;
   flex-direction: column;
@@ -3254,9 +3254,9 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
@@ -3268,8 +3268,8 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   gap: 8px;
   margin: 2px 0 12px;
   padding: 10px 14px;
-  background: #fde4ce;
-  border-left: 3px solid #e7a545;
+  background: var(--soft);
+  border-left: 3px solid var(--warning-soft);
   border-radius: 0 8px 8px 0;
   font-size: var(--workspace-secondary);
   color: #4e070c;
@@ -3326,7 +3326,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   align-items: center;
   padding: 4px 8px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 6px;
   font-size: var(--workspace-secondary);
   color: #6f6053;
@@ -3340,7 +3340,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   margin: 0;
   padding: 10px 12px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   font-size: var(--workspace-secondary);
   color: #6f6053;
@@ -3380,7 +3380,7 @@ body[data-role=student] .proposal-card-header {
   flex-direction: column;
   gap: 4px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #d8cbb8;
+  border-bottom: 1px solid var(--line);
 }
 body[data-role=student] .proposal-card-header h3 {
   margin: 0;
@@ -3396,8 +3396,8 @@ body[data-role=student] .proposal-card-sub {
   line-height: 1.45;
 }
 body[data-role=student] .proposal-card-optional {
-  background: #f7ecdb;
-  border-color: #d8cbb8;
+  background: var(--soft-alt);
+  border-color: var(--line);
 }
 body[data-role=student] .proposal-header-title-row {
   display: flex;
@@ -3411,7 +3411,7 @@ body[data-role=student] .proposal-optional-badge {
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
   font-size: var(--workspace-secondary);
   font-weight: 600;
@@ -3422,8 +3422,8 @@ body[data-role=student] .proposal-serving-note {
   font-size: var(--workspace-secondary);
   line-height: 1.5;
   color: #4e070c;
-  background: #fde4ce;
-  border-left: 3px solid #d8cbb8;
+  background: var(--soft);
+  border-left: 3px solid var(--line);
   padding: 8px 12px;
   border-radius: 6px;
 }
@@ -3469,7 +3469,7 @@ body[data-role=student] .proposal-chip {
   min-height: 40px;
   border-radius: 999px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   color: #2d241e;
   font-size: var(--workspace-secondary);
   font-weight: 500;
@@ -3485,7 +3485,7 @@ body[data-role=student] .proposal-chip:hover {
 }
 body[data-role=student] .proposal-chip:has(input:checked) {
   background: var(--card);
-  border-color: #d8cbb8;
+  border-color: var(--line);
   color: #cc010a;
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(210, 39, 1, 0.12);
@@ -3495,7 +3495,7 @@ body[data-role=student] .proposal-chip input[type=checkbox] {
   -webkit-appearance: none;
   width: 16px;
   height: 16px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 4px;
   display: grid;
   place-content: center;
@@ -3515,7 +3515,7 @@ body[data-role=student] .proposal-chip input[type=checkbox]::before {
   transition: transform 0.15s ease;
 }
 body[data-role=student] .proposal-chip input[type=checkbox]:checked {
-  border-color: #d8cbb8;
+  border-color: var(--line);
   background-color: var(--card);
 }
 body[data-role=student] .proposal-chip input[type=checkbox]:checked::before {
@@ -3524,7 +3524,7 @@ body[data-role=student] .proposal-chip input[type=checkbox]:checked::before {
 body[data-role=student] .proposal-chip-add {
   border: 1.5px dashed #d22701 !important;
   color: #4e070c !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   font-weight: 600;
   padding: 8px 14px;
   min-height: 40px;
@@ -3648,7 +3648,7 @@ body[data-role=student] {
 
 /* Warm, Inviting Card Surfaces */
 body[data-role=student] .card {
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 18px;
   background-color: var(--card);
   box-shadow: 0 1px 3px 0 rgba(78, 7, 12, 0.04), 0 6px 16px -2px rgba(78, 7, 12, 0.04);
@@ -3683,7 +3683,7 @@ body[data-role=student] .auth-primary:active:not(:disabled) {
 body[data-role=student] .auth-secondary {
   background: var(--card);
   color: #2d241e;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   font-weight: 600;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03);
@@ -3703,13 +3703,13 @@ body[data-role=student] .auth-secondary:active:not(:disabled) {
 body[data-role=student] .soft-link {
   background: var(--card);
   color: #cc010a;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   border-radius: 10px;
   font-weight: 650;
   transition: all 0.18s ease;
 }
 body[data-role=student] .soft-link:hover {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #cc010a;
   border-color: #cc010a;
   transform: translateY(-1px);
@@ -3720,7 +3720,7 @@ body[data-role=student] .soft-link:hover {
 body[data-role=student] input:not([type=checkbox]):not([type=radio]),
 body[data-role=student] select,
 body[data-role=student] textarea {
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   padding: 10px 14px;
   background-color: var(--card);
@@ -3740,7 +3740,7 @@ body[data-role=student] .main-nav {
   background: var(--card) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid #d8cbb8;
+  border-top: 1px solid var(--line);
   box-shadow: 0 -3px 12px rgba(78, 7, 12, 0.04);
 }
 body[data-role=student] .main-nav a {
@@ -3755,7 +3755,7 @@ body[data-role=student] .main-nav a[aria-current="page"] {
   box-shadow: 0 2px 6px rgba(210, 39, 1, 0.12);
 }
 body[data-role=student] .main-nav a:hover:not([aria-current="page"]) {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #2d241e;
 }
 
@@ -3768,7 +3768,7 @@ body[data-role=student] #page-content > .home-budget-panel {
   width: 100% !important;
   box-sizing: border-box !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   padding: 20px 28px !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.03) !important;
@@ -3781,7 +3781,7 @@ body[data-role=student] .home-budget-item {
   justify-content: center !important;
   gap: 4px !important;
   min-width: 0 !important;
-  border-right: 1px solid #d8cbb8 !important;
+  border-right: 1px solid var(--line) !important;
   padding-right: 22px !important;
 }
 
@@ -3838,7 +3838,7 @@ body[data-role=student] .home-budget-badge {
 }
 
 body[data-role=student] .home-budget-badge.is-safe {
-  background: #aad15f !important;
+  background: var(--positive-soft) !important;
   color: #2d241e !important;
   border: 1px solid #189e01 !important;
 }
@@ -3865,7 +3865,7 @@ body[data-role=student] .home-budget-actions .home-budget-link {
   gap: 6px !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   font-weight: 650 !important;
   font-size: var(--workspace-secondary)!important;
   border-radius: 8px !important;
@@ -3889,7 +3889,7 @@ body[data-role=student] .home-budget-note {
   margin: 0 !important;
   font-size: var(--workspace-secondary)!important;
   color: #6f6053 !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
   padding-top: 12px !important;
 }
 
@@ -3961,7 +3961,7 @@ body[data-role=student] .home-budget-note:empty {
     text-align: left !important;
     align-items: flex-start !important;
     gap: 3px !important;
-    border-top: 1px solid #d8cbb8 !important;
+    border-top: 1px solid var(--line) !important;
   }
 
   body[data-role=student] .home-budget-item:nth-of-type(2) {
@@ -3974,7 +3974,7 @@ body[data-role=student] .home-budget-note:empty {
     grid-column: 2 !important;
     grid-row: 2 !important;
     padding-left: 12px !important;
-    border-left: 1px solid #d8cbb8 !important;
+    border-left: 1px solid var(--line) !important;
   }
 
   body[data-role=student] .home-budget-item:nth-of-type(2) .budget-label,
@@ -4024,7 +4024,7 @@ body[data-role=student] .home-budget-note:empty {
     box-sizing: border-box !important;
     background: var(--card) !important;
     color: #cc010a !important;
-    border: 1px solid #d8cbb8 !important;
+    border: 1px solid var(--line) !important;
   }
 
   body[data-role=student] .home-budget-note {
@@ -4050,7 +4050,7 @@ body[data-role=student] #home-today:has(.home-meal-row) {
 body[data-role=student] #home-today .home-meal-row {
   border-radius: 16px;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.03);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   padding: 16px 16px 14px !important;
@@ -4072,7 +4072,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   gap: 8px;
   height: 34px !important;
   min-height: 34px !important;
-  border-bottom: 1px solid #f7ecdb !important;
+  border-bottom: 1px solid var(--soft-alt) !important;
   padding-bottom: 8px;
   margin-bottom: 12px;
 }
@@ -4108,7 +4108,7 @@ body[data-role=student] #home-today .home-dish {
   max-height: 64px !important;
   padding: 6px 10px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.03) !important;
   transition: all 0.18s ease !important;
@@ -4124,7 +4124,7 @@ body[data-role=student] #home-today .home-dish img.home-dish-photo {
   flex: 0 0 52px !important;
   border-radius: 12px !important;
   object-fit: cover !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   background: #cc010a !important;
   box-shadow: 0 2px 6px rgba(78, 7, 12, 0.06) !important;
   display: block !important;
@@ -4154,7 +4154,7 @@ body[data-role=student] #home-today .home-dish > button {
   margin-left: auto !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   border-radius: 9999px !important;
   height: 28px !important;
   min-height: 28px !important;
@@ -4200,7 +4200,7 @@ body[data-role=student] .home-empty-plan {
   flex-direction: column;
   gap: 20px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 4px 16px -2px rgba(78, 7, 12, 0.05);
@@ -4244,7 +4244,7 @@ body[data-role=student] .home-stats-btn {
   gap: 8px !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   padding: 8px 18px !important;
   border-radius: 9999px !important;
   font-weight: 700 !important;
@@ -4254,7 +4254,7 @@ body[data-role=student] .home-stats-btn {
   transition: all 0.18s ease !important;
 }
 body[data-role=student] .home-stats-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #d22701 !important;
   color: #4e070c !important;
   transform: translateY(-1px) !important;
@@ -4272,7 +4272,7 @@ body[data-role=student] .home-empty-intro {
   gap: 16px !important;
   padding: 16px 4px 6px !important;
   margin-top: 16px !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
   text-align: left !important;
 }
 body[data-role=student] .home-empty-text {
@@ -4350,7 +4350,7 @@ body[data-role=student] .home-showcase-grid {
 }
 body[data-role=student] .home-showcase-card {
   background: var(--card);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -4430,7 +4430,7 @@ body[data-role=student] #student-catalog-list {
 
 body[data-role=student] .catalog-dish {
   background-color: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 18px !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -4455,7 +4455,7 @@ body[data-role=student] .catalog-dish .dish-photo-wrap {
   height: 200px !important;
   overflow: hidden !important;
   background: #6f6053 !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   flex-shrink: 0 !important;
   box-sizing: border-box !important;
 }
@@ -4537,11 +4537,11 @@ body[data-role=student] .catalog-dish .dish-type::before {
 body[data-role=student] .catalog-dish .dish-type.is-man {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
 }
 
 body[data-role=student] .catalog-dish .dish-type.is-private {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #883a61 !important;
   border: 1px solid #883a61 !important;
 }
@@ -4563,7 +4563,7 @@ body[data-role=student] .catalog-dish .catalog-view-btn {
   gap: 6px !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
   margin: 0 !important;
@@ -4634,7 +4634,7 @@ body[data-role=student] .search-input-box {
   display: flex !important;
   align-items: center !important;
   background: var(--card) !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   border-radius: 9999px !important;
   padding: 4px 5px 4px 18px !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04) !important;
@@ -4733,7 +4733,7 @@ body[data-role=student] .catalog-page-current {
 body[data-role=student] .catalog-page-current {
   background: #cc010a !important;
   color: #fffaf5 !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   box-shadow: 0 2px 6px rgba(210, 39, 1, 0.25) !important;
   cursor: default !important;
 }
@@ -4741,7 +4741,7 @@ body[data-role=student] .catalog-page-current {
 body[data-role=student] .catalog-page-num {
   background: var(--card) !important;
   color: #2d241e !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03) !important;
   cursor: pointer !important;
 }
@@ -4756,7 +4756,7 @@ body[data-role=student] .catalog-page-num:hover {
 body[data-role=student] .catalog-page-arrow {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   font-size: 18px !important;
   line-height: 1 !important;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03) !important;
@@ -4773,7 +4773,7 @@ body[data-role=student] .catalog-page-arrow:disabled {
   opacity: 0.35 !important;
   cursor: not-allowed !important;
   transform: none !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   color: #6f6053 !important;
   background: var(--card) !important;
   box-shadow: none !important;
@@ -4793,7 +4793,7 @@ body[data-role=student] .catalog-page-ellipsis {
 /* Menus & Planning: Warm Recipe Strips */
 body[data-role=student] .menu-day-picker button {
   border-radius: 12px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   background: var(--card);
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03);
   transition: all 0.18s ease;
@@ -4865,10 +4865,10 @@ body[data-role=student] .menu-tabs {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   padding: 4px;
   border-radius: 12px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .menu-tabs button {
   border-radius: 8px !important;
@@ -4900,7 +4900,7 @@ body[data-role=student] .menu-tabs button[aria-pressed=true] {
 
 body[data-role=student] .menu-content-panel .meal-card {
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 18px 20px;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04);
@@ -4915,8 +4915,8 @@ body[data-role=student] #menus .meal-card.meal-empty {
   flex-direction: column !important;
   align-items: stretch !important;
   justify-content: flex-start !important;
-  background: #f7ecdb !important;
-  border: 1.5px dashed #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border: 1.5px dashed var(--line) !important;
   border-radius: 18px !important;
   padding: 18px 20px !important;
   min-height: 120px !important;
@@ -4930,7 +4930,7 @@ body[data-role=student] #menus .meal-card.meal-empty .meal-heading {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  border-bottom: 1px dashed #d8cbb8 !important;
+  border-bottom: 1px dashed var(--line) !important;
   padding-bottom: 8px !important;
   margin-bottom: 0 !important;
   width: 100% !important;
@@ -4975,7 +4975,7 @@ body[data-role=student] .menu-empty-hero {
   padding: 44px 24px !important;
   border-radius: 18px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
 }
 body[data-role=student] .menu-empty-hero h2 {
@@ -5019,7 +5019,7 @@ body[data-role=student] .menu-content-panel .meal-card {
   padding: 18px 20px !important;
   border-radius: 18px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
 }
 body[data-role=student] #menus .meal-heading {
@@ -5029,7 +5029,7 @@ body[data-role=student] #menus .meal-heading {
   gap: 8px !important;
   padding-bottom: 12px !important;
   margin-bottom: 12px !important;
-  border-bottom: 1px solid #f7ecdb !important;
+  border-bottom: 1px solid var(--soft-alt) !important;
 }
 body[data-role=student] #menus .meal-heading {
   height: 32px !important;
@@ -5067,12 +5067,12 @@ body[data-role=student] .meal-diet.is-chay {
 body[data-role=student] .meal-diet.is-man {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
 }
 body[data-role=student] .meal-diet.is-mixed {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #4e070c !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
 }
 body[data-role=student] .menu-dish:not(.preview-dish) {
   display: flex !important;
@@ -5082,7 +5082,7 @@ body[data-role=student] .menu-dish:not(.preview-dish) {
   padding: 6px 10px !important;
   margin-bottom: 8px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   height: 64px !important;
   min-height: 64px !important;
@@ -5104,7 +5104,7 @@ body[data-role=student] .menu-dish:not(.preview-dish) img.menu-dish-photo {
   object-fit: cover !important;
   display: block !important;
   background: #cc010a !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.05) !important;
   transition: transform 0.18s ease !important;
 }
@@ -5140,7 +5140,7 @@ body[data-role=student] .menu-dish:not(.preview-dish) button {
   font-weight: 650 !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   white-space: nowrap !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -5174,7 +5174,7 @@ body[data-role=student] .planner-preview .preview-dish {
   gap: 8px !important;
   padding: 10px 14px !important;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 16px !important;
   margin: 0 !important;
   height: auto !important;
@@ -5205,7 +5205,7 @@ body[data-role=student] .planner-preview .preview-dish-main img.menu-dish-photo 
   display: block !important;
   background: var(--card) !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.06) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
 }
 body[data-role=student] .planner-preview .preview-dish-body {
   flex: 1 1 auto !important;
@@ -5273,7 +5273,7 @@ body[data-role=student] .planner-preview .preview-dish button {
   padding: 0 12px !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   border-radius: 999px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
@@ -5303,7 +5303,7 @@ body[data-role=student] .planner-preview .preview-rice {
   min-height: auto !important;
   box-sizing: border-box !important;
   background: var(--nav-surface, #fffaf5) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 3px rgba(245, 158, 11, 0.04) !important;
 }
@@ -5334,7 +5334,7 @@ body[data-role=student] .planner-preview .preview-rice-note {
   padding: 10px 14px !important;
   border-radius: 14px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.35 !important;
   color: #6f6053 !important;
@@ -5378,7 +5378,7 @@ body[data-role=student] #shopping .shopping-topbar {
   padding: 16px 20px !important;
   border-radius: 16px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -5423,7 +5423,7 @@ body[data-role=student] #shopping .shopping-batch-mobile select {
   min-height: 42px !important;
   padding: 8px 14px !important;
   border-radius: 12px !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
@@ -5446,7 +5446,7 @@ body[data-role=student] #shopping .shopping-batch-mobile .custom-select-trigger 
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
 }
 
 body[data-role=student] #shopping .shopping-topbar input[type="date"] {
@@ -5497,7 +5497,7 @@ body[data-role=student] #shopping-body > .shopping-detail-summary {
   padding: 16px 20px !important;
   border-radius: 16px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
   margin: 0 !important;
   width: 100% !important;
@@ -5523,7 +5523,7 @@ body[data-role=student] #shopping .shopping-detail-heading {
   justify-content: space-between !important;
   gap: 16px !important;
   padding-bottom: 14px !important;
-  border-bottom: 1px solid #f7ecdb !important;
+  border-bottom: 1px solid var(--soft-alt) !important;
   margin: 0 !important;
 }
 
@@ -5655,7 +5655,7 @@ body[data-role=student] #shopping .shopping-purchase-date dd {
 
 body[data-role=student] #shopping .shopping-allocation {
   margin: 0 !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   border-radius: 9999px !important;
   background: var(--card) !important;
   color: #cc010a !important;
@@ -5674,7 +5674,7 @@ body[data-role=student] #shopping .shopping-allocation {
 }
 
 body[data-role=student] #shopping .shopping-allocation:hover {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   border-color: #cc010a !important;
   color: #cc010a !important;
   transform: none !important;
@@ -5689,7 +5689,7 @@ body[data-role=student] #shopping-body > .shopping-checklist {
   padding: 18px 20px !important;
   border-radius: 16px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
   margin: 0 !important;
   width: 100% !important;
@@ -5702,7 +5702,7 @@ body[data-role=student] #shopping .shopping-checklist-heading {
   justify-content: space-between !important;
   gap: 12px !important;
   padding-bottom: 14px !important;
-  border-bottom: 1px solid #f7ecdb !important;
+  border-bottom: 1px solid var(--soft-alt) !important;
   margin: 0 !important;
   flex-wrap: wrap !important;
 }
@@ -5728,7 +5728,7 @@ body[data-role=student] #shopping .shopping-state-filters button {
   border-radius: 8px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
   color: #6f6053 !important;
   cursor: pointer !important;
@@ -5761,7 +5761,7 @@ body[data-role=student] #shopping .shopping-checklist {
 }
 
 body[data-role=student] #shopping details.shopping-ingredient-group {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   background: transparent !important;
   overflow: visible !important;
@@ -5773,7 +5773,7 @@ body[data-role=student] #shopping details.shopping-ingredient-group {
 }
 
 body[data-role=student] #shopping details.shopping-ingredient-group[open] {
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
 }
 
 body[data-role=student] #shopping details.shopping-ingredient-group > summary {
@@ -5804,8 +5804,8 @@ body[data-role=student] #shopping details.shopping-ingredient-group > summary::a
   width: 8px !important;
   height: 8px !important;
   flex: 0 0 8px !important;
-  border-right: 2px solid #d8cbb8 !important;
-  border-bottom: 2px solid #d8cbb8 !important;
+  border-right: 2px solid var(--line) !important;
+  border-bottom: 2px solid var(--line) !important;
   transform: rotate(45deg) translateY(-2px) !important;
   transition: transform 0.2s ease !important;
   display: inline-block !important;
@@ -5841,7 +5841,7 @@ body[data-role=student] #shopping .shopping-group-items {
   }
 
   body[data-role=student] #shopping .shopping-ingredient {
-    border-right: 1px solid #f7ecdb !important;
+    border-right: 1px solid var(--soft-alt) !important;
   }
 
   body[data-role=student] #shopping .shopping-ingredient:nth-child(2n) {
@@ -5851,7 +5851,7 @@ body[data-role=student] #shopping .shopping-group-items {
 
 body[data-role=student] #shopping .shopping-ingredient {
   padding: 14px 20px !important;
-  border-top: 1px solid #f7ecdb !important;
+  border-top: 1px solid var(--soft-alt) !important;
   transition: background 0.12s ease !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -5908,7 +5908,7 @@ body[data-role=student] #shopping .shopping-item-cost {
 body[data-role=student] #shopping .shopping-item-quantity {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   border-radius: 9999px !important;
   padding: 2.5px 8px !important;
   font-size: var(--workspace-secondary)!important;
@@ -5945,7 +5945,7 @@ body[data-role=student] #shopping .shopping-ingredient-state-wrapper .custom-sel
   font-weight: 650 !important;
   font-size: var(--workspace-secondary)!important;
   background-color: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   color: #2d241e !important;
 }
 
@@ -5966,7 +5966,7 @@ body[data-role=student] #shopping select.shopping-ingredient-state {
   font-weight: 650 !important;
   font-size: var(--workspace-secondary)!important;
   background-color: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   color: #2d241e !important;
   cursor: pointer !important;
   outline: none !important;
@@ -6035,7 +6035,7 @@ body[data-role=student] #shopping .shopping-source {
   margin: 6px 0 2px 10px !important;
   padding: 8px 14px !important;
   background: var(--card) !important;
-  border-left: 2px solid #f7ecdb !important;
+  border-left: 2px solid var(--soft-alt) !important;
   border-radius: 0 8px 8px 0 !important;
   font-size: var(--workspace-secondary)!important;
   color: #6f6053 !important;
@@ -6123,7 +6123,7 @@ body[data-role=student] #shopping .shopping-source .source-quantity {
   body[data-role=student] #shopping .shopping-batch-context {
     padding: 12px 0 0 !important;
     border: none !important;
-    border-top: 1px solid #f7ecdb !important;
+    border-top: 1px solid var(--soft-alt) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -6201,7 +6201,7 @@ body[data-role=student] .profile-card {
   justify-content: flex-start !important;
   padding: 20px 24px !important;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 18px !important;
   box-shadow: 0 3px 12px rgba(78, 7, 12, 0.04), 0 1px 3px rgba(78, 7, 12, 0.02) !important;
   box-sizing: border-box !important;
@@ -6222,7 +6222,7 @@ body[data-role=student] .profile-card-header {
   gap: 12px !important;
   width: 100% !important;
   padding-bottom: 12px !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   margin-bottom: 16px !important;
 }
 
@@ -6245,7 +6245,7 @@ body[data-role=student] .profile-card button {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
   background: var(--card) !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   color: #cc010a !important;
   cursor: pointer !important;
   box-shadow: 0 1px 3px rgba(210, 39, 1, 0.06) !important;
@@ -6254,7 +6254,7 @@ body[data-role=student] .profile-card button {
 }
 
 body[data-role=student] .profile-card button:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #cc010a !important;
   color: #fffaf5 !important;
   box-shadow: 0 3px 10px rgba(210, 39, 1, 0.25) !important;
@@ -6262,7 +6262,7 @@ body[data-role=student] .profile-card button:hover {
 
 body[data-role=student] .profile-card.profile-needs-setup button {
   background: var(--primary, #cc010a) !important;
-  border-color: var(--primary, #d8cbb8) !important;
+  border-color: var(--primary, var(--line)) !important;
   color: #fffaf5 !important;
 }
 
@@ -6343,7 +6343,7 @@ body[data-role=student] .profile-stat-empty {
 
 /* Dialog: Warm Cozy Culinary Modal */
 body[data-role=student] dialog.profile-dialog {
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 20px;
   background: var(--card);
   box-shadow: 0 20px 45px -10px rgba(78, 7, 12, 0.18);
@@ -6493,7 +6493,7 @@ body[data-role=student] .proposal-dropzone {
   position: relative;
   width: 100%;
   min-height: 140px;
-  border: 2px dashed #d8cbb8;
+  border: 2px dashed var(--line);
   border-radius: 16px;
   background: var(--card);
   display: flex;
@@ -6510,8 +6510,8 @@ body[data-role=student] .proposal-dropzone:hover {
 }
 
 body[data-role=student] .proposal-dropzone.is-dragover {
-  border-color: #d8cbb8;
-  background: #f7ecdb;
+  border-color: var(--line);
+  background: var(--soft-alt);
   border-style: solid;
 }
 
@@ -6535,7 +6535,7 @@ body[data-role=student] .dropzone-icon-circle {
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   transition: transform 0.2s ease;
 }
 
@@ -6589,7 +6589,7 @@ body[data-role=student] .proposal-ingredient-thumb {
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
 }
 
 .ingredient-input-thumb-box {
@@ -6607,7 +6607,7 @@ body[data-role=student] .proposal-ingredient-thumb {
   border-radius: 10px !important;
   object-fit: cover !important;
   flex-shrink: 0 !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   background: var(--card) !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
 }
@@ -6663,7 +6663,7 @@ body[data-role=student] .dropzone-action-btn svg {
 body[data-role=student] .dropzone-action-btn.change-btn {
   background: rgba(255, 255, 255, 0.95);
   color: #6f6053;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 
 body[data-role=student] .dropzone-action-btn.change-btn:hover {
@@ -6682,7 +6682,7 @@ body[data-role=student] .dropzone-action-btn.remove-btn:hover {
 }
 
 body[data-role=student] .proposal-form.is-view-mode .proposal-dropzone {
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   cursor: default;
 }
@@ -6707,20 +6707,20 @@ body[data-role=student] .proposal-status-banner {
 }
 
 body[data-role=student] .proposal-status-banner.banner-rejected {
-  background: #fde4ce;
+  background: var(--soft);
   border: 1.5px solid #cc010a;
   color: #4e070c;
 }
 
 body[data-role=student] .proposal-status-banner.banner-approved {
-  background: #f7ecdb;
-  border: 1.5px solid #f7ecdb;
+  background: var(--soft-alt);
+  border: 1.5px solid var(--soft-alt);
   color: #6f6053;
 }
 
 body[data-role=student] .proposal-status-banner.banner-pending {
-  background: #fde4ce;
-  border: 1.5px solid #e7a545;
+  background: var(--soft);
+  border: 1.5px solid var(--warning-soft);
   color: #4e070c;
 }
 
@@ -6756,15 +6756,15 @@ body[data-role=student] .proposal-status-badge.badge-rejected {
 }
 
 body[data-role=student] .proposal-status-badge.badge-approved {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
 }
 
 body[data-role=student] .proposal-status-badge.badge-pending {
-  background: #e7a545;
+  background: var(--warning-soft);
   color: #2d241e;
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
 }
 
 body[data-role=student] .banner-reason-box {
@@ -6795,7 +6795,7 @@ body[data-role=student] .proposal-form.is-view-mode textarea {
   background: #f8f5ef !important;
   color: #2d241e !important;
   cursor: default !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   opacity: 0.95;
 }
 
@@ -6808,7 +6808,7 @@ body[data-role=student] .proposal-form.is-view-mode input[type=checkbox] {
 body[data-role=student] dialog.profile-dialog .proposal-row {
   display: block !important;
   padding: 14px 18px !important;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--card);
   margin-bottom: 12px;
@@ -6886,7 +6886,7 @@ body[data-role=student] .proposal-reason-box {
   margin-top: 6px;
   font-size: var(--workspace-secondary);
   color: #4e070c;
-  background: #fde4ce;
+  background: var(--soft);
   padding: 6px 10px;
   border-radius: 6px;
   border-left: 3px solid #cc010a;
@@ -6906,7 +6906,7 @@ body[data-role=student] .proposal-action-btn {
 body[data-role=student] .proposal-action-btn.edit-btn {
   background: #cc010a;
   color: #fffaf5;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 
 body[data-role=student] .proposal-action-btn.edit-btn:hover {
@@ -6916,11 +6916,11 @@ body[data-role=student] .proposal-action-btn.edit-btn:hover {
 body[data-role=student] .proposal-action-btn.view-btn {
   background: var(--card);
   color: #2d241e;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 
 body[data-role=student] .proposal-action-btn.view-btn:hover {
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
 }
 
@@ -7003,7 +7003,7 @@ body[data-role=student] .proposal-action-btn.view-btn:hover {
     align-self: end;
   }
   body[data-role=student] .proposal-row > .proposal-remove:hover {
-    background: #fde4ce;
+    background: var(--soft);
     color: #cc010a;
     border-color: #d22701;
   }
@@ -7050,7 +7050,7 @@ body[data-role=student] .proposal-action-btn.view-btn:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     background: var(--card);
-    border: 1px solid #d8cbb8;
+    border: 1px solid var(--line);
     border-radius: 14px;
     padding: 10px 6px;
   }
@@ -7064,7 +7064,7 @@ body[data-role=student] .proposal-action-btn.view-btn:hover {
     gap: 3px;
   }
   body[data-role=student] .stats-summary-tile:not(:last-child) {
-    border-right: 1px solid #d8cbb8;
+    border-right: 1px solid var(--line);
   }
   body[data-role=student] .stats-summary-tile .tile-label {
     font-size: var(--workspace-secondary);
@@ -7106,7 +7106,7 @@ body[data-role=student] {
 
 /* Card surfaces: warm ivory elevation */
 body[data-role=student] .card {
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 22px !important;
   box-shadow: 0 10px 25px -4px rgba(78, 7, 12, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02) !important;
   background: var(--card) !important;
@@ -7152,14 +7152,14 @@ body[data-role=student] #preview-edit,
 body[data-role=student] #preview-cancel {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1.5px solid #f7ecdb !important;
+  border: 1.5px solid var(--soft-alt) !important;
   border-radius: 12px !important;
   font-weight: 700 !important;
   transition: all 0.15s ease !important;
 }
 body[data-role=student] .auth-secondary:hover,
 body[data-role=student] .soft-link:hover {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   border-color: #cc010a !important;
   transform: translateY(-1px) !important;
 }
@@ -7168,7 +7168,7 @@ body[data-role=student] .soft-link:hover {
 body[data-role=student] input:not([type=checkbox]):not([type=radio]):not([type=number]):not([data-rice-amount]):not([name="q"]),
 body[data-role=student] select,
 body[data-role=student] textarea {
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   border-radius: 12px !important;
   background: var(--card) !important;
   color: #2d241e !important;
@@ -7187,7 +7187,7 @@ body[data-role=student] .main-nav {
   background: var(--card) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
   box-shadow: 0 -4px 20px rgba(78, 7, 12, 0.06) !important;
 }
 body[data-role=student] .main-nav a[aria-current="page"] {
@@ -7235,7 +7235,7 @@ body[data-role=student] .catalog-dish .dish-type {
   font-weight: 750;
   background: var(--card);
   color: #cc010a;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   width: fit-content;
 }
 body[data-role=student] .shopping-filter-btn[data-filter="NEED_BUY"][aria-pressed="true"] {
@@ -7244,12 +7244,12 @@ body[data-role=student] .shopping-filter-btn[data-filter="NEED_BUY"][aria-presse
   border-color: #6f6053 !important;
 }
 body[data-role=student] .shopping-filter-btn[data-filter="ALREADY_HAVE"][aria-pressed="true"] {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #6f6053 !important;
   border-color: #6f6053 !important;
 }
 body[data-role=student] .shopping-filter-btn[data-filter="PURCHASED"][aria-pressed="true"] {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #6f6053 !important;
   border-color: #6f6053 !important;
 }
@@ -7260,7 +7260,7 @@ body[data-role=student] .proposal-top-bar {
   align-items: center;
   margin-bottom: 14px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #d8cbb8;
+  border-bottom: 1px solid var(--line);
 }
 body[data-role=student] .proposal-top-back-btn {
   display: inline-flex;
@@ -7270,7 +7270,7 @@ body[data-role=student] .proposal-top-back-btn {
   font-weight: 700;
   color: #cc010a !important;
   background: var(--card) !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   cursor: pointer;
   padding: 8px 14px;
   border-radius: 10px;
@@ -7278,7 +7278,7 @@ body[data-role=student] .proposal-top-back-btn {
   transition: all 0.15s ease;
 }
 body[data-role=student] .proposal-top-back-btn:hover {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #cc010a !important;
   border-color: #cc010a !important;
   transform: translateY(-1px);
@@ -7301,7 +7301,7 @@ body[data-role=student] dialog.confirm-save-dialog[open] {
 
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-header {
   padding: 12px 18px !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-header h2 {
@@ -7344,7 +7344,7 @@ body[data-role=student] dialog.confirm-save-dialog .student-dialog-body .confirm
 
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-footer {
   padding: 12px 18px !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
   gap: 10px !important;
 }
 
@@ -7359,8 +7359,8 @@ body[data-role=student] dialog.confirm-save-dialog .student-dialog-footer button
 
 /* Planning: Past Days Dimmed & Disabled */
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day {
-  background: #e7a545;
-  border-color: #d8cbb8;
+  background: var(--warning-soft);
+  border-color: var(--line);
   opacity: 0.65;
 }
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day .day-name,
@@ -7394,7 +7394,7 @@ body[data-role=student] .planner-quick .planning-day.is-past-day .planning-past-
   gap: 8px;
   padding: 10px 14px;
   background: var(--card);
-  border: 1px dashed #d8cbb8;
+  border: 1px dashed var(--line);
   border-radius: 12px;
   color: #6f6053;
   font-size: var(--workspace-secondary);
@@ -7407,7 +7407,7 @@ body[data-role=student] .planner-quick .planning-day.is-past-day .planning-day-p
   align-items: center;
   padding: 2px 8px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 999px;
   font-size: var(--workspace-secondary);
   font-weight: 700;
@@ -7416,7 +7416,7 @@ body[data-role=student] .planner-quick .planning-day.is-past-day .planning-day-p
 
 body[data-role=student] .planner-quick .planning-day.is-past-day .planning-meal.is-past-meal {
   background: var(--card) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   opacity: 0.6;
 }
 
@@ -7433,7 +7433,7 @@ body[data-role=student] #home-menu-action {
   gap: 6px !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #f7ecdb !important;
+  border: 1px solid var(--soft-alt) !important;
   padding: 6px 16px !important;
   min-height: 36px !important;
   height: 36px !important;
@@ -7469,7 +7469,7 @@ body[data-role=student] #home-menu-action:hover .icon {
 body[data-role=student] #home-menu-action.home-plan-create {
   background: #cc010a !important;
   color: #fffaf5 !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   box-shadow: 0 2px 8px rgba(210, 39, 1, 0.22) !important;
 }
 
@@ -7521,7 +7521,7 @@ body[data-role=student] #home-today {
 
 body[data-role=student] #home-today .home-meal-row {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   padding: 16px 16px 14px !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.03) !important;
@@ -7540,7 +7540,7 @@ body[data-role=student] #home-today .home-meal-row:hover {
 body[data-role=student] #home-today .home-meal-row h3 {
   margin: 0 0 10px 0 !important;
   padding-bottom: 10px !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -7605,7 +7605,7 @@ body[data-role=student] #home-today .home-dish {
   max-height: 68px !important;
   padding: 6px 12px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 12px !important;
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.02) !important;
   transition: all 0.18s ease !important;
@@ -7624,7 +7624,7 @@ body[data-role=student] #home-today .home-dish img.home-dish-photo {
   flex: 0 0 56px !important;
   border-radius: 10px !important;
   object-fit: cover !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   background: var(--card) !important;
   display: block !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.04) !important;
@@ -7688,7 +7688,7 @@ body[data-role=student] #home-today .home-dish .home-dish-btn {
 }
 
 body[data-role=student] #home-today .home-dish .home-dish-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #4e070c !important;
 }
 
@@ -7700,7 +7700,7 @@ body[data-role=student] #home-today .home-meal-empty {
   color: #6f6053 !important;
   font-size: var(--workspace-secondary)!important;
   background: var(--card) !important;
-  border: 1px dashed #f7ecdb !important;
+  border: 1px dashed var(--soft-alt) !important;
   border-radius: 12px !important;
 }
 
@@ -7776,7 +7776,7 @@ body[data-role=student] .catalog-dish .dish-type.is-man {
 body[data-role=student] .catalog-dish .catalog-view-btn {
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   font-weight: 650 !important;
 }
@@ -7796,17 +7796,17 @@ body[data-role=student] .preview-meal-heading > span {
   border-radius: 0 !important;
 }
 body[data-role=student] .preview-meal {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
 }
 body[data-role=student] .preview-meal-heading {
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 body[data-role=student] .proposal-chip,
 body[data-role=student] .proposal-suggestion-chip {
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   font-weight: 600 !important;
   font-size: var(--workspace-secondary)!important;
   padding: 5px 12px !important;
@@ -7828,7 +7828,7 @@ body[data-role=student] .proposal-optional-badge {
 body[data-role=student] #home-today .home-dish {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 10px 0 !important;
@@ -7850,7 +7850,7 @@ body[data-role=student] #home-today .home-dish:hover {
 }
 body[data-role=student] #home-today .home-dish img.home-dish-photo {
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   width: 52px !important;
   height: 52px !important;
   flex: 0 0 52px !important;
@@ -7876,7 +7876,7 @@ body[data-role=student] #home-today .home-dish .home-dish-btn:hover {
 
 /* 2. Thực đơn tuần: Phẳng hóa các món trong thẻ bữa */
 body[data-role=student] .preview-meal {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
   background: var(--card) !important;
@@ -7885,7 +7885,7 @@ body[data-role=student] .preview-meal .preview-dish-item,
 body[data-role=student] .preview-meal .menu-dish {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 10px 0 !important;
@@ -7899,13 +7899,13 @@ body[data-role=student] .preview-meal .menu-dish:last-child {
 body[data-role=student] .preview-day-picker {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   padding: 0 0 14px 0 !important;
   gap: var(--preview-day-gap, 10px) !important;
 }
 body[data-role=student] .preview-day-picker button {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   background: var(--card) !important;
   font-weight: 600 !important;
@@ -7919,7 +7919,7 @@ body[data-role=student] .preview-day-picker button[aria-pressed=true] {
 
 /* 4. Kho món ăn: Thẻ món phẳng, viền tinh tế, không hộp con */
 body[data-role=student] .catalog-dish {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
 }
@@ -7933,7 +7933,7 @@ body[data-role=student] .catalog-dish:hover {
 body[data-role=student] .menu-dish:not(.preview-dish) {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 10px 0 !important;
@@ -7947,7 +7947,7 @@ body[data-role=student] .menu-dish:not(.preview-dish):last-child {
 }
 body[data-role=student] .menu-dish:not(.preview-dish) img.menu-dish-photo {
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: none !important;
   width: 48px !important;
   height: 48px !important;
@@ -7972,13 +7972,13 @@ body[data-role=student] .menu-dish:not(.preview-dish) button:hover {
 body[data-role=student] .menu-day-picker {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   padding: 0 0 14px 0 !important;
   gap: 8px !important;
 }
 body[data-role=student] .menu-day-picker button {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   background: var(--card) !important;
   font-weight: 600 !important;
@@ -8020,7 +8020,7 @@ body[data-role=student] .profile-card {
   column-gap: 20px !important;
   padding: 20px 24px !important;
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 4px rgba(45, 36, 30, 0.03) !important;
   min-height: auto !important;
@@ -8031,7 +8031,7 @@ body[data-role=student] .profile-card {
 body[data-role=student] .profile-card:hover {
   border-color: #cc010a !important;
   box-shadow: 0 4px 14px rgba(45, 36, 30, 0.06) !important;
-  background-color: #fde4ce !important;
+  background-color: var(--soft) !important;
   transform: none !important;
 }
 
@@ -8066,7 +8066,7 @@ body[data-role=student] .profile-card.profile-needs-setup button {
   justify-self: end !important;
   background: var(--card) !important;
   color: #cc010a !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   padding: 7px 16px !important;
   font-size: var(--workspace-secondary)!important;
@@ -8082,7 +8082,7 @@ body[data-role=student] .profile-card.profile-needs-setup button {
 
 body[data-role=student] .profile-card button:hover,
 body[data-role=student] .profile-card.profile-needs-setup button:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #fffaf5 !important;
   border-color: #cc010a !important;
   box-shadow: 0 2px 6px rgba(210, 39, 1, 0.2) !important;
@@ -8091,7 +8091,7 @@ body[data-role=student] .profile-card.profile-needs-setup button:hover {
 /* 2. Màn hình Món ăn (#student-catalog): Thu gọn khoảng trống, gallery phẳng */
 body[data-role=student] .catalog-toolbar {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   padding: 16px 20px !important;
   box-shadow: 0 1px 4px rgba(45, 36, 30, 0.03) !important;
@@ -8110,7 +8110,7 @@ body[data-role=student] #student-catalog-search {
 }
 
 body[data-role=student] .catalog-search-field .search-input-box {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   background: var(--card) !important;
   box-shadow: none !important;
@@ -8128,7 +8128,7 @@ body[data-role=student] .catalog-search-btn {
 /* 3. Màn hình Đi chợ (#shopping): Thu gọn khoảng trống, checklist phẳng */
 body[data-role=student] .shopping-topbar {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 4px rgba(45, 36, 30, 0.03) !important;
   padding: 14px 20px !important;
@@ -8137,7 +8137,7 @@ body[data-role=student] .shopping-topbar {
 
 body[data-role=student] .shopping-empty {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 14px !important;
   box-shadow: 0 1px 4px rgba(45, 36, 30, 0.03) !important;
   padding: 24px 20px !important;
@@ -8156,7 +8156,7 @@ body[data-role=student] .shopping-empty {
 
 body[data-role=student] .catalog-dish {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 12px !important;
   box-shadow: 0 2px 6px rgba(45, 36, 30, 0.03) !important;
   overflow: hidden !important;
@@ -8228,7 +8228,7 @@ body[data-role=student] .catalog-dish .catalog-view-btn:hover {
 /* 3. Màn hình Đi chợ (#shopping): Checklist phẳng, triệt tiêu hộp lồng nhau */
 body[data-role=student] .shopping-topbar {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 8px rgba(45, 36, 30, 0.03) !important;
   padding: 18px 24px !important;
@@ -8236,7 +8236,7 @@ body[data-role=student] .shopping-topbar {
 
 body[data-role=student] .shopping-empty {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 8px rgba(45, 36, 30, 0.03) !important;
   padding: 32px !important;
@@ -8245,7 +8245,7 @@ body[data-role=student] .shopping-empty {
 
 body[data-role=student] .shopping-checklist {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 8px rgba(45, 36, 30, 0.03) !important;
   padding: 20px 24px !important;
@@ -8254,7 +8254,7 @@ body[data-role=student] .shopping-checklist {
 body[data-role=student] .shopping-ingredient {
   background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   padding: 13px 0 !important;
   box-shadow: none !important;
@@ -8266,7 +8266,7 @@ body[data-role=student] .shopping-ingredient:last-child {
 
 body[data-role=student] .shopping-ingredient-state {
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 550 !important;
   background-color: var(--card) !important;
@@ -8300,7 +8300,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Global Toast ─── */
 .comi-toast {
   position: fixed; top: auto; right: 24px; bottom: 24px; left: auto; transform: none;
-  color: #6f6053; background: #f7ecdb; border: 1px solid #e7a545;
+  color: #6f6053; background: var(--soft-alt); border: 1px solid var(--warning-soft);
   box-sizing: border-box; width: max-content; max-width: min(420px, calc(100vw - 32px));
   padding: 10px 18px; border-radius: 12px;
   font-size: var(--workspace-secondary); font-weight: 600; z-index: 9999; white-space: normal;
@@ -8316,7 +8316,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Đột phá 2: Ngân sách lai trên Trang chủ ─── */
 .home-hybrid-budget {
   margin: 16px 0 0; padding: 18px 22px; border-radius: 12px;
-  background: var(--card); border: 1px solid #d8cbb8;
+  background: var(--card); border: 1px solid var(--line);
 }
 .hybrid-budget-heading {
   display: flex; align-items: center; justify-content: space-between;
@@ -8339,7 +8339,7 @@ body[data-role=student] .shopping-state-filters button {
 .hybrid-budget-edit svg { width: 14px; height: 14px; }
 .hybrid-budget-row {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 0; border-bottom: 1px dashed #d8cbb8; font-size: var(--workspace-secondary);
+  padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: var(--workspace-secondary);
 }
 .hybrid-label { color: #6f6053; }
 .hybrid-eatout-val { color: #cc010a; font-weight: 600; }
@@ -8359,17 +8359,17 @@ body[data-role=student] .shopping-state-filters button {
 }
 .home-feature-card {
   display: flex; align-items: center; gap: 14px;
-  background: var(--card); border: 1px solid #d8cbb8; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 18px; cursor: pointer; text-align: left;
   transition: border-color .15s, box-shadow .15s, background .15s;
   font: inherit;
 }
 .home-feature-card:hover {
-  border-color: #6f6053; box-shadow: 0 2px 8px rgba(0,0,0,.06); background: #fde4ce;
+  border-color: #6f6053; box-shadow: 0 2px 8px rgba(0,0,0,.06); background: var(--soft);
 }
 .home-feature-icon-box {
   width: 40px; height: 40px; border-radius: 10px;
-  background: var(--card); border: 1px solid #d8cbb8;
+  background: var(--card); border: 1px solid var(--line);
   display: flex; align-items: center; justify-content: center;
   color: #cc010a; flex-shrink: 0;
 }
@@ -8413,7 +8413,7 @@ body[data-role=student] .shopping-state-filters button {
   background: none; border: none; font-size: 18px; cursor: pointer;
   color: #6f6053; padding: 4px 8px; border-radius: 6px;
 }
-.pantry-close:hover { background: #fde4ce; }
+.pantry-close:hover { background: var(--soft); }
 .pantry-hint { font-size: var(--workspace-secondary); color: #6f6053; margin: 0 0 14px; }
 .pantry-section-label {
   font-size: var(--workspace-secondary); font-weight: 600; color: #6f6053; text-transform: uppercase;
@@ -8423,23 +8423,23 @@ body[data-role=student] .shopping-state-filters button {
 .pantry-chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 13px; border-radius: 18px; font-size: var(--workspace-secondary);
-  border: 1px solid #d8cbb8; background: var(--card); color: #2d241e;
+  border: 1px solid var(--line); background: var(--card); color: #2d241e;
   cursor: pointer; font: inherit; transition: all .15s;
 }
-.pantry-chip:hover { border-color: #6f6053; background: #fde4ce; }
+.pantry-chip:hover { border-color: #6f6053; background: var(--soft); }
 .pantry-chip.is-selected {
-  background: #f7ecdb; border-color: #6f6053; color: #6f6053; font-weight: 600;
+  background: var(--soft-alt); border-color: #6f6053; color: #6f6053; font-weight: 600;
 }
 .pantry-custom-row {
   display: flex; gap: 8px; margin-bottom: 14px;
 }
 .pantry-input {
-  flex: 1; padding: 8px 12px; border: 1px solid #d8cbb8;
+  flex: 1; padding: 8px 12px; border: 1px solid var(--line);
   border-radius: 8px; font-size: var(--workspace-secondary); font: inherit;
 }
 .pantry-input:focus { outline: 2px solid #cc010a; outline-offset: -1px; }
 .pantry-add-custom {
-  background: #6f6053; border: 1px solid #d8cbb8; border-radius: 8px;
+  background: #6f6053; border: 1px solid var(--line); border-radius: 8px;
   padding: 8px 14px; font-size: var(--workspace-secondary); cursor: pointer; font: inherit;
 }
 .pantry-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
@@ -8449,10 +8449,10 @@ body[data-role=student] .shopping-state-filters button {
 .pantry-match-title.is-partial { color: #cc010a; }
 .pantry-recipe-item {
   padding: 10px 12px; border-radius: 8px; background: #6f6053;
-  border: 1px solid #d8cbb8; margin-bottom: 6px; display: flex;
+  border: 1px solid var(--line); margin-bottom: 6px; display: flex;
   flex-direction: column; gap: 2px;
 }
-.pantry-recipe-match { background: #f7ecdb; border-color: #d8cbb8; }
+.pantry-recipe-match { background: var(--soft-alt); border-color: var(--line); }
 .pantry-recipe-item strong { font-size: var(--workspace-secondary); color: #2d241e; }
 .pantry-recipe-note { font-size: var(--workspace-secondary); color: #6f6053; }
 
@@ -8463,11 +8463,11 @@ body[data-role=student] .shopping-state-filters button {
 .breakfast-item {
   display: flex; align-items: center; justify-content: space-between;
   padding: 9px 12px; border-radius: 8px; background: #6f6053;
-  border: 1px solid #d8cbb8; font-size: var(--workspace-secondary);
+  border: 1px solid var(--line); font-size: var(--workspace-secondary);
 }
 .breakfast-name { font-weight: 500; color: #2d241e; }
-.breakfast-time { font-size: var(--workspace-secondary); color: #6f6053; font-weight: 600; background: #f7ecdb; padding: 2px 8px; border-radius: 10px; }
-.breakfast-item.breakfast-eatout { background: #e7a545; border-color: #cc010a; }
+.breakfast-time { font-size: var(--workspace-secondary); color: #6f6053; font-weight: 600; background: var(--soft-alt); padding: 2px 8px; border-radius: 10px; }
+.breakfast-item.breakfast-eatout { background: var(--warning-soft); border-color: #cc010a; }
 .breakfast-price { font-size: var(--workspace-secondary); color: #cc010a; font-weight: 600; }
 
 /* Bữa sáng trong Lịch thực đơn */
@@ -8475,7 +8475,7 @@ body[data-role=student] .shopping-state-filters button {
 .breakfast-panel { margin-top: 6px; }
 .breakfast-quick-row {
   display: flex; flex-direction: column; gap: 6px; padding: 8px 10px;
-  background: #f7ecdb; border: 1px solid #f7ecdb; border-radius: 8px;
+  background: var(--soft-alt); border: 1px solid var(--soft-alt); border-radius: 8px;
   margin-bottom: 8px;
 }
 .breakfast-quick-label {
@@ -8485,18 +8485,18 @@ body[data-role=student] .shopping-state-filters button {
 .breakfast-quick-label svg { width: 14px; height: 14px; }
 .breakfast-quick-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .breakfast-tag {
-  background: var(--card); border: 1px solid #f7ecdb; padding: 2px 8px;
+  background: var(--card); border: 1px solid var(--soft-alt); padding: 2px 8px;
   border-radius: 10px; font-size: var(--workspace-secondary); color: #6f6053;
 }
 
 /* ─── Đột phá 1: Nấu 1 lần ăn cả ngày / 2 ngày (Batch Cooking) ─── */
 .meal-batch-row {
   margin-top: 8px; padding: 8px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed #d8cbb8;
+  background: #6f6053; border-radius: 8px; border: 1px dashed var(--line);
   transition: background .15s, border-color .15s;
 }
 .meal-batch-row.is-active {
-  background: #f7ecdb; border-color: #6f6053; border-style: solid;
+  background: var(--soft-alt); border-color: #6f6053; border-style: solid;
 }
 .meal-batch2-row.is-active {
   background: #6f6053; border-color: #6f6053; border-style: solid;
@@ -8514,12 +8514,12 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Đột phá 2: Ăn tiệm per-meal trong Menus ─── */
 .meal-eatout-row {
   margin-top: 6px; padding: 8px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed #e7a545;
+  background: #6f6053; border-radius: 8px; border: 1px dashed var(--warning-soft);
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   transition: background .15s, border-color .15s;
 }
 .meal-eatout-row.is-active {
-  background: #e7a545; border-color: #cc010a; border-style: solid;
+  background: var(--warning-soft); border-color: #cc010a; border-style: solid;
 }
 .meal-eatout-label {
   display: flex; align-items: center; gap: 8px; cursor: pointer;
@@ -8531,7 +8531,7 @@ body[data-role=student] .shopping-state-filters button {
 }
 .meal-eatout-text svg { width: 15px; height: 15px; color: #cc010a; flex-shrink: 0; }
 .meal-eatout-input {
-  width: 100px; padding: 5px 8px; border: 1px solid #e7a545;
+  width: 100px; padding: 5px 8px; border: 1px solid var(--warning-soft);
   border-radius: 6px; font-size: var(--workspace-secondary); font: inherit; text-align: right;
 }
 .meal-eatout-input:focus { outline: 2px solid #cc010a; outline-offset: -1px; }
@@ -8539,7 +8539,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Đột phá 3: Ghép nguyên liệu chéo bữa (Zero-Waste) ─── */
 .meal-zerowaste-note {
   margin-top: 8px; padding: 7px 11px; border-radius: 8px;
-  background: #6f6053; border: 1px solid #d8cbb8;
+  background: #6f6053; border: 1px solid var(--line);
   display: flex; align-items: center; gap: 7px;
   font-size: var(--workspace-secondary); color: #fffaf5; font-weight: 500;
 }
@@ -8555,7 +8555,7 @@ body[data-role=student] .shopping-state-filters button {
 .catalog-filter-chip {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 14px; border-radius: 20px; font-size: var(--workspace-secondary);
-  border: 1px solid #d8cbb8; background: var(--card); color: #6f6053;
+  border: 1px solid var(--line); background: var(--card); color: #6f6053;
   cursor: pointer; font: inherit; font-weight: 500;
   transition: background .15s, border-color .15s, color .15s;
 }
@@ -8573,9 +8573,9 @@ body[data-role=student] .shopping-state-filters button {
   white-space: nowrap;
 }
 .dish-feature-badge svg, .menu-dish-badge svg { width: 12px; height: 12px; }
-.badge-rice-cooker { background: #f7ecdb; color: #6f6053; border: 1px solid #f7ecdb; }
-.badge-batch { background: #e7a545; color: #2d241e; border: 1px solid #e7a545; }
-.badge-breakfast { background: #6f6053; color: #fffaf5; border: 1px solid #d8cbb8; }
+.badge-rice-cooker { background: var(--soft-alt); color: #6f6053; border: 1px solid var(--soft-alt); }
+.badge-batch { background: var(--warning-soft); color: #2d241e; border: 1px solid var(--warning-soft); }
+.badge-breakfast { background: #6f6053; color: #fffaf5; border: 1px solid var(--line); }
 .menu-dish-badge { margin-left: 6px; }
 
 
@@ -8596,17 +8596,17 @@ body[data-role=student] .shopping-state-filters button {
 }
 
 /* ─── Đột phá 1, 2, 4 trong Lập thực đơn (planning.js) ─── */
-.badge-eatout { background: #e7a545 !important; color: #2d241e !important; border: 1px solid #e7a545; }
-.badge-remaining { background: #f7ecdb !important; color: #6f6053 !important; border: 1px solid #f7ecdb; }
+.badge-eatout { background: var(--warning-soft) !important; color: #2d241e !important; border: 1px solid var(--warning-soft); }
+.badge-remaining { background: var(--soft-alt) !important; color: #6f6053 !important; border: 1px solid var(--soft-alt); }
 .badge-remaining.is-over { background: #cc010a !important; color: #fffaf5 !important; border-color: #cc010a; }
 
 .planning-eatout-bar {
   margin-top: 8px; padding: 7px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed #e7a545;
+  background: #6f6053; border-radius: 8px; border: 1px dashed var(--warning-soft);
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .planning-eatout-bar.is-active {
-  background: #e7a545; border-color: #cc010a; border-style: solid;
+  background: var(--warning-soft); border-color: #cc010a; border-style: solid;
 }
 .planning-eatout-label {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
@@ -8617,7 +8617,7 @@ body[data-role=student] .shopping-state-filters button {
 .planning-eatout-check { accent-color: #cc010a; width: 16px; height: 16px; cursor: pointer; }
 .planning-eatout-hint { display: block; width: 100%; color: #6f6053; font-size: var(--workspace-secondary); line-height: 1.4; }
 .planning-eatout-input {
-  width: 110px; padding: 5px 8px; border: 1px solid #e7a545;
+  width: 110px; padding: 5px 8px; border: 1px solid var(--warning-soft);
   border-radius: 6px; font-size: var(--workspace-secondary); font: inherit; text-align: right; background: var(--card);
 }
 
@@ -8627,7 +8627,7 @@ body[data-role=student] .shopping-state-filters button {
 .planning-preset-chip {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 16px; font-size: var(--workspace-secondary); font-weight: 500;
-  border: 1px solid #d8cbb8; background: var(--card); color: #6f6053; cursor: pointer; font: inherit;
+  border: 1px solid var(--line); background: var(--card); color: #6f6053; cursor: pointer; font: inherit;
   transition: background .15s, border-color .15s;
 }
 .planning-preset-chip svg { width: 13px; height: 13px; color: #cc010a; }
@@ -8635,10 +8635,10 @@ body[data-role=student] .shopping-state-filters button {
 
 .planning-batch-bar {
   margin-top: 8px; padding: 7px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed #d8cbb8;
+  background: #6f6053; border-radius: 8px; border: 1px dashed var(--line);
 }
 .planning-batch-bar.is-active {
-  background: #f7ecdb; border-color: #6f6053; border-style: solid;
+  background: var(--soft-alt); border-color: #6f6053; border-style: solid;
 }
 .planning-batch-label {
   display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--workspace-secondary); color: #6f6053;
@@ -8649,7 +8649,7 @@ body[data-role=student] .shopping-state-filters button {
 
 .planning-batch-reused-note, .meal-reused-note {
   margin: 8px 0 0; padding: 7px 11px; border-radius: 8px;
-  background: #f7ecdb; border: 1px solid #f7ecdb; color: #6f6053;
+  background: var(--soft-alt); border: 1px solid var(--soft-alt); color: #6f6053;
   font-size: var(--workspace-secondary); font-weight: 500;
   display: flex; align-items: center; gap: 6px;
 }
@@ -8659,7 +8659,7 @@ body[data-role=student] .shopping-state-filters button {
 .shopping-zerowaste-tag {
   display: inline-flex; align-items: center; gap: 4px;
   margin-left: 8px; padding: 2px 8px; border-radius: 10px;
-  background: #6f6053; color: #fffaf5; border: 1px solid #d8cbb8;
+  background: #6f6053; color: #fffaf5; border: 1px solid var(--line);
   font-size: var(--workspace-secondary); font-weight: 500; vertical-align: middle;
 }
 .shopping-zerowaste-tag svg { width: 12px; height: 12px; }
@@ -8674,7 +8674,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Liên thông Vét tủ lạnh -> Đi chợ ─── */
 .pantry-shopping-sync {
   margin-bottom: 12px; padding: 12px 14px; border-radius: 10px;
-  background: #f7ecdb; border: 1px solid #f7ecdb;
+  background: var(--soft-alt); border: 1px solid var(--soft-alt);
   display: flex; flex-direction: column; gap: 8px;
 }
 .pantry-shopping-sync p { margin: 0; font-size: var(--workspace-secondary); color: #6f6053; }
@@ -8695,7 +8695,7 @@ body[data-role=student] .shopping-state-filters button {
 .shopping-batch-tag {
   display: inline-flex; align-items: center; gap: 4px;
   margin-left: 8px; padding: 2px 8px; border-radius: 10px;
-  background: #fde4ce; color: #4e070c; border: 1px solid #e7a545;
+  background: var(--soft); color: #4e070c; border: 1px solid var(--warning-soft);
   font-size: var(--workspace-secondary); font-weight: 500; vertical-align: middle;
 }
 .shopping-batch-tag svg { width: 12px; height: 12px; }
@@ -8714,7 +8714,7 @@ body[data-role=student] .shopping-state-filters button {
 
 /* ─── Nấu gộp select (Planning & Menus) ─── */
 .planning-batch-select, .meal-batch-inline-select {
-  padding: 4px 10px; border-radius: 8px; border: 1px solid #d8cbb8;
+  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--card); color: #2d241e; font-size: var(--workspace-secondary); font-weight: 500;
   font-family: inherit; cursor: pointer; max-width: 100%;
 }
@@ -8744,7 +8744,7 @@ body[data-role=student] #menus .meal-heading > button.meal-skip-link {
 .meal-card-actions {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #f7ecdb;
+  border-top: 1px solid var(--soft-alt);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8802,7 +8802,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   box-sizing: border-box;
   padding: 6px 10px;
   border-radius: 8px;
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
   background: var(--card);
   color: #2d241e;
   font-size: var(--workspace-secondary);
@@ -8815,7 +8815,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   box-sizing: border-box;
   padding: 6px 8px;
   border-radius: 8px;
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
   background: var(--card);
   color: #2d241e;
   font-size: var(--workspace-secondary);
@@ -8838,7 +8838,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
   background: var(--card);
   color: #6f6053;
   cursor: pointer;
@@ -8848,7 +8848,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
 .home-eatout-clear:hover {
   color: #cc010a;
   border-color: #cc010a;
-  background: #fde4ce;
+  background: var(--soft);
 }
 .home-eatout-clear svg {
   width: 15px;
@@ -8889,7 +8889,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   text-align: left !important;
   padding: 6px 10px !important;
   border-radius: 8px !important;
-  border: 1px solid #e7a545 !important;
+  border: 1px solid var(--warning-soft) !important;
   background: var(--card) !important;
   color: #2d241e !important;
   font-size: var(--workspace-secondary)!important;
@@ -8919,7 +8919,7 @@ body[data-role=student] #menus .menu-dish > strong {
 }
 .meal-swap-btn {
   background: none;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 4px 9px;
   font-size: var(--workspace-secondary);
@@ -8944,7 +8944,7 @@ body[data-role=student] #menus .menu-dish > strong {
   box-sizing: border-box;
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   font-size: var(--workspace-secondary);
   font-family: inherit;
   margin: 10px 0;
@@ -8970,7 +8970,7 @@ body[data-role=student] #menus .menu-dish > strong {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--card);
 }
@@ -9034,7 +9034,7 @@ body[data-role=student] .planning-meal {
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 2px;
@@ -9083,7 +9083,7 @@ body[data-role=student] .planning-meal.is-eatout input.planning-eatout-input {
   text-align: left !important;
   padding: 7px 10px !important;
   border-radius: 8px !important;
-  border: 1px solid #e7a545 !important;
+  border: 1px solid var(--warning-soft) !important;
   background: var(--card) !important;
   font-size: var(--workspace-secondary)!important;
   font-family: inherit !important;
@@ -9097,7 +9097,7 @@ body[data-role=student] .planner-quick {
 }
 body[data-role=student] .planning-top-bar {
   padding-bottom: 12px !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   margin-bottom: 12px !important;
 }
 body[data-role=student] #planning-profile.planning-profile-badges {
@@ -9131,8 +9131,8 @@ body[data-role=student] #planning-profile .profile-badge.badge-remaining.is-over
 }
 body[data-role=student] .planning-workflow-note {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
-  border-left: 3px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--line) !important;
   border-radius: 8px !important;
   color: #6f6053 !important;
   box-shadow: none !important;
@@ -9151,12 +9151,12 @@ body[data-role=student] .planning-day-picker button {
 }
 body[data-role=student] .planning-meal {
   border-radius: 10px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   box-shadow: none !important;
   background: var(--card) !important;
 }
 body[data-role=student] .planning-meal.is-cooked {
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   box-shadow: none !important;
 }
 body[data-role=student] .meal-count-stepper,
@@ -9184,7 +9184,7 @@ body[data-role=student] #menus .meal-diet {
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   border: none !important;
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #4e070c !important;
 }
 body[data-role=student] #menus .menu-dish {
@@ -9247,14 +9247,14 @@ body[data-role=student] #menus .meal-card-actions .meal-skip-link {
   font-weight: 600 !important;
   line-height: 28px !important;
   border-radius: 7px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   color: #4e070c !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   box-shadow: none !important;
 }
 body[data-role=student] #menus .meal-card-actions .custom-select-trigger:hover {
   border-color: #cc010a !important;
-  background: #fde4ce !important;
+  background: var(--soft) !important;
 }
 body[data-role=student] #menus .meal-card-actions .custom-select {
   width: auto !important;
@@ -9325,7 +9325,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
   text-decoration: none !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 6px !important;
   color: #6f6053 !important;
   background: var(--card) !important;
@@ -9361,7 +9361,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
 }
 .eatout-inline-cancel {
   background: var(--card);
-  border: 1px solid #e7a545;
+  border: 1px solid var(--warning-soft);
   color: #6f6053;
 }
 .eatout-inline-ok {
@@ -9373,7 +9373,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
 .meal-swap-dialog {
   width: min(460px, 92vw) !important;
   max-height: 80vh !important;
-  border: 1px solid #e7a545 !important;
+  border: 1px solid var(--warning-soft) !important;
   border-radius: 12px !important;
   padding: 20px !important;
   background: var(--card) !important;
@@ -9461,8 +9461,8 @@ body[data-role=student] .shopping-allocation {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid #e7a545;
-  background: #fde4ce;
+  border: 1px solid var(--warning-soft);
+  background: var(--soft);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -9561,7 +9561,7 @@ body[data-role=student] .home-budget-panel .home-budget-actions a.home-budget-li
   min-height: 36px !important;
   padding: 0 14px !important;
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   background: var(--card) !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -9602,7 +9602,7 @@ body[data-role=student] .rice-amount-control input {
 body[data-role=student] .planning-batch-bar {
   background: transparent !important;
   border: none !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
   border-radius: 0 !important;
   padding: 10px 0 0 !important;
   margin-top: 8px !important;
@@ -9649,7 +9649,7 @@ body[data-role=student] #menus .meal-diet.is-man {
 }
 body[data-role=student] #home-today .home-meal-row .meal-diet.is-mixed,
 body[data-role=student] #menus .meal-diet.is-mixed {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #4e070c !important;
   border: none !important;
 }
@@ -9723,13 +9723,13 @@ body[data-role=student] .planning-eatout-check:focus-visible {
   outline-offset: 2px !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty {
-  background: #f7ecdb !important;
-  border: 1px solid #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty .meal-heading {
   justify-content: flex-start !important;
   gap: 8px !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
   padding-bottom: 10px !important;
   margin-bottom: 14px !important;
   height: auto !important;
@@ -9742,7 +9742,7 @@ body[data-role=student] .meal-add-dish-btn {
   min-height: 38px !important;
   margin: 0 0 8px !important;
   border-radius: 10px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   background: var(--card) !important;
   color: #cc010a !important;
   font-size: var(--workspace-secondary)!important;
@@ -9752,7 +9752,7 @@ body[data-role=student] .home-eatout-inline .meal-add-dish-btn {
   margin: 0 !important;
 }
 body[data-role=student] .meal-add-dish-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #cc010a !important;
 }
 body[data-role=student] .meal-eatout-row {
@@ -9821,7 +9821,7 @@ body[data-role=student] #home-today .meal-dish-actions .meal-remove-btn:hover {
   padding: 5px 8px;
   border-radius: 8px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 .pantry-meal-target > span {
   flex: 0 0 auto;
@@ -9843,7 +9843,7 @@ body[data-role=student] #home-today .meal-dish-actions .meal-remove-btn:hover {
   min-width: 0;
   padding: 5px 8px;
   border-radius: 6px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   color: #2d241e;
   font: inherit;
@@ -9882,7 +9882,7 @@ body[data-role=student] #main-content .pantry-meal-target .custom-select-trigger
   gap: 8px;
   margin-bottom: 10px;
   padding: 8px 10px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
   color: #6f6053;
@@ -9951,7 +9951,7 @@ body[data-role=student] .custom-select-wrapper:has(#statistics-mode) {
 }
 body[data-role=student] .stats-clean-toolbar {
   margin-bottom: 16px !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
 }
 body[data-role=student] #statistics-body {
   display: flex !important;
@@ -9968,8 +9968,8 @@ body[data-role=student] #statistics-body > .card {
   box-sizing: border-box !important;
 }
 body[data-role=student] .stats-segmented-control {
-  background: #f7ecdb !important;
-  border: 1px solid #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
   border-radius: 10px !important;
   padding: 3px !important;
 }
@@ -9979,7 +9979,7 @@ body[data-role=student] .stats-seg-btn {
   border-radius: 8px !important;
 }
 body[data-role=student] .stats-seg-btn:hover:not(.is-active) {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #4e070c !important;
 }
 body[data-role=student] .stats-seg-btn.is-active {
@@ -9989,7 +9989,7 @@ body[data-role=student] .stats-seg-btn.is-active {
 }
 body[data-role=student] .stats-step-btn {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   color: #2d241e !important;
   border-radius: 8px !important;
 }
@@ -10018,7 +10018,7 @@ body[data-role=student] .stats-student-insights {
   gap: 0 !important;
   margin-top: 16px !important;
   padding-top: 14px !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
 }
 @media (max-width: 760px) {
   body[data-role=student] .stats-student-insights {
@@ -10031,7 +10031,7 @@ body[data-role=student] .stats-student-insights .stats-summary-tile {
   border-radius: 0 !important;
   background: transparent !important;
   border: none !important;
-  border-right: 1px solid #d8cbb8 !important;
+  border-right: 1px solid var(--line) !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 4px !important;
@@ -10047,7 +10047,7 @@ body[data-role=student] .stats-student-insights .stats-summary-tile:last-child {
   body[data-role=student] .stats-student-insights .stats-summary-tile {
     padding: 0 0 12px !important;
     border-right: none !important;
-    border-bottom: 1px solid #d8cbb8 !important;
+    border-bottom: 1px solid var(--line) !important;
   }
   body[data-role=student] .stats-student-insights .stats-summary-tile:last-child {
     padding-bottom: 0 !important;
@@ -10084,10 +10084,10 @@ body[data-role=student] .stats-ratio-bar {
 body[data-role=student] .stats-ratio-cook {
   display: block !important;
   height: 100% !important;
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
 }
 body[data-role=student] .stats-ledger-icon.is-eatout {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #883a61 !important;
 }
 body[data-role=student] .stats-ledger-grid {
@@ -10146,7 +10146,7 @@ body[data-role=student] .stats-remain-text.is-over {
 body[data-role=student] .stats-thin-track {
   height: 5px !important;
   border-radius: 999px !important;
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   overflow: hidden !important;
   margin-bottom: 16px !important;
 }
@@ -10168,7 +10168,7 @@ body[data-role=student] .stats-kpi-item {
   flex-direction: column !important;
   gap: 4px !important;
   padding: 2px 16px !important;
-  border-right: 1px solid #d8cbb8 !important;
+  border-right: 1px solid var(--line) !important;
 }
 body[data-role=student] .stats-kpi-item:first-child {
   padding-left: 0 !important;
@@ -10228,7 +10228,7 @@ body[data-role=student] .stats-ledger-col {
 }
 body[data-role=student] .stats-ledger-col:first-child:not(:last-child) {
   padding-right: 24px !important;
-  border-right: 1px solid #d8cbb8 !important;
+  border-right: 1px solid var(--line) !important;
 }
 body[data-role=student] .stats-ledger-col h2 {
   margin: 0 0 10px !important;
@@ -10247,7 +10247,7 @@ body[data-role=student] .stats-clean-row {
   justify-content: space-between !important;
   gap: 12px !important;
   padding: 10px 0 !important;
-  border-bottom: 1px solid #d8cbb8 !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 body[data-role=student] .stats-clean-row:first-child {
   padding-top: 2px !important;
@@ -10311,7 +10311,7 @@ body[data-role=student] .stats-clean-amt {
     padding-right: 0 !important;
     padding-bottom: 18px !important;
     border-right: none !important;
-    border-bottom: 1px solid #d8cbb8 !important;
+    border-bottom: 1px solid var(--line) !important;
   }
 }
 body[data-role=student] .stats-human-chart-box {
@@ -10393,13 +10393,13 @@ body[data-role=student] .stats-vchart-grid {
 body[data-role=student] .stats-vchart-grid span {
   display: block !important;
   width: 100% !important;
-  border-top: 1px dashed #d8cbb8 !important;
+  border-top: 1px dashed var(--line) !important;
 }
 body[data-role=student] .stats-vchart-limit {
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
-  border-top: 1.5px dashed #e7a545 !important;
+  border-top: 1.5px dashed var(--warning-soft) !important;
   pointer-events: none !important;
   z-index: 2 !important;
 }
@@ -10554,7 +10554,7 @@ body[data-role=student] .home-guide-banner {
   margin-bottom: 18px;
   padding: 18px 20px;
   background: linear-gradient(135deg, #cc010a 0%, #fffaf5 70%);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 18px;
 }
 body[data-role=student] .guide-banner-top {
@@ -10574,9 +10574,9 @@ body[data-role=student] .guide-pill {
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #cc010a;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .guide-pill.is-active {
   background: #cc010a;
@@ -10584,13 +10584,13 @@ body[data-role=student] .guide-pill.is-active {
   border-color: #cc010a;
 }
 body[data-role=student] .guide-pill.is-done {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
-  border-color: #d8cbb8;
+  border-color: var(--line);
 }
 body[data-role=student] .guide-dismiss {
   background: transparent;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 50%;
   width: 28px;
   height: 28px;
@@ -10641,11 +10641,11 @@ body[data-role=student] .profile-quick-bar {
   padding: 18px 20px;
   border-radius: 18px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
 }
 body[data-role=student] .profile-quick-bar.is-highlight {
   background: linear-gradient(135deg, #cc010a 0%, #fffaf5 75%);
-  border-color: #d8cbb8;
+  border-color: var(--line);
 }
 body[data-role=student] .profile-quick-text h2 {
   margin: 0 0 4px;
@@ -10665,7 +10665,7 @@ body[data-role=student] .quick-setup-block {
   padding: 14px;
   border-radius: 12px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .quick-setup-block h3 {
   margin: 0 0 10px;
@@ -10686,7 +10686,7 @@ body[data-role=student] .quick-preset-row {
 body[data-role=student] .quick-chip {
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   color: #cc010a;
   font-size: var(--workspace-secondary);
@@ -10716,7 +10716,7 @@ body[data-role=student] .quick-radio-pill {
   gap: 6px;
   padding: 7px 12px;
   border-radius: 10px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   font-size: var(--workspace-secondary);
   cursor: pointer;
@@ -10727,8 +10727,8 @@ body[data-role=student] .planning-mode-switch {
   gap: 6px;
   padding: 4px;
   border-radius: 12px;
-  background: #f7ecdb;
-  border: 1px solid #d8cbb8;
+  background: var(--soft-alt);
+  border: 1px solid var(--line);
   margin: 6px 0 14px;
 }
 body[data-role=student] .planning-mode-switch .planning-mode-btn {
@@ -10749,7 +10749,7 @@ body[data-role=student] .planning-quick-panel {
   padding: 16px 18px;
   border-radius: 14px;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   margin-bottom: 14px;
 }
 body[data-role=student] .quick-panel-head {
@@ -10767,7 +10767,7 @@ body[data-role=student] .quick-panel-head p {
 body[data-role=student] .quick-selected-badge {
   padding: 5px 12px;
   border-radius: 999px;
-  background: #aad15f;
+  background: var(--positive-soft);
   color: #2d241e;
   font-size: var(--workspace-secondary);
   font-weight: 700;
@@ -10786,12 +10786,12 @@ body[data-role=student] .menu-plan-status-bar {
   font-size: var(--workspace-secondary);
 }
 body[data-role=student] .menu-plan-status-bar.is-original {
-  background: #f7ecdb;
-  border: 1px solid #f7ecdb;
+  background: var(--soft-alt);
+  border: 1px solid var(--soft-alt);
   color: #6f6053;
 }
 body[data-role=student] .menu-plan-status-bar.is-modified {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border: 1px solid #cc010a;
   color: #cc010a;
 }
@@ -10811,11 +10811,11 @@ body[data-role=student] .plan-status-pill {
   font-weight: 700;
 }
 body[data-role=student] .plan-status-pill.is-original {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
 }
 body[data-role=student] .plan-status-pill.is-modified {
-  background: #fde4ce;
+  background: var(--soft);
   color: #883a61;
   border: 1px solid #883a61;
 }
@@ -10831,7 +10831,7 @@ body[data-role=student] .menu-diff-badge {
   border-radius: 999px;
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #cc010a;
 }
 body[data-role=student] .menu-diff-strip {
@@ -10839,7 +10839,7 @@ body[data-role=student] .menu-diff-strip {
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--card);
-  border: 1px dashed #d8cbb8;
+  border: 1px dashed var(--line);
   font-size: var(--workspace-secondary);
   color: #6f6053;
 }
@@ -10854,12 +10854,12 @@ body[data-role=student] .menu-compare-list {
 body[data-role=student] .menu-compare-item {
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
 }
 body[data-role=student] .menu-compare-item.is-changed {
   background: var(--card);
-  border-color: #d8cbb8;
+  border-color: var(--line);
 }
 body[data-role=student] .menu-compare-head {
   display: flex;
@@ -10883,7 +10883,7 @@ body[data-role=student] .pantry-saved-box {
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   margin-bottom: 14px;
 }
 body[data-role=student] .pantry-saved-chips {
@@ -10900,9 +10900,9 @@ body[data-role=student] .pantry-saved-chip {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   font-size: var(--workspace-secondary);
   font-weight: 600;
 }
@@ -10944,7 +10944,7 @@ body[data-role=student] .catalog-dish .dish-fav-btn {
   min-height: 32px !important;
   padding: 0 !important;
   border-radius: 8px !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
   color: #6f6053 !important;
   font-size: 18px !important;
@@ -10955,12 +10955,12 @@ body[data-role=student] .catalog-dish .dish-fav-btn {
   justify-content: center;
 }
 body[data-role=student] .catalog-dish .dish-fav-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #d22701 !important;
   color: #cc010a !important;
 }
 body[data-role=student] .catalog-dish .dish-fav-btn.is-fav {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #d22701 !important;
   color: #cc010a !important;
 }
@@ -10997,9 +10997,9 @@ body[data-role=student] .shopping-pantry-badge {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   color: #6f6053;
-  border: 1px solid #f7ecdb;
+  border: 1px solid var(--soft-alt);
   margin-left: 6px;
 }
 body[data-role=student] .preview-tag-fav {
@@ -11008,7 +11008,7 @@ body[data-role=student] .preview-tag-fav {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #fde4ce;
+  background: var(--soft);
   color: #cc010a;
   border: 1px solid #ff670e;
 }
@@ -11018,7 +11018,7 @@ body[data-role=student] .preview-tag-fav {
   bottom: 24px;
   z-index: 950;
   width: min(370px, calc(100vw - 24px));
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border: 1px solid #e8c5ab;
   border-left: 4px solid #cc010a;
   border-radius: 16px;
@@ -11072,7 +11072,7 @@ body[data-role=student] .preview-tag-fav {
 @media (min-width: 1024px) {
   body[data-role=student] .main-nav {
     background: var(--card) !important;
-    border-right: 1px solid #d8cbb8 !important;
+    border-right: 1px solid var(--line) !important;
   }
   body[data-role=student] .main-nav a {
     max-width: none !important;
@@ -11098,7 +11098,7 @@ body[data-role=student] .dish-fav-inline {
   height: 28px !important;
   padding: 0 !important;
   border-radius: 999px !important;
-  border: 1.5px solid #d8cbb8 !important;
+  border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
   color: #cc010a !important;
   font-size: var(--workspace-secondary)!important;
@@ -11109,7 +11109,7 @@ body[data-role=student] .dish-fav-inline {
   cursor: pointer !important;
 }
 body[data-role=student] .dish-fav-inline.is-fav {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   border-color: #ff670e !important;
   color: #cc010a !important;
 }
@@ -11117,8 +11117,8 @@ body[data-role=student] .meal-consume-btn {
   min-height: 30px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #f7ecdb;
-  background: #f7ecdb;
+  border: 1px solid var(--soft-alt);
+  background: var(--soft-alt);
   color: #6f6053;
   font-size: var(--workspace-secondary);
   font-weight: 700;
@@ -11149,7 +11149,7 @@ body[data-role=student] .shopping-savings-pill {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 12px;
-  background: #aad15f;
+  background: var(--positive-soft);
   border: 1px solid #189e01;
   color: #2d241e;
   font-size: var(--workspace-secondary);
@@ -11174,12 +11174,12 @@ body[data-role=student] .guide-cta:hover {
 body[data-role=student] .auth-secondary,
 body[data-role=student] .soft-link {
   color: #6f6053 !important;
-  border-color: #d8cbb8 !important;
-  background: #f7ecdb !important;
+  border-color: var(--line) !important;
+  background: var(--soft-alt) !important;
 }
 body[data-role=student] .card {
   border-radius: 18px !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   box-shadow: 0 4px 16px rgba(43, 36, 32, 0.04) !important;
 }
 body[data-role=student] .main-nav a[aria-current="page"],
@@ -11221,7 +11221,7 @@ body[data-role=student] .meal-more-trigger {
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   color: #2d241e;
   font-size: var(--workspace-secondary);
@@ -11237,7 +11237,7 @@ body[data-role=student] .meal-more-panel {
   padding: 10px;
   border-radius: 14px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -11246,7 +11246,7 @@ body[data-role=student] .meal-more-panel {
 body[data-role=student] .planning-extra-opts {
   margin-top: 10px;
   border-radius: 22px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   background: var(--card);
   padding: 10px 14px;
 }
@@ -11319,7 +11319,7 @@ body[data-role=student] .planning-extra-opts[open] > summary {
 @media (min-width: 1024px) {
   body[data-role=student] .main-nav {
     background: var(--card) !important;
-    border-right: 1px solid #d8cbb8 !important;
+    border-right: 1px solid var(--line) !important;
   }
   body[data-role=student] .main-nav a {
     max-width: none !important;
@@ -11343,8 +11343,8 @@ body[data-role=student] .home-budget-panel {
   gap: 14px !important;
 }
 body[data-role=student] .home-budget-primary {
-  background: linear-gradient(135deg, #f7ecdb 0%, #f7ecdb 100%) !important;
-  border: 1px solid #f7ecdb !important;
+  background: linear-gradient(135deg, var(--soft-alt) 0%, var(--soft-alt) 100%) !important;
+  border: 1px solid var(--soft-alt) !important;
   border-radius: 16px !important;
   padding: 16px 18px !important;
 }
@@ -11361,7 +11361,7 @@ body[data-role=student] #home-today-cost {
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) {
   background: linear-gradient(135deg, #fffaf5 0%, #cc010a 100%) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   padding: 14px 16px !important;
 }
@@ -11383,15 +11383,15 @@ body[data-role=student] .pantry-hero-card {
   gap: 16px !important;
   padding: 20px !important;
   margin-bottom: 16px !important;
-  background: linear-gradient(135deg, #f7ecdb 0%, #fffaf5 100%) !important;
-  border: 1.5px solid #f7ecdb !important;
+  background: linear-gradient(135deg, var(--soft-alt) 0%, #fffaf5 100%) !important;
+  border: 1.5px solid var(--soft-alt) !important;
 }
 body[data-role=student] .pantry-hero-badge {
   display: inline-block;
   font-size: var(--workspace-secondary);
   font-weight: 750;
   color: #2d241e;
-  background: #f7ecdb;
+  background: var(--soft-alt);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 6px;
@@ -11454,7 +11454,7 @@ body[data-role=student] .shopping-split-box {
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
 }
 body[data-role=student] .shopping-split-text {
   font-size: var(--workspace-secondary);
@@ -11479,7 +11479,7 @@ body[data-role=student] .home-savings-banner {
   padding: 10px 14px;
   border-radius: 12px;
   background: #edf8e8;
-  border: 1px solid #aad15f;
+  border: 1px solid var(--positive-soft);
   color: #2d241e;
   font-size: var(--workspace-secondary);
   font-weight: 700;
@@ -11519,7 +11519,7 @@ body[data-role=student] {
 }
 body[data-role=student] .main-nav {
   background: var(--nav-surface) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
 }
 body[data-role=student] .auth-primary,
 body[data-role=student] .guide-cta,
@@ -11535,13 +11535,13 @@ body[data-role=student] .catalog-filter-chip.is-active {
 }
 body[data-role=student] .auth-secondary,
 body[data-role=student] .soft-link {
-  background: #f7ecdb !important;
-  border-color: #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border-color: var(--line) !important;
   color: #2d241e !important;
 }
 body[data-role=student] .home-budget-primary {
-  background: #fde4ce !important;
-  border-color: #e7a545 !important;
+  background: var(--soft) !important;
+  border-color: var(--warning-soft) !important;
   color: #4e070c !important;
 }
 body[data-role=student] .pantry-hero-card,
@@ -11550,7 +11550,7 @@ body[data-role=student] .shopping-savings-pill,
 body[data-role=student] .shopping-pantry-badge,
 body[data-role=student] .preview-tag-pantry {
   background: #edf8e8 !important;
-  border-color: #aad15f !important;
+  border-color: var(--positive-soft) !important;
   color: #2d241e !important;
 }
 body[data-role=student] .home-budget-primary .budget-label {
@@ -11566,7 +11566,7 @@ body[data-role=student] .pantry-hero-num-row span {
 body[data-role=student] .home-budget-item:not(.home-budget-primary),
 body[data-role=student] .shopping-split-box {
   background: var(--card) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
 }
 body[data-role=student] .dish-photo,
 body[data-role=student] .home-showcase-img {
@@ -11614,8 +11614,8 @@ body[data-role=student] .meal-purchased-notice {
   margin: 6px 0 8px !important;
   padding: 8px 12px !important;
   border-radius: 10px !important;
-  background: #fde4ce !important;
-  border: 1px solid #e7a545 !important;
+  background: var(--soft) !important;
+  border: 1px solid var(--warning-soft) !important;
   color: #4e070c !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
@@ -12658,13 +12658,13 @@ body[data-role=student] .home-savings-banner > a {
 .menu-plan-comparison section {
   min-width: 0;
   padding: 12px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   overflow-wrap: anywhere;
 }
 .menu-plan-comparison section:last-child {
-  background: #f7ecdb;
+  background: var(--soft-alt);
 }
 .menu-plan-comparison h4,
 .menu-plan-comparison p {
@@ -13257,7 +13257,7 @@ body[data-role=student] #menus .meal-card-footer .meal-more-menu[open] .meal-mor
   margin-top: 8px !important;
   padding: 8px !important;
   box-shadow: none !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 12px !important;
   background: var(--card) !important;
   display: grid !important;
@@ -13281,20 +13281,20 @@ body[data-role=student] #menus .meal-more-panel button {
 }
 body[data-role=student] #menus .meal-more-panel button {
   background: var(--card) !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   color: #6f6053 !important;
   font-weight: 600 !important;
 }
 
 /* ─── Distinct Color for Cooked ("Trừ tủ lạnh") vs Uncooked ("Nấu xong") ─── */
 body[data-role=student] #menus .meal-card-footer .meal-consume-btn:not(.is-cooked) {
-  background: #f7ecdb !important;
-  border: 1px solid #f7ecdb !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--soft-alt) !important;
   color: #6f6053 !important;
 }
 body[data-role=student] #menus .meal-card-footer .meal-consume-btn.is-cooked {
-  background: #f7ecdb !important;
-  border: 1px solid #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
   color: #cc010a !important;
 }
 
@@ -13356,7 +13356,7 @@ body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-swap-b
   color: #d22701 !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-swap-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #d22701 !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-remove-btn {
@@ -13365,7 +13365,7 @@ body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-remove
   color: #cc010a !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .meal-remove-btn:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #cc010a !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions :is(.auth-secondary, .home-dish-btn) {
@@ -13384,7 +13384,7 @@ body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .dish-fav-in
   font-size: 18px !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .dish-fav-inline:hover {
-  background: #fde4ce !important;
+  background: var(--soft) !important;
   color: #cc010a !important;
 }
 body[data-role=student] :is(#home-today, #menus) .meal-dish-actions .dish-fav-inline.is-fav {
@@ -13462,7 +13462,7 @@ body[data-role=student] .pantry-page-card .pantry-saved-chips {
   width: 100% !important;
 }
 body[data-role=student] .pantry-page-card details.pantry-group {
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 16px !important;
   background: var(--card) !important;
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.02) !important;
@@ -13472,7 +13472,7 @@ body[data-role=student] .pantry-page-card details.pantry-group {
   box-sizing: border-box !important;
 }
 body[data-role=student] .pantry-page-card details.pantry-group[open] {
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
 }
 body[data-role=student] .pantry-page-card details.pantry-group > summary.pantry-group-summary {
   padding: 12px 16px !important;
@@ -13500,8 +13500,8 @@ body[data-role=student] .pantry-page-card details.pantry-group > summary.pantry-
   width: 8px !important;
   height: 8px !important;
   flex: 0 0 8px !important;
-  border-right: 2px solid #d8cbb8 !important;
-  border-bottom: 2px solid #d8cbb8 !important;
+  border-right: 2px solid var(--line) !important;
+  border-bottom: 2px solid var(--line) !important;
   transform: rotate(45deg) translateY(-2px) !important;
   transition: transform 0.2s ease !important;
   display: inline-block !important;
@@ -13510,7 +13510,7 @@ body[data-role=student] .pantry-page-card details.pantry-group[open] > summary.p
   transform: rotate(-135deg) translateY(-2px) !important;
 }
 body[data-role=student] .pantry-page-card details.pantry-group > summary.pantry-group-summary:hover {
-  background: #e7a545 !important;
+  background: var(--warning-soft) !important;
 }
 body[data-role=student] #main-content .pantry-page-card details.pantry-group > summary.pantry-group-summary h3 {
   margin: 0 !important;
@@ -13525,8 +13525,8 @@ body[data-role=student] .pantry-page-card .pantry-group-chips {
   padding: 10px 16px 12px !important;
 }
 body[data-role=student] .pantry-page-card .pantry-saved-chip {
-  background: #f7ecdb !important;
-  border: 1px solid #d8cbb8 !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
   color: #6f6053 !important;
 }
 
@@ -13576,13 +13576,13 @@ body[data-role=student] #shopping .shopping-split-box {
 }
 body[data-role=student] #shopping .shopping-savings-pill {
   background: #edf8e8 !important;
-  border: 1px solid #aad15f !important;
+  border: 1px solid var(--positive-soft) !important;
   color: #2d241e !important;
   font-weight: 600 !important;
 }
 body[data-role=student] #shopping .shopping-split-box {
-  background: #fde4ce !important;
-  border: 1px solid #e7a545 !important;
+  background: var(--soft) !important;
+  border: 1px solid var(--warning-soft) !important;
   color: #4e070c !important;
   display: flex !important;
   flex-direction: row !important;
@@ -13602,7 +13602,7 @@ body[data-role=student] #shopping .shopping-copy-split-btn {
   height: 28px !important;
   padding: 0 10px !important;
   border-radius: 8px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   background: var(--card) !important;
   color: #4e070c !important;
   font-size: var(--workspace-secondary) !important;
@@ -13778,12 +13778,12 @@ body[data-role=student] #main-content .catalog-toolbar .catalog-header-actions >
   box-shadow: none !important;
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions > .auth-secondary {
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #cc010a !important;
 }
 body[data-role=student] #student-catalog-search .catalog-search-btn {
   background: #cc010a !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   color: #fffaf5 !important;
 }
 body[data-role=student] #student-catalog-search .catalog-search-btn:hover {
@@ -13792,7 +13792,7 @@ body[data-role=student] #student-catalog-search .catalog-search-btn:hover {
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #catalog-favorite-filter {
   background: var(--card) !important;
-  border-color: #d8cbb8 !important;
+  border-color: var(--line) !important;
   color: #2d241e !important;
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #catalog-favorite-filter[aria-pressed="true"] {
@@ -13855,8 +13855,8 @@ body[data-role=student] .stats-month-total {
   padding: 12px;
   margin: 10px 0 4px;
   border-radius: 10px;
-  background: #fde4ce;
-  border: 1px solid #e7a545;
+  background: var(--soft);
+  border: 1px solid var(--warning-soft);
   color: #4e070c;
 }
 body[data-role=student] .stats-month-total .kpi-label {
@@ -14184,9 +14184,9 @@ body[data-role=student] #shopping .shopping-copy-split-btn {
   min-height: 22px !important;
   height: 22px !important;
   padding: 0 7px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 6px !important;
-  background: #f7ecdb !important;
+  background: var(--soft-alt) !important;
   color: #4e070c !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
@@ -14888,12 +14888,12 @@ body[data-role=student] .planner-preview > .preview-footer-card .preview-actions
 body[data-role=student] .planner-preview > .preview-footer-card #planning-feedback:not(:empty) + .preview-actions {
   margin-top: 12px !important;
   padding-top: 12px !important;
-  border-top: 1px solid #d8cbb8 !important;
+  border-top: 1px solid var(--line) !important;
 }
 
 body[data-role=student] .planner-preview > .preview-header-card {
   border-radius: 18px !important;
-  border: 1px solid #d8cbb8 !important;
+  border: 1px solid var(--line) !important;
   padding: 16px 20px !important;
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.04) !important;
 }
@@ -14973,7 +14973,7 @@ body[data-role=student] #menus .menu-content-panel.has-plan-cards {
 
 body[data-role=student] #menus .menu-content-panel.has-plan-cards > .menu-header-card {
   background: var(--card, #fffdf9);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 16px 20px;
   margin-bottom: 16px !important;
@@ -15226,7 +15226,7 @@ body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day
     bottom: 72px !important;
     z-index: 60 !important;
     background: var(--card, #fffdf9) !important;
-    border: 1px solid #d8cbb8 !important;
+    border: 1px solid var(--line) !important;
     border-radius: 18px !important;
     padding: 10px !important;
     box-shadow: 0 10px 28px rgba(45, 36, 30, 0.16) !important;
@@ -15485,8 +15485,8 @@ body[data-role=student] .pantry-saved-chip.is-expired {
   background: color-mix(in srgb, var(--primary, #cc010a) 10%, var(--card, #ffffff)) !important;
 }
 body[data-role=student] .pantry-saved-chip.is-expiring {
-  border-color: var(--accent, #e7a545) !important;
-  background: color-mix(in srgb, var(--accent, #e7a545) 14%, var(--card, #ffffff)) !important;
+  border-color: var(--accent, var(--warning-soft)) !important;
+  background: color-mix(in srgb, var(--accent, var(--warning-soft)) 14%, var(--card, #ffffff)) !important;
 }
 .shopping-auto-pantry-toggle {
   display: inline-flex;
@@ -15592,8 +15592,8 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
 }
 .badge-item.is-unlocked,
 .challenge-item.is-done {
-  border-color: var(--accent, #e7a545);
-  background: color-mix(in srgb, var(--accent, #e7a545) 12%, var(--card, #ffffff));
+  border-color: var(--accent, var(--warning-soft));
+  background: color-mix(in srgb, var(--accent, var(--warning-soft)) 12%, var(--card, #ffffff));
 }
 .badge-item.is-locked {
   opacity: 0.65;
@@ -15726,9 +15726,9 @@ body[data-role=student] .ai-chat-panel {
   max-height: calc(100vh - 108px);
   display: flex;
   flex-direction: column;
-  background: var(--card, #fff7ee);
+  background: var(--card, var(--card));
   color: var(--ink, #2d241e);
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
   border-radius: var(--radius);
   box-shadow: 0 22px 54px rgba(45, 36, 30, 0.26);
   overflow: hidden;
@@ -15785,7 +15785,7 @@ body[data-role=student] .ai-chat-online-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--avocado, #aad15f);
+  background: var(--avocado, var(--positive-soft));
   border: 2px solid var(--primary-dark, #4e070c);
 }
 body[data-role=student] .ai-chat-title-group {
@@ -15840,8 +15840,8 @@ body[data-role=student] .ai-chat-close-btn {
 }
 body[data-role=student] .ai-chat-memory-bar {
   padding: 10px 14px;
-  background: var(--soft-alt, #f7ecdb);
-  border-bottom: 1px solid var(--line, #d8cbb8);
+  background: var(--soft-alt, var(--soft-alt));
+  border-bottom: 1px solid var(--line, var(--line));
   max-height: 185px;
   overflow-y: auto;
   flex: 0 0 auto;
@@ -15866,8 +15866,8 @@ body[data-role=student] .ai-chat-memory-input {
   min-height: 38px;
   padding: 6px 10px;
   border-radius: 10px;
-  border: 1px solid var(--line, #d8cbb8);
-  background: var(--card, #fff7ee);
+  border: 1px solid var(--line, var(--line));
+  background: var(--card, var(--card));
   font-size: var(--workspace-secondary, 15px);
 }
 body[data-role=student] .ai-chat-memory-add {
@@ -15893,8 +15893,8 @@ body[data-role=student] .ai-chat-memory-list li {
   gap: 8px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: var(--card, #fff7ee);
-  border: 1px solid var(--line, #d8cbb8);
+  background: var(--card, var(--card));
+  border: 1px solid var(--line, var(--line));
   font-size: var(--workspace-secondary, 15px);
   color: var(--ink, #2d241e);
 }
@@ -15903,8 +15903,8 @@ body[data-role=student] .ai-chat-memory-del {
   min-width: 28px;
   min-height: 28px;
   border-radius: 8px;
-  border: 1px solid var(--line, #d8cbb8);
-  background: var(--soft, #fde4ce);
+  border: 1px solid var(--line, var(--line));
+  background: var(--soft, var(--soft));
   color: var(--primary-dark, #4e070c);
   font-size: 18px;
   line-height: 1;
@@ -15933,8 +15933,8 @@ body[data-role=student] .ai-chat-dish-card {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: var(--card, #fff7ee);
-  border: 1px solid var(--line, #d8cbb8);
+  background: var(--card, var(--card));
+  border: 1px solid var(--line, var(--line));
   box-shadow: 0 2px 6px rgba(45, 36, 30, 0.05);
 }
 body[data-role=student] .ai-chat-dish-info {
@@ -15963,20 +15963,20 @@ body[data-role=student] .ai-chat-dish-btn {
   min-height: 36px;
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line, #d8cbb8);
-  background: var(--soft-alt, #f7ecdb);
+  border: 1px solid var(--line, var(--line));
+  background: var(--soft-alt, var(--soft-alt));
   color: var(--primary-dark, #4e070c);
   font-size: var(--workspace-secondary, 15px);
   font-weight: 600;
   cursor: pointer;
 }
 body[data-role=student] .ai-chat-dish-btn:hover:not(:disabled) {
-  background: var(--soft, #fde4ce);
+  background: var(--soft, var(--soft));
   border-color: var(--primary-hover, #d22701);
   color: var(--primary, #cc010a);
 }
 body[data-role=student] .ai-chat-fav-btn.is-fav {
-  background: var(--soft, #fde4ce);
+  background: var(--soft, var(--soft));
   border-color: var(--orange, #ff670e);
   color: var(--primary, #cc010a);
 }
@@ -15988,7 +15988,7 @@ body[data-role=student] .ai-chat-messages {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--page, #fcecde);
+  background: var(--page, var(--page));
 }
 body[data-role=student] .ai-chat-msg {
   display: flex;
@@ -16040,14 +16040,14 @@ body[data-role=student] .ai-chat-msg.is-user .ai-chat-bubble {
   border-bottom-right-radius: 5px;
 }
 body[data-role=student] .ai-chat-msg.is-assistant .ai-chat-bubble {
-  background: var(--card, #fff7ee);
+  background: var(--card, var(--card));
   color: var(--ink, #2d241e);
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
   border-bottom-left-radius: 5px;
 }
 body[data-role=student] .ai-chat-msg.is-error .ai-chat-bubble {
   border-color: var(--primary, #cc010a);
-  background: var(--soft, #fde4ce);
+  background: var(--soft, var(--soft));
   color: var(--primary-dark, #4e070c);
 }
 body[data-role=student] .ai-chat-typing-dots {
@@ -16082,7 +16082,7 @@ body[data-role=student] .ai-chat-time {
 body[data-role=student] .ai-chat-copy-btn {
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
   background: transparent;
   color: var(--muted, #6f6053);
   font-size: 13px;
@@ -16092,7 +16092,7 @@ body[data-role=student] .ai-chat-copy-btn {
 body[data-role=student] .ai-chat-copy-btn:hover {
   color: var(--primary, #cc010a);
   border-color: var(--primary-hover, #d22701);
-  background: var(--soft, #fde4ce);
+  background: var(--soft, var(--soft));
 }
 body[data-role=student] .ai-chat-links {
   display: flex;
@@ -16115,8 +16115,8 @@ body[data-role=student] .ai-chat-suggestions {
   overflow-x: auto;
   gap: 6px;
   padding: 8px 12px;
-  background: var(--card, #fff7ee);
-  border-top: 1px solid var(--line, #d8cbb8);
+  background: var(--card, var(--card));
+  border-top: 1px solid var(--line, var(--line));
   flex: 0 0 auto;
   scrollbar-width: thin;
 }
@@ -16128,8 +16128,8 @@ body[data-role=student] .ai-chat-chip {
   min-height: 36px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line, #d8cbb8);
-  background: var(--soft-alt, #f7ecdb);
+  border: 1px solid var(--line, var(--line));
+  background: var(--soft-alt, var(--soft-alt));
   color: var(--primary-dark, #4e070c);
   font-size: var(--workspace-secondary, 15px);
   font-weight: 550;
@@ -16139,7 +16139,7 @@ body[data-role=student] .ai-chat-chip {
 }
 body[data-role=student] .ai-chat-chip:hover {
   border-color: var(--primary-hover, #d22701);
-  background: var(--soft, #fde4ce);
+  background: var(--soft, var(--soft));
   color: var(--primary, #cc010a);
 }
 body[data-role=student] .ai-chat-form {
@@ -16147,8 +16147,8 @@ body[data-role=student] .ai-chat-form {
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: var(--card, #fff7ee);
-  border-top: 1px solid var(--line, #d8cbb8);
+  background: var(--card, var(--card));
+  border-top: 1px solid var(--line, var(--line));
   flex: 0 0 auto;
 }
 body[data-role=student] .ai-chat-input {
@@ -16157,7 +16157,7 @@ body[data-role=student] .ai-chat-input {
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line, #d8cbb8);
+  border: 1px solid var(--line, var(--line));
   font-size: var(--workspace-text, 17px);
 }
 body[data-role=student] .ai-chat-send {

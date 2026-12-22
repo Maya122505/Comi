@@ -70,7 +70,7 @@ body:is([data-role=student], [data-role=admin]) .topbar .brand strong {
 body:is([data-role=student], [data-role=admin]) .brand small { display: none; }
 .preview-badge { font-size: var(--workspace-text); font-weight: 700; color: #fffaf5; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
 body[data-role=admin] .preview-badge { display: none; }
-.main-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); min-height: var(--nav-height); background: var(--nav-surface) !important; border-top: 1px solid #d8cbb8 !important; box-shadow: 0 -4px 20px rgba(45, 36, 30, 0.07) !important; }
+.main-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); min-height: var(--nav-height); background: var(--nav-surface) !important; border-top: 1px solid var(--line) !important; box-shadow: 0 -4px 20px rgba(45, 36, 30, 0.07) !important; }
 .main-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1 1 0; max-width: 112px; min-width: 0; min-height: 54px; padding: 4px 2px; border-radius: 14px; color: var(--muted); font-size: var(--workspace-secondary); font-weight: 650; white-space: nowrap; transition: background .15s, color .15s; }
 .main-nav a:hover { background: var(--page); color: var(--primary); }
 .main-nav a[aria-current="page"] { background: var(--soft); color: var(--primary); }
@@ -329,7 +329,7 @@ body[data-role=student] .home-grid { grid-template-columns: minmax(0, 1fr); }
 .shopping-item-quantity { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
 .shopping-item-quantity-unavailable { white-space: normal; overflow-wrap: anywhere; text-align: right; }
 .shopping-item-cost { flex: 0 1 auto; min-width: 0; font-weight: 650; overflow-wrap: anywhere; text-align: right; }
-.shopping-source { padding: .75rem 0; border-bottom: 1px solid var(--border, #d8cbb8); }
+.shopping-source { padding: .75rem 0; border-bottom: 1px solid var(--border, var(--line)); }
 #shopping fieldset { min-width: 0; border: 0; padding: 0; }
 #shopping details summary { cursor: pointer; color: var(--primary); padding: .5rem 0; }
 
@@ -339,7 +339,7 @@ body[data-role=student] .home-grid { grid-template-columns: minmax(0, 1fr); }
 .statistics-summary dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .statistics-bar { display: grid; grid-template-columns: minmax(0,1fr); gap: .4rem; margin: 1.2rem 0; overflow-wrap: anywhere; }
 .statistics-bar meter { width: 100%; height: 1rem; accent-color: var(--primary); }
-.statistics-batch { padding: 1rem 0; border-bottom: 1px solid var(--border, #d8cbb8); }
+.statistics-batch { padding: 1rem 0; border-bottom: 1px solid var(--border, var(--line)); }
 .statistics-over-budget { font-weight: 700; }
 #statistics select { max-width: 100%; padding: .6rem; border-radius: .5rem; font: inherit; }
 
@@ -617,7 +617,7 @@ select {
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 14px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   padding: 8px 38px 8px 14px;
   font-family: inherit;
@@ -651,7 +651,7 @@ select option {
 }
 
 select option:checked {
-  background-color: #fde4ce;
+  background-color: var(--soft);
   color: #4e070c;
   font-weight: 700;
 }
@@ -698,7 +698,7 @@ select option:checked {
   font-size: var(--workspace-secondary);
   font-weight: 400;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   color: #2d241e;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03);
@@ -761,7 +761,7 @@ select option:checked {
   overflow-x: hidden;
   overscroll-behavior: contain;
   background: var(--card);
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 14px;
   padding: 6px;
   box-shadow: 0 12px 28px rgba(78, 7, 12, 0.12), 0 3px 8px rgba(78, 7, 12, 0.04);
@@ -790,13 +790,13 @@ select option:checked {
 }
 
 .custom-select-item:hover {
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
   font-weight: 600;
 }
 
 .custom-select-item.selected {
-  background: #fde4ce;
+  background: var(--soft);
   color: #cc010a;
   font-weight: 700;
 }
@@ -850,7 +850,7 @@ select option:checked {
   height: 42px;
   min-height: 42px;
   padding: 0 14px;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--card);
   color: #2d241e;
@@ -912,7 +912,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   z-index: 99999 !important;
   width: 280px;
   background: var(--card) !important;
-  border: 1.5px solid #d8cbb8;
+  border: 1.5px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 16px 36px rgba(78, 7, 12, 0.16), 0 2px 8px rgba(78, 7, 12, 0.06);
   padding: 14px;
@@ -941,7 +941,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   background: var(--card);
   color: #2d241e;
   font-size: var(--workspace-text);
@@ -954,7 +954,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 }
 
 .datepicker-nav-btn:hover {
-  background: #fde4ce;
+  background: var(--soft);
   border-color: #d22701;
   color: #4e070c;
 }
@@ -997,7 +997,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 }
 
 .datepicker-day-cell:hover:not(.selected) {
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
 }
 
@@ -1024,7 +1024,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   align-items: center;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #d8cbb8;
+  border-top: 1px solid var(--line);
 }
 
 .datepicker-action-btn {
@@ -1038,8 +1038,8 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 }
 
 .datepicker-today-btn {
-  background: #fde4ce;
-  border: 1px solid #d8cbb8;
+  background: var(--soft);
+  border: 1px solid var(--line);
   color: #4e070c;
 }
 
@@ -1051,12 +1051,12 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 
 .datepicker-close-btn {
   background: transparent;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   color: #6f6053;
 }
 
 .datepicker-close-btn:hover {
-  background: #fde4ce;
+  background: var(--soft);
   color: #4e070c;
 }
 
@@ -1074,7 +1074,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 
 .monthpicker-cell {
   background: var(--card);
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 11px 4px;
   font-size: var(--workspace-secondary);
@@ -1086,7 +1086,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 }
 
 .monthpicker-cell:hover:not(.selected) {
-  background: #fde4ce;
+  background: var(--soft);
   border-color: #d22701;
   color: #4e070c;
   transform: translateY(-1px);
@@ -1119,7 +1119,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   z-index: 20;
   background: var(--card);
   color: #2d241e;
-  border: 1px solid #d8cbb8;
+  border: 1px solid var(--line);
   font-size: var(--workspace-secondary);
   font-weight: 500;
   line-height: 1.35;
@@ -1158,7 +1158,7 @@ main {
 input:not([type=checkbox]):not([type=radio]),
 select,
 textarea {
-  background: #f7ecdb;
+  background: var(--soft-alt);
   border: 1px solid var(--line);
   border-radius: 12px;
   color: var(--ink);
@@ -1236,7 +1236,7 @@ button, .soft-link, .auth-primary, .auth-secondary {
 .feedback-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .feedback-stars { display: inline-flex; align-items: center; gap: 3px; }
 .feedback-star { width: 16px; height: 16px; fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
-.feedback-star.is-filled { fill: #e7a545; stroke: #e7a545; }
+.feedback-star.is-filled { fill: var(--warning-soft); stroke: var(--warning-soft); }
 .feedback-rating-text { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: var(--workspace-secondary); font-weight: 700; font-variant-numeric: tabular-nums; }
 .feedback-item-date { color: var(--muted); font-size: var(--workspace-secondary); }
 .feedback-item-note { margin: 8px 0 0; white-space: pre-wrap; color: var(--ink); font-size: var(--workspace-text); line-height: 1.55; }
@@ -1248,7 +1248,7 @@ input[type="file"] {
   max-width: 100%;
   box-sizing: border-box;
   padding: 6px;
-  border: 1px dashed #d8cbb8;
+  border: 1px dashed var(--line);
   border-radius: 12px;
   background: var(--card, #fffdf9);
   color: var(--ink, #2d241e);
