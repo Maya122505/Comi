@@ -45,7 +45,7 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dial
   .home-dish, .home-dish > span, .menu-dish strong, .preview-dish > strong,
   .shopping-ingredient-name strong, .shopping-item-cost,
   .shopping-savings-pill, .shopping-split-box,
-  .custom-datepicker-label
+  .custom-datepicker-label, .connection-alert, .zw-dish-head strong
 ) {
   font-size: var(--workspace-text) !important;
   line-height: 1.48 !important;
@@ -68,7 +68,8 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, .profile-dial
   .plan-status-pill, .pantry-hero-badge, .shopping-pantry-badge,
   .shopping-item-quantity, .shopping-extra-estimate small, .shopping-estimate-sub,
   .admin-state, .field-hint, .shopping-to-pantry-btn,
-  .pantry-chip, .pantry-quick-chip, #pantry-list > button, #pantry-quick-list > button
+  .pantry-chip, .pantry-quick-chip, #pantry-list > button, #pantry-quick-list > button,
+  .zw-match-pill, .zw-rescue-tag, .zw-group-count
 ) {
   font-size: var(--workspace-secondary) !important;
   line-height: 1.35 !important;
