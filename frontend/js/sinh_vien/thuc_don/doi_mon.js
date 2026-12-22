@@ -1,6 +1,6 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-ui-fix2';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-ui-fix2';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-polish';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-polish';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-polish';
 const formatVnd = (v) => {
   const n = Math.round(Number(v || 0));
   return `${new Intl.NumberFormat('vi-VN').format(n > 0 ? n : 0)} VNĐ`;
@@ -56,7 +56,7 @@ async function mo_mon_an_bo_chon_hop_thoai(
   hop_thoai.innerHTML = `
     <h2></h2>
     <p class="eyebrow"></p>
-    <input type="search" class="meal-swap-search" placeholder="Tìm nhanh tên món…" aria-label="Tìm món">
+    <input type="search" name="q" class="meal-swap-search" placeholder="Tìm nhanh tên món…" aria-label="Tìm món">
     <div class="meal-swap-status" role="status">Đang tìm món phù hợp…</div>
     <div class="meal-swap-list"></div>
     <div class="editor-actions">

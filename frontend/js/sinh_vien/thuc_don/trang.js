@@ -1,22 +1,22 @@
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
-import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-ui-fix2';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-polish';
+import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-polish';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from './cong_thuc.js?v=20261222-ui-fix2';
-import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-ui-fix2';
-import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261222-ui-fix2';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-ui-fix2';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-ui-fix2';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-ui-fix2';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-ui-fix2';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-ui-fix2';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-fix2';
+} from './cong_thuc.js?v=20261222-polish';
+import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-polish';
+import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261222-polish';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-polish';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-polish';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-polish';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-polish';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-polish';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-polish';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-polish';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -119,7 +119,7 @@ export class TrangThucDon extends TrangCoSo {
     if (trang.truoc_giao_dien?.tab === 'week') trang.tab = 'week';
     trang.ngay = trang.truoc_giao_dien?.day;
     trang.vung_chua.innerHTML =
-      '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><button type="button" class="auth-secondary" id="menu-community-btn">Thực đơn cộng đồng</button><button type="button" class="auth-secondary" id="menu-share-btn" hidden>Chia sẻ mẫu</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món mới</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-header-card"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Theo tuần</button></div></div><div class="menu-day-picker" hidden></div></div><div id="menu-body"></div></section></div>';
+      '<section class="card menu-toolbar menu-topbar"><div class="menu-week-controls"><label>Chọn ngày trong tuần<input type="date" id="menu-week"></label><p class="auth-copy" id="menu-period" role="status"></p></div><div class="menu-actions"><button type="button" class="auth-primary" id="menu-create">Tạo thực đơn</button><button type="button" class="auth-secondary" id="menu-community-btn">Mẫu cộng đồng</button><button type="button" class="auth-secondary" id="menu-share-btn" hidden>Chia sẻ</button><a class="soft-link menu-proposal-link" href="#/dishes">Đề xuất món</a></div></section><p id="menu-message" class="workspace-notice" role="status" aria-live="polite"></p><div class="menu-workspace"><section class="card menu-content-panel"><div class="menu-header-card"><div class="menu-content-heading"><h2>Lịch bữa ăn</h2><div class="menu-tabs"><button type="button" class="auth-secondary" data-tab="day">Theo ngày</button><button type="button" class="auth-secondary" data-tab="week">Theo tuần</button></div></div><div class="menu-day-picker" hidden></div></div><div id="menu-body"></div></section></div>';
     trang.bo_chon = trang.vung_chua.querySelector('#menu-week');
     trang.noi_dung = trang.vung_chua.querySelector('#menu-body');
     trang.danh_gia = trang.vung_chua.querySelector('#menu-message');

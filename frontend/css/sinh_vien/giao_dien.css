@@ -4365,9 +4365,9 @@ body[data-role=student] .home-showcase-card:hover {
 }
 body[data-role=student] .home-showcase-img-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #6f6053;
+  background: var(--soft);
 }
 body[data-role=student] .home-showcase-img {
   width: 100%;
@@ -16668,4 +16668,27 @@ button.recipe-sub-chip.is-selected {
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #student-catalog-search {
   max-width: 100% !important;
   width: 100% !important;
+}
+body[data-role=student] .room-expense-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+body[data-role=student] .room-expense-form input[name="moTa"] {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+@media (max-width: 600px) {
+  body[data-role=student] #menus .menu-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  body[data-role=student] #menus .menu-actions > :is(button, a) {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
 }

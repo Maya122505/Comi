@@ -1,13 +1,13 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-ui-fix2';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-polish';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
-import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-ui-fix2';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-ui-fix2';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-ui-fix2';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-fix2';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-polish';
+import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-polish';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-polish';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-polish';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-polish';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-polish';
 const mon_an_cac_loai = {
   CANH: 'Canh',
   KHO: 'Kho',
@@ -340,8 +340,8 @@ export class TrangLapThucDon extends TrangCoSo {
           <span class="quick-selected-badge" id="planning-quick-count">0 bữa đã chọn</span>
         </div>
         <div class="quick-preset-row">
-          <button type="button" class="quick-chip" data-quick-preset="all">Sáng, trưa và tối</button>
-          <button type="button" class="quick-chip" data-quick-preset="lunch-dinner">Trưa và tối</button>
+          <button type="button" class="quick-chip" data-quick-preset="all">Cả ngày (3 bữa)</button>
+          <button type="button" class="quick-chip" data-quick-preset="lunch-dinner">Trưa, tối (2 bữa)</button>
         </div>
       </div>
       <div class="planning-day-picker" aria-label="Chọn ngày" hidden></div>

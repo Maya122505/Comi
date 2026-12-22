@@ -6,7 +6,7 @@ function giao_dien_kho_nguyen_lieu() {
       <p class="auth-copy" id="pantry-add-help">Tìm tên rồi chọn nguyên liệu bạn đang có.</p>
       <input type="search" class="pantry-input" id="pantry-catalog-input" placeholder="Ví dụ: trứng, thịt, cải…" aria-describedby="pantry-add-help" autocomplete="off">
       <div id="pantry-catalog-results" class="pantry-catalog-results" aria-live="polite"></div>
-      <button type="button" class="auth-secondary" id="pantry-seed-basics">+ Thêm gia vị &amp; gạo</button>
+      <button type="button" class="auth-secondary" id="pantry-seed-basics">+ Gia vị cơ bản</button>
     </section>
     <section class="card pantry-section pantry-saved-section" aria-labelledby="pantry-saved-title">
       <div class="pantry-saved-head">

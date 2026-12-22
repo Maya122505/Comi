@@ -275,7 +275,7 @@ class FirestoreStatisticsRepository(KhoDuLieuFirestoreCoSo):
         month_count = sum(date.startswith(month) for date, _ in cooked)
         pantry_count = sum(
             1
-            for _ in self.client.collection("pantry_items")
+            for _ in self.client.collection("legacy_TuLanhSinhVien")
             .where(filter=FieldFilter("maTaiKhoan", "==", account_id))
             .stream()
         )
@@ -331,7 +331,7 @@ class FirestoreStatisticsRepository(KhoDuLieuFirestoreCoSo):
                     "target": 300000,
                     "unit": "VNĐ",
                     "completed": False,
-                    "statusText": "Chưa có dữ liệu chi tiêu Firestore",
+                    "statusText": "Chưa có dữ liệu chi tiêu tuần này",
                 },
                 {
                     "id": "week-10-meals",

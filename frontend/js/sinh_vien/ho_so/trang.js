@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-polish';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-ui-fix2';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-ui-fix2';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-ui-fix2';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-ui-fix2';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-fix2';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-polish';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-polish';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-polish';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-polish';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-polish';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-polish';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',
@@ -208,7 +208,7 @@ const dinh_dang_tien = (gia_tri) => {
     the_dd.innerHTML = `
       <div class="profile-card-header">
         <h2>Đối tượng, Dinh dưỡng &amp; BMI/TDEE</h2>
-        <button type="button" class="auth-secondary" id="profile-nutrition-edit">Tính &amp; Cấu hình</button>
+        <button type="button" class="auth-secondary" id="profile-nutrition-edit">Cấu hình</button>
       </div>
       <div class="profile-card-body">
         <p class="profile-summary-line">Đối tượng: <strong>${dd_aud}</strong> · Sức khỏe: <strong>${dd_hlth}</strong></p>
