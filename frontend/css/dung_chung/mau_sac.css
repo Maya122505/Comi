@@ -893,11 +893,11 @@ body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .stude
 
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)):hover:not(:disabled) {
-  background: #f5e6e4 !important;
-  color: var(--primary-dark) !important;
-  border-color: rgba(217, 30, 42, 0.4) !important;
+  background: #fff5f5 !important;
+  color: var(--primary-hover) !important;
+  border-color: var(--primary) !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 3px 8px rgba(36, 20, 21, 0.08) !important;
+  box-shadow: 0 3px 8px rgba(224, 27, 36, 0.1) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer button {
@@ -1962,4 +1962,44 @@ body[data-role=student] .ai-chat-panel .ai-chat-dish-card {
   border: 1px solid rgba(224, 27, 36, 0.16) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
+}
+
+/* 19. Đồng bộ Notification Panel, Account Popover (ngoài #main-content), Đề xuất món & Thống kê */
+body:is([data-role=student], [data-role=admin]) :is(.notification-panel, .account-popover) {
+  background: #ffffff !important;
+}
+body:is([data-role=student], [data-role=admin]) .notification-panel .notification-item {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body:is([data-role=student], [data-role=admin]) .notification-panel .notification-item[data-unread="true"] {
+  background: #fff9f9 !important;
+}
+body:is([data-role=student], [data-role=admin]) .notification-panel .notification-item:last-child {
+  border-bottom: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) :is(.notification-panel, .account-popover) button {
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content .proposal-row {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 !important;
+}
+body[data-role=student] #main-content .proposal-row > .proposal-remove {
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(224, 27, 36, 0.32) !important;
+}
+body[data-role=student] #main-content :is(.stats-kpi-card, .stats-wrapped-card) {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.16) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px -6px rgba(20, 10, 10, 0.08), 0 2px 8px -2px rgba(224, 27, 36, 0.05) !important;
 }
