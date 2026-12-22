@@ -12,7 +12,7 @@ body[data-role=student] .card { padding: 20px; border-radius: var(--radius); bor
 body[data-role=student] h2, body[data-role=student] .card-heading h2, body[data-role=student] .shopping-card > h2 { font-size: 18px; line-height: 1.4; }
 body[data-role=student] h3 { font-size: var(--workspace-text); line-height: 1.4; }
 body[data-role=student] .auth-copy { font-size: var(--workspace-text); line-height: 1.5; }
-body[data-role=student] .auth-primary, body[data-role=student] .auth-secondary, body[data-role=student] .soft-link { min-height: 44px; padding: 10px 14px; font-size: var(--workspace-text); line-height: 1.4; border-radius: 10px; }
+body[data-role=student] .auth-primary, body[data-role=student] .auth-secondary, body[data-role=student] .soft-link { min-height: 36px; padding: 10px 14px; font-size: var(--workspace-text); line-height: 1.4; border-radius: 10px; }
 body[data-role=student] button:disabled { cursor: default; }
 body[data-role=student] .main-nav a { font-size: var(--workspace-text); }
 body[data-role=student] #shell-message { font-size: var(--workspace-secondary); }
@@ -73,7 +73,7 @@ body[data-role=student] .proposal-row { padding: 16px; }
 
 /* Menus: one schedule panel, with secondary financial information. */
 body[data-role=student] .menu-toolbar { margin-bottom: 16px; }
-body[data-role=student] .menu-toolbar .auth-primary, body[data-role=student] .menu-toolbar .auth-secondary, body[data-role=student] .menu-toolbar .soft-link { font-size: var(--workspace-text); min-height: 44px; padding: 10px 12px; }
+body[data-role=student] .menu-toolbar .auth-primary, body[data-role=student] .menu-toolbar .auth-secondary, body[data-role=student] .menu-toolbar .soft-link { font-size: var(--workspace-text); min-height: 36px; padding: 10px 12px; }
 body[data-role=student] .menu-toolbar label { display: grid; gap: 6px; font-size: var(--workspace-secondary); color: var(--muted); }
 body[data-role=student] .menu-toolbar input, body[data-role=student] .menu-toolbar select { width: 100%; min-width: 0; padding: 9px 10px; background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 10px; font-size: var(--workspace-text); }
 body[data-role=student] #menus .menu-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 16px 20px; }
@@ -112,7 +112,7 @@ body[data-role=student] .menu-workspace { display: grid; gap: 20px; align-items:
 body[data-role=student] .menu-content-panel { min-width: 0; }
 body[data-role=student] .menu-content-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
 body[data-role=student] #menus .menu-content-heading .menu-tabs { display: flex; flex-wrap: nowrap; gap: 2px; padding: 3px; margin: 0; border-radius: 10px; background: var(--soft-alt); }
-body[data-role=student] #menus .menu-content-heading .menu-tabs button { min-height: 40px; padding: 8px 12px; font-size: var(--workspace-secondary); }
+body[data-role=student] #menus .menu-content-heading .menu-tabs button { min-height: 36px; padding: 8px 12px; font-size: var(--workspace-secondary); }
 body[data-role=student] .menu-workspace > .menu-summary { margin: 0; }
 body[data-role=student] .menu-summary h2 { font-size: var(--workspace-text); margin-bottom: 16px; }
 body[data-role=student] .menu-summary > p { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--workspace-secondary); }
@@ -298,7 +298,7 @@ body[data-role=student] .student-dialog-close { flex: 0 0 44px; width: 44px; hei
 body[data-role=student] .student-dialog-close:hover { color: var(--primary); }
 body[data-role=student] .student-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px; overflow-wrap: anywhere; }
 body[data-role=student] .student-dialog-footer { display: flex; justify-content: flex-end; gap: 12px; margin: 0; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--card); }
-body[data-role=student] .student-dialog-footer button { min-height: 44px; margin: 0; }
+body[data-role=student] .student-dialog-footer button { min-height: 36px; margin: 0; }
 body[data-role=student] .student-dialog-body label { margin: 0 0 16px; font-size: var(--workspace-text); }
 body[data-role=student] .student-dialog-body p { line-height: 1.55; }
 body[data-role=student] .student-dialog-body .editor-error:empty { display: none; }
@@ -965,7 +965,7 @@ body[data-role=student] .proposal-row > .proposal-remove:hover {
   border-color: #d22701;
 }
 body[data-role=student] .proposal-ingredient-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-body[data-role=student] .proposal-ingredient-actions > button { width: auto; margin: 0; padding: 8px 14px; min-height: 44px; font-size: var(--workspace-text); }
+body[data-role=student] .proposal-ingredient-actions > button { width: auto; margin: 0; padding: 8px 14px; min-height: 36px; font-size: var(--workspace-text); }
 body[data-role=student] .proposal-ingredient-actions > button + button { background: transparent; }
 body[data-role=student] .proposal-form > p:empty { display: none; }
 @media (min-width: 1024px) {
@@ -1228,7 +1228,7 @@ body[data-role=student] :where(strong, b) { font-size: var(--workspace-text); }
 /* Compact batch context; allocated meals live in a bounded dialog. */
 body[data-role=student] #shopping .shopping-detail-heading { justify-content: flex-start; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 4px; }
 body[data-role=student] #shopping .shopping-detail-heading h2 { flex: 0 1 auto; }
-body[data-role=student] #shopping .shopping-detail-heading > button { min-height: 40px; padding: 6px 10px; }
+body[data-role=student] #shopping .shopping-detail-heading > button { min-height: 36px; padding: 6px 10px; }
 body[data-role=student] #shopping .shopping-batch-context { gap: 4px 16px; }
 body[data-role=student] #shopping button.shopping-allocation { min-height: 40px; padding: 6px 0; margin: 0; background: transparent; font-size: var(--workspace-secondary); }
 body[data-role=student] .shopping-meals-dialog #shopping-allocated-meals { display: grid; grid-template-columns: minmax(0,1fr); margin: 0; padding: 0; list-style: none; max-height: none; overflow: visible; gap: 8px; }
@@ -2288,7 +2288,7 @@ body[data-role=student] .planner-preview .preview-meal-heading > span {
   white-space: nowrap;
 }
 @media(max-width:780px){
-  body[data-role=student] #menus .planner-preview .preview-dish > button { min-height: 40px; }
+  body[data-role=student] #menus .planner-preview .preview-dish > button { min-height: 36px; }
 }
 
 /* Preview Heading: Full width, clean, appetizing presentation */
@@ -13745,7 +13745,7 @@ body[data-role=student] .catalog-filter-controls > :is(select, .custom-select-wr
   min-width: 0;
 }
 body[data-role=student] .catalog-filter-controls > select { padding: 0 10px; }
-body[data-role=student] .catalog-filter-controls > button { min-height: 44px; white-space: nowrap; }
+body[data-role=student] .catalog-filter-controls > button { min-height: 36px; white-space: nowrap; }
 
 body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) {
   display: grid;
@@ -14338,7 +14338,7 @@ body[data-role=student] dialog.profile-dialog .pantry-empty-item input[type=chec
 .pantry-setup-footer p { flex: 1 1 220px; min-width: 0; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .pantry-setup-footer button { max-width: 100%; white-space: normal; }
 .pantry-setup-question .editor-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.pantry-setup-question .editor-actions button { min-width: 0; min-height: 44px; white-space: normal; line-height: 1.4; }
+.pantry-setup-question .editor-actions button { min-width: 0; min-height: 36px; white-space: normal; line-height: 1.4; }
 @media (max-width: 480px) {
   .pantry-setup-footer > button { width: 100%; }
   .pantry-setup-question .editor-actions { grid-template-columns: 1fr; }

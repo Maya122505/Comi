@@ -365,7 +365,7 @@ body[data-role=student] .home-grid { grid-template-columns: minmax(0, 1fr); }
 .proposal-form > .editor-actions button { white-space: nowrap; }
 #student-catalog-pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 #student-catalog-pagination span { color: var(--muted); font-size: var(--workspace-text); font-weight: 650; }
-#student-catalog-pagination button { min-height: 40px; }
+#student-catalog-pagination button { min-height: 36px; }
 
 /* Role-specific shell; student navigation remains unchanged. */
 .header-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
