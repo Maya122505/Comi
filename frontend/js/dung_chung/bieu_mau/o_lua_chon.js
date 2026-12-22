@@ -1,4 +1,4 @@
-import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261222-polish';
+import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261222-clean-v2';
 
 // Comi Custom Select / Dropdown Component
 // Synchronizes 100% with native <select> while providing modern warm Comi dropdown UI.

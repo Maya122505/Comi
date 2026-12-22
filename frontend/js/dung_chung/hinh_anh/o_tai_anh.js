@@ -1,5 +1,5 @@
-import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261222-polish';
-import { bieu_tuong } from './bieu_tuong.js?v=20261222-polish';
+import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261222-clean-v2';
+import { bieu_tuong } from './bieu_tuong.js?v=20261222-clean-v2';
 function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',

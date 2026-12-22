@@ -965,6 +965,76 @@ body:is([data-role=student], [data-role=admin]) .main-nav a:hover {
   background: var(--soft) !important;
 }
 
+/* ─── Final Consistency Overrides (Colors, Buttons, Profile Alignment, Search Box) ─── */
+body[data-role=student] #main-content :is(
+  .guide-banner-text h3,
+  .home-showcase-heading,
+  .home-showcase-heading span,
+  .profile-stat-number,
+  .profile-stat-empty,
+  .profile-stat-text strong
+) {
+  color: var(--ink) !important;
+}
+
+body[data-role=student] #main-content :is(
+  .guide-banner-text p,
+  .profile-card p,
+  .profile-card-body p,
+  .profile-stat-text,
+  .profile-stat-diet,
+  .profile-stat-avoid
+) {
+  color: var(--muted) !important;
+}
+
+body[data-role=student] .profile-card button,
+body[data-role=student] .profile-card.profile-needs-setup button {
+  align-self: start !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .auth-secondary,
+  .soft-link,
+  .catalog-header-actions button:not(.auth-primary),
+  .catalog-filter-chip
+) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .auth-secondary,
+  .soft-link,
+  .catalog-header-actions button:not(.auth-primary),
+  .catalog-filter-chip
+):hover:not(:disabled) {
+  background: var(--soft) !important;
+  border-color: #d1d5db !important;
+  color: var(--ink) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-filter-chip.is-active,
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-filter-chip[aria-pressed="true"] {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border-color: var(--primary) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
+  color: var(--primary) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .search-input-box input {
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(
   small, .eyebrow, .budget-label, .kpi-sub, .field-hint, .admin-state,
   [class*="badge"], [class*="pill"], [class*="tag"], .pantry-chip, .pantry-quick-chip

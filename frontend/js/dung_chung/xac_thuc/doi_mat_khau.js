@@ -1,9 +1,9 @@
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
-} from '../ket_noi/yeu_cau_api.js?v=20261222-polish';
-import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-polish';
-import { tao_phan_tu } from '../khung_trang/thanh_phan.js?v=20261222-polish';
+} from '../ket_noi/yeu_cau_api.js?v=20261222-clean-v2';
+import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-clean-v2';
+import { tao_phan_tu } from '../khung_trang/thanh_phan.js?v=20261222-clean-v2';
 
 export function mo_hop_thoai_doi_mat_khau(phien) {
   if (!phien?.csrfToken) return;
