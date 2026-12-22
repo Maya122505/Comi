@@ -3,6 +3,7 @@ import {
   lay_thong_bao_xac_thuc,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-v2';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-v2';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-eye-toggle';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-v2';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangXacThuc extends TrangCoSo {
   constructor(
@@ -73,9 +74,13 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
     trang.vung_chua_noi_dung.innerHTML = `<section class="card auth-card"><h2>${dang_ky ? 'Tạo tài khoản' : 'Đăng nhập'}</h2><p class="auth-copy">${dang_ky ? 'Tạo tài khoản mới để lưu hồ sơ và thực đơn tuần.' : 'Nhập email và mật khẩu để tiếp tục.'}</p><form id="auth-form">
       ${dang_ky ? '<label>Họ tên<input name="hoTen" autocomplete="name" required maxlength="200"></label>' : ''}
       <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@example.com" autocapitalize="none" spellcheck="false" required maxlength="255"></label>
-      <label>Mật khẩu<input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="15" aria-describedby="password-help"' : ''}></label>
+      <label>Mật khẩu
+        <span class="auth-password-wrap">
+          <input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="15" aria-describedby="password-help"' : ''}>
+          <button type="button" id="show-password" class="auth-eye-btn" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">${bieu_tuong('eye', 'feature-icon')}</button>
+        </span>
+      </label>
       ${dang_ky ? '<p class="auth-copy" id="password-help">Mật khẩu dài từ 15 đến 128 ký tự; có thể dùng cụm từ dễ nhớ.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>' : ''}
-      <label class="auth-checkbox"><input type="checkbox" id="show-password">Hiện mật khẩu</label>
       ${!dang_ky ? '<p class="auth-forgot-row"><button type="button" id="forgot-password-btn" class="auth-text-link">Quên mật khẩu?</button></p>' : ''}
       <p id="auth-message" role="${loi ? 'alert' : 'status'}" aria-live="polite"></p>
       <button class="auth-primary" type="submit">${dang_ky ? 'Đăng ký' : 'Đăng nhập'}</button>
@@ -104,15 +109,20 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
         }
       });
     });
-    trang.vung_chua_noi_dung
-      .querySelector('#show-password')
-      .addEventListener('change', (su_kien) => {
-        bieu_mau
-          .querySelectorAll('[name="password"], [name="confirmPassword"]')
-          .forEach((o_nhap) => {
-            o_nhap.type = su_kien.target.checked ? 'text' : 'password';
-          });
-      });
+    const nut_mat = trang.vung_chua_noi_dung.querySelector('#show-password');
+    nut_mat?.addEventListener('click', () => {
+      const dang_hien = nut_mat.getAttribute('aria-pressed') === 'true';
+      const tiep_theo = !dang_hien;
+      nut_mat.setAttribute('aria-pressed', String(tiep_theo));
+      nut_mat.setAttribute('aria-label', tiep_theo ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+      nut_mat.title = tiep_theo ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+      nut_mat.innerHTML = bieu_tuong(tiep_theo ? 'eye_off' : 'eye', 'feature-icon');
+      bieu_mau
+        .querySelectorAll('[name="password"], [name="confirmPassword"]')
+        .forEach((o_nhap) => {
+          o_nhap.type = tiep_theo ? 'text' : 'password';
+        });
+    });
     trang.vung_chua_noi_dung.querySelector('#forgot-password-btn')?.addEventListener('click', () => {
       const danh_gia = trang.vung_chua_noi_dung.querySelector('#auth-message');
       danh_gia.setAttribute('role', 'status');

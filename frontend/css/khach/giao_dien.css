@@ -88,8 +88,8 @@ body[data-role=guest] .auth-copy {
 
 body[data-role=guest] .auth-card form {
     display: grid;
-    gap: 16px;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 18px;
 }
 
 body[data-role=guest] .auth-card label {
@@ -101,11 +101,45 @@ body[data-role=guest] .auth-card label {
 
 body[data-role=guest] .auth-card input:not([type=checkbox]) {
     font-size: var(--workspace-text);
-    min-height: 44px;
-    padding: 10px 12px;
-    border-radius: 10px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 8px;
     border: 1px solid var(--line);
     background: var(--card);
+}
+
+body[data-role=guest] .auth-password-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+body[data-role=guest] .auth-password-wrap input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+body[data-role=guest] .auth-eye-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+}
+
+body[data-role=guest] .auth-eye-btn:hover {
+    background: var(--soft);
+    color: var(--ink);
 }
 body[data-role=guest] .auth-card input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
@@ -118,7 +152,8 @@ body[data-role=guest] .auth-card .auth-primary {
 }
 
 body[data-role=guest] .auth-forgot-row {
-    margin: -4px 0 0;
+    margin: -4px 0 2px;
+    text-align: right;
 }
 
 body[data-role=guest] .auth-text-link {
