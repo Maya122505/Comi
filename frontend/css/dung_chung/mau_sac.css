@@ -582,10 +582,10 @@ body[data-role=student] .planner-quick .quick-selected-badge {
 }
 
 body[data-role=student] .planner-quick .quick-preset-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
 }
 
 body[data-role=student] .planner-quick .quick-chip {
@@ -688,29 +688,31 @@ body[data-role=student] .planner-quick .editor-actions {
   border-top: 1px solid var(--line);
 }
 
+body[data-role=student] #planning-profile.planning-profile-badges {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
+  gap: 8px 16px !important;
+  padding: 10px 0 !important;
+  border-top: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+}
 body[data-role=student] #planning-profile .profile-badge {
   display: flex !important;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  min-height: 34px;
+  min-height: 28px;
   box-sizing: border-box;
-  padding: 6px 10px !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 8px !important;
-  background: var(--card) !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 550 !important;
   line-height: 1.4 !important;
   white-space: normal;
-}
-body[data-role=student] #planning-profile.planning-profile-badges {
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 6px !important;
 }
 body[data-role=student] #planning-profile .profile-badge strong {
   flex: 0 0 auto;
@@ -1806,5 +1808,26 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(.soft-link, .h
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 20px !important;
     align-items: start !important;
+  }
+}
+
+/* 17. Dàn ngang toàn bộ phần Lập thực đơn trước khi xem trước */
+body[data-role=student] #main-content .planner-quick .planning-title-area {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+body[data-role=student] #main-content .planner-quick .planning-priority-toggles {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)) !important;
+  gap: 10px !important;
+}
+@media (min-width: 900px) {
+  body[data-role=student] #main-content .planner-quick .planning-day {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
