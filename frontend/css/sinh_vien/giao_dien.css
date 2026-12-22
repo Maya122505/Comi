@@ -4365,13 +4365,13 @@ body[data-role=student] .home-showcase-card:hover {
 }
 body[data-role=student] .home-showcase-img-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 10 !important;
   overflow: hidden;
-  background: var(--soft);
+  background: transparent !important;
 }
 body[data-role=student] .home-showcase-img {
   width: 100%;
-  height: 100%;
+  height: 100% !important;
   object-fit: cover;
   display: block;
   transition: transform 0.35s ease;
@@ -11568,12 +11568,17 @@ body[data-role=student] .shopping-split-box {
   background: var(--card) !important;
   border-color: var(--line) !important;
 }
-body[data-role=student] .dish-photo,
-body[data-role=student] .home-showcase-img {
+body[data-role=student] .dish-photo {
   aspect-ratio: 16 / 10 !important;
   object-fit: cover !important;
   width: 100% !important;
   height: auto !important;
+}
+body[data-role=student] .home-showcase-img {
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 body[data-role=student] .menu-dish-photo,
 body[data-role=student] .preview-dish-photo {
@@ -13755,17 +13760,17 @@ body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) :is(.cata
   margin: 0 !important;
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls {
-  grid-template-columns: minmax(0, 1fr) minmax(100px, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 100%;
   max-width: 520px;
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) :is(
   .catalog-header-actions button, .catalog-search-btn, .catalog-filter-chip, .custom-select-trigger
 ) {
-  min-height: 44px !important;
-  padding-inline: 10px;
+  min-height: 36px !important;
+  padding-inline: 12px;
   border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   background: var(--nav-surface) !important;
   color: var(--ink) !important;
   box-shadow: none !important;
