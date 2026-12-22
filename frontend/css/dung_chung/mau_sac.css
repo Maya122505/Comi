@@ -1644,3 +1644,34 @@ body:is([data-role=student], [data-role=admin]) dialog :is(.swap-option, .quick-
   background: var(--soft-alt) !important;
   padding: 12px 14px !important;
 }
+
+/* 13. Đồng bộ màn hình Khách / Đăng nhập / Đăng ký (data-role=guest) */
+body[data-role=guest] #main-content :is(.card, .auth-card) {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.16) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 32px -6px rgba(20, 10, 10, 0.09), 0 2px 8px -2px rgba(224, 27, 36, 0.05) !important;
+}
+body[data-role=guest] #main-content .auth-primary {
+  border-radius: 999px !important;
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(224, 27, 36, 0.28) !important;
+}
+body[data-role=guest] #main-content :is(.auth-secondary, .auth-tabs button) {
+  border-radius: 999px !important;
+}
+body[data-role=guest] #main-content .auth-tabs button[aria-selected="true"] {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(224, 27, 36, 0.24) !important;
+}
+body[data-role=guest] #main-content input:not([type=checkbox], [type=radio]) {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.22) !important;
+  border-radius: 12px !important;
+}
+body[data-role=guest] #main-content input:not([type=checkbox], [type=radio]):focus {
+  outline: 1.5px solid var(--primary) !important;
+  outline-offset: 0 !important;
+}
