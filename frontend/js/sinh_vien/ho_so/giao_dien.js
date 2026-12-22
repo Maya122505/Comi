@@ -1,5 +1,5 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-layout';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-hero-recipe-ui';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
 function giao_dien_ho_so() {
   const cac_muc = [
     ['menu', 'Ngân sách mỗi tuần', 'Mức chi dự kiến cho các bữa tự nấu.'],

@@ -2,9 +2,9 @@ import {
   yeu_cau_du_lieu,
   yeu_cau_xac_thuc,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-layout';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-layout';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-layout';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-hero-recipe-ui';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-hero-recipe-ui';
 
 const dinh_dang_tien = (v) => `${Math.round(Number(v || 0)).toLocaleString('vi-VN')} VNĐ`;
 

@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
 function giao_dien_trang_chu() {
   return `<header class="home-intro">
     <div class="home-intro-left">
@@ -6,6 +6,19 @@ function giao_dien_trang_chu() {
     </div>
   </header>
   <section id="home-guide-banner" class="home-guide-banner card" hidden aria-live="polite"></section>
+  <section class="home-hero-banner" aria-label="Gợi ý hôm nay">
+    <div class="home-hero-content">
+      <span class="home-hero-kicker">Cơm nhà mỗi ngày</span>
+      <h2>Nấu ngon, đủ chất, vừa túi tiền</h2>
+      <div class="home-hero-actions">
+        <a href="#/menu?open=plan" class="home-hero-cta">Lập thực đơn</a>
+        <a href="#/dishes" class="home-hero-sub-cta">Kho món</a>
+      </div>
+    </div>
+    <div class="home-hero-visual">
+      <img src="/assets/dishes/thit-kho-tieu.jpg" alt="Món ăn gợi ý Comi" loading="lazy">
+    </div>
+  </section>
   <section class="home-budget-panel card">
     <div class="home-budget-item home-budget-primary" id="home-today-estimate-box">
       <span class="budget-label">Dự toán hôm nay</span>

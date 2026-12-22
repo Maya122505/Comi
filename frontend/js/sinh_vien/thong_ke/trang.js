@@ -1,18 +1,18 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-hero-recipe-ui';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-layout';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-layout';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-hero-recipe-ui';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-hero-recipe-ui';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
-} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-layout';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-layout';
-import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-clean-layout';
-import { hien_thi_gamification } from './wrapped.js?v=20261222-clean-layout';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-layout';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-layout';
+} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-hero-recipe-ui';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-hero-recipe-ui';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-hero-recipe-ui';
+import { hien_thi_gamification } from './wrapped.js?v=20261222-hero-recipe-ui';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-hero-recipe-ui';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-hero-recipe-ui';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;
