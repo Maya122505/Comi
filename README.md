@@ -69,11 +69,12 @@ Lưu biến môi trường và triển khai commit mới nhất của nhánh `ma
 - **URL ứng dụng live:** `https://comi-1.onrender.com/`
 - **Kho mã nguồn & Auto-deploy:** `https://github.com/Maya122505/Comi` (nhánh `master`; Auto-Deploy phụ thuộc cài đặt của service trên Render, chưa kiểm tra Dashboard trong lượt dọn 03/12/2026).
 - **Cấu hình container (`Dockerfile`):**
-  - Base image `python:3.13-slim`, cài `requirements.firebase.txt` và chỉ copy backend runtime cùng frontend. Không cần Microsoft ODBC Driver hoặc Alembic trong image production.
+  - Base image `python:3.13-slim`, cài `requirements.firebase.txt` và chỉ copy backend runtime cùng frontend. OCR hóa đơn dùng RapidOCR 3.10.1 và ONNX Runtime CPU 1.32.0. Không cần Microsoft ODBC Driver hoặc Alembic trong image production.
   - Chạy `APP_ENV=production` với lệnh:
     `uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'`
 - **Cấu hình biến môi trường trên Render:**
-  - `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET`, `COMI_UPLOAD_DIR` được cấu hình trực tiếp trong Render Dashboard (không lưu secret trong Git).
+  - `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `COMI_AUTH_SECRET`, `COMI_PREVIEW_SECRET` được cấu hình trực tiếp trong Render Dashboard (không lưu secret trong Git).
+  - Có thể dùng `GOOGLE_APPLICATION_CREDENTIALS=/etc/secrets/firebase.json` khi lưu toàn bộ JSON trong Render Secret Files. Ảnh upload mới được lưu trong Firestore `uploaded_images` bằng mã băm nội dung, chia phần khi ảnh lớn; `COMI_UPLOAD_DIR` chỉ hỗ trợ ảnh local cũ và chế độ SQL.
 - **Duy trì trạng thái hoạt động (Render Free):**
   - `GET /api/health` chỉ kiểm tra tiến trình còn hoạt động, không kiểm tra Database. Cấu hình cron ping và gói dịch vụ hiện tại chưa được xác minh trong lượt này; không bảo đảm thời gian tải dữ liệu nghiệp vụ.
 

@@ -1,7 +1,7 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
@@ -13,27 +13,23 @@ import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+} from '../de_xuat_mon/trang.js?v=20261222-theme-icons';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-unify';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
   TOI: 'Tối',
 };
-function tao_phan_tu(the, van_ban, lop_css) {
-  const phan_tu = document.createElement(the);
-  if (van_ban !== undefined) phan_tu.textContent = van_ban;
-  if (lop_css) phan_tu.className = lop_css;
-  return phan_tu;
-}
 function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
   return `${bieu_tuong(ky_hieu, 'catalog-action-icon')}<span class="catalog-action-label">${nhan}</span>`;
 }
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangKhoMonAn {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangKhoMonAn extends TrangCoSo {
   constructor(vung_chua, tham_so = new URLSearchParams(), phien_da_xac_minh) {
-    this.vung_chua = vung_chua;
+    super(vung_chua, phien_da_xac_minh);
     this.tham_so = tham_so;
     this.phien_da_xac_minh = phien_da_xac_minh;
   }
@@ -52,7 +48,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       <option value="CAN_BANG">Cân bằng</option>
       <option value="HEALTHY">Healthy</option>
     </select>
-    <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false"><span class="catalog-favorite-heart" aria-hidden="true">♥</span> Yêu thích</button>
+    <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">${bieu_tuong('heart', 'catalog-favorite-heart feature-icon')} Yêu thích</button>
     <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false">Món riêng</button>
   </div><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
     trang.trang_thai = trang.vung_chua.querySelector('#student-catalog-status');

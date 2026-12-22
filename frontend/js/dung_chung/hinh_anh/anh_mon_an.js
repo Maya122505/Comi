@@ -279,16 +279,3 @@ function _lay_anh_nguyen_lieu_raw(ten = '', nhom_ten = '', dbUrl = '') {
   return '/assets/ingredients/default-ingredient.jpg';
 }
 export { lay_anh_nguyen_lieu };
-function lay_bieu_tuong_nhom(nhom_ten = '') {
-  const g = (nhom_ten || '').trim().toLowerCase();
-  if (g.includes('thịt')) return '🥩';
-  if (g.includes('thủy') || g.includes('hải sản') || g.includes('cá')) return '🐟';
-  if (g.includes('rau') || g.includes('củ') || g.includes('nấm')) return '🥦';
-  if (g.includes('trứng')) return '🥚';
-  if (g.includes('đậu') || g.includes('hạt')) return '🫘';
-  if (g.includes('ngũ cốc') || g.includes('gạo') || g.includes('tinh bột')) return '🌾';
-  if (g.includes('gia vị') || g.includes('dầu')) return '🧂';
-  if (g.includes('sữa')) return '🥛';
-  return '🥕';
-}
-export { lay_bieu_tuong_nhom };

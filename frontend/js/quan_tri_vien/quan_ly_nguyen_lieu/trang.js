@@ -5,7 +5,7 @@ import {
   tieu_de_quan_tri,
   thong_bao_quan_tri,
   cai_dat_lua_chon,
-} from '../dung_chung/giao_dien.js?v=20261217-rc1';
+} from '../dung_chung/giao_dien.js?v=20261222-theme-icons';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
@@ -17,19 +17,19 @@ import {
   cai_dat_kiem_tra_truong,
   kiem_tra_truong,
 } from '../../dung_chung/bieu_mau/kiem_tra.js?v=20261217-rc1';
-import {
-  lay_anh_nguyen_lieu,
-  lay_bieu_tuong_nhom,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+import { lay_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261222-theme-icons';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 function gia_van_ban(gia_tri) {
   const [phan_nguyen, phan_le] = String(gia_tri).split('.');
   const tail = (phan_le || '').replace(/0+$/, '');
   return new Intl.NumberFormat('vi-VN').format(BigInt(phan_nguyen)) + (tail ? ',' + tail : '');
 }
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangQuanLyNguyenLieu {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangQuanLyNguyenLieu extends TrangCoSo {
   constructor(vung_chua, phien_da_xac_minh) {
+    super(vung_chua, phien_da_xac_minh);
     this.vung_chua = vung_chua;
     this.phien_da_xac_minh = phien_da_xac_minh;
   }
@@ -611,6 +611,7 @@ function gia_van_ban(gia_tri) {
     trang.vung_chua.append(dlg);
     dlg.onclose = () => dlg.remove();
     dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    sap_xep_hop_thoai(dlg, { size: 'compact' });
     const form = dlg.querySelector('form');
     form.onsubmit = async (e) => {
       e.preventDefault();
@@ -655,6 +656,7 @@ function gia_van_ban(gia_tri) {
     trang.vung_chua.append(dlg);
     dlg.onclose = () => dlg.remove();
     dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    sap_xep_hop_thoai(dlg);
     const statusEl = dlg.querySelector('#pr-status');
     const listEl = dlg.querySelector('#pr-list');
     const fmt = (v) => new Intl.NumberFormat('vi-VN').format(Number(v || 0));

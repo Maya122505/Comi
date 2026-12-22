@@ -7,15 +7,16 @@ import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from './cong_thuc.js?v=20261217-rc1';
-import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261217-rc1';
+} from './cong_thuc.js?v=20261222-theme-icons';
+import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-theme-icons';
 import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261217-rc1';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-theme-icons';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -57,7 +58,7 @@ function hien_thuc_don_thong_bao_noi(thong_bao) {
   thuc_don_thong_bao_noi_bo_hen_gio = setTimeout(() => thong_bao_noi.remove(), 4000);
 }
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-export class TrangThucDon {
+export class TrangThucDon extends TrangCoSo {
   constructor(
     vung_chua,
     ban_dau_bat_dau = '',
@@ -491,7 +492,7 @@ export class TrangThucDon {
                 : 'is-under';
         nutBar.innerHTML = `
           <div class="menu-day-nutrition-top">
-            <span class="menu-day-cal">🔥 <strong>${nut.calo.toLocaleString('vi-VN')}</strong>${targetCal ? ` / ${targetCal.toLocaleString('vi-VN')}` : ''} kcal <small>(1 người)</small></span>
+            <span class="menu-day-cal">${bieu_tuong('flame', 'feature-icon is-accent')} <strong>${nut.calo.toLocaleString('vi-VN')}</strong>${targetCal ? ` / ${targetCal.toLocaleString('vi-VN')}` : ''} kcal <small>(1 người)</small></span>
             <span class="menu-day-macros">Đạm <strong>${nut.dam}g</strong> · Tinh bột <strong>${nut.tinhBot}g</strong> · Béo <strong>${nut.chatBeo}g</strong></span>
           </div>
           ${
@@ -1029,7 +1030,7 @@ export class TrangThucDon {
               yeu_thich_nut.type = 'button';
               const la_yeu_thich = trang.yeu_thich_tap.has(mon_an.maMon);
               yeu_thich_nut.className = 'dish-fav-inline' + (la_yeu_thich ? ' is-fav' : '');
-              yeu_thich_nut.textContent = la_yeu_thich ? '♥' : '♡';
+              yeu_thich_nut.innerHTML = bieu_tuong('heart', 'feature-icon');
               yeu_thich_nut.setAttribute('aria-pressed', String(la_yeu_thich));
               yeu_thich_nut.setAttribute(
                 'aria-label',
@@ -1045,7 +1046,7 @@ export class TrangThucDon {
                   trang.yeu_thich_tap = new Set(phan_hoi.favorites || []);
                   const hien_tai_yeu_thich = trang.yeu_thich_tap.has(mon_an.maMon);
                   yeu_thich_nut.classList.toggle('is-fav', hien_tai_yeu_thich);
-                  yeu_thich_nut.textContent = hien_tai_yeu_thich ? '♥' : '♡';
+                  yeu_thich_nut.setAttribute('aria-label', hien_tai_yeu_thich ? `Bỏ yêu thích ${mon_an.tenMon}` : `Yêu thích ${mon_an.tenMon}`);
                   yeu_thich_nut.setAttribute('aria-pressed', String(hien_tai_yeu_thich));
                   trang.danh_gia.textContent = phan_hoi.message || '';
                 } catch {
@@ -1137,6 +1138,7 @@ export class TrangThucDon {
     trang.vung_chua.append(dlg);
     dlg.onclose = () => dlg.remove();
     dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    sap_xep_hop_thoai(dlg, { size: 'compact' });
     const form = dlg.querySelector('form');
     form.onsubmit = async (e) => {
       e.preventDefault();
@@ -1171,7 +1173,7 @@ export class TrangThucDon {
     const dlg = document.createElement('dialog');
     dlg.className = 'profile-dialog';
     dlg.innerHTML = `
-      <h2>🌟 Thực đơn tuần cộng đồng</h2>
+      <h2>${bieu_tuong('star', 'feature-icon is-accent')} Thực đơn tuần cộng đồng</h2>
       <p id="cm-status" class="auth-copy" role="status">Đang tải…</p>
       <div id="cm-list" class="personal-price-list"></div>
       <div class="profile-dialog-actions">
@@ -1181,6 +1183,7 @@ export class TrangThucDon {
     trang.vung_chua.append(dlg);
     dlg.onclose = () => dlg.remove();
     dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    sap_xep_hop_thoai(dlg);
     const statusEl = dlg.querySelector('#cm-status');
     const listEl = dlg.querySelector('#cm-list');
     const fmt = (v) => `${new Intl.NumberFormat('vi-VN').format(Number(v || 0))} VNĐ`;

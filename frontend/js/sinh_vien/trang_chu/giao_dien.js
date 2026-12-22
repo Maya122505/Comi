@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 function giao_dien_trang_chu() {
   return `<header class="home-intro">
     <div class="home-intro-left">
@@ -50,25 +50,27 @@ function giao_dien_trang_chu() {
   </section>
 
   <!-- Đột phá 8: Popup Dùng đồ sẵn trong tủ lạnh -->
-  <dialog class="pantry-dialog" id="pantry-dialog">
-    <div class="pantry-dialog-inner">
-      <div class="pantry-dialog-header">
+  <dialog class="profile-dialog pantry-dialog" id="pantry-dialog">
+    <div class="student-dialog-frame pantry-dialog-inner">
+      <div class="student-dialog-header pantry-dialog-header">
         <div class="pantry-dialog-title-group">
           <span class="pantry-dialog-icon">${bieu_tuong('fridge')}</span>
           <h2>Dùng đồ sẵn trong tủ lạnh</h2>
         </div>
-        <button type="button" class="pantry-close" id="pantry-close" aria-label="Đóng">✕</button>
+        <button type="button" class="student-dialog-close pantry-close" id="pantry-close" aria-label="Đóng cửa sổ">${bieu_tuong('close', 'feature-icon')}</button>
       </div>
-      <p class="pantry-hint">Lưu nguyên liệu còn sẵn (đồ quê gửi, đồ dư trong tủ lạnh) để Comi ưu tiên gợi ý món khi lập thực đơn:</p>
-      <div class="pantry-actions">
-        <button type="button" class="auth-primary" id="pantry-search">Tìm món phù hợp</button>
-      </div>
-      <div class="pantry-results" id="pantry-results" hidden>
-        <div class="pantry-results-head">
-          <p class="pantry-results-title">Món phù hợp từ kho Comi:</p>
-          <button type="button" class="pantry-results-close" id="pantry-results-close">Thu gọn</button>
+      <div class="student-dialog-body">
+        <p class="pantry-hint">Lưu nguyên liệu còn sẵn (đồ quê gửi, đồ dư trong tủ lạnh) để Comi ưu tiên gợi ý món khi lập thực đơn:</p>
+        <div class="pantry-actions">
+          <button type="button" class="auth-primary" id="pantry-search">Tìm món phù hợp</button>
         </div>
-        <div id="pantry-results-list"></div>
+        <div class="pantry-results" id="pantry-results" hidden>
+          <div class="pantry-results-head">
+            <p class="pantry-results-title">Món phù hợp từ kho Comi:</p>
+            <button type="button" class="pantry-results-close" id="pantry-results-close">Thu gọn</button>
+          </div>
+          <div id="pantry-results-list"></div>
+        </div>
       </div>
     </div>
   </dialog>`;

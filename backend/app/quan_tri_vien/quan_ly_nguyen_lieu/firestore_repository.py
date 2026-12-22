@@ -9,14 +9,15 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
 from backend.app.dung_chung.firebase import legacy_document_id, transaction_snapshot
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError, DichVuXacThuc
 
 
-class FirestoreIngredientCatalogRepository:
+class FirestoreIngredientCatalogRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     @staticmethod
     def _token(result):

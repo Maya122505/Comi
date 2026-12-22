@@ -3150,11 +3150,6 @@ body[data-role=admin] .demand-title {
   margin: 0 0 4px !important;
 }
 
-body[data-role=admin] .demand-sub {
-  font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
-  margin: 0 !important;
-}
 
 body[data-role=admin] .demand-table-wrap {
   width: 100% !important;
@@ -3701,10 +3696,6 @@ body[data-role=admin] .dropzone-action-btn.remove-btn:hover {
    UNIFIED CULINARY DESIGN SYSTEM (Admin Role)
    Inspired by Little Caesars & Modern Food App Design System
    ======================================================== */
-body[data-role=admin] {
-  background-color: var(--card) !important;
-  color: #2d241e !important;
-}
 
 /* Admin Cards: warm ivory elevation */
 body[data-role=admin] .card,

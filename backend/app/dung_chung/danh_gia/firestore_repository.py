@@ -2,11 +2,13 @@
 
 import datetime as dt
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.firebase import legacy_document_id
 
 
-class FirestoreFeedbackRepository:
+class FirestoreFeedbackRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
+        super().__init__(client)
         self.collection = client.collection("legacy_DanhGiaUngDung")
 
     def _document(self, account_id):

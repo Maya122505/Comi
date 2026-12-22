@@ -2,14 +2,8 @@ import {
   yeu_cau_du_lieu,
   hien_goi_y,
 } from '../ket_noi/yeu_cau_api.js?v=20261217-rc1';
-import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261217-rc1';
-
-function tao_phan_tu(the, van_ban, lop_css) {
-  const el = document.createElement(the);
-  if (van_ban !== undefined) el.textContent = van_ban;
-  if (lop_css) el.className = lop_css;
-  return el;
-}
+import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { tao_phan_tu } from '../khung_trang/thanh_phan.js?v=20261222-ui-unify';
 
 export function mo_hop_thoai_doi_mat_khau(phien) {
   if (!phien?.csrfToken) return;

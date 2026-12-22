@@ -7,6 +7,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.com_kem.com_kem import STAPLE_TYPES, ComKem
 from backend.app.dung_chung.cong_thuc.noi_dung import NoiDungCongThuc
 from backend.app.dung_chung.firebase import legacy_document_id
@@ -16,9 +17,9 @@ from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRep
 from backend.app.sinh_vien.thuc_don.dich_vu import DichVuThucDon
 
 
-class FirestoreMenuRepository:
+class FirestoreMenuRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def _owned(self, collection_name, account_id):
         rows = self.client.collection(collection_name).where(

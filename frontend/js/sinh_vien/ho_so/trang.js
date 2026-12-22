@@ -1,3 +1,4 @@
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
@@ -5,8 +6,9 @@ import {
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',
@@ -53,8 +55,9 @@ const dinh_dang_tien = (gia_tri) => {
     return 'Chưa thiết lập';
   }
 };
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangHoSo {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangHoSo extends TrangCoSo {
   constructor(vung_chua, phien, ho_so_san = null) {
+    super(vung_chua, phien);
     this.vung_chua = vung_chua;
     this.phien = phien;
     this.ho_so_san = ho_so_san;
@@ -241,7 +244,7 @@ const dinh_dang_tien = (gia_tri) => {
     the_sk.className = 'card profile-card';
     the_sk.innerHTML = `
       <div class="profile-card-head">
-        <h3>💧 Uống nước &amp; Cân nặng</h3>
+        <h3>${bieu_tuong('droplet', 'feature-icon is-accent')} Uống nước &amp; Cân nặng</h3>
         <button type="button" class="auth-primary" id="health-add-water">+1 ly nước</button>
       </div>
       <div id="health-tracker-body" class="auth-copy">Đang tải nhật ký sức khỏe…</div>
@@ -266,14 +269,14 @@ const dinh_dang_tien = (gia_tri) => {
               return `${x},${y}`;
             })
             .join(' ');
-          spark = `<svg class="health-sparkline" viewBox="0 0 200 44" width="200" height="44" aria-label="Biểu đồ xu hướng cân nặng"><polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="${coords}"/></svg>`;
+          spark = `<svg class="health-sparkline" viewBox="0 0 200 44" width="200" height="44" aria-label="Biểu đồ xu hướng cân nặng"><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="${coords}"/></svg>`;
         }
         const deltaTxt =
           h.weightDelta != null
             ? ` (${h.weightDelta > 0 ? '+' : ''}${h.weightDelta} kg)`
             : '';
         bodyEl.innerHTML = `
-          <p class="profile-summary-line">Hôm nay: <strong>💧 ${h.todayWater}/${h.waterTarget} ly</strong> · Cân nặng: <strong>${h.latestWeight != null ? `${h.latestWeight} kg${deltaTxt}` : 'Chưa ghi'}</strong></p>
+          <p class="profile-summary-line">Hôm nay: <strong>${bieu_tuong('droplet', 'feature-icon is-accent')} ${h.todayWater}/${h.waterTarget} ly</strong> · Cân nặng: <strong>${h.latestWeight != null ? `${h.latestWeight} kg${deltaTxt}` : 'Chưa ghi'}</strong></p>
           ${spark}
           <form id="health-weight-form" class="health-inline-form">
             <input type="number" step="0.1" min="25" max="250" name="canNang" placeholder="Ghi cân nặng (kg)" value="${h.latestWeight ?? ''}" aria-label="Cân nặng hôm nay (kg)">
@@ -399,7 +402,7 @@ const dinh_dang_tien = (gia_tri) => {
             <input type="number" min="0" step="1000" class="pp-input" value="${thoat_html(item.giaCaNhan ?? '')}" placeholder="${thoat_html(item.giaHieuLuc)}" aria-label="Giá cá nhân cho ${thoat_html(item.tenNguyenLieu)} (đ/${thoat_html(item.donViTinhGia)})">
             <button type="button" class="auth-primary pp-save">Lưu</button>
             <button type="button" class="auth-secondary pp-report" title="Gửi báo giá thị trường cho QTV">Báo giá</button>
-            ${item.daTuyChinh ? '<button type="button" class="auth-secondary pp-clear" title="Khôi phục giá hệ thống">✕</button>' : ''}
+            ${item.daTuyChinh ? `<button type="button" class="auth-secondary pp-clear" title="Khôi phục giá hệ thống" aria-label="Khôi phục giá hệ thống">${bieu_tuong('close', 'feature-icon')}</button>` : ''}
           </div>
         `;
         const inp = row.querySelector('.pp-input');

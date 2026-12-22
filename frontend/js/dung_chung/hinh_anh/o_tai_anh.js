@@ -1,4 +1,5 @@
-import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261217-rc1';
+import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261222-theme-icons';
+import { bieu_tuong } from './bieu_tuong.js?v=20261222-theme-icons';
 function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',
@@ -34,12 +35,7 @@ function tao_o_tai_anh_nguyen_lieu({
   rong_trang_thai.className = 'dropzone-empty-state';
   const iconCircle = document.createElement('div');
   iconCircle.className = 'dropzone-icon-circle';
-  iconCircle.innerHTML = `
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-      <circle cx="12" cy="13" r="4"/>
-    </svg>
-  `;
+  iconCircle.innerHTML = bieu_tuong('camera');
   const van_ban_nhom = document.createElement('div');
   van_ban_nhom.className = 'dropzone-text-group';
   van_ban_nhom.innerHTML = `
@@ -61,24 +57,11 @@ function tao_o_tai_anh_nguyen_lieu({
   const changeBtn = document.createElement('button');
   changeBtn.type = 'button';
   changeBtn.className = 'dropzone-action-btn change-btn';
-  changeBtn.innerHTML = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-      <path d="M3 3v5h5"/>
-      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-      <path d="M16 21v-5h5"/>
-    </svg>
-    <span>Đổi ảnh</span>
-  `;
+  changeBtn.innerHTML = `${bieu_tuong('repeat', 'feature-icon')}<span>Đổi ảnh</span>`;
   const xoa_nut = document.createElement('button');
   xoa_nut.type = 'button';
   xoa_nut.className = 'dropzone-action-btn remove-btn';
-  xoa_nut.innerHTML = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-    </svg>
-    <span>Bỏ ảnh</span>
-  `;
+  xoa_nut.innerHTML = `${bieu_tuong('trash', 'feature-icon')}<span>Bỏ ảnh</span>`;
   xem_truoc_cac_thao_tac.append(changeBtn, xoa_nut);
   xem_truoc_trang_thai.append(xem_truoc_anh, xem_truoc_cac_thao_tac);
   dropzone.append(tep_o_nhap, rong_trang_thai, xem_truoc_trang_thai);

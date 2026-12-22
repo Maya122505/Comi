@@ -5,10 +5,11 @@ ENV PYTHONUNBUFFERED=1 \
     APP_ENV=production \
     COMI_STORAGE_BACKEND=firestore
 
-# Install system dependencies for HTTPS and health checks.
+# Install system dependencies for HTTPS, health checks and CPU OCR.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     ca-certificates \
+    libgomp1 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

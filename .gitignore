@@ -121,3 +121,10 @@ documentation/
 *.xlsx
 *.drawio
 /var/uploads/
+
+# Keep tests and one-off Firestore migration/verification scripts local only.
+backend/tests/
+backend/scripts_firestore/
+backend/migrate_*_firestore.py
+backend/verify_*_firestore.py
+scripts/

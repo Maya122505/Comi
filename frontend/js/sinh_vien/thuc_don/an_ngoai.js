@@ -1,16 +1,15 @@
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 function hoi_xac_nhan_vuot_ngan_sach(vung_chua, thong_bao) {
   return new Promise((resolve) => {
     document.querySelector('#eatout-budget-dialog')?.remove();
     const hop_thoai = document.createElement('dialog');
     hop_thoai.id = 'eatout-budget-dialog';
-    hop_thoai.className = 'eatout-confirm-dialog';
+    hop_thoai.className = 'profile-dialog eatout-confirm-dialog';
     hop_thoai.innerHTML = `
-      <div class="eatout-confirm-head">
-        <h3>Vượt ngân sách dự kiến</h3>
-      </div>
+      <h2>Vượt ngân sách dự kiến</h2>
       <p class="eatout-confirm-msg"></p>
-      <div class="eatout-confirm-actions">
+      <div class="editor-actions">
         <button type="button" class="auth-secondary" data-action="cancel">Hủy</button>
         <button type="button" class="auth-primary" data-action="confirm">Vẫn lưu</button>
       </div>
@@ -32,6 +31,7 @@ function hoi_xac_nhan_vuot_ngan_sach(vung_chua, thong_bao) {
       if (e.target === hop_thoai) finish(false);
     });
     (vung_chua?.closest?.('main') || document.body).append(hop_thoai);
+    sap_xep_hop_thoai(hop_thoai, { size: 'compact' });
     hop_thoai.showModal();
   });
 }

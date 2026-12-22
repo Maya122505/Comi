@@ -7,6 +7,7 @@ from decimal import Decimal
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.firebase import legacy_document_id
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 from backend.app.sinh_vien.gia_ca_nhan.dich_vu import REGION_PRESETS, DichVuGiaCaNhan
@@ -18,9 +19,9 @@ def _format_decimal(value):
     return str(number.to_integral_value() if number == number.to_integral_value() else number)
 
 
-class FirestorePersonalPriceRepository:
+class FirestorePersonalPriceRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
         self.collection = client.collection("legacy_GiaNguyenLieuCaNhan")
 
     def _document(self, account_id, ingredient_id):

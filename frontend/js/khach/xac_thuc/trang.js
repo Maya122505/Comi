@@ -3,11 +3,13 @@ import {
   lay_thong_bao_xac_thuc,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangXacThuc {
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangXacThuc extends TrangCoSo {
   constructor(
     vung_chua_noi_dung,
     { initialMode: ban_dau_che_do = 'login', verifiedSession: phien_da_xac_minh } = {},
   ) {
+    super(vung_chua_noi_dung, phien_da_xac_minh);
     this.vung_chua_noi_dung = vung_chua_noi_dung;
     this.phien_da_xac_minh = phien_da_xac_minh;
     this.ban_dau_che_do = ban_dau_che_do;

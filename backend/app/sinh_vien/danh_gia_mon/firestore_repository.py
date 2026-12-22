@@ -4,15 +4,16 @@ import re
 
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.firebase import legacy_document_id
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError, DichVuXacThuc
 
 VALID_IMAGE = re.compile(r"^/uploads/[0-9a-f]{64}\.(jpg|png|webp)$")
 
 
-class FirestoreDishReviewRepository:
+class FirestoreDishReviewRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def _dish(self, dish_id):
         snapshot = self.client.collection("dishes").document(str(dish_id)).get()

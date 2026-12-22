@@ -1,4 +1,5 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-unify';
 import {
   hien_goi_y,
   yeu_cau_xac_thuc,
@@ -8,20 +9,15 @@ import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261222-theme-icons';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const mealLabels = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
   TOI: 'Tối',
 };
-function tao_phan_tu(the, van_ban, lop_css) {
-  const n = document.createElement(the);
-  if (van_ban !== undefined) n.textContent = van_ban;
-  if (lop_css) n.className = lop_css;
-  return n;
-}
 function tao_truong(nhan, the, ten, loai = 'text', bat_buoc = true) {
   const khung = tao_phan_tu('label', undefined);
   const textSpan = tao_phan_tu('span', nhan, 'field-label-text');
@@ -233,7 +229,7 @@ function mo_lich_su_de_xuat(vung_chua, onChecked, autoExpand = false, dich_mon_a
 }
 export { mo_lich_su_de_xuat };
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-export class TrangDeXuatMon {
+export class TrangDeXuatMon extends TrangCoSo {
   constructor(vung_chua, khi_san_sang = () => {}, phien_da_xac_minh) {
     this.vung_chua = vung_chua;
     this.khi_san_sang = khi_san_sang;
@@ -1233,7 +1229,7 @@ export class TrangDeXuatMon {
           trung_canh_bao.append(
             n(
               'p',
-              `💡 Nguyên liệu "${hien_co.tenNguyenLieu}" đã có sẵn trong kho! Bạn có thể chọn dùng ngay:`,
+              `Nguyên liệu "${hien_co.tenNguyenLieu}" đã có sẵn trong kho! Bạn có thể chọn dùng ngay:`,
             ),
             tao_nut(`Dùng "${hien_co.tenNguyenLieu}" từ kho`, () => {
               if (originCard && originCard.isConnected) {

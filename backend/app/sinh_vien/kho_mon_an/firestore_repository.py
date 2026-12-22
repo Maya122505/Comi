@@ -3,13 +3,14 @@
 import math
 import unicodedata
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 from backend.app.sinh_vien.kho_mon_an.dich_vu import PAGE_SIZE
 
 
-class FirestoreDishListRepository:
+class FirestoreDishListRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def list(self, account_id: int, query: str = "", page: int = 1):
         if type(account_id) is not int or account_id <= 0 or type(page) is not int or page <= 0:

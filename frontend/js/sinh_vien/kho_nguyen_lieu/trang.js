@@ -1,11 +1,12 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261217-rc1';
 import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
-import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const kho_nguyen_lieu_cac_tu_khoa = [
   'Trứng',
   'Đậu phụ',
@@ -24,7 +25,7 @@ const kho_nguyen_lieu_cac_tu_khoa = [
   'Nấm',
 ];
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-class TrangKhoNguyenLieu {
+class TrangKhoNguyenLieu extends TrangCoSo {
   constructor(vung_chua, phien = null, tham_so = new URLSearchParams()) {
     this.vung_chua = vung_chua;
     this.phien = phien;
@@ -95,7 +96,7 @@ class TrangKhoNguyenLieu {
       zwCard.innerHTML = `
         <div class="room-shopping-head">
           <div>
-            <h2>🍳 Tủ lạnh có gì nấu nấy</h2>
+            <h2>${bieu_tuong('fridge', 'feature-icon is-accent')} Tủ lạnh có gì nấu nấy</h2>
             <p class="auth-copy">Gợi ý món nấu được ngay từ đồ đang có &amp; ưu tiên giải cứu thực phẩm sắp hết hạn.</p>
           </div>
           <button type="button" class="auth-secondary" id="pantry-zw-refresh">Làm mới gợi ý</button>
@@ -118,21 +119,21 @@ class TrangKhoNguyenLieu {
           const renderGroup = (title, list, isReady) => {
             if (!list.length) return '';
             return `<div class="zw-group">
-              <h3>${title} (${list.length})</h3>
+              <h3 class="zw-group-heading"><span>${title}</span><span class="zw-group-count">${list.length}</span></h3>
               <div class="zw-grid">
                 ${list
                   .map(
                     (d) => `<article class="zw-dish-card${d.giaiCuuSapHetHan?.length ? ' is-rescue' : ''}">
                       <div class="zw-dish-head">
-                        <strong>${d.tenMon}</strong>
+                        <strong>${thoat_html(d.tenMon)}</strong>
                         <span class="zw-match-pill ${isReady ? 'is-ready' : ''}">${isReady ? 'Nấu ngay · 0đ' : `Thiếu ${d.conThieu.length} món`}</span>
                       </div>
                       ${
                         d.giaiCuuSapHetHan?.length
-                          ? `<p class="zw-rescue-tag">🆘 Giải cứu sắp hết hạn: <strong>${d.giaiCuuSapHetHan.join(', ')}</strong></p>`
+                          ? `<p class="zw-rescue-tag">${bieu_tuong('warning', 'feature-icon is-warning')} Giải cứu sắp hết hạn: <strong>${thoat_html(d.giaiCuuSapHetHan.join(', '))}</strong></p>`
                           : ''
                       }
-                      <p class="auth-copy">Đã có: ${d.daCo.join(', ')}${d.conThieu?.length ? ` · <strong>Cần thêm:</strong> ${d.conThieu.join(', ')}` : ''}</p>
+                      <p class="auth-copy">Đã có: ${thoat_html(d.daCo.join(', '))}${d.conThieu?.length ? ` · <strong>Cần thêm:</strong> ${thoat_html(d.conThieu.join(', '))}` : ''}</p>
                       <a class="soft-link" href="#/dishes">Xem công thức trong Kho món →</a>
                     </article>`,
                   )
@@ -141,8 +142,8 @@ class TrangKhoNguyenLieu {
             </div>`;
           };
           const html =
-            renderGroup('✅ Nấu được luôn (không cần đi chợ)', data.readyNow || [], true) +
-            renderGroup('🛒 Chỉ cần mua thêm 1–2 nguyên liệu', data.almostReady || [], false);
+            renderGroup(`${bieu_tuong('check', 'feature-icon is-positive')} Nấu được luôn (không cần đi chợ)`, data.readyNow || [], true) +
+            renderGroup(`${bieu_tuong('shopping', 'feature-icon is-accent')} Chỉ cần mua thêm 1–2 nguyên liệu`, data.almostReady || [], false);
           zwBody.innerHTML =
             html ||
             'Chưa có món nào khớp đủ nguyên liệu chính trong tủ lạnh hiện tại. Thử thêm thịt/cá/trứng/rau vào tủ lạnh nhé!';

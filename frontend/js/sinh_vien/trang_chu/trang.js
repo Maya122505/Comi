@@ -1,13 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261217-rc1';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261217-rc1';
+} from '../thuc_don/cong_thuc.js?v=20261222-theme-icons';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-theme-icons';
 import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261217-rc1';
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -27,8 +28,9 @@ const lam_tron_nghin = (gia_tri) => {
 };
 const dinh_dang_tien = (gia_tri) =>
   `${new Intl.NumberFormat('vi-VN').format(lam_tron_nghin(gia_tri))} VNĐ`;
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangChu {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangChu extends TrangCoSo {
   constructor(vung_chua, phien) {
+    super(vung_chua, phien);
     this.vung_chua = vung_chua;
     this.phien = phien;
   }
@@ -431,7 +433,7 @@ const dinh_dang_tien = (gia_tri) =>
                 yeu_thich_nut.type = 'button';
                 const la_yeu_thich = trang.yeu_thich_tap.has(mon_an.maMon);
                 yeu_thich_nut.className = 'dish-fav-inline' + (la_yeu_thich ? ' is-fav' : '');
-                yeu_thich_nut.textContent = la_yeu_thich ? '♥' : '♡';
+                yeu_thich_nut.innerHTML = bieu_tuong('heart', 'feature-icon');
                 yeu_thich_nut.setAttribute('aria-pressed', String(la_yeu_thich));
                 yeu_thich_nut.setAttribute(
                   'aria-label',
@@ -448,7 +450,7 @@ const dinh_dang_tien = (gia_tri) =>
                     trang.yeu_thich_tap = new Set(phan_hoi.favorites || []);
                     const hien_tai_yeu_thich = trang.yeu_thich_tap.has(mon_an.maMon);
                     yeu_thich_nut.classList.toggle('is-fav', hien_tai_yeu_thich);
-                    yeu_thich_nut.textContent = hien_tai_yeu_thich ? '♥' : '♡';
+                    yeu_thich_nut.setAttribute('aria-label', hien_tai_yeu_thich ? `Bỏ yêu thích ${mon_an.tenMon}` : `Yêu thích ${mon_an.tenMon}`);
                     yeu_thich_nut.setAttribute('aria-pressed', String(hien_tai_yeu_thich));
                   } catch {
                     /* ignore */

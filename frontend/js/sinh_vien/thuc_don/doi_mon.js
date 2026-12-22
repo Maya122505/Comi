@@ -1,5 +1,6 @@
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 const formatVnd = (v) => {
   const n = Math.round(Number(v || 0));
   return `${new Intl.NumberFormat('vi-VN').format(n > 0 ? n : 0)} VNĐ`;
@@ -51,21 +52,19 @@ async function mo_mon_an_bo_chon_hop_thoai(
   document.querySelector('#meal-swap-dialog')?.remove();
   const hop_thoai = document.createElement('dialog');
   hop_thoai.id = 'meal-swap-dialog';
-  hop_thoai.className = 'meal-recipe-dialog meal-swap-dialog';
+  hop_thoai.className = 'profile-dialog meal-swap-dialog';
   hop_thoai.innerHTML = `
-    <div class="meal-recipe-head">
-      <div>
-        <p class="eyebrow"></p>
-        <h3></h3>
-      </div>
-      <button type="button" class="auth-secondary meal-swap-close">Đóng</button>
-    </div>
+    <h2></h2>
+    <p class="eyebrow"></p>
     <input type="search" class="meal-swap-search" placeholder="Tìm nhanh tên món…" aria-label="Tìm món">
     <div class="meal-swap-status" role="status">Đang tìm món phù hợp…</div>
     <div class="meal-swap-list"></div>
+    <div class="editor-actions">
+      <button type="button" class="auth-secondary meal-swap-close">Đóng</button>
+    </div>
   `;
   hop_thoai.querySelector('.eyebrow').textContent = eyebrow;
-  hop_thoai.querySelector('h3').textContent = tieu_de;
+  hop_thoai.querySelector('h2').textContent = tieu_de;
   const dong_hop_thoai = () => {
     hop_thoai.close();
     hop_thoai.remove();
@@ -79,6 +78,7 @@ async function mo_mon_an_bo_chon_hop_thoai(
     if (e.target === hop_thoai) dong_hop_thoai();
   });
   (vung_chua.closest('main') || document.body).append(hop_thoai);
+  sap_xep_hop_thoai(hop_thoai);
   hop_thoai.showModal();
   const trang_thai_phan_tu = hop_thoai.querySelector('.meal-swap-status');
   const danh_sach_phan_tu = hop_thoai.querySelector('.meal-swap-list');

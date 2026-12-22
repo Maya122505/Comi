@@ -1,7 +1,9 @@
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-class TrangDanhGia {
+class TrangDanhGia extends TrangCoSo {
   constructor(bieu_mau, phien) {
+    super(bieu_mau, phien);
     this.bieu_mau = bieu_mau;
     this.phien = phien;
   }

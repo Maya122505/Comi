@@ -99,8 +99,7 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
 
 body[data-role=student] .workflow-note strong { font-size: inherit !important; }
 
-body:is([data-role=student], [data-role=admin]) :is(.floating-next-close, .pantry-close, .profile-toast-close, .admin-toast > button),
-body:is([data-role=student], [data-role=admin]) dialog:not([data-arranged]) .student-dialog-close {
+body:is([data-role=student], [data-role=admin]) :is(.floating-next-close, .profile-toast-close, .admin-toast > button) {
   font-size: 26px !important;
   line-height: 1 !important;
   display: inline-flex;
@@ -108,27 +107,11 @@ body:is([data-role=student], [data-role=admin]) dialog:not([data-arranged]) .stu
   justify-content: center;
 }
 
-body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close {
-  position: relative;
-  font-size: 0 !important;
-}
-
-body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::before,
-body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22px;
-  height: 2.5px;
-  border-radius: 2px;
-  background: currentColor;
-  pointer-events: none;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .student-dialog-close::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
+body:is([data-role=student], [data-role=admin]) :is(.student-dialog-close, .pantry-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 @media (max-width: 480px) {

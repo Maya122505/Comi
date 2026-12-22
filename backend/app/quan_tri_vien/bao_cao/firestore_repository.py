@@ -8,17 +8,18 @@ import json
 from collections import Counter, defaultdict
 from decimal import Decimal
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.xac_thuc.dich_vu import STUDENT, AuthError
 from backend.app.quan_tri_vien.bao_cao.dich_vu import KEY, DichVuBaoCao, _tien_nguyen
 from backend.app.sinh_vien.di_cho.dich_vu import VIETNAM_TIMEZONE
 
 
-class FirestoreReportRepository:
+class FirestoreReportRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def rows(self, collection):
-        return [snapshot.to_dict() for snapshot in self.client.collection(collection).stream()]
+        return self._rows(collection)
 
     def report(self, account_id, period="all", year=None, month=None):
         scope, label, y, m, start, end = DichVuBaoCao._gioi_han_ky(period, year, month)

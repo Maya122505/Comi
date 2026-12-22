@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 
 const GOI_Y_BAN_DAU = [
@@ -198,7 +198,7 @@ class HopThoaiTroLyAI {
     nutMo.setAttribute('aria-label', 'Mở Trợ lý AI Comi');
     nutMo.setAttribute('aria-expanded', 'false');
     nutMo.setAttribute('aria-controls', 'comi-ai-panel');
-    nutMo.innerHTML = `<span class="ai-chat-fab-icon">${bieu_tuong('sparkle')}</span><span>Trợ lý AI</span>`;
+    nutMo.innerHTML = `<span class="ai-chat-fab-icon">${bieu_tuong('message')}</span><span>Trợ lý AI</span>`;
 
     const khung = document.createElement('section');
     khung.id = 'comi-ai-panel';
@@ -216,7 +216,7 @@ class HopThoaiTroLyAI {
     const avatar = document.createElement('div');
     avatar.className = 'ai-chat-avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.innerHTML = `${bieu_tuong('sparkle')}<span class="ai-chat-online-dot"></span>`;
+    avatar.innerHTML = `${bieu_tuong('message')}<span class="ai-chat-online-dot"></span>`;
 
     const tieuDeNhom = document.createElement('div');
     tieuDeNhom.className = 'ai-chat-title-group';
@@ -245,7 +245,7 @@ class HopThoaiTroLyAI {
     nutMoRong.setAttribute('aria-label', 'Phóng to khung chat');
     nutMoRong.setAttribute('aria-pressed', 'false');
     nutMoRong.title = 'Phóng to / Thu nhỏ';
-    nutMoRong.textContent = '⤢';
+    nutMoRong.innerHTML = bieu_tuong('expand', 'feature-icon');
 
     const nutXoa = document.createElement('button');
     nutXoa.type = 'button';
@@ -258,7 +258,7 @@ class HopThoaiTroLyAI {
     nutDong.type = 'button';
     nutDong.className = 'ai-chat-head-btn ai-chat-close-btn';
     nutDong.setAttribute('aria-label', 'Đóng Trợ lý AI');
-    nutDong.textContent = '×';
+    nutDong.innerHTML = bieu_tuong('close', 'feature-icon');
 
     nutNhom.append(nutGhiNho, nutMoRong, nutXoa, nutDong);
     dau.append(dauTrai, nutNhom);
@@ -321,6 +321,7 @@ class HopThoaiTroLyAI {
       this.moRong = !this.moRong;
       this.khung.classList.toggle('is-expanded', this.moRong);
       nutMoRong.setAttribute('aria-pressed', String(this.moRong));
+      nutMoRong.innerHTML = bieu_tuong(this.moRong ? 'collapse' : 'expand', 'feature-icon');
       nutMoRong.setAttribute('aria-label', this.moRong ? 'Thu nhỏ khung chat' : 'Phóng to khung chat');
       this.cuon_xuong_cuoi();
     });
@@ -554,7 +555,7 @@ class HopThoaiTroLyAI {
         nutThich.type = 'button';
         nutThich.className = `ai-chat-dish-btn ai-chat-fav-btn${mon.yeuThich ? ' is-fav' : ''}`;
         nutThich.setAttribute('aria-pressed', String(Boolean(mon.yeuThich)));
-        nutThich.textContent = mon.yeuThich ? '♥ Đã thích' : '♡ Yêu thích';
+        nutThich.innerHTML = `${bieu_tuong('heart', 'feature-icon')} ${mon.yeuThich ? 'Đã thích' : 'Yêu thích'}`;
         nutThich.addEventListener('click', async () => {
           nutThich.disabled = true;
           try {
@@ -565,7 +566,7 @@ class HopThoaiTroLyAI {
             mon.yeuThich = Boolean(kq?.favorite);
             nutThich.classList.toggle('is-fav', mon.yeuThich);
             nutThich.setAttribute('aria-pressed', String(mon.yeuThich));
-            nutThich.textContent = mon.yeuThich ? '♥ Đã thích' : '♡ Yêu thích';
+            nutThich.innerHTML = `${bieu_tuong('heart', 'feature-icon')} ${mon.yeuThich ? 'Đã thích' : 'Yêu thích'}`;
             ghi_lich_su_tam(this.maTaiKhoan, this.cacTin);
           } catch {
             /* Giữ nguyên trạng thái nếu không kết nối được. */
@@ -615,7 +616,7 @@ class HopThoaiTroLyAI {
         nutChep.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(String(tin.content || ''));
-            nutChep.textContent = 'Đã chép ✓';
+            nutChep.innerHTML = `${bieu_tuong('check', 'feature-icon is-positive')} Đã chép`;
             setTimeout(() => {
               if (nutChep.isConnected) nutChep.textContent = 'Sao chép';
             }, 1800);
@@ -690,7 +691,8 @@ class HopThoaiTroLyAI {
     const lich_su_gui = this.cacTin
       .filter((t) => !t.isError)
       .slice(-8)
-      .map((t) => ({ role: t.role, content: t.content }));
+      .map((t) => ({ role: t.role, content: String(t.content || '').slice(0, 1200) }))
+      .filter((t) => t.content.trim());
 
     this.cacTin.push({ role: 'user', content: van_ban, time: gio_hien_tai() });
     ghi_lich_su_tam(this.maTaiKhoan, this.cacTin);
@@ -701,7 +703,7 @@ class HopThoaiTroLyAI {
       const ket_qua = await yeu_cau_du_lieu('/ai-chat', {
         method: 'POST',
         csrf: this.phien.csrfToken,
-        timeoutMs: 20000,
+        timeoutMs: 30000,
         body: {
           message: van_ban,
           history: lich_su_gui,

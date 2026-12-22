@@ -12,6 +12,7 @@ import secrets
 from google.api_core.exceptions import GoogleAPICallError
 from google.cloud import firestore
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.xac_thuc.dich_vu import (
     ACTIVE,
     ADMIN,
@@ -33,11 +34,11 @@ class DuplicateEmailError(Exception):
     """The email already belongs to an account."""
 
 
-class FirestoreAccountRepository:
+class FirestoreAccountRepository(KhoDuLieuFirestoreCoSo):
     """Account reads are direct document lookups; registration is atomic."""
 
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def account_ref(self, account_id: int):
         if type(account_id) is not int or account_id <= 0:

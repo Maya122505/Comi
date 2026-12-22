@@ -1,4 +1,4 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 
 const STORAGE_KEY = 'comi_reminders_v1';

@@ -1,5 +1,6 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261217-rc1';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-theme-icons';
 
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const CAM_NANG_NHOM = [
   {
     id: 'chon-thit-ca',
@@ -79,8 +80,9 @@ const CAM_NANG_NHOM = [
   },
 ];
 
-export class TrangCamNang {
+export class TrangCamNang extends TrangCoSo {
   constructor(vung_chua) {
+    super(vung_chua);
     this.vung_chua = vung_chua;
   }
 

@@ -4,22 +4,24 @@
 import secrets
 from decimal import Decimal
 
+from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 from backend.app.sinh_vien.phong_tro.dich_vu import DichVuPhongTro
 from backend.app.sinh_vien.thuc_don.dich_vu import DichVuThucDon
 
 
-class FirestoreRoomRepository:
+class FirestoreRoomRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
-    def _room(self, account_id):
+    def _room(self, account_id, transaction=None):
         rooms = (
             self.client.collection("rooms")
             .where(filter=FieldFilter("memberIds", "array_contains", account_id))
-            .stream()
+            .stream(transaction=transaction)
         )
         return next((x for x in rooms), None)
 
@@ -57,9 +59,17 @@ class FirestoreRoomRepository:
         for expense in expenses:
             category = expense.get("danhMuc") or "AN_UONG"
             category_totals[category] = category_totals.get(category, 0) + expense["soTien"]
+        from backend.app.sinh_vien.thuc_don.firestore_repository import FirestoreMenuRepository
+
+        try:
+            shared_menu = FirestoreMenuRepository(self.client).week(
+                room["maTruongPhong"], DichVuThucDon.dau_tuan()
+            )
+        except AuthError:
+            shared_menu = None
         return {
             "room": {
-                "maPhong": rid,
+                "maPhong": room.get("maPhong", rid),
                 "tenPhong": room.get("tenPhong"),
                 "maMoi": room.get("maMoi"),
                 "maTruongPhong": room.get("maTruongPhong"),
@@ -68,7 +78,7 @@ class FirestoreRoomRepository:
                 "expenses": expenses,
                 "categoryTotals": category_totals,
                 "settlement": DichVuPhongTro.tinh_quyet_toan(members, expenses),
-                "sharedMenu": None,
+                "sharedMenu": shared_menu,
             }
         }
 
@@ -76,21 +86,54 @@ class FirestoreRoomRepository:
         return self._view(account_id)
 
     def create(self, account_id, name):
-        if self._room(account_id):
-            raise AuthError(
-                409, "ALREADY_IN_ROOM", "Bạn đang ở trong một phòng trọ. Hãy rời phòng cũ trước."
-            )
+        clean_name = name.strip()[:120]
+        if not clean_name:
+            raise AuthError(422, "INVALID_ROOM_NAME", "Vui lòng nhập tên phòng trọ.")
         code = secrets.token_hex(4).upper()
-        rid = f"room-{account_id}-{secrets.token_hex(5)}"
-        self.client.collection("rooms").document(rid).set(
-            {
-                "maPhong": rid,
-                "tenPhong": name.strip()[:120],
-                "maMoi": code,
-                "maTruongPhong": account_id,
-                "memberIds": [account_id],
-            }
-        )
+        rooms = self.client.collection("rooms")
+        sequence = self.client.collection("migration_meta").document("room_sequence")
+
+        @firestore.transactional
+        def save(transaction):
+            if self._room(account_id, transaction):
+                raise AuthError(
+                    409,
+                    "ALREADY_IN_ROOM",
+                    "Bạn đang ở trong một phòng trọ. Hãy rời phòng cũ trước.",
+                )
+            counter = sequence.get(transaction=transaction)
+            if counter.exists:
+                rid = counter.to_dict()["next_id"]
+            else:
+                rid = (
+                    max(
+                        (
+                            row.to_dict()["maPhong"]
+                            for row in rooms.stream(transaction=transaction)
+                            if type(row.to_dict().get("maPhong")) is int
+                        ),
+                        default=0,
+                    )
+                    + 1
+                )
+            if type(rid) is not int or rid <= 0:
+                raise AuthError(503, "ROOM_SEQUENCE_INVALID", "Chưa thể cấp mã phòng trọ.")
+            reference = rooms.document(str(rid))
+            if reference.get(transaction=transaction).exists:
+                raise AuthError(409, "ROOM_SEQUENCE_CONFLICT", "Vui lòng thử tạo phòng lại.")
+            transaction.create(
+                reference,
+                {
+                    "maPhong": rid,
+                    "tenPhong": clean_name,
+                    "maMoi": code,
+                    "maTruongPhong": account_id,
+                    "memberIds": [account_id],
+                },
+            )
+            transaction.set(sequence, {"next_id": rid + 1})
+
+        save(self.client.transaction())
         result = self._view(account_id)
         result["message"] = f"Đã tạo phòng '{name.strip()[:120]}'! Mã mời: {code}"
         return result
@@ -134,20 +177,53 @@ class FirestoreRoomRepository:
         return {"room": None, "message": "Đã rời khỏi phòng trọ."}
 
     def add_expense(self, account_id, description, amount, category):
-        snap = self._room(account_id)
-        if snap is None:
-            raise AuthError(404, "NOT_IN_ROOM", "Bạn chưa tham gia phòng trọ nào.")
-        ref = snap.reference.collection("expenses").document(secrets.token_hex(8))
-        ref.set(
-            {
-                "maChiTieu": ref.id,
-                "maNguoiChi": account_id,
-                "moTa": description.strip()[:200],
-                "soTien": str(amount),
-                "danhMuc": category,
-                "ngayChi": __import__("datetime").date.today().isoformat(),
-            }
-        )
+        clean_description = description.strip()[:200]
+        if not clean_description:
+            raise AuthError(422, "INVALID_DESCRIPTION", "Vui lòng nhập nội dung chi tiêu.")
+        sequence = self.client.collection("migration_meta").document("room_expense_sequence")
+
+        @firestore.transactional
+        def save(transaction):
+            snap = self._room(account_id, transaction)
+            if snap is None:
+                raise AuthError(404, "NOT_IN_ROOM", "Bạn chưa tham gia phòng trọ nào.")
+            counter = sequence.get(transaction=transaction)
+            if counter.exists:
+                identity = counter.to_dict()["next_id"]
+            else:
+                prior = self.client.collection_group("expenses").stream(transaction=transaction)
+                identity = (
+                    max(
+                        (
+                            row.to_dict()["maChiTieu"]
+                            for row in prior
+                            if type(row.to_dict().get("maChiTieu")) is int
+                        ),
+                        default=0,
+                    )
+                    + 1
+                )
+            if type(identity) is not int or identity <= 0:
+                raise AuthError(503, "ROOM_EXPENSE_SEQUENCE_INVALID", "Chưa thể cấp mã khoản chi.")
+            ref = snap.reference.collection("expenses").document(str(identity))
+            if ref.get(transaction=transaction).exists:
+                raise AuthError(
+                    409, "ROOM_EXPENSE_SEQUENCE_CONFLICT", "Vui lòng thử lưu khoản chi lại."
+                )
+            transaction.create(
+                ref,
+                {
+                    "maChiTieu": identity,
+                    "maNguoiChi": account_id,
+                    "moTa": clean_description,
+                    "soTien": str(amount),
+                    "danhMuc": category,
+                    "ngayChi": __import__("datetime").date.today().isoformat(),
+                },
+            )
+            transaction.set(sequence, {"next_id": identity + 1})
+
+        save(self.client.transaction())
         result = self._view(account_id)
         result["message"] = "Đã ghi khoản chi tiêu chung!"
         return result
@@ -172,26 +248,40 @@ class FirestoreRoomRepository:
         return result
 
     def shopping(self, account_id):
-        view = self._view(account_id)
-        room = view.get("room")
-        if not room:
+        snapshot = self._room(account_id)
+        if not snapshot:
             raise AuthError(404, "NOT_IN_ROOM", "Bạn chưa tham gia phòng trọ nào.")
+        room = snapshot.to_dict()
         from backend.app.sinh_vien.di_cho.firestore_repository import FirestoreShoppingRepository
-        menus = [x.to_dict() for x in self.client.collection("menus").where(filter=FieldFilter("maTaiKhoan", "==", room["maTruongPhong"])).stream()]
+
+        menus = [
+            x.to_dict()
+            for x in self.client.collection("menus")
+            .where(filter=FieldFilter("maTaiKhoan", "==", room["maTruongPhong"]))
+            .stream()
+        ]
         monday = DichVuThucDon.dau_tuan().isoformat()
         menus = [menu for menu in menus if menu.get("ngayBatDauTuan", "") >= monday]
         menus.sort(key=lambda x: x.get("ngayBatDauTuan", ""))
         batch = None
-        if menus:
-            menu = menus[0]
-            ids = {meal.get("maDotMua") for meal in menu.get("buaAn", []) if meal.get("maDotMua") is not None}
-            batches = [x.to_dict() for x in self.client.collection("shopping_batches").stream() if x.to_dict().get("maDotMua") in ids]
+        week_start = None
+        for menu in menus:
+            batches = [
+                x.to_dict()
+                for x in self.client.collection("shopping_batches")
+                .where(filter=FieldFilter("maThucDon", "==", menu["maThucDon"]))
+                .stream()
+            ]
             batches.sort(key=lambda row: row["maDotMua"], reverse=True)
             if batches:
-                batch = FirestoreShoppingRepository(self.client).detail(room["maTruongPhong"], batches[0]["maDotMua"])
+                batch = FirestoreShoppingRepository(self.client).detail(
+                    room["maTruongPhong"], batches[0]["maDotMua"]
+                )
+                week_start = menu["ngayBatDauTuan"]
+                break
         result = {"roomName": room["tenPhong"], "batch": batch}
         if batch is not None:
-            result["weekStart"] = menus[0]["ngayBatDauTuan"]
+            result["weekStart"] = week_start
         return result
 
     def toggle_shopping(self, account_id, batch_id, ingredient_id, bought, pantry):

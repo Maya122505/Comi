@@ -5,17 +5,58 @@ import datetime as dt
 from collections import defaultdict
 from decimal import Decimal
 from fractions import Fraction
+from functools import lru_cache
 
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.firebase import legacy_document_id
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError, DichVuXacThuc
 
 
-class FirestorePantryRepository:
+@lru_cache(maxsize=2)
+def _recipe_documents(client, dish_ids, index_revision):
+    """Reuse immutable recipe versions while both catalog indexes are unchanged."""
+    references = [client.collection("dishes").document(str(identity)) for identity in dish_ids]
+    return {
+        str(version["maPhienBan"]): version
+        for snapshot in client.get_all(references)
+        if snapshot.exists
+        for version in snapshot.to_dict().get("phienBan", [])
+    }
+
+
+def current_recipe_catalog(client):
+    """Read current catalog summaries and resolve the compact recipe index."""
+    dish_snapshot = client.collection("catalog_dish_index").document("current").get()
+    version_snapshot = client.collection("catalog_version_index").document("current").get()
+    dishes = dish_snapshot.to_dict()
+    versions = version_snapshot.to_dict()
+    if dishes is None or versions is None:
+        raise AuthError(503, "CATALOG_UNAVAILABLE", "Chưa thể tải danh mục món.")
+    version_rows = dict(versions["versions"])
+    missing_ids = tuple(
+        sorted(
+            {
+                dish["maMon"]
+                for dish in dishes["items"]
+                if not (
+                    version_rows.get(str(dish["maPhienBan"]), {}).get("nguyenLieu")
+                    or version_rows.get(str(dish["maPhienBan"]), {}).get("ingredients")
+                )
+            }
+        )
+    )
+    if missing_ids:
+        revision = (dish_snapshot.update_time, version_snapshot.update_time)
+        version_rows.update(_recipe_documents(client, missing_ids, revision))
+    return dishes["items"], version_rows
+
+
+class FirestorePantryRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def _catalog(self):
         snapshot = self.client.collection("catalog_detail_index").document("current").get()
@@ -227,17 +268,96 @@ class FirestorePantryRepository:
         return consume(self.client.transaction())
 
     def suggestions(self, account_id):
-        pantry_codes = {row["maNguyenLieu"] for row in self.list(account_id)}
-        if not pantry_codes: return {"pantryCount": 0, "expiringCount": 0, "readyNow": [], "almostReady": []}
-        versions = self.client.collection("catalog_version_index").document("current").get().to_dict() or {}
-        versions = versions.get("versions", {})
+        from backend.app.dung_chung.com_kem.com_kem import ComKem
+        from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRepository
+
+        pantry = self.list(account_id)
+        pantry_codes = {row["maNguyenLieu"] for row in pantry}
+        expiring = {
+            row["maNguyenLieu"]
+            for row in pantry
+            if row.get("trangThaiHan") in ("SAP_HET_HAN", "HET_HAN")
+        }
+        if not pantry_codes:
+            return {"pantryCount": 0, "expiringCount": 0, "readyNow": [], "almostReady": []}
+
+        profile = FirestoreProfileRepository(self.client).read(account_id)
+        avoid_codes = {
+            item["maNguyenLieu"]
+            for key in ("diUng", "khongMuonAn")
+            for item in profile.get(key, [])
+        }
+        blocked = set(self.preferences(account_id, "legacy_MonKhongThich"))
+        rice_ids = {item["maMon"] for item in ComKem.danh_sach_ma()}
+        _, ingredients, _ = self._catalog()
+        seasoning_groups = {
+            row.to_dict()["maNhom"]
+            for row in self.client.collection("ingredient_groups").stream()
+            if row.to_dict()["tenNhom"] == "Gia vị"
+        }
+        dishes, version_rows = current_recipe_catalog(self.client)
         ready, almost = [], []
-        for version in versions.values():
-            leaves = version.get("ingredients", version.get("nguyenLieu", []))
-            codes = {str(x.get("maNguyenLieu")) for x in leaves if x.get("maNguyenLieu") is not None}
-            if not codes: continue
-            missing = codes - pantry_codes
-            item = {"maMon": version.get("maMon"), "maPhienBan": version.get("maPhienBan"), "tenMon": version.get("tenMon"), "soNguyenLieuCoSan": len(codes & pantry_codes), "soNguyenLieuThieu": len(missing)}
-            if not missing: ready.append(item)
-            elif len(missing) <= 2: almost.append(item)
-        return {"pantryCount": len(pantry_codes), "expiringCount": sum(1 for x in self.list(account_id) if x.get("trangThaiHan") in ("SAP_HET_HAN", "HET_HAN")), "readyNow": ready[:20], "almostReady": almost[:20]}
+        for dish in dishes:
+            if dish["maMon"] in rice_ids or dish["maMon"] in blocked:
+                continue
+            if dish["trangThai"] != "CONG_KHAI" and not (
+                dish["trangThai"] == "RIENG_TU" and dish.get("ownerAccountId") == account_id
+            ):
+                continue
+            version = version_rows.get(str(dish["maPhienBan"]))
+            if not version or version.get("trangThaiPhienBan", "HIEU_LUC") != "HIEU_LUC":
+                continue
+            leaves = version.get("nguyenLieu", version.get("ingredients", []))
+            codes = [row["maNguyenLieu"] for row in leaves]
+            if not codes or any(code in avoid_codes or code not in ingredients for code in codes):
+                continue
+            main = [
+                code
+                for code in codes
+                if ingredients[code]["maNhom"] not in seasoning_groups
+                and ingredients[code]["tenNguyenLieu"].strip().lower() != "nước lọc"
+            ]
+            have = [ingredients[code]["tenNguyenLieu"] for code in main if code in pantry_codes]
+            if not have:
+                continue
+            missing = [
+                ingredients[code]["tenNguyenLieu"] for code in main if code not in pantry_codes
+            ]
+            rescued = [
+                ingredients[code]["tenNguyenLieu"]
+                for code in main
+                if code in expiring and code in pantry_codes
+            ]
+            item = {
+                key: dish.get(key)
+                for key in ("maMon", "tenMon", "loaiChayMan", "loaiMon", "duongDanAnh", "calo")
+            }
+            item.update(
+                thoiGianNau=version.get("thoiGianNau"),
+                soDaCo=len(have),
+                tongChinh=len(main),
+                daCo=have,
+                conThieu=missing,
+                giaiCuuSapHetHan=rescued,
+            )
+            if not missing:
+                ready.append(item)
+            elif len(missing) <= 2:
+                almost.append(item)
+        ready.sort(
+            key=lambda item: (-len(item["giaiCuuSapHetHan"]), -item["soDaCo"], item["tenMon"])
+        )
+        almost.sort(
+            key=lambda item: (
+                -len(item["giaiCuuSapHetHan"]),
+                len(item["conThieu"]),
+                -item["soDaCo"],
+                item["tenMon"],
+            )
+        )
+        return {
+            "pantryCount": len(pantry),
+            "expiringCount": len(expiring),
+            "readyNow": ready[:12],
+            "almostReady": almost[:12],
+        }

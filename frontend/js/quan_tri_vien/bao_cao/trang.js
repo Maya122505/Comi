@@ -1,4 +1,6 @@
-import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261217-rc1';
+import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261222-theme-icons';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-unify';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
 import {
   gui_kem_phien,
@@ -64,16 +66,10 @@ function dinh_dang_nguyen_lieu_so_luong(so_luong, don_vi) {
     maximumFractionDigits: 1,
   })} ${u}`.trim();
 }
-function tao_phan_tu(the, van_ban, lop_css) {
-  const phan_tu = document.createElement(the);
-  if (van_ban !== undefined) phan_tu.textContent = van_ban;
-  if (lop_css) phan_tu.className = lop_css;
-  return phan_tu;
-}
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-export class TrangBaoCao {
+export class TrangBaoCao extends TrangCoSo {
   constructor(vung_chua, phien_da_xac_minh) {
-    this.vung_chua = vung_chua;
+    super(vung_chua, phien_da_xac_minh);
     this.phien_da_xac_minh = phien_da_xac_minh;
   }
   async khoi_tao() {

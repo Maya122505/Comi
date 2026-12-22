@@ -1,7 +1,7 @@
 import {
   sap_xep_hop_thoai,
   dinh_dang_so_luong,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
@@ -10,8 +10,10 @@ import {
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
 import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261217-rc1';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-unify';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -30,12 +32,6 @@ const dinh_dang_tien = (gia_tri) => {
     return '0 VNĐ';
   }
 };
-function tao_phan_tu(the, van_ban, lop_css) {
-  const phan_tu = document.createElement(the);
-  if (van_ban !== undefined) phan_tu.textContent = van_ban;
-  if (lop_css) phan_tu.className = lop_css;
-  return phan_tu;
-}
 function tao_nut(van_ban, hanh_dong, primary = false) {
   const phan_tu = tao_phan_tu('button', van_ban, primary ? 'auth-primary' : 'auth-secondary');
   phan_tu.type = 'button';
@@ -98,7 +94,7 @@ const displayBatchName = (ten) => {
   if (generated) return generated[1];
   return ten.replace(/\s*[·•]\s*/g, ' - ');
 };
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangDiCho {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangDiCho extends TrangCoSo {
   constructor(vung_chua, tham_so = new URLSearchParams(), phien_da_xac_minh) {
     this.vung_chua = vung_chua;
     this.tham_so = tham_so;
@@ -1091,14 +1087,19 @@ const displayBatchName = (ten) => {
           <textarea id="shopping-receipt-text" rows="4" placeholder="Ví dụ:\nTHIT BA CHI HEO 500G  1  65,000  65,000\nRAU MUONG\n  1 x 12,000  12,000\nTONG THANH TOAN: 77,000"></textarea>
         </label>
         <div class="shopping-receipt-btn-row">
+          <button type="button" class="auth-secondary" id="shopping-receipt-ocr" disabled>${bieu_tuong('camera', 'feature-icon')} Quét chữ từ ảnh</button>
           <button type="button" class="auth-secondary" id="shopping-receipt-parse">Bóc tách đa định dạng</button>
         </div>
         <span id="shopping-receipt-msg" class="auth-copy" role="status" aria-live="polite"></span>
       </div>
     `;
     let uploadedReceiptPath = dot.anhHoaDon || null;
+    let uploadedReceiptFile = null;
     const fileInp = receiptBox.querySelector('#shopping-receipt-file');
     const previewEl = receiptBox.querySelector('#shopping-receipt-preview');
+    const scanBtn = receiptBox.querySelector('#shopping-receipt-ocr');
+    const parseBtn = receiptBox.querySelector('#shopping-receipt-parse');
+    scanBtn.disabled = !duong_dan_anh_an_toan(uploadedReceiptPath);
     const renderReceiptPreview = (src) => {
       previewEl.replaceChildren();
       const safe = duong_dan_anh_an_toan(src);
@@ -1112,6 +1113,13 @@ const displayBatchName = (ten) => {
     renderReceiptPreview(dot.anhHoaDon);
     const receiptTextEl = receiptBox.querySelector('#shopping-receipt-text');
     const receiptMsg = receiptBox.querySelector('#shopping-receipt-msg');
+    const parseJsonSafe = async (resp) => {
+      try {
+        return await resp.json();
+      } catch {
+        return null;
+      }
+    };
     const applyParsedResult = (parsed, sourceLabel = '') => {
       if (parsed.rawText && !receiptTextEl.value.trim()) {
         receiptTextEl.value = parsed.rawText;
@@ -1142,13 +1150,8 @@ const displayBatchName = (ten) => {
       const f = fileInp.files?.[0];
       if (!f || !trang.phien?.csrfToken) return;
       receiptMsg.textContent = 'Đang tải ảnh hóa đơn…';
-      const parseJsonSafe = async (resp) => {
-        try {
-          return await resp.json();
-        } catch {
-          return null;
-        }
-      };
+      fileInp.disabled = true;
+      scanBtn.disabled = true;
       try {
         const upResp = await fetch('/api/images', {
           method: 'POST',
@@ -1161,19 +1164,60 @@ const displayBatchName = (ten) => {
         });
         const up = await parseJsonSafe(upResp);
         if (upResp.ok && (up?.path || up?.url)) {
-          uploadedReceiptPath = up.path || up.url;
+          const newPath = up.path || up.url;
           await trang.api(`/batches/${dot.maDotMua}/receipt`, 'PUT', {
-            anhHoaDon: uploadedReceiptPath,
+            anhHoaDon: newPath,
           });
+          uploadedReceiptPath = newPath;
+          uploadedReceiptFile = f;
           dot.anhHoaDon = uploadedReceiptPath;
           renderReceiptPreview(uploadedReceiptPath);
           receiptMsg.textContent =
-            'Đã lưu ảnh hóa đơn! Bạn có thể dán nội dung hóa đơn bên dưới để bóc tách tự động.';
+            'Đã lưu ảnh hóa đơn. Chọn Quét chữ từ ảnh để nhận diện số tiền hoặc dán văn bản để bóc tách.';
         } else {
           receiptMsg.textContent = up?.error?.message || 'Chưa tải được ảnh hóa đơn.';
         }
       } catch (err) {
         receiptMsg.textContent = err.message || 'Chưa tải được ảnh hóa đơn.';
+      } finally {
+        fileInp.disabled = false;
+        scanBtn.disabled = !duong_dan_anh_an_toan(uploadedReceiptPath);
+      }
+    };
+
+    scanBtn.onclick = async () => {
+      const safePath = duong_dan_anh_an_toan(uploadedReceiptPath);
+      if (!safePath || !trang.phien?.csrfToken) return;
+      scanBtn.disabled = true;
+      fileInp.disabled = true;
+      parseBtn.disabled = true;
+      receiptMsg.textContent = 'Đang nhận diện chữ trên ảnh hóa đơn…';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 90000);
+      try {
+        let image = uploadedReceiptFile;
+        if (!image) {
+          const saved = await fetch(safePath, { signal: controller.signal, credentials: 'same-origin' });
+          if (!saved.ok) throw new Error('Chưa tải được ảnh hóa đơn đã lưu.');
+          image = await saved.blob();
+        }
+        const response = await fetch(`/api/shopping/batches/${dot.maDotMua}/receipt/ocr`, {
+          method: 'POST', credentials: 'same-origin', signal: controller.signal,
+          headers: { 'X-CSRF-Token': trang.phien.csrfToken, 'Content-Type': image.type || 'application/octet-stream' },
+          body: image,
+        });
+        const parsed = await parseJsonSafe(response);
+        if (!response.ok || !parsed) throw new Error(parsed?.error?.message || 'Chưa nhận diện được ảnh hóa đơn.');
+        if (receiptBox.isConnected) applyParsedResult(parsed, 'OCR: ');
+      } catch (err) {
+        if (receiptBox.isConnected) receiptMsg.textContent = err.name === 'AbortError'
+          ? 'Quét ảnh mất quá nhiều thời gian. Vui lòng thử lại hoặc nhập văn bản hóa đơn.'
+          : err.message || 'Chưa nhận diện được ảnh hóa đơn.';
+      } finally {
+        clearTimeout(timer);
+        scanBtn.disabled = !duong_dan_anh_an_toan(uploadedReceiptPath);
+        fileInp.disabled = false;
+        parseBtn.disabled = false;
       }
     };
 
@@ -1238,7 +1282,7 @@ const displayBatchName = (ten) => {
       itemDetails.append(listBox, syncWrap);
     }
 
-    receiptBox.querySelector('#shopping-receipt-parse').onclick = async () => {
+    parseBtn.onclick = async () => {
       const rawText = (receiptTextEl.value || '').trim();
       if (!rawText) {
         receiptMsg.textContent = 'Vui lòng dán nội dung hóa đơn hoặc chọn ảnh hóa đơn trước.';

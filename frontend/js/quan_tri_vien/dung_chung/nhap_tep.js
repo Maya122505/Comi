@@ -1,4 +1,5 @@
 import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 
 const HEADER_ALIASES = {
   'Mã món': 'maMon',
@@ -161,7 +162,7 @@ function mo_nhap_hang_loat({
   loi_phan_tu.className = 'field-error';
   loi_phan_tu.setAttribute('role', 'alert');
   const cac_thao_tac = document.createElement('div');
-  cac_thao_tac.className = 'bulk-import-actions';
+  cac_thao_tac.className = 'editor-actions bulk-import-actions';
   const cancelBtn = document.createElement('button');
   cancelBtn.type = 'button';
   cancelBtn.className = 'auth-secondary';
@@ -174,9 +175,10 @@ function mo_nhap_hang_loat({
   gui_nut.disabled = true;
   cac_thao_tac.append(cancelBtn, gui_nut);
   const reviewArea = null;
-  bieu_mau.append(tep_nhan, xem_truoc, loi_phan_tu, cac_thao_tac);
-  hop_thoai.append(...(mo_ta ? [tieu_de_muc, mo_ta, bieu_mau] : [tieu_de_muc, bieu_mau]));
+  bieu_mau.append(...(mo_ta ? [tieu_de_muc, mo_ta, tep_nhan, xem_truoc, loi_phan_tu, cac_thao_tac] : [tieu_de_muc, tep_nhan, xem_truoc, loi_phan_tu, cac_thao_tac]));
+  hop_thoai.append(bieu_mau);
   (document.body || vung_chua).append(hop_thoai);
+  sap_xep_hop_thoai(hop_thoai, { size: 'compact' });
   hop_thoai.onclose = () => hop_thoai.remove();
   let parsedRows = [];
   let lua_chon = 0;
@@ -299,9 +301,10 @@ function mo_nhap_excel({
   gui_nut.textContent = 'Cập nhật';
   gui_nut.disabled = true;
   cac_thao_tac.append(cancelBtn, gui_nut);
-  bieu_mau.append(tep_nhan, xem_truoc, loi_phan_tu, cac_thao_tac);
-  hop_thoai.append(tieu_de_muc, bieu_mau);
+  bieu_mau.append(tieu_de_muc, tep_nhan, xem_truoc, loi_phan_tu, cac_thao_tac);
+  hop_thoai.append(bieu_mau);
   (document.body || vung_chua).append(hop_thoai);
+  sap_xep_hop_thoai(hop_thoai, { size: 'compact' });
   hop_thoai.onclose = () => hop_thoai.remove();
   let submitting = false;
   hop_thoai.addEventListener('cancel', (su_kien) => {

@@ -101,9 +101,7 @@ def chat(body: AiChatBody, request: Request, response: Response):
         memory_match = _MAU_GHI_NHO.match(body.message.strip())
         if memory_match:
             content = memory_match.group(1).strip()
-            FirestoreAiRepository(repository.client).add_memory(
-                session["maTaiKhoan"], content
-            )
+            FirestoreAiRepository(repository.client).add_memory(session["maTaiKhoan"], content)
             reply = (
                 f'Mình đã ghi nhớ: "{content}". '
                 "Mình sẽ lưu thông tin này xuyên phiên để tư vấn sát thói quen của bạn hơn."
@@ -113,40 +111,39 @@ def chat(body: AiChatBody, request: Request, response: Response):
             )
             response.headers["Cache-Control"] = "no-store"
             return {
-                "reply": reply, "mode": "local",
+                "reply": reply,
+                "mode": "local",
                 "suggestions": ["Bạn đang ghi nhớ gì về mình?", "Gợi ý vài món phù hợp với mình?"],
-                "links": [], "memories": FirestoreAiRepository(repository.client).history(
-                    session["maTaiKhoan"]
-                )["memories"], "memoryAvailable": True,
+                "links": [],
+                "memories": FirestoreAiRepository(repository.client).history(session["maTaiKhoan"])[
+                    "memories"
+                ],
+                "memoryAvailable": True,
             }
         repo = FirestoreAiRepository(repository.client)
-        normalized = body.message.lower()
-        supported = any(key in normalized for key in ("tủ lạnh", "tu lanh", "nguyên liệu", "gợi ý", "goi y", "nấu gì", "an gi", "ăn gì", "ngân sách", "ngan sach", "thống kê", "thong ke", "chi tiêu", "chi tieu", "sức khỏe", "suc khoe", "cân nặng", "can nang", "huy hiệu", "huy hieu", "chuỗi", "chuoi", "thành tích", "ghi nhớ", "ghi nho", "nhớ gì", "nho gi", "thực đơn", "thuc don", "tuần này", "tuan nay"))
-        mode = "local-rag"
+        account_id = session["maTaiKhoan"]
         settings = request.app.state.settings
-        if supported:
-            reply, suggestions = repo.local_answer(session["maTaiKhoan"], body.message)
-        else:
-            suggestions = ["Xem thực đơn tuần", "Gợi ý món từ tủ lạnh"]
-            reply = None
-            if settings.gemini_api_key:
-                reply = DichVuTroLyAI(None)._goi_gemini(
-                    body.message, [turn.model_dump() for turn in body.history],
-                    repo.gemini_context(session["maTaiKhoan"]),
-                    api_key=settings.gemini_api_key, model=settings.gemini_model,
-                )
-            if reply:
-                mode = "gemini"
-            else:
-                reply = "Mình chưa thể trả lời câu hỏi này. Bạn có thể hỏi về ngân sách, thực đơn tuần, tủ lạnh hoặc gợi ý món."
-                mode = "local"
-        repo.save_turn(session["maTaiKhoan"], body.message, reply, mode)
+        saved_history = repo.history(account_id)
+        history = [turn.model_dump() for turn in body.history] or saved_history["messages"][-8:]
+        answer, context, wants_gemini = repo.prepare_answer(
+            account_id, body.message, history, saved_history["memories"], session.get("hoTen", "")
+        )
+        if settings.gemini_api_key and wants_gemini:
+            context["ketQuaTraCuu"] = answer["reply"]
+            gemini_reply = DichVuTroLyAI(None)._goi_gemini(
+                body.message,
+                history,
+                context,
+                api_key=settings.gemini_api_key,
+                model=settings.gemini_model,
+            )
+            if gemini_reply:
+                answer["reply"] = gemini_reply
+                answer["mode"] = "gemini"
+        repo.save_turn(account_id, body.message, answer["reply"], answer["mode"])
+        answer.setdefault("dishes", [])
         response.headers["Cache-Control"] = "no-store"
-        return {
-            "reply": reply, "mode": mode, "suggestions": suggestions,
-            "links": [{"label": "Mở Tủ lạnh", "href": "#/pantry"}],
-            "memories": repo.history(session["maTaiKhoan"])["memories"], "memoryAvailable": True,
-        }
+        return answer | {"memories": saved_history["memories"], "memoryAvailable": True}
     engine = lay_bo_ket_noi(request)
     settings = request.app.state.settings
     history_payload = [turn.model_dump() for turn in body.history]
@@ -175,8 +172,6 @@ def chat(body: AiChatBody, request: Request, response: Response):
         )
 
     with engine.begin() as ket_noi:
-        ket_qua = DichVuTroLyAI(ket_noi).hoan_tat_tra_loi(
-            ma_tai_khoan, prepared, ket_qua_gemini
-        )
+        ket_qua = DichVuTroLyAI(ket_noi).hoan_tat_tra_loi(ma_tai_khoan, prepared, ket_qua_gemini)
     response.headers["Cache-Control"] = "no-store"
     return ket_qua

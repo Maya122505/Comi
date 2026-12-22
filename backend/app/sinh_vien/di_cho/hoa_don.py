@@ -2,11 +2,13 @@
 
 import io
 import re
+import threading
 import unicodedata
 
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 
 _OCR_ENGINE = None
+_OCR_LOCK = threading.Lock()
 
 NOISE_TOKENS = {
     "goi",
@@ -86,14 +88,18 @@ def _get_ocr_engine():
     global _OCR_ENGINE
     if _OCR_ENGINE is None:
         try:
-            from rapidocr_onnxruntime import RapidOCR
+            from rapidocr import RapidOCR
         except ImportError as exc:
             raise AuthError(
                 503,
                 "OCR_UNAVAILABLE",
-                "Máy chủ chưa cài đặt thư viện OCR offline (rapidocr-onnxruntime).",
+                "Máy chủ chưa cài đặt thư viện OCR offline (RapidOCR và ONNX Runtime).",
             ) from exc
-        _OCR_ENGINE = RapidOCR()
+        _OCR_ENGINE = RapidOCR(params={
+            "EngineConfig.onnxruntime.intra_op_num_threads": 1,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "Global.log_level": "warn",
+        })
     return _OCR_ENGINE
 
 
@@ -122,15 +128,16 @@ def doc_chu_tu_anh(image_bytes: bytes) -> str:
     except Exception as exc:
         raise AuthError(422, "INVALID_IMAGE", "Tệp tải lên không phải ảnh hợp lệ.") from exc
 
-    ocr = _get_ocr_engine()
-    result, _ = ocr(prepared)
-    if not result:
+    # Share a single CPU inference engine and avoid concurrent model allocations.
+    with _OCR_LOCK:
+        result = _get_ocr_engine()(prepared)
+    if result.boxes is None or not result.txts:
         return ""
 
     # Group OCR boxes into horizontal lines by Y center so multi-column receipts stay aligned
     boxes = []
-    for item in result:
-        pts, text = item[0], (item[1] or "").strip()
+    for pts, recognized in zip(result.boxes, result.txts, strict=True):
+        text = (recognized or "").strip()
         if not text:
             continue
         ys = [p[1] for p in pts]

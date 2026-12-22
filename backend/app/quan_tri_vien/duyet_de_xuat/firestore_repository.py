@@ -8,14 +8,15 @@ from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
 from backend.app.dung_chung.chon_mon import loai_mon as dish_types
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.cong_thuc.noi_dung import NoiDungCongThuc
 from backend.app.dung_chung.firebase import legacy_document_id, transaction_snapshot
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 from backend.app.sinh_vien.de_xuat_mon.firestore_repository import FirestoreProposalRepository
 
 
-class FirestoreModerationRepository:
-    def __init__(self, client): self.client = client
+class FirestoreModerationRepository(KhoDuLieuFirestoreCoSo):
+    def __init__(self, client): super().__init__(client)
     def list(self, state="CHO_DUYET"):
         rows = [x.to_dict() for x in self.client.collection("legacy_DeXuatMon").where(filter=FieldFilter("trangThaiDuyet", "==", state)).stream()]
         rows.sort(key=lambda x: x.get("maDeXuat", 0), reverse=True)

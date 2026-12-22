@@ -3,13 +3,14 @@
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.firebase import legacy_document_id, transaction_snapshot
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError, DichVuXacThuc
 
 
-class FirestoreNotificationRepository:
+class FirestoreNotificationRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
         self.collection = client.collection("legacy_ThongBao")
 
     def list(self, account_id):

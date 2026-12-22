@@ -5,6 +5,7 @@ from decimal import Decimal
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.com_kem.com_kem import ComKem
 from backend.app.dung_chung.cong_thuc.noi_dung import NoiDungCongThuc
 from backend.app.dung_chung.cong_thuc.quy_tac_cong_thuc import QuyTacCongThuc
@@ -14,9 +15,9 @@ from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRep
 from backend.app.sinh_vien.lap_thuc_don import dich_vu as planning
 
 
-class FirestorePlanningRepository:
+class FirestorePlanningRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def service(self, account_id):
         import datetime as dt

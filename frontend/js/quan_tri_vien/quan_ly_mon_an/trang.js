@@ -5,7 +5,7 @@ import {
   tieu_de_quan_tri,
   thong_bao_quan_tri,
   cai_dat_lua_chon,
-} from '../dung_chung/giao_dien.js?v=20261217-rc1';
+} from '../dung_chung/giao_dien.js?v=20261222-theme-icons';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
@@ -20,15 +20,17 @@ import {
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
-} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261217-rc1';
+} from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261222-theme-icons';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261217-rc1';
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
-import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
+import { doc_huong_dan_nau } from '../../sinh_vien/de_xuat_mon/trang.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-unify';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const mon_an_cac_loai = {
   CANH: 'Canh',
   KHO: 'Kho',
@@ -44,12 +46,6 @@ const cac_bua_an = {
   TRUA: 'Trưa',
   TOI: 'Tối',
 };
-function tao_phan_tu(the, van_ban, lop_css) {
-  const phan_tu = document.createElement(the);
-  if (van_ban !== undefined) phan_tu.textContent = van_ban;
-  if (lop_css) phan_tu.className = lop_css;
-  return phan_tu;
-}
 function tao_nut(van_ban, hanh_dong) {
   const phan_tu = tao_phan_tu('button', van_ban, 'auth-secondary');
   phan_tu.type = 'button';
@@ -84,8 +80,9 @@ const fold = (gia_tri) =>
     .trim()
     .replace(/\s+/gu, ' ')
     .toLowerCase();
-/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangQuanLyMonAn {
+/* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangQuanLyMonAn extends TrangCoSo {
   constructor(vung_chua, phien_da_xac_minh) {
+    super(vung_chua, phien_da_xac_minh);
     this.vung_chua = vung_chua;
     this.phien_da_xac_minh = phien_da_xac_minh;
   }

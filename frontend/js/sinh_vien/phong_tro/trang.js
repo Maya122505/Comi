@@ -4,13 +4,13 @@ import {
   hien_goi_y,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 
 const dinh_dang_tien = (v) => `${Math.round(Number(v || 0)).toLocaleString('vi-VN')} VNĐ`;
 
-export class TrangPhongTro {
+export class TrangPhongTro extends TrangCoSo {
   constructor(vung_chua, phien) {
-    this.vung_chua = vung_chua;
-    this.phien = phien;
+    super(vung_chua, phien);
   }
 
   async khoi_tao() {

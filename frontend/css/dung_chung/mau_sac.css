@@ -31,7 +31,41 @@
   --muted: #6f6053;
   --line: #d8cbb8;
   --border: #d8cbb8;
+  --on-primary: #fffaf5;
+  --danger-soft: color-mix(in srgb, var(--primary) 8%, var(--card));
+  --danger-border: color-mix(in srgb, var(--primary) 38%, var(--line));
+  --positive-ink: #45651a;
+  --positive-soft: color-mix(in srgb, var(--avocado) 24%, var(--card));
+  --warning-soft: color-mix(in srgb, var(--accent) 20%, var(--card));
+  --personal-soft: color-mix(in srgb, var(--plum) 9%, var(--card));
+  --personal-border: color-mix(in srgb, var(--plum) 42%, var(--line));
   --backdrop: rgba(30, 20, 10, 0.45);
+}
+
+/* Inline feature icons use the same outline and color as the surrounding control. */
+.feature-icon {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.19em;
+  flex: 0 0 auto;
+  color: inherit;
+}
+.feature-icon.is-positive { color: var(--positive-ink); }
+.feature-icon.is-warning { color: var(--primary-dark); }
+.feature-icon.is-accent { color: var(--primary); }
+.dish-fav-inline.is-fav .feature-icon,
+.ai-chat-fav-btn.is-fav .feature-icon,
+#catalog-favorite-filter[aria-pressed="true"] .feature-icon {
+  fill: currentColor;
+}
+.feedback-stars label:has(input:checked) .feature-icon,
+.feedback-stars label:has(~ label input:checked) .feature-icon {
+  fill: currentColor;
+}
+.ai-chat-head-btn .feature-icon,
+.ai-chat-close-btn .feature-icon {
+  width: 18px;
+  height: 18px;
 }
 
 /* 1. Page & Surfaces */
@@ -733,4 +767,137 @@ body:is([data-role=student], [data-role=admin]) :is(.catalog-dish, .admin-dish-c
 }
 body:is([data-role=student], [data-role=admin]) :is(.catalog-dish, .admin-dish-card, .admin-proposal-card) :is(img.dish-photo, img.admin-dish-photo) {
   border-radius: 10px !important;
+}
+
+/* ─── Unified Dialogs & Buttons (clean, non-AI-slop, consistent across roles) ─── */
+dialog::backdrop,
+.profile-dialog::backdrop,
+.pantry-dialog::backdrop,
+.eatout-confirm-dialog::backdrop,
+.meal-swap-dialog::backdrop {
+  background: rgba(45, 36, 30, 0.42) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog:is(.profile-dialog, .pantry-dialog, .eatout-confirm-dialog, .meal-swap-dialog, .confirm-save-dialog, .recipe-dialog, .bulk-import-dialog) {
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  background: var(--card) !important;
+  box-shadow: 0 12px 32px rgba(45, 36, 30, 0.14) !important;
+  color: var(--ink) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 14px 20px !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: var(--card) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-header h2 {
+  margin: 0 !important;
+  font-size: var(--workspace-group) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: var(--ink) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog :is(.student-dialog-close, .pantry-close) {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog :is(.student-dialog-close, .pantry-close):hover {
+  background: var(--soft) !important;
+  color: var(--primary) !important;
+  border-color: var(--line) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog :is(.student-dialog-close, .pantry-close) .feature-icon {
+  width: 20px;
+  height: 20px;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 20px !important;
+  border-top: 1px solid var(--line) !important;
+  background: var(--card) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-primary, .auth-secondary, .soft-link, dialog .student-dialog-footer button) {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary) {
+  min-height: 42px !important;
+  padding: 0 16px !important;
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border: 1px solid var(--primary) !important;
+  font-weight: 650 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary):hover:not(:disabled) {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary):active:not(:disabled) {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  transform: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)) {
+  min-height: 42px !important;
+  padding: 0 16px !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  font-weight: 600 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)):hover:not(:disabled) {
+  background: var(--soft) !important;
+  color: var(--primary-dark) !important;
+  border-color: var(--muted) !important;
+  transform: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer button {
+  height: auto !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog.pantry-dialog .pantry-dialog-inner {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+body:is([data-role=student], [data-role=admin]) dialog.pantry-dialog .student-dialog-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  max-height: calc(85vh - 70px);
 }

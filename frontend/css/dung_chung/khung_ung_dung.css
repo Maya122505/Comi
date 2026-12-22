@@ -1,12 +1,12 @@
 /* Shared colors and layout tokens for Comi. */
 :root {
-  --workspace-title: 1.5rem;       /* 24px: tiêu đề trang */
-  --workspace-section: 1.25rem;    /* 20px: tiêu đề khu vực */
-  --workspace-group: 1.125rem;     /* 18px: tiêu đề nhóm */
-  --workspace-text: 1.0625rem;     /* 17px: nội dung, ô nhập, nút */
-  --workspace-secondary: .9375rem; /* 15px: chú thích, trạng thái */
-  --workspace-kpi: 1.5rem;         /* 24px: tổng tiền chính */
-  --workspace-kpi-sub: 1.25rem;    /* 20px: số tiền phụ */
+  --workspace-title: 1.375rem;     /* 22px: tiêu đề trang */
+  --workspace-section: 1.125rem;   /* 18px: tiêu đề khu vực */
+  --workspace-group: 1rem;         /* 16px: tiêu đề nhóm */
+  --workspace-text: 0.9375rem;     /* 15px: nội dung, ô nhập, nút */
+  --workspace-secondary: 0.8125rem;/* 13px: chú thích, trạng thái */
+  --workspace-kpi: 1.375rem;       /* 22px: tổng tiền chính */
+  --workspace-kpi-sub: 1.125rem;   /* 18px: số tiền phụ */
   --primary: #cc010a;
   --primary-hover: #883a61;
   --primary-dark: #883a61;
@@ -194,7 +194,7 @@ h2 { font-size: calc(16px + 4px); margin: 0; line-height: 1.4; }
   .notification-toggle, .account-avatar, .topbar #logout-button { width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; }
   .notification-toggle .icon, .account-avatar .icon, .topbar #logout-button .icon { width: 26px; height: 26px; }
   .main-nav { top: 84px; bottom: 0; right: auto; width: 250px; border-top: 0; border-right: 1px solid var(--line); padding: 32px 18px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; box-shadow: none; }
-  .main-nav a { flex-direction: row; justify-content: flex-start; width: 100%; min-height: 54px; padding: 14px 20px; gap: 16px; font-size: 18px; }
+  .main-nav a { flex-direction: row; justify-content: flex-start; width: 100%; min-height: 54px; padding: 14px 20px; gap: 16px; font-size: var(--workspace-group); }
   main { margin-left: 250px; padding: 32px 48px 64px; max-width: 1440px; }
   .hero { padding: 38px 44px; }
   .budget-panel { max-width: 720px; }
@@ -544,7 +544,7 @@ body:is([data-role=student], [data-role=admin]) .main-nav a[aria-current="page"]
   box-shadow: inset 0 0 0 1px var(--soft-border);
 }
 body:is([data-role=student], [data-role=admin]) #main-content .auth-primary:not(:disabled) {
-  box-shadow: 0 3px 8px rgba(210, 39, 1, 0.28);
+  box-shadow: none;
 }
 body:is([data-role=student], [data-role=admin]) .workflow-note {
   border-inline-start-width: 4px;
@@ -565,9 +565,7 @@ body:is([data-role=student], [data-role=admin]) dialog[data-arranged] .editor-ac
 /* Momentary actions and persistent selections have distinct visual feedback. */
 body:is([data-role=student], [data-role=admin]) #main-content button:not(:disabled):active,
 body:is([data-role=student], [data-role=admin]) .topbar button:not(:disabled):active {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  filter: brightness(0.9);
+  filter: brightness(0.94);
 }
 body:is([data-role=student], [data-role=admin]) #main-content button[aria-pressed="true"] {
   font-weight: 750;

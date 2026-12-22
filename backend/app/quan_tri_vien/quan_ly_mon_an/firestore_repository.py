@@ -8,6 +8,7 @@ from decimal import Decimal, InvalidOperation
 
 from google.cloud import firestore
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.cong_thuc.noi_dung import NoiDungCongThuc
 from backend.app.dung_chung.firebase import legacy_document_id, transaction_snapshot
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError, DichVuXacThuc
@@ -15,9 +16,9 @@ from backend.app.sinh_vien.de_xuat_mon.dich_vu import DichVuDeXuatMon
 from backend.app.sinh_vien.de_xuat_mon.firestore_repository import FirestoreProposalRepository
 
 
-class FirestoreAdminDishRepository:
+class FirestoreAdminDishRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     @staticmethod
     def _encode_firestore(value):

@@ -1,3 +1,4 @@
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 import { yeu_cau_du_lieu, hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 
 const vnd = (n) => `${Math.round(Number(n || 0)).toLocaleString('vi-VN')}đ`;
@@ -27,61 +28,63 @@ export function tai_anh_wrapped(data, tenNguoiDung = 'Sinh viên Comi') {
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const theme = getComputedStyle(document.documentElement);
+  const color = (name) => theme.getPropertyValue(`--${name}`).trim();
 
   // Background gradient warm cream -> soft peach
   const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-  grad.addColorStop(0, '#cc010a');
-  grad.addColorStop(0.32, '#9e0008');
-  grad.addColorStop(0.321, '#fffaf5');
-  grad.addColorStop(1, '#f7ecdb');
+  grad.addColorStop(0, color('primary'));
+  grad.addColorStop(0.32, color('primary-dark'));
+  grad.addColorStop(0.321, color('on-primary'));
+  grad.addColorStop(1, color('soft-alt'));
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1920);
 
   // Header
-  ctx.fillStyle = '#fffaf5';
+  ctx.fillStyle = color('on-primary');
   ctx.font = '800 44px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('COMI WRAPPED', 84, 150);
   ctx.font = '700 72px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(data.monthLabel || 'Tổng kết tháng', 84, 245);
-  ctx.fillStyle = '#fde4ce';
+  ctx.fillStyle = color('soft');
   ctx.font = '500 36px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(`Đầu bếp: ${tenNguoiDung}`, 84, 315);
 
   // Main Hero Card: Tiết kiệm
-  ve_the_bo_goc(ctx, 72, 410, 936, 310, 36, '#ffffff', '#e6dccf');
-  ctx.fillStyle = '#6f6053';
+  ve_the_bo_goc(ctx, 72, 410, 936, 310, 36, color('card'), color('line'));
+  ctx.fillStyle = color('muted');
   ctx.font = '600 34px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('TIẾT KIỆM ƯỚC TÍNH SO VỚI ĂN QUÁN', 124, 495);
-  ctx.fillStyle = '#cc010a';
+  ctx.fillStyle = color('primary');
   ctx.font = '800 96px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(vnd(data.savedVsEatOutMonth), 124, 610);
-  ctx.fillStyle = '#6f6053';
+  ctx.fillStyle = color('muted');
   ctx.font = '500 30px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(`(So với ăn ngoài trung bình 40.000đ/bữa · Thực chi: ${vnd(data.spentMonth)})`, 124, 675);
 
   // 2 Stat Tiles: Streak & Cooked Meals
-  ve_the_bo_goc(ctx, 72, 760, 448, 250, 32, '#ffffff', '#e6dccf');
-  ctx.fillStyle = '#6f6053';
+  ve_the_bo_goc(ctx, 72, 760, 448, 250, 32, color('card'), color('line'));
+  ctx.fillStyle = color('muted');
   ctx.font = '600 30px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('CHUỖI TỰ NẤU', 112, 835);
-  ctx.fillStyle = '#2d241e';
+  ctx.fillStyle = color('ink');
   ctx.font = '800 76px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(`${data.streakDays || 0} ngày`, 112, 945);
 
-  ve_the_bo_goc(ctx, 560, 760, 448, 250, 32, '#ffffff', '#e6dccf');
-  ctx.fillStyle = '#6f6053';
+  ve_the_bo_goc(ctx, 560, 760, 448, 250, 32, color('card'), color('line'));
+  ctx.fillStyle = color('muted');
   ctx.font = '600 30px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('BỮA TỰ NẤU THÁNG', 600, 835);
-  ctx.fillStyle = '#2d241e';
+  ctx.fillStyle = color('ink');
   ctx.font = '800 76px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(`${data.cookedMealsMonth || 0} bữa`, 600, 945);
 
   // Favorite Dish Card
-  ve_the_bo_goc(ctx, 72, 1050, 936, 230, 32, '#ffffff', '#e6dccf');
-  ctx.fillStyle = '#6f6053';
+  ve_the_bo_goc(ctx, 72, 1050, 936, 230, 32, color('card'), color('line'));
+  ctx.fillStyle = color('muted');
   ctx.font = '600 30px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('MÓN RUỘT CỦA THÁNG', 124, 1125);
-  ctx.fillStyle = '#2d241e';
+  ctx.fillStyle = color('ink');
   ctx.font = '700 48px "Be Vietnam Pro", system-ui, sans-serif';
   const favTxt = data.favoriteCookedDish
     ? `${data.favoriteCookedDish.tenMon} (${data.favoriteCookedDish.soLan} lần)`
@@ -90,23 +93,23 @@ export function tai_anh_wrapped(data, tenNguoiDung = 'Sinh viên Comi') {
 
   // Unlocked Badges
   const unlocked = (data.badges || []).filter((b) => b.unlocked);
-  ve_the_bo_goc(ctx, 72, 1320, 936, 360, 32, '#ffffff', '#e6dccf');
-  ctx.fillStyle = '#6f6053';
+  ve_the_bo_goc(ctx, 72, 1320, 936, 360, 32, color('card'), color('line'));
+  ctx.fillStyle = color('muted');
   ctx.font = '600 30px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText(`HUY HIỆU ĐÃ MỞ KHÓA (${unlocked.length}/${(data.badges || []).length})`, 124, 1395);
-  ctx.fillStyle = '#2d241e';
+  ctx.fillStyle = color('ink');
   ctx.font = '600 36px "Be Vietnam Pro", system-ui, sans-serif';
   if (unlocked.length) {
     unlocked.slice(0, 4).forEach((b, i) => {
       ctx.fillText(`★  ${b.title} — ${b.desc}`, 124, 1470 + i * 54);
     });
   } else {
-    ctx.fillStyle = '#6f6053';
+    ctx.fillStyle = color('muted');
     ctx.fillText('Hoàn thành bữa tự nấu đầu tiên để mở khóa huy hiệu!', 124, 1485);
   }
 
   // Footer branding
-  ctx.fillStyle = '#9e0008';
+  ctx.fillStyle = color('primary-dark');
   ctx.font = '700 34px "Be Vietnam Pro", system-ui, sans-serif';
   ctx.fillText('Comi — Bữa cơm sinh viên thông minh & tiết kiệm', 84, 1810);
 
@@ -138,7 +141,7 @@ export async function hien_thi_gamification(vung_chua, phien) {
       <div class="gamification-metrics">
         <div class="gamification-tile is-streak">
           <span>Chuỗi tự nấu</span>
-          <strong>🔥 ${data.streakDays} ngày</strong>
+          <strong>${bieu_tuong('flame', 'feature-icon is-accent')} ${data.streakDays} ngày</strong>
         </div>
         <div class="gamification-tile is-saved">
           <span>Tiết kiệm tháng (so với ăn quán)</span>
@@ -156,7 +159,7 @@ export async function hien_thi_gamification(vung_chua, phien) {
             ${data.badges
               .map(
                 (b) =>
-                  `<li class="badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}"><strong>${b.unlocked ? '★ ' : '○ '}${b.title}</strong><span>${b.desc}</span></li>`,
+                  `<li class="badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}"><strong>${bieu_tuong(b.unlocked ? 'star' : 'circle', `feature-icon ${b.unlocked ? 'is-accent' : ''}`)} ${b.title}</strong><span>${b.desc}</span></li>`,
               )
               .join('')}
           </ul>
@@ -167,7 +170,7 @@ export async function hien_thi_gamification(vung_chua, phien) {
             ${data.challenges
               .map(
                 (c) =>
-                  `<li class="challenge-item ${c.completed ? 'is-done' : ''}"><strong>${c.completed ? '✓ ' : ''}${c.title}</strong><span>${c.statusText}</span></li>`,
+                  `<li class="challenge-item ${c.completed ? 'is-done' : ''}"><strong>${c.completed ? bieu_tuong('check', 'feature-icon is-positive') + ' ' : ''}${c.title}</strong><span>${c.statusText}</span></li>`,
               )
               .join('')}
           </ul>

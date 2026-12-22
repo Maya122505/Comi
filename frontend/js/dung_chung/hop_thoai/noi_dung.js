@@ -1,5 +1,5 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261217-rc1';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 let tiep_theo_hop_thoai_ma = 0;
 
 // Shared presentation for existing student dialogs; native modal/focus behavior stays intact.
@@ -10,7 +10,9 @@ function sap_xep_hop_thoai(hop_thoai, { size: kich_thuoc = 'regular' } = {}) {
   const khung = hop_thoai.querySelector(':scope > form') || hop_thoai;
   khung.classList.add('student-dialog-frame');
   const tieu_de = khung.querySelector(':scope > h2');
-  let chan = khung.querySelector(':scope > .editor-actions');
+  let chan =
+    khung.querySelector(':scope > .editor-actions') ||
+    khung.querySelector(':scope > .profile-dialog-actions');
   if (!chan) {
     chan = document.createElement('div');
     chan.className = 'editor-actions';
@@ -36,7 +38,7 @@ function sap_xep_hop_thoai(hop_thoai, { size: kich_thuoc = 'regular' } = {}) {
   const dong = document.createElement('button');
   dong.type = 'button';
   dong.className = 'student-dialog-close';
-  dong.textContent = '×';
+  dong.innerHTML = bieu_tuong('close', 'feature-icon');
   dong.setAttribute('aria-label', 'Đóng cửa sổ');
   dong.onclick = () => {
     if (
@@ -256,9 +258,10 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
   if (du_lieu.coNguyenLieuCanTranh) {
     const warn = n(
       'div',
-      `⚠️ Món này có ${du_lieu.soNguyenLieuCanTranh || 1} nguyên liệu nằm trong danh sách Cần tránh của bạn. Hãy xem đánh dấu và gợi ý thay thế bên dưới.`,
+      `Món này có ${du_lieu.soNguyenLieuCanTranh || 1} nguyên liệu nằm trong danh sách Cần tránh của bạn. Hãy xem đánh dấu và gợi ý thay thế bên dưới.`,
       'recipe-avoid-banner',
     );
+    warn.insertAdjacentHTML('afterbegin', bieu_tuong('warning', 'feature-icon is-warning') + ' ');
     warn.setAttribute('role', 'alert');
     bang_noi_dung.append(warn);
   }
@@ -324,8 +327,10 @@ function hien_noi_dung_cong_thuc(bang_noi_dung, du_lieu) {
         };
         left_wrap.append(undoBtn);
       } else if (muc.canTranh) {
-        const badge_text = muc.loaiCanTranh === 'DI_UNG' ? '⚠️ Dị ứng' : '⚠️ Không muốn ăn';
-        left_wrap.append(n('span', badge_text, 'recipe-avoid-badge'));
+        const badge_text = muc.loaiCanTranh === 'DI_UNG' ? 'Dị ứng' : 'Không muốn ăn';
+        const badge = n('span', badge_text, 'recipe-avoid-badge');
+        badge.insertAdjacentHTML('afterbegin', bieu_tuong('warning', 'feature-icon') + ' ');
+        left_wrap.append(badge);
       }
       if (!activeSub && muc.daTuyChinhGia) {
         left_wrap.append(n('span', 'Giá riêng', 'recipe-own-price-badge'));

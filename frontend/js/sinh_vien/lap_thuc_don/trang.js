@@ -1,12 +1,13 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261217-rc1';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
 } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
 import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261217-rc1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
 import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 const mon_an_cac_loai = {
   CANH: 'Canh',
   KHO: 'Kho',
@@ -44,7 +45,7 @@ const ngay_ten = (ngay) =>
   }).format(new Date(`${ngay}T00:00:00Z`));
 const draftOwners = new WeakMap();
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-export class TrangLapThucDon {
+export class TrangLapThucDon extends TrangCoSo {
   constructor(
     vung_chua,
     {
@@ -55,6 +56,7 @@ export class TrangLapThucDon {
       presetDays = null,
     },
   ) {
+    super(vung_chua, phien);
     this.presetDays = presetDays;
     this.vung_chua = vung_chua;
     this.phien = phien;

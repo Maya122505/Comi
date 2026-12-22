@@ -1,4 +1,5 @@
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
 function hien_thi_sao(so_luong) {
   const khung = document.createElement('span');
   khung.className = 'feedback-stars';
@@ -20,9 +21,9 @@ function hien_thi_sao(so_luong) {
   return khung;
 }
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
-class TrangDanhGiaQuanTri {
+class TrangDanhGiaQuanTri extends TrangCoSo {
   constructor(vung_chua) {
-    this.vung_chua = vung_chua;
+    super(vung_chua);
   }
   khoi_tao() {
     const trang = this;

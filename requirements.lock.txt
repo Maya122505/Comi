@@ -33,3 +33,5 @@ typing_extensions==4.16.0
 uvicorn==0.54.0
 lunar-vn==1.4.0
 firebase-admin==7.8.0
+rapidocr==3.10.1
+onnxruntime==1.32.0

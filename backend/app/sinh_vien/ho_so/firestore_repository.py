@@ -7,6 +7,7 @@ document, avoiding multi-collection reads for the profile screen.
 
 from decimal import Decimal
 
+from backend.app.dung_chung.co_so_firestore import KhoDuLieuFirestoreCoSo
 from backend.app.dung_chung.xac_thuc.dich_vu import AuthError
 
 DEFAULT_PROFILE = {
@@ -47,11 +48,11 @@ def profile_from_document(document):
     return result
 
 
-class FirestoreProfileRepository:
+class FirestoreProfileRepository(KhoDuLieuFirestoreCoSo):
     """One profile read per screen; writes merge only the edited field group."""
 
     def __init__(self, client):
-        self.client = client
+        super().__init__(client)
 
     def _document(self, account_id: int):
         if type(account_id) is not int or account_id <= 0:

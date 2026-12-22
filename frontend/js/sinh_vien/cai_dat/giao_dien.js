@@ -1,5 +1,5 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261217-rc1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261217-rc1';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
 function giao_dien_cai_dat() {
   return `${backHeading('Cài đặt', 'settings-back')}
     <section class="card app-settings-card" aria-label="Các mục cài đặt">
@@ -19,7 +19,7 @@ function giao_dien_cai_dat() {
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </a>
       <button type="button" class="app-settings-row" id="settings-reminders">
-        <span class="app-settings-icon">${bieu_tuong('sparkle')}</span>
+        <span class="app-settings-icon">${bieu_tuong('bell')}</span>
         <span><strong>Nhắc nhở &amp; Lịch (.ics)</strong><small>Nhắc giờ đi chợ, nấu ăn và cảnh báo ngân sách</small></span>
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </button>
@@ -29,7 +29,7 @@ function giao_dien_cai_dat() {
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </button>
       <a class="app-settings-row" href="#/feedback">
-        <span class="app-settings-icon">${bieu_tuong('sparkle')}</span>
+        <span class="app-settings-icon">${bieu_tuong('star')}</span>
         <span><strong>Góp ý &amp; Đánh giá</strong><small>Chấm sao và gửi nhận xét về Comi</small></span>
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </a>
