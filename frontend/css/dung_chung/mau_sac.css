@@ -1826,4 +1826,9 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(.soft-link, .h
   body[data-role=student] #main-content .menu-day > .menu-day-heading {
     grid-column: 1 / -1 !important;
   }
+  body[data-role=student] #main-content .shopping-groups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    align-items: start !important;
+  }
 }
