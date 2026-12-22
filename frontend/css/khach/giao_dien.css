@@ -112,9 +112,29 @@ body[data-role=guest] .auth-card input:-webkit-autofill {
     -webkit-text-fill-color: var(--ink);
 }
 body[data-role=guest] .auth-card .auth-primary {
-    border-radius: 10px;
-    min-height: 44px;
+    border-radius: 8px;
+    min-height: 38px;
     font-weight: 650;
+}
+
+body[data-role=guest] .auth-forgot-row {
+    margin: -4px 0 0;
+}
+
+body[data-role=guest] .auth-text-link {
+    background: transparent;
+    border: 0;
+    padding: 2px 0;
+    min-height: auto;
+    color: var(--primary);
+    font-size: var(--workspace-secondary);
+    font-weight: 550;
+    text-align: left;
+    box-shadow: none;
+}
+
+body[data-role=guest] .auth-text-link:hover {
+    text-decoration: underline;
 }
 
 body[data-role=guest] .auth-card .auth-checkbox {

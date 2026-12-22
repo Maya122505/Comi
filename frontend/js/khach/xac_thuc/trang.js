@@ -76,7 +76,7 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
       <label>Mật khẩu<input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="15" aria-describedby="password-help"' : ''}></label>
       ${dang_ky ? '<p class="auth-copy" id="password-help">Mật khẩu dài từ 15 đến 128 ký tự; có thể dùng cụm từ dễ nhớ.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>' : ''}
       <label class="auth-checkbox"><input type="checkbox" id="show-password">Hiện mật khẩu</label>
-      ${!dang_ky ? '<p class="auth-forgot-row"><button type="button" id="forgot-password-btn" class="soft-link">Quên mật khẩu?</button></p>' : ''}
+      ${!dang_ky ? '<p class="auth-forgot-row"><button type="button" id="forgot-password-btn" class="auth-text-link">Quên mật khẩu?</button></p>' : ''}
       <p id="auth-message" role="${loi ? 'alert' : 'status'}" aria-live="polite"></p>
       <button class="auth-primary" type="submit">${dang_ky ? 'Đăng ký' : 'Đăng nhập'}</button>
       <button class="auth-secondary" id="toggle-auth" type="button">${dang_ky ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}</button>
