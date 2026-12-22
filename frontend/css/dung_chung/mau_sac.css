@@ -1158,16 +1158,60 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
   border-radius: 999px !important;
 }
 
-/* Ảnh món ăn sắc nét, bo tròn 14px, phóng nhẹ khi hover */
-body:is([data-role=student], [data-role=admin]) #main-content .dish-photo-wrap {
+/* Ảnh món ăn sắc nét, tràn viền trên của thẻ bo 20px, phóng nhẹ khi hover */
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-photo-wrap {
   overflow: hidden !important;
-  border-radius: 14px !important;
+  border-radius: 0 !important;
+  background: var(--soft-alt) !important;
+  border-bottom: 0 !important;
 }
 body:is([data-role=student], [data-role=admin]) #main-content .dish-photo {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish:hover .dish-photo {
   transform: scale(1.04) !important;
+}
+
+/* Bố cục thẻ món ăn thoáng, phân tầng rõ như app ẩm thực hiện đại */
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-card-body {
+  padding: 14px 16px 16px !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-title-row {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  gap: 6px !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-title-row h3 {
+  font-size: var(--workspace-group) !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-type {
+  margin-left: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish .dish-card-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-top: 4px !important;
+}
+
+/* Bố cục tóm tắt Đi chợ kiểu Cart Summary 2 cột thẳng hàng */
+body[data-role=student] #main-content :is(.shopping-estimate-main, .shopping-estimate-sub, .shopping-savings-pill) {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
 }
 
 /* Hộp thoại & popover bo 24px, bóng sâu sạch sẽ */
