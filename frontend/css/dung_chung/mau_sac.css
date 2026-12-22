@@ -1831,3 +1831,12 @@ body[data-role=student] #main-content .planner-quick .planning-priority-toggles 
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
+
+/* Gỡ giới hạn chiều rộng hẹp (440px–720px) ở Trang chủ, Đi chợ, Kho món để trải đều hết màn hình */
+body[data-role=student] #main-content :is(
+  .home-budget-panel,
+  .shopping-detail-amounts,
+  #student-catalog-search
+) {
+  max-width: 100% !important;
+}
