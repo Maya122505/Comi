@@ -22,15 +22,15 @@
   --avocado: #22a04b;
   --lime: #22a04b;
   --success: #1b8a3f;
-  --page: #faf8f5;
-  --nav-surface: #ffffff;
+  --page: #f3eee7;
+  --nav-surface: #fbf8f4;
   --card: #ffffff;
-  --soft: #f5f1ec;
-  --soft-alt: #f9f6f2;
+  --soft: #f3ece4;
+  --soft-alt: #f8f4ee;
   --ink: #1f1a17;
   --muted: #6e655f;
-  --line: #e7e2dc;
-  --border: #e7e2dc;
+  --line: #e5ddd3;
+  --border: #e5ddd3;
   --on-primary: #ffffff;
   --danger-soft: #fef2f2;
   --danger-border: #f8c7c7;
@@ -995,26 +995,44 @@ body[data-role=student] .profile-card.profile-needs-setup button {
 
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .auth-secondary,
-  .soft-link,
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ) {
-  background: var(--card) !important;
+  background: var(--soft) !important;
   color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
+  border: 1px solid #dfd4c8 !important;
   justify-content: center !important;
   text-align: center !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .auth-secondary,
-  .soft-link,
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ):hover:not(:disabled) {
-  background: var(--soft) !important;
-  border-color: #d1d5db !important;
+  background: #eae0d4 !important;
+  border-color: #cfc1b1 !important;
   color: var(--ink) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
+  background: var(--danger-soft) !important;
+  border: 1px solid var(--danger-border) !important;
+  color: var(--primary-hover) !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .soft-link:hover:not(:disabled) {
+  background: #fbe4e4 !important;
+  border-color: #f0b4b4 !important;
+  color: var(--primary) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-header-actions > button:not(:has(.catalog-action-label)) {
+  width: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .catalog-filter-chip.is-active,
@@ -1024,9 +1042,7 @@ body:is([data-role=student], [data-role=admin]) #main-content .catalog-filter-ch
   border-color: var(--primary) !important;
 }
 
-body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
-  color: var(--primary) !important;
-}
+
 
 body:is([data-role=student], [data-role=admin]) #main-content .search-input-box input {
   border: 0 !important;
@@ -1099,12 +1115,26 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .card, .profile-card, .meal-card, .catalog-dish,
   .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
-  .zw-dish-card, .pantry-zero-waste-card
+  .pantry-zero-waste-card
 ) {
   background: var(--card) !important;
   border: 1px solid var(--line) !important;
   border-radius: 14px !important;
-  box-shadow: 0 1px 3px rgba(43, 33, 27, 0.04) !important;
+  box-shadow: 0 1px 3px rgba(31, 26, 23, 0.05) !important;
+}
+
+/* Lớp 4: Thẻ con & khối phụ bên trong card chính dùng nền #f8f4ee để phân lớp rõ ràng */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .zw-dish-card,
+  .home-budget-item:not(.home-budget-primary),
+  .recipe-step-item,
+  .personal-price-row,
+  .pantry-saved-chip
+) {
+  background: var(--soft-alt) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {

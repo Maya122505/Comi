@@ -1,31 +1,31 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-v2';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-layers-v1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-v2';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-v2';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-layers-v1';
 import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261222-clean-v2';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-v2';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-v2';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-clean-v2';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-v2';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-v2';
+} from '../de_xuat_mon/trang.js?v=20261222-layers-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-layers-v1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-layers-v1';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-layers-v1';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-layers-v1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
   TOI: 'Tối',
 };
 function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
-  return `${bieu_tuong(ky_hieu, 'catalog-action-icon')}<span class="catalog-action-label">${nhan}</span>`;
+  return bieu_tuong(ky_hieu, 'catalog-action-icon');
 }
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangKhoMonAn extends TrangCoSo {
   constructor(vung_chua, tham_so = new URLSearchParams(), phien_da_xac_minh) {
@@ -48,7 +48,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       <option value="CAN_BANG">Cân bằng</option>
       <option value="HEALTHY">Healthy</option>
     </select>
-    <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">${bieu_tuong('heart', 'catalog-favorite-heart feature-icon')} Yêu thích</button>
+    <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">Yêu thích</button>
     <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false">Món riêng</button>
   </div><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
     trang.trang_thai = trang.vung_chua.querySelector('#student-catalog-status');

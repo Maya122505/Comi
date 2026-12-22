@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-v2';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-layers-v1';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261222-clean-v2';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-clean-v2';
-import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-clean-v2';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-v2';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-v2';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-v2';
+} from '../thuc_don/cong_thuc.js?v=20261222-layers-v1';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-layers-v1';
+import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-layers-v1';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-layers-v1';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -131,7 +131,7 @@ const dinh_dang_tien = (gia_tri) =>
           <p>${trang.da_luu_ho_so.complete ? 'Xem các món phù hợp với ngân sách bạn đã đặt.' : 'Chọn ngân sách và dụng cụ đang có để xem các món phù hợp.'}</p>
         </div>
         <div class="guide-banner-actions">
-          <a class="auth-primary guide-cta" href="#/menu?open=plan">Lập thực đơn tuần này ${bieu_tuong('arrow')}</a>
+          <a class="auth-primary guide-cta" href="#/menu?open=plan">Lập thực đơn tuần này</a>
         </div>
       </div>
     `;
@@ -258,7 +258,7 @@ const dinh_dang_tien = (gia_tri) =>
               <h3 class="home-empty-message">Bạn chưa có thực đơn cho tuần này</h3>
               <p class="home-empty-sub">Lên thực đơn để Comi tự động cân đối dinh dưỡng và chuẩn bị danh sách đi chợ tiết kiệm nhất cho bạn!</p>
             </div>
-            <a href="#/menu?open=plan" class="auth-primary home-empty-create-btn">Tạo thực đơn tuần mới ${bieu_tuong('arrow')}</a>
+            <a href="#/menu?open=plan" class="auth-primary home-empty-create-btn">Tạo thực đơn tuần mới</a>
           `;
           rong_khung.append(showcase, intro);
         }

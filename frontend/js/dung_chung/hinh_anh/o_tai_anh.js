@@ -1,5 +1,5 @@
-import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261222-clean-v2';
-import { bieu_tuong } from './bieu_tuong.js?v=20261222-clean-v2';
+import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261222-layers-v1';
+import { bieu_tuong } from './bieu_tuong.js?v=20261222-layers-v1';
 function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',
@@ -57,11 +57,15 @@ function tao_o_tai_anh_nguyen_lieu({
   const changeBtn = document.createElement('button');
   changeBtn.type = 'button';
   changeBtn.className = 'dropzone-action-btn change-btn';
-  changeBtn.innerHTML = `${bieu_tuong('repeat', 'feature-icon')}<span>Đổi ảnh</span>`;
+  changeBtn.title = 'Đổi ảnh';
+  changeBtn.setAttribute('aria-label', 'Đổi ảnh');
+  changeBtn.innerHTML = bieu_tuong('repeat', 'feature-icon');
   const xoa_nut = document.createElement('button');
   xoa_nut.type = 'button';
   xoa_nut.className = 'dropzone-action-btn remove-btn';
-  xoa_nut.innerHTML = `${bieu_tuong('trash', 'feature-icon')}<span>Bỏ ảnh</span>`;
+  xoa_nut.title = 'Bỏ ảnh';
+  xoa_nut.setAttribute('aria-label', 'Bỏ ảnh');
+  xoa_nut.innerHTML = bieu_tuong('trash', 'feature-icon');
   xem_truoc_cac_thao_tac.append(changeBtn, xoa_nut);
   xem_truoc_trang_thai.append(xem_truoc_anh, xem_truoc_cac_thao_tac);
   dropzone.append(tep_o_nhap, rong_trang_thai, xem_truoc_trang_thai);
