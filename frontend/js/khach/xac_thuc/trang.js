@@ -1,10 +1,10 @@
 import {
   yeu_cau_xac_thuc,
   lay_thong_bao_xac_thuc,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-declutter-home';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261223-popup-fix';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261223-popup-fix';
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangXacThuc extends TrangCoSo {
   constructor(
     vung_chua_noi_dung,

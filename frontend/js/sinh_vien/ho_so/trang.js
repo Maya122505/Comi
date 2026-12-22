@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-declutter-home';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-declutter-home';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-declutter-home';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-declutter-home';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261223-popup-fix';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261223-popup-fix';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261223-popup-fix';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261223-popup-fix';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261223-popup-fix';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',

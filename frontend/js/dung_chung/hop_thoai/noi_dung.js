@@ -1,5 +1,5 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261223-popup-fix';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
 let tiep_theo_hop_thoai_ma = 0;
 
 // Shared presentation for existing student dialogs; native modal/focus behavior stays intact.
@@ -60,11 +60,7 @@ function sap_xep_hop_thoai(hop_thoai, { size: kich_thuoc = 'regular' } = {}) {
 }
 export { sap_xep_hop_thoai };
 function rut_gon_don_vi_hien_thi(don_vi = '') {
-  const u = (don_vi || '').trim();
-  const uLower = u.toLowerCase();
-  if (uLower === 'muỗng cà phê') return 'mcf';
-  if (uLower === 'muỗng canh') return 'mc';
-  return u;
+  return (don_vi || '').trim();
 }
 function dinh_dang_so_luong(goc, don_vi = '') {
   if (goc === null || goc === undefined || goc === '') return '';

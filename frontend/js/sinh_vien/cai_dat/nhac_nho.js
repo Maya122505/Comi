@@ -1,5 +1,5 @@
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-declutter-home';
-import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261223-popup-fix';
+import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
 
 const STORAGE_KEY = 'comi_reminders_v1';
 

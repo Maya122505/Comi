@@ -1,6 +1,6 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-declutter-home';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261223-popup-fix';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261223-popup-fix';
 const formatVnd = (v) => {
   const n = Math.round(Number(v || 0));
   return `${new Intl.NumberFormat('vi-VN').format(n > 0 ? n : 0)} VNĐ`;
@@ -117,7 +117,7 @@ async function mo_mon_an_bo_chon_hop_thoai(
       const chon_nut = document.createElement('button');
       chon_nut.type = 'button';
       chon_nut.className = 'auth-primary meal-swap-pick';
-      chon_nut.textContent = 'Chọn món';
+      chon_nut.textContent = 'Chọn';
       chon_nut.onclick = async () => {
         chon_nut.disabled = true;
         chon_nut.textContent = 'Đang lưu…';
@@ -127,7 +127,7 @@ async function mo_mon_an_bo_chon_hop_thoai(
           if (onDone) await onDone();
         } catch (loi) {
           chon_nut.disabled = false;
-          chon_nut.textContent = 'Chọn món';
+          chon_nut.textContent = 'Chọn';
           trang_thai_phan_tu.hidden = false;
           trang_thai_phan_tu.textContent = loi.message || 'Không lưu được món.';
         }

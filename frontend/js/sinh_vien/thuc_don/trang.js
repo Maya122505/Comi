@@ -1,22 +1,22 @@
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-declutter-home';
-import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-declutter-home';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
+import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261223-popup-fix';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from './cong_thuc.js?v=20261222-declutter-home';
-import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-declutter-home';
-import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261222-declutter-home';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-declutter-home';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-declutter-home';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-declutter-home';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-declutter-home';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-declutter-home';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-declutter-home';
+} from './cong_thuc.js?v=20261223-popup-fix';
+import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261223-popup-fix';
+import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261223-popup-fix';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261223-popup-fix';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261223-popup-fix';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261223-popup-fix';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261223-popup-fix';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261223-popup-fix';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261223-popup-fix';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',

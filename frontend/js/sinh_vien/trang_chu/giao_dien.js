@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-declutter-home';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
 function giao_dien_trang_chu() {
   return `<section id="home-guide-banner" class="home-guide-banner card" hidden aria-live="polite"></section>
   <section class="home-hero-banner" aria-label="Gợi ý hôm nay">
