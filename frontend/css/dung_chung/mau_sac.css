@@ -1487,3 +1487,56 @@ body[data-role=student] #main-content :is(.home-empty-intro, .menu-empty-plan, .
   background: var(--soft-alt) !important;
   border: 1px solid rgba(224, 27, 36, 0.14) !important;
 }
+
+/* 5. Dải lọc cuộn ngang gọn trên mobile (giống thanh danh mục app mẫu) */
+@media (max-width: 640px) {
+  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row, .shopping-state-filters) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none !important;
+  }
+  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row, .shopping-state-filters)::-webkit-scrollbar {
+    display: none;
+  }
+  body[data-role=student] #main-content :is(.catalog-filter-chip, .shopping-state-filters button) {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* 6. Hồ sơ kiểu danh sách cài đặt gọn + icon tròn nhẹ */
+body[data-role=student] #main-content .profile-card-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-role=student] #main-content .profile-card-header h2 .feature-icon {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 6px !important;
+  border-radius: 999px !important;
+  background: var(--soft) !important;
+  color: var(--primary) !important;
+  box-sizing: border-box !important;
+}
+
+/* 7. Dòng chi tiêu ở Thống kê có chấm trạng thái kiểu timeline gọn */
+body[data-role=student] #main-content .stats-clean-row {
+  position: relative;
+  padding-left: 20px !important;
+}
+body[data-role=student] #main-content .stats-clean-row::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px rgba(224, 27, 36, 0.14);
+}
