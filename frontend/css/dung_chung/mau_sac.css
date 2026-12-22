@@ -1743,3 +1743,74 @@ body:is([data-role=student], [data-role=admin]) dialog :is(
 body:is([data-role=student], [data-role=admin]) dialog :is(.swap-option, .eatout-option):hover {
   background: rgba(224, 27, 36, 0.03) !important;
 }
+
+/* 15. Trải dài nội dung theo hàng ngang, không rớt dòng gây khoảng trống thừa */
+body[data-role=student] #main-content .home-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+@media (min-width: 768px) {
+  body[data-role=student] #main-content .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+  body[data-role=student] #main-content .profile-card-wide {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (min-width: 1120px) {
+  body[data-role=student] #main-content .profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Giữ tiêu đề thẻ & thanh thao tác trên 1 hàng ngang gọn gàng, không rớt dòng lắt nhắt */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .card-heading,
+  .profile-card-header,
+  .dish-card-actions,
+  .home-meal-row h3
+) {
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .card-heading > h2,
+  .profile-card-header > h2
+) {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+/* Kho món: tên món & thông số cùng hàng ngang khi đủ chỗ */
+body[data-role=student] #main-content .catalog-dish .dish-title-row {
+  flex-direction: row !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content .catalog-dish .dish-title-row h3 {
+  -webkit-line-clamp: 1;
+}
+
+/* 16. Bỏ hộp bọc thừa ở các link/nhãn phụ nhỏ — giữ bọc chỉ cho nút hành động & chip chọn */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .soft-link,
+  .home-stats-btn,
+  .meal-skip-link,
+  .meal-not-cook-tag
+) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+  min-height: 0 !important;
+  white-space: nowrap !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(.soft-link, .home-stats-btn):hover:not(:disabled) {
+  background: transparent !important;
+  text-decoration: underline !important;
+  transform: none !important;
+}
