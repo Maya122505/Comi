@@ -30,8 +30,8 @@
   --soft-alt: #f2e9e7;
   --ink: #241415;
   --muted: #6e5658;
-  --line: #e6d8d6;
-  --border: #e6d8d6;
+  --line: rgba(217, 30, 42, 0.24);
+  --border: rgba(217, 30, 42, 0.24);
   --on-primary: #ffffff;
   --danger-soft: #fdf0f0;
   --danger-border: #ecc8c6;
@@ -1017,7 +1017,7 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
   background: #f7eceb !important;
-  border: 1px solid #ebd5d3 !important;
+  border: 1px solid rgba(217, 30, 42, 0.38) !important;
   color: var(--primary-hover) !important;
   justify-content: center !important;
   text-align: center !important;
@@ -1025,6 +1025,7 @@ body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link:hover:not(:disabled) {
   background: #f0dcd9 !important;
+  border-color: var(--primary) !important;
   color: var(--primary) !important;
 }
 
@@ -1111,19 +1112,19 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 }
 
 /* ─── Unified Aesthetic Cards, Inputs & Layout Rhythm ─── */
-/* Lớp 3: Thẻ nội dung chính dùng nền ấm #faf5f4 nổi rõ trên nền trang trắng #ffffff */
+/* Lớp 3: Thẻ nội dung chính dùng nền ấm #faf5f4, viền đỏ thương hiệu trên nền trắng #ffffff */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .card, .profile-card, .meal-card, .catalog-dish,
   .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
   .pantry-zero-waste-card
 ) {
   background: var(--card) !important;
-  border: 1px solid #efe4e2 !important;
+  border: 1px solid rgba(217, 30, 42, 0.28) !important;
   border-radius: 14px !important;
-  box-shadow: 0 2px 10px rgba(120, 20, 25, 0.05) !important;
+  box-shadow: 0 2px 10px rgba(217, 30, 42, 0.06) !important;
 }
 
-/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #f2e9e7 tách lớp rõ */
+/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #f2e9e7 với viền đỏ thương hiệu */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .zw-dish-card,
   .home-budget-item:not(.home-budget-primary),
@@ -1132,23 +1133,24 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .pantry-saved-chip
 ) {
   background: var(--soft-alt) !important;
-  border: 1px solid #e6d8d6 !important;
+  border: 1px solid rgba(217, 30, 42, 0.22) !important;
   border-radius: 12px !important;
   box-shadow: none !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {
   background: var(--card) !important;
-  box-shadow: 0 6px 16px rgba(120, 20, 25, 0.08) !important;
+  border-color: rgba(217, 30, 42, 0.5) !important;
+  box-shadow: 0 6px 16px rgba(217, 30, 42, 0.1) !important;
 }
 
-/* Ô nhập liệu nền trắng #ffffff nổi rõ trên nền thẻ #faf5f4 */
+/* Ô nhập liệu nền trắng #ffffff, viền đỏ thương hiệu mảnh, đậm hơn khi focus */
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
   input:not([type=checkbox], [type=radio], [type=file]), select, textarea
 ) {
   background: #ffffff !important;
   color: var(--ink) !important;
-  border: 1px solid #e5d7d5 !important;
+  border: 1px solid rgba(217, 30, 42, 0.26) !important;
   border-radius: 8px !important;
   box-shadow: inset 0 1px 2px rgba(90, 20, 25, 0.04) !important;
 }
