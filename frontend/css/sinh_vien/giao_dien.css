@@ -159,7 +159,7 @@ body[data-role=student] #shopping-body { display: grid; gap: 16px; min-width: 0;
 body[data-role=student] .shopping-detail-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 body[data-role=student] .shopping-detail-amounts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 0 0 12px; max-width: 560px; }
 body[data-role=student] .shopping-detail-amounts dt { color: var(--muted); font-size: var(--workspace-secondary); }
-body[data-role=student] .shopping-detail-amounts dd { margin: 4px 0 0; font-size: 20px; font-weight: 650; overflow-wrap: anywhere; }
+body[data-role=student] .shopping-detail-amounts dd { margin: 4px 0 0; font-size: var(--workspace-section); font-weight: 650; overflow-wrap: anywhere; }
 body[data-role=student] .shopping-allocation { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 8px; font-size: var(--workspace-secondary); }
 body[data-role=student] .shopping-checklist-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; }
 body[data-role=student] #shopping-progress { margin: 0; font-size: var(--workspace-secondary); color: var(--muted); }
@@ -224,10 +224,10 @@ body[data-role=student] .statistics-batch p { margin: 4px 0; font-size: var(--wo
   body[data-role=student] .card { padding: 16px; border-radius: 16px; }
   body[data-role=student] .home-overview { gap: 12px; }
   body[data-role=student] .home-welcome { min-height: 76px; padding: 16px; border-radius: 16px; }
-  body[data-role=student] .home-welcome h1 { font-size: 22px; max-width: none; }
+  body[data-role=student] .home-welcome h1 { font-size: var(--workspace-title); max-width: none; }
   body[data-role=student] .home-budget-panel { grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding: 16px; }
   body[data-role=student] .home-budget-panel .budget-label { grid-column: 1; grid-row: 1; align-self: flex-start; }
-  body[data-role=student] .home-budget-panel strong { grid-column: 1/-1; grid-row: 2; font-size: 20px; }
+  body[data-role=student] .home-budget-panel strong { grid-column: 1/-1; grid-row: 2; font-size: var(--workspace-section); }
   body[data-role=student] .home-budget-link { grid-column: 2; grid-row: 1; font-size: var(--workspace-secondary); max-width: 130px; text-align: center; }
   body[data-role=student] .home-meal-row { gap: 8px; font-size: var(--workspace-text); padding: 12px 0; }
   body[data-role=student] .main-nav a { font-size: var(--workspace-secondary); line-height: 1.25; min-height: 52px; }
@@ -293,7 +293,7 @@ body[data-role=student] dialog[data-size=compact][open] { width: min(480px,calc(
 body[data-role=student] dialog[data-size=wide][open] { width: min(760px,calc(100vw - 32px)); }
 body[data-role=student] dialog.student-dialog-frame[open], body[data-role=student] .student-dialog-frame { display: grid; grid-template-rows: auto minmax(0,1fr) auto; min-height: 0; max-height: inherit; margin: 0; overflow: hidden; }
 body[data-role=student] .student-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-body[data-role=student] .student-dialog-header h2 { margin: 0; font-size: 20px; line-height: 1.35; }
+body[data-role=student] .student-dialog-header h2 { margin: 0; font-size: var(--workspace-section); line-height: 1.35; }
 body[data-role=student] .student-dialog-close { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--soft); color: var(--muted); font: inherit; font-size: 26px; }
 body[data-role=student] .student-dialog-close:hover { color: var(--primary); }
 body[data-role=student] .student-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px; overflow-wrap: anywhere; }
@@ -309,7 +309,7 @@ body[data-role=student] .student-dialog-body .editor-fields[data-kind=avoid] { g
 body[data-role=student] .student-dialog-body .avoid-group { border: 0; padding: 0; min-width: 0; }
 body[data-role=student] .student-dialog-body .avoid-group h3 { margin: 0 0 12px; font-size: var(--workspace-text); }
 body[data-role=student] .student-dialog-body .calendar-days { grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
-body[data-role=student] .student-recipe h3 { margin: 0 0 8px; font-size: 20px; }
+body[data-role=student] .student-recipe h3 { margin: 0 0 8px; font-size: var(--workspace-section); }
 body[data-role=student] .recipe-meta { margin: 0 0 20px; color: var(--muted); font-size: var(--workspace-text); }
 body[data-role=student] .student-recipe-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 24px; }
 body[data-role=student] .student-recipe h4 { margin: 0 0 12px; font-size: var(--workspace-text); }
@@ -726,11 +726,11 @@ body[data-role=student] .home-overview { display: grid; grid-template-columns: m
 body[data-role=student] .home-welcome { display: flex; align-items: center; gap: 12px; padding: 0; min-height: 0; border: 0; background: transparent; border-radius: 0; }
 body[data-role=student] .home-welcome-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--primary); }
 body[data-role=student] .home-welcome-icon .icon { width: 24px; height: 24px; }
-body[data-role=student] .home-welcome h1 { margin: 0; max-width: none; color: var(--ink); font-size: 22px; line-height: 1.35; letter-spacing: -.4px; }
+body[data-role=student] .home-welcome h1 { margin: 0; max-width: none; color: var(--ink); font-size: var(--workspace-title); line-height: 1.35; letter-spacing: -.4px; }
 body[data-role=student] .home-budget-panel { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 12px; padding: 0 0 0 20px; border-left: 1px solid var(--line); min-width: 0; background: transparent; }
 body[data-role=student] .home-budget-value { display: grid; gap: 4px; min-width: 0; }
 body[data-role=student] .home-budget-panel .budget-label { font-size: var(--workspace-secondary); color: var(--muted); letter-spacing: .6px; }
-body[data-role=student] .home-budget-panel strong { font-size: 22px; line-height: 1.35; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-title); line-height: 1.35; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 body[data-role=student] .home-budget-link { display: inline-flex; align-items: center; gap: 6px; grid-column: 2; grid-row: 1; min-height: 44px; margin: 0; padding: 8px 10px; font-size: var(--workspace-secondary); }
 body[data-role=student] #home-budget-status { grid-column: 1/-1; margin: 0; font-size: var(--workspace-secondary); }
 body[data-role=student] .home-grid { margin-top: 12px; }
@@ -746,9 +746,9 @@ body[data-role=student] .home-secondary-links > .soft-link { display: inline-fle
 body[data-role=student] .home-secondary-links .icon { width: 18px; height: 18px; }
 @media (max-width: 767px) {
  body[data-role=student] .home-overview { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 16px; }
- body[data-role=student] .home-welcome h1 { font-size: 20px; }
+ body[data-role=student] .home-welcome h1 { font-size: var(--workspace-section); }
  body[data-role=student] .home-budget-panel { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
- body[data-role=student] .home-budget-panel strong { font-size: 20px; }
+ body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-section); }
  body[data-role=student] .home-grid > .card { padding: 12px 16px 16px; }
  body[data-role=student] .home-grid .card-heading h2 { font-size: var(--workspace-text); }
  body[data-role=student] .home-meal-row { gap: 8px; }
@@ -765,10 +765,10 @@ body[data-role=student] .home-overview { grid-template-columns: minmax(0,1fr) au
 body[data-role=student] .home-welcome { gap: 10px; }
 body[data-role=student] .home-welcome-icon { flex-basis: 36px; height: 36px; border-radius: 10px; }
 body[data-role=student] .home-welcome-icon .icon { width: 21px; height: 21px; }
-body[data-role=student] .home-welcome h1 { font-size: 20px; }
+body[data-role=student] .home-welcome h1 { font-size: var(--workspace-section); }
 body[data-role=student] .home-budget-panel { padding-left: 16px; gap: 4px 10px; max-width: 440px; }
 body[data-role=student] .home-budget-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
-body[data-role=student] .home-budget-panel strong { font-size: 20px; }
+body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-section); }
 body[data-role=student] .home-budget-panel .budget-label { font-size: var(--workspace-secondary); }
 body[data-role=student] .home-grid { margin-top: 8px; }
 body[data-role=student] .home-grid > .card { padding: 12px 16px; }
@@ -784,7 +784,7 @@ body[data-role=student] .home-secondary-links { margin-top: 0; }
  body[data-role=student] #home-today .home-meal-row h3 { margin-bottom: 4px; }
 }
 @media (max-width: 767px) {
- body[data-role=student] .home-welcome h1 { font-size: 19px; }
+ body[data-role=student] .home-welcome h1 { font-size: var(--workspace-section); }
  body[data-role=student] .home-budget-panel strong { font-size: 18px; }
  body[data-role=student] .home-meal-row { padding-block: 10px; }
 }
@@ -813,7 +813,7 @@ body[data-role=student] .recipe-hero-image-wrap { flex: 0 0 92px; width: 92px; h
 body[data-role=student] .recipe-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 body[data-role=student] .recipe-hero-info { flex: 1 1 auto; min-width: 0; }
 body[data-role=student] .recipe-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; min-width: 0; }
-body[data-role=student] .recipe-title-row h3 { margin: 0; font-size: 20px; font-weight: 700; color: #2d241e; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+body[data-role=student] .recipe-title-row h3 { margin: 0; font-size: var(--workspace-section); font-weight: 700; color: #2d241e; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
 body[data-role=student] .recipe-diet { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; font-size: var(--workspace-secondary); font-weight: 600; line-height: 1.4; }
 body[data-role=student] .recipe-diet.diet-chay { background: var(--avocado); color: var(--ink); border: 1px solid var(--success); }
 body[data-role=student] .recipe-diet.diet-man { background: var(--card); color: #cc010a; border: 1px solid #f7ecdb; }
@@ -1128,7 +1128,7 @@ body[data-role=student] #shopping-batch-count { margin: 0 0 12px; font-size: var
 body[data-role=student] #shopping-batches { gap: 8px; }
 body[data-role=student] .shopping-batch-option { padding: 0; border-radius: 10px; background: transparent; }
 body[data-role=student] .shopping-batch-option .shopping-batch-select-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px; margin: 0; width: 100%; text-align: left; background: transparent; color: var(--ink); font-size: var(--workspace-secondary); line-height: 1.5; font-weight: 600; border-radius: inherit; overflow-wrap: anywhere; }
-body[data-role=student] .shopping-batch-select-row::after { content: '›'; flex: 0 0 auto; font-size: 23px; color: var(--muted); }
+body[data-role=student] .shopping-batch-select-row::after { content: '›'; flex: 0 0 auto; font-size: var(--workspace-title); color: var(--muted); }
 body[data-role=student] .shopping-batch-option[data-selected=true] .shopping-batch-select-row { color: var(--primary); }
 body[data-role=student] .shopping-detail-summary { padding: 16px 20px; }
 body[data-role=student] .shopping-detail-heading { margin-bottom: 16px; gap: 10px; }
@@ -1259,7 +1259,7 @@ body[data-role=student] #shopping details.shopping-ingredient-group { display: b
 body[data-role=student] #shopping .shopping-groups-grid { gap: 12px; }
 body[data-role=student] #shopping .shopping-ingredient-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--soft); color: var(--primary); cursor: pointer; list-style: none; min-height: 48px; }
 body[data-role=student] #shopping .shopping-ingredient-group > summary::-webkit-details-marker { display: none; }
-body[data-role=student] #shopping .shopping-ingredient-group > summary::after { content: '⌄'; font-size: 22px; line-height: 1; transform: rotate(0deg); }
+body[data-role=student] #shopping .shopping-ingredient-group > summary::after { content: '⌄'; font-size: var(--workspace-title); line-height: 1; transform: rotate(0deg); }
 body[data-role=student] #shopping .shopping-ingredient-group[open] > summary::after { transform: rotate(180deg); }
 body[data-role=student] #shopping .shopping-ingredient-group > summary h3 { margin: 0; padding: 0; font-size: var(--workspace-text); line-height: 1.5; font-weight: 700; color: inherit; }
 body[data-role=student] #shopping .shopping-group-items { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; padding: 0 16px 8px; }
@@ -1272,9 +1272,9 @@ body[data-role=student] .home-overview { background: var(--card); border: 1px so
 body[data-role=student] .home-welcome { gap: 14px; }
 body[data-role=student] .home-welcome-icon { flex-basis: 42px; height: 42px; border-radius: 12px; background: var(--soft); }
 body[data-role=student] .home-welcome-icon .icon { width: 27px; height: 27px; }
-body[data-role=student] .home-welcome h1 { font-size: 23px; line-height: 1.35; max-width: 420px; }
+body[data-role=student] .home-welcome h1 { font-size: var(--workspace-title); line-height: 1.35; max-width: 420px; }
 body[data-role=student] .home-budget-panel { padding: 0 0 0 20px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; max-width: none; }
-body[data-role=student] .home-budget-panel strong { color: var(--primary); font-size: 24px; }
+body[data-role=student] .home-budget-panel strong { color: var(--primary); font-size: var(--workspace-title); }
 body[data-role=student] .home-budget-panel .budget-label { font-size: var(--workspace-secondary); letter-spacing: .4px; }
 body[data-role=student] #home-budget-status { color: var(--muted); font-size: var(--workspace-secondary); line-height: 1.6; }
 body[data-role=student] .home-grid > .card { padding: 16px; }
@@ -1292,10 +1292,10 @@ body[data-role=student] #home-today .home-dish > button { padding: 6px 8px; bord
 }
 @media (max-width: 599px) {
  body[data-role=student] .home-overview { padding: 16px; gap: 14px; }
- body[data-role=student] .home-welcome h1 { font-size: 23px; }
+ body[data-role=student] .home-welcome h1 { font-size: var(--workspace-title); }
  body[data-role=student] .home-welcome-icon { flex-basis: 40px; height: 40px; }
  body[data-role=student] .home-budget-panel { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
- body[data-role=student] .home-budget-panel strong { font-size: 22px; }
+ body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-title); }
 }
 
 @media (min-width: 600px) and (max-width: 1199px) {
@@ -1326,14 +1326,14 @@ body[data-role=student] .home-intro > p:last-child { font-size: var(--workspace-
 body[data-role=student] #page-content > .home-budget-panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: center; justify-items: stretch; gap: 20px 24px; margin: 0 0 30px; padding: 20px 24px; background: var(--soft); color: var(--ink); border: 1px solid var(--card); border-radius: 16px; }
 body[data-role=student] .home-budget-value { display: grid; gap: 4px; }
 body[data-role=student] .home-budget-panel .budget-label { font-size: var(--workspace-secondary); letter-spacing: 0; color: var(--muted); opacity: 1; }
-body[data-role=student] .home-budget-panel strong { color: var(--ink); font-size: 24px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+body[data-role=student] .home-budget-panel strong { color: var(--ink); font-size: var(--workspace-title); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 body[data-role=student] .home-daily-value { border-left: 1px solid var(--card); padding-left: 24px; }
 body[data-role=student] .home-daily-value strong { color: var(--primary); font-size: 28px; }
 body[data-role=student] .home-budget-panel .home-budget-link { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; display: inline-flex; background: var(--card); color: var(--primary); padding: 10px 14px; font-size: var(--workspace-secondary); font-weight: 600; border-radius: 10px; }
 body[data-role=student] #home-budget-status { grid-column: 1/-1; margin: -6px 0 0; font-size: var(--workspace-secondary); color: var(--muted); line-height: 1.6; }
 body[data-role=student] .home-grid { margin: 0; }
 body[data-role=student] .home-grid .card-heading { margin-bottom: 16px; }
-body[data-role=student] .home-grid .card-heading h2 { font-size: 20px; }
+body[data-role=student] .home-grid .card-heading h2 { font-size: var(--workspace-section); }
 body[data-role=student] .home-grid .card-heading > .soft-link { font-size: var(--workspace-secondary); padding: 0; min-height: 32px; }
 body[data-role=student] #home-today:has(.home-meal-row) { gap: 16px; padding: 0; }
 body[data-role=student] #home-today .home-meal-row,
@@ -1354,8 +1354,8 @@ body[data-role=student] #home-today .home-meal-row p { padding: 10px 0 0; font-s
  body[data-role=student] .home-intro > p:last-child { font-size: var(--workspace-secondary); }
  body[data-role=student] #page-content > .home-budget-panel { grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 18px; gap: 16px 12px; margin-bottom: 26px; }
  body[data-role=student] .home-daily-value { padding-left: 12px; }
- body[data-role=student] .home-budget-panel strong { font-size: 20px; }
- body[data-role=student] .home-daily-value strong { font-size: 23px; }
+ body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-section); }
+ body[data-role=student] .home-daily-value strong { font-size: var(--workspace-title); }
  body[data-role=student] .home-budget-panel .home-budget-link { grid-column: 1/-1; grid-row: 3; justify-self: stretch; justify-content: center; padding: 9px; }
  body[data-role=student] #home-budget-status { grid-row: 2; margin: 0; font-size: var(--workspace-secondary); }
  body[data-role=student] #home-today .home-meal-row { padding: 16px; }
@@ -1399,12 +1399,12 @@ body[data-role=student] .planner-preview .preview-day-picker button:hover:not([a
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] { background: #cc010a !important; color: #fffaf5; border-color: transparent; box-shadow: 0 2px 8px rgba(210, 39, 1, 0.22); transform: translateY(-1px); }
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] span,
 body[data-role=student] .planner-preview .preview-day-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 16px; }
-body[data-role=student] .planner-preview .preview-day-heading h3 { margin: 0; font-size: 20px; font-weight: 800; color: #2d241e; }
+body[data-role=student] .planner-preview .preview-day-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
 body[data-role=student] .planner-preview #preview-meals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 16px; }
 body[data-role=student] .planner-preview .preview-meal { background: var(--card); border: 1.5px solid #d8cbb8; border-radius: 22px; padding: 22px; min-width: 0; margin: 0; box-shadow: 0 8px 24px rgba(40,25,10,0.04); display: flex; flex-direction: column; gap: 14px; }
 body[data-role=student] .planner-preview .preview-meal:hover { border-color: #6f6053; box-shadow: 0 12px 30px rgba(234,88,12,0.08); }
 body[data-role=student] .planner-preview .preview-meal-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #d8cbb8; width: 100%; }
-body[data-role=student] .planner-preview .preview-meal-heading h3 { margin: 0; font-size: 20px; font-weight: 800; color: #2d241e; }
+body[data-role=student] .planner-preview .preview-meal-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
 body[data-role=student] .planner-preview .preview-meal-heading > span { font-size: var(--workspace-secondary); font-weight: 750; color: #cc010a; background: var(--card); border: 1px solid #f7ecdb; border-radius: 999px; padding: 4px 10px; }
 body[data-role=student] .planner-preview .preview-actions { border-top: 1px solid #d8cbb8; margin-top: 24px; padding-top: 18px; }
 body[data-role=student] .planner-preview #planning-feedback:empty { display: none; }
@@ -1720,7 +1720,7 @@ body[data-role=student] .planner-quick .planning-title-area {
   gap: 14px;
 }
 body[data-role=student] .planner-quick #planning-title {
-  font-size: 24px;
+  font-size: var(--workspace-title);
   font-weight: 800;
   color: #2d241e;
   letter-spacing: -0.4px;
@@ -1909,7 +1909,7 @@ body[data-role=student] .planner-quick .planning-day-info {
 }
 body[data-role=student] .planner-quick .planning-day-header h3 {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--workspace-section);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.2px;
@@ -2015,7 +2015,7 @@ body[data-role=student] .planner-quick .meal-toggle-label {
   user-select: none;
 }
 body[data-role=student] .planner-quick .meal-title {
-  font-size: 21px;
+  font-size: var(--workspace-section);
   font-weight: 800;
   color: #2d241e;
   letter-spacing: -0.3px;
@@ -2057,7 +2057,7 @@ body[data-role=student] .planner-quick .rice-step {
   border: 0;
   background: transparent;
   color: #cc010a;
-  font-size: 19px;
+  font-size: var(--workspace-section);
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -2400,7 +2400,7 @@ body[data-role=student] .planner-preview .preview-day-heading {
   margin: 18px 0 16px;
 }
 body[data-role=student] .planner-preview .preview-day-heading h3 {
-  font-size: 20px;
+  font-size: var(--workspace-section);
   font-weight: 800;
   color: #2d241e;
   margin: 0;
@@ -2442,7 +2442,7 @@ body[data-role=student] .planning-error:focus-visible { outline:2px solid #cc010
 
 body[data-role=student] .shopping-extra-estimate { display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0; }
 body[data-role=student] .shopping-extra-estimate > span { font-size: var(--workspace-text); }
-body[data-role=student] .shopping-extra-estimate > strong { color:var(--primary);font-size:22px;overflow-wrap:anywhere; }
+body[data-role=student] .shopping-extra-estimate > strong { color:var(--primary);font-size: var(--workspace-title);overflow-wrap:anywhere; }
 body[data-role=student] .shopping-extra-estimate > small { flex-basis:100%;color:var(--muted);font-size: var(--workspace-secondary);line-height:1.5; }
 
 body[data-role=student] .shopping-state-filters { display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px; }
@@ -3819,7 +3819,7 @@ body[data-role=student] #home-today-cost {
 }
 
 body[data-role=student] .home-budget-item strong {
-  font-size: 20px !important;
+  font-size: var(--workspace-section) !important;
   color: #2d241e !important;
   font-weight: 750 !important;
   font-variant-numeric: tabular-nums !important;
@@ -4319,7 +4319,7 @@ body[data-role=student] .home-empty-create-btn:hover {
 }
 @media (max-width: 640px) {
   body[data-role=student] .home-intro h1 {
-    font-size: 22px !important;
+    font-size: var(--workspace-title) !important;
   }
   body[data-role=student] .home-stats-btn {
     padding: 7px 12px !important;
@@ -4979,7 +4979,7 @@ body[data-role=student] .menu-empty-hero {
   box-shadow: 0 2px 8px rgba(78, 7, 12, 0.03) !important;
 }
 body[data-role=student] .menu-empty-hero h2 {
-  font-size: 20px;
+  font-size: var(--workspace-section);
   font-weight: 750;
   color: #2d241e;
   margin: 0 0 8px;
@@ -5589,7 +5589,7 @@ body[data-role=student] #shopping .shopping-estimate-main > span {
 }
 
 body[data-role=student] #shopping .shopping-estimate-main > strong#shopping-extra-amount {
-  font-size: 20px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 800 !important;
   color: #cc010a !important;
   line-height: 1.2 !important;
@@ -5709,7 +5709,7 @@ body[data-role=student] #shopping .shopping-checklist-heading {
 
 body[data-role=student] #shopping .shopping-checklist-heading h2 {
   margin: 0 !important;
-  font-size: 19px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 750 !important;
   color: #2d241e !important;
 }
@@ -6283,7 +6283,7 @@ body[data-role=student] .profile-stat-main {
 }
 
 body[data-role=student] .profile-stat-number {
-  font-size: 19px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 600 !important;
   color: #cc010a !important;
   letter-spacing: -0.01em !important;
@@ -6402,7 +6402,7 @@ body[data-role=student] dialog.profile-dialog::backdrop {
     border-radius: 18px;
   }
   body[data-role=student] .meal-card h3 {
-    font-size: 19px;
+    font-size: var(--workspace-section);
   }
   body[data-role=student] .meal-dish {
     padding: 12px 0;
@@ -6840,7 +6840,7 @@ body[data-role=student] dialog.profile-dialog .proposal-main {
 }
 
 body[data-role=student] dialog.profile-dialog .proposal-chevron {
-  font-size: 24px;
+  font-size: var(--workspace-title);
   line-height: 1;
   font-weight: 300;
   color: #6f6053;
@@ -8099,7 +8099,7 @@ body[data-role=student] .catalog-toolbar {
 }
 
 body[data-role=student] .catalog-heading h2 {
-  font-size: 20px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 700 !important;
   color: #6f6053 !important;
 }
@@ -10183,7 +10183,7 @@ body[data-role=student] .stats-kpi-item .kpi-label {
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-kpi-item .kpi-val {
-  font-size: 19px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 750 !important;
   color: #2d241e !important;
   font-variant-numeric: tabular-nums !important;
@@ -11039,7 +11039,7 @@ body[data-role=student] .preview-tag-fav {
   border: 0;
   background: transparent;
   color: #6f6053;
-  font-size: 20px;
+  font-size: var(--workspace-section);
   line-height: 1;
   width: 28px;
   height: 28px;
@@ -11273,7 +11273,7 @@ body[data-role=student] .planning-extra-opts[open] > summary {
     padding-top: 60px !important;
   }
   body[data-role=student] .home-intro h1 {
-    font-size: 22px !important;
+    font-size: var(--workspace-title) !important;
   }
   body[data-role=student] .menu-day-picker,
   body[data-role=student] .catalog-filter-bar,
@@ -11371,7 +11371,7 @@ body[data-role=student] .home-budget-item:not(.home-budget-primary) .budget-labe
   color: #cc010a !important;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) strong {
-  font-size: 19px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 800 !important;
   color: #cc010a !important;
 }
@@ -11948,7 +11948,7 @@ body[data-role=student] #shopping .custom-select-wrapper {
   }
   body[data-role=student] #home-today-cost,
   body[data-role=student] .pantry-hero-num-row strong {
-    font-size: 22px !important;
+    font-size: var(--workspace-title) !important;
   }
   body[data-role=student] .kpi-val,
   body[data-role=student] .home-budget-item:not(.home-budget-primary) strong {
@@ -12469,7 +12469,7 @@ body[data-role=student] .home-budget-primary .home-budget-value-row {
   margin-left: 0 !important;
 }
 body[data-role=student] .home-budget-primary #home-today-cost {
-  font-size: 19px !important;
+  font-size: var(--workspace-section) !important;
   font-weight: 800 !important;
   color: #cc010a !important;
   white-space: nowrap !important;
@@ -12960,7 +12960,7 @@ body[data-role=student] #main-content .app-settings-card {
 }
 .app-settings-chevron {
   color: var(--muted);
-  font-size: 24px;
+  font-size: var(--workspace-title);
   line-height: 1;
 }
 .app-settings-card details[open] .app-settings-chevron { transform: rotate(90deg); }
@@ -13413,7 +13413,7 @@ body[data-role=student] #main-content :is(#home-today, #menus) .meal-icon-action
   background: transparent !important;
 }
 body[data-role=student] #main-content :is(#home-today, #menus) .meal-dish-actions .dish-fav-inline {
-  font-size: 20px !important;
+  font-size: var(--workspace-section) !important;
   line-height: 1 !important;
 }
 @media (max-width: 767px) {
@@ -13801,7 +13801,7 @@ body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #catalog-
   color: #fffaf5 !important;
 }
 body[data-role=student] #catalog-favorite-filter .catalog-favorite-heart {
-  font-size: 19px;
+  font-size: var(--workspace-section);
   line-height: 1;
 }
 body[data-role=student] .catalog-toolbar .catalog-header-actions > button {
@@ -15409,7 +15409,7 @@ body[data-role=student] .pantry-chip-edit:hover {
   cursor: pointer;
 }
 .cooking-step-text {
-  font-size: 20px;
+  font-size: var(--workspace-section);
   line-height: 1.6;
   margin: 14px 0;
 }
@@ -15559,7 +15559,7 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
   color: var(--muted, #6f6053);
 }
 .gamification-tile strong {
-  font-size: 22px;
+  font-size: var(--workspace-title);
   color: var(--ink, #2d241e);
 }
 .gamification-tile.is-saved strong {
@@ -15834,7 +15834,7 @@ body[data-role=student] .ai-chat-head-btn:hover {
   background: rgba(255, 250, 245, 0.24);
 }
 body[data-role=student] .ai-chat-close-btn {
-  font-size: 22px;
+  font-size: var(--workspace-title);
   line-height: 1;
   padding: 0;
 }
