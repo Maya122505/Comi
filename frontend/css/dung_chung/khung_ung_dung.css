@@ -80,14 +80,14 @@ main { max-width: 1340px; margin: 0 auto; padding: 24px 24px calc(var(--nav-heig
 .connection-alert { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--primary); padding: 14px 18px; margin-bottom: 20px; border-radius: 12px; font-size: var(--workspace-text); }
 .connection-alert button { background: var(--soft); color: var(--primary); border: 0; padding: 10px 16px; border-radius: 10px; min-height: 44px; font-weight: 650; }
 .hero { position: relative; overflow: hidden; isolation: isolate; color: #fffaf5; background: #cc010a; border-radius: 24px; padding: 28px; box-shadow: 0 8px 20px rgba(210, 39, 1, 0.18); }
-.hero h1 { position: relative; font-size: calc(clamp(25px, 3vw, 34px) + 4px); line-height: 1.25; margin: 8px 0 10px; letter-spacing: -.8px; }
+.hero h1 { position: relative; font-size: var(--workspace-title); line-height: 1.25; margin: 8px 0 10px; letter-spacing: -.8px; }
 .hero > p { position: relative; margin-top: 0; max-width: 580px; font-size: var(--workspace-text); }
 .hero .hero-kicker { font-size: var(--workspace-secondary); letter-spacing: 1.7px; font-weight: 750; opacity: .8; margin-bottom: 12px; }
 .hero-decoration { position: absolute; right: 24px; top: 10px; z-index: -1; opacity: .12; transform: rotate(-15deg); }
 .hero-decoration .icon { width: 160px; height: 160px; }
 .budget-panel { position: relative; background: rgb(255 255 255 / 12%); border: 1px solid rgb(255 255 255 / 24%); border-radius: 19px; margin-top: 26px; padding: 20px; }
 .budget-label { display: block; color: rgb(255 255 255 / 75%); font-size: var(--workspace-secondary); font-weight: 750; letter-spacing: .9px; }
-.budget-panel strong { display: block; font-size: calc(25px + 4px); margin: 3px 0; }
+.budget-panel strong { display: block; font-size: var(--workspace-kpi); margin: 3px 0; }
 .budget-panel p { font-size: var(--workspace-text); color: rgb(255 255 255 / 85%); margin: 5px 0 14px; }
 .hero-link { display: inline-flex; align-items: center; gap: 12px; font-size: var(--workspace-text); font-weight: 650; color: #fffaf5; }
 .hero-link .icon { width: 18px; height: 18px; }
@@ -119,7 +119,7 @@ h2 { font-size: var(--workspace-section); margin: 0; line-height: 1.4; }
 .app-page-back:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .app-page-back svg { width: 20px; height: 20px; flex: 0 0 auto; }
 .eyebrow { font-size: var(--workspace-secondary); font-weight: 750; letter-spacing: 1.7px; color: var(--primary); }
-.page-heading h1 { font-size: calc(clamp(26px, 4vw, 34px) + 4px); margin: 8px 0; letter-spacing: -.7px; }
+.page-heading h1 { font-size: var(--workspace-title); margin: 8px 0; letter-spacing: -.7px; }
 .page-heading > p:last-child { font-size: var(--workspace-text); color: var(--muted); max-width: 620px; }
 .large-card .empty-state { min-height: 320px; }
 .profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
@@ -140,14 +140,14 @@ h2 { font-size: var(--workspace-section); margin: 0; line-height: 1.4; }
   body[data-role=student] main { padding: 16px 14px calc(var(--nav-height) + 24px + env(safe-area-inset-bottom)); }
   .preview-note { font-size: var(--workspace-text); line-height: 1.6; margin-bottom: 16px; }
   body[data-role=student] .hero { padding: 14px; border-radius: 18px; }
-  body[data-role=student] .hero h1 { max-width: 20ch; font-size: calc(clamp(21px, 5.8vw, 25px) + 4px); line-height: 1.16; margin: 4px 0 5px; }
+  body[data-role=student] .hero h1 { max-width: 20ch; font-size: var(--workspace-title); line-height: 1.16; margin: 4px 0 5px; }
   body[data-role=student] .hero > p { max-width: 42ch; font-size: var(--workspace-text); line-height: 1.4; margin-bottom: 0; }
   body[data-role=student] .hero .hero-kicker { font-size: var(--workspace-secondary); letter-spacing: 1px; margin-bottom: 4px; }
   body[data-role=student] .hero-decoration { right: 0; top: 0; opacity: .07; }
   body[data-role=student] .hero-decoration .icon { width: 76px; height: 76px; }
   body[data-role=student] .budget-panel { padding: 10px 12px; margin-top: 10px; border-radius: 14px; }
   body[data-role=student] .budget-label { font-size: var(--workspace-secondary); letter-spacing: .6px; }
-  body[data-role=student] .budget-panel strong { font-size: calc(clamp(18px, 4.8vw, 20px) + 4px); line-height: 1.2; overflow-wrap: anywhere; }
+  body[data-role=student] .budget-panel strong { font-size: var(--workspace-title); line-height: 1.2; overflow-wrap: anywhere; }
   body[data-role=student] .budget-panel p { font-size: var(--workspace-text); line-height: 1.35; margin: 2px 0 6px; }
   body[data-role=student] .hero-link { min-height: 44px; gap: 6px; font-size: var(--workspace-text); }
   .home-grid, .profile-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
@@ -165,10 +165,10 @@ h2 { font-size: var(--workspace-section); margin: 0; line-height: 1.4; }
   .explore-strip > div { flex: 1; min-width: 200px; }
   .explore-strip > a { margin: 0 0 0 60px; }
   .page-heading { margin: 8px 0 16px; }
-  body[data-role=student] .page-heading h1 { font-size: calc(clamp(28px, 7vw, 34px) + 4px); }
+  body[data-role=student] .page-heading h1 { font-size: var(--workspace-title); }
   body[data-role=student] .card-heading h2,
   body[data-role=student] .shopping-card > h2,
-  body[data-role=student] #menu-body > .card > h2 { font-size: calc(17px + 4px); }
+  body[data-role=student] #menu-body > .card > h2 { font-size: var(--workspace-section); }
   body[data-role=student] .page-heading h1 { margin: 0; }
 }
 @media (max-width: 359px) {
@@ -205,7 +205,7 @@ h2 { font-size: var(--workspace-section); margin: 0; line-height: 1.4; }
 
 /* Authentication uses existing measured color tokens and unchanged navigation. */
 .auth-card { margin-bottom: 24px; max-width: 760px; }
-.auth-card h2 { font-size: calc(20px + 4px); }
+.auth-card h2 { font-size: var(--workspace-section); }
 .auth-card label { display: flex; flex-direction: column; gap: 6px; font-size: var(--workspace-text); margin: 16px 0; }
 .auth-card input:not([type="checkbox"]) { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--muted); border-radius: 10px; font: inherit; color: var(--ink); background: var(--card); }
 .auth-card input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -413,9 +413,9 @@ body[data-role=admin] main { margin: 0 auto; padding: 24px 16px 40px; max-width:
 body[data-role=admin] .preview-note { display: none; }
 .admin-nav-future { display: none; }
 .admin-welcome { margin: 0 0 24px; }
-.admin-welcome h1 { margin: 8px 0; font-size: calc(clamp(26px,3vw,36px) + 4px); }
+.admin-welcome h1 { margin: 8px 0; font-size: var(--workspace-title); }
 .admin-dashboard-grid { display: grid; gap: 20px; }
-.admin-dashboard-grid h2 { font-size: calc(20px + 4px); }
+.admin-dashboard-grid h2 { font-size: var(--workspace-section); }
 .admin-module-state { color: var(--muted); font-weight: 700; }
 .admin-action-link { display: inline-flex; margin-top: 12px; align-items: center; }
 @media (max-width: 767px) {
@@ -461,7 +461,7 @@ body[data-role=admin] .preview-note { display: none; }
 
 .report-bar { display: grid; gap: 6px; margin: 12px 0; }
 .report-bar meter { width: 100%; height: 18px; accent-color: var(--primary); }
-.report-number { font-size: calc(24px + 4px); font-weight: 700; color: var(--primary); }
+.report-number { font-size: var(--workspace-kpi); font-weight: 700; color: var(--primary); }
 .report-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .report-table th, .report-table td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 
@@ -480,9 +480,9 @@ body[data-role=admin] .preview-note { display: none; }
 
 @media (max-width: 600px) {
   .home-welcome { min-height: 104px; padding: 18px; }
-  .home-welcome h1 { font-size: calc(clamp(21px, 5.8vw, 25px) + 4px); }
+  .home-welcome h1 { font-size: var(--workspace-title); }
   body[data-role=student] .home-budget-panel { gap: 14px; margin-top: 18px; padding: 18px; }
-  body[data-role=student] .home-budget-panel strong { font-size: calc(clamp(18px, 4.8vw, 20px) + 4px); }
+  body[data-role=student] .home-budget-panel strong { font-size: var(--workspace-title); }
   body[data-role=student] .home-grid { gap: 20px; margin-top: 20px; }
   .home-grid > .card, .home-statistics-card { gap: 16px; }
   body[data-role=student] .home-statistics-card { margin-top: 20px; }
