@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261222-concise-copy';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-concise-copy';
-import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-concise-copy';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-concise-copy';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
+} from '../thuc_don/cong_thuc.js?v=20261222-clean-layout';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-clean-layout';
+import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-clean-layout';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-layout';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-layout';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-layout';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -377,7 +377,7 @@ const dinh_dang_tien = (gia_tri) =>
                 doi_nut.className = 'meal-swap-btn';
                 doi_nut.classList.add('meal-icon-action');
                 doi_nut.title = 'Đổi món';
-                doi_nut.innerHTML = `<span class="meal-action-label">Đổi món</span>${bieu_tuong('repeat', 'meal-action-icon')}`;
+                doi_nut.innerHTML = bieu_tuong('repeat', 'meal-action-icon');
                 doi_nut.setAttribute('aria-label', `Đổi món khác thay cho ${mon_an.tenMon}`);
                 doi_nut.onclick = (e) => {
                   e.stopPropagation();
@@ -393,7 +393,7 @@ const dinh_dang_tien = (gia_tri) =>
                   xoa_nut.className = 'meal-remove-btn';
                   xoa_nut.classList.add('meal-icon-action');
                   xoa_nut.title = 'Bỏ món';
-                  xoa_nut.innerHTML = `<span class="meal-action-label">Bỏ món</span>${bieu_tuong('trash', 'meal-action-icon')}`;
+                  xoa_nut.innerHTML = bieu_tuong('trash', 'meal-action-icon');
                   xoa_nut.setAttribute('aria-label', `Bỏ ${mon_an.tenMon} khỏi bữa`);
                   xoa_nut.onclick = async (e) => {
                     e.stopPropagation();
@@ -421,7 +421,7 @@ const dinh_dang_tien = (gia_tri) =>
               tao_nut.classList.add('meal-icon-action');
               tao_nut.title = 'Công thức';
               tao_nut.setAttribute('aria-label', `Xem công thức: ${mon_an.tenMon}`);
-              tao_nut.innerHTML = `<span class="meal-action-label">Công thức</span> ${bieu_tuong('arrow', 'meal-action-label')} ${bieu_tuong('book', 'meal-action-icon')}`;
+              tao_nut.innerHTML = bieu_tuong('book', 'meal-action-icon');
               tao_nut.setAttribute('aria-label', `Xem công thức: ${mon_an.tenMon}`);
               tao_nut.onclick = (e) => {
                 e.stopPropagation();
@@ -520,7 +520,7 @@ const dinh_dang_tien = (gia_tri) =>
               tao_nut.classList.add('meal-icon-action');
               tao_nut.title = 'Công thức';
               tao_nut.setAttribute('aria-label', `Xem công thức: ${mon_an.tenMon}`);
-              tao_nut.innerHTML = `<span class="meal-action-label">Công thức</span> ${bieu_tuong('arrow', 'meal-action-label')} ${bieu_tuong('book', 'meal-action-icon')}`;
+              tao_nut.innerHTML = bieu_tuong('book', 'meal-action-icon');
               tao_nut.onclick = (e) => {
                 e.stopPropagation();
                 xem_cong_thuc_bua(trang.vung_chua, srcMeal, mon_an);

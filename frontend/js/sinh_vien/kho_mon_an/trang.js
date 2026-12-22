@@ -1,24 +1,24 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-layout';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-concise-copy';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-layout';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-layout';
 import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261222-concise-copy';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-concise-copy';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-concise-copy';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-concise-copy';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
+} from '../de_xuat_mon/trang.js?v=20261222-clean-layout';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-layout';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261222-clean-layout';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-layout';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-layout';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -540,7 +540,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         const isChay = dong.loaiChayMan === 'CHAY';
         const la_rieng = dong.trangThai === 'RIENG_TU';
         const calo_nhan = dong.calo != null ? ` · ${dong.calo} kcal` : '';
-        const nhan = (isChay ? 'Chay' : 'Mặn') + (la_rieng ? ' / Món riêng' : '') + calo_nhan;
+        const nhan = (isChay ? 'Chay' : 'Mặn') + (la_rieng ? ' · Riêng' : '') + calo_nhan;
         const loai_nhan = tao_phan_tu(
           'span',
           nhan,
@@ -552,10 +552,8 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         const tieu_de_phan_tu = tao_phan_tu('h3', dong.tenMon);
         tieu_de_phan_tu.title = dong.tenMon;
         tieu_de_dong.append(tieu_de_phan_tu, loai_nhan);
-        const giao_dien = tao_phan_tu('button', undefined, 'auth-secondary catalog-view-btn');
+        const giao_dien = tao_phan_tu('button', 'Công thức', 'auth-secondary catalog-view-btn');
         giao_dien.type = 'button';
-        giao_dien.innerHTML =
-          '<svg class="recipe-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>Xem công thức</span>';
         giao_dien.onclick = () => trang.chi_tiet(dong.maMon);
         const yeu_thich_nut = tao_phan_tu(
           'button',

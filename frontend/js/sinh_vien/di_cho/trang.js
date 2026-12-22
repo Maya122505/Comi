@@ -1,19 +1,19 @@
 import {
   sap_xep_hop_thoai,
   dinh_dang_so_luong,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-layout';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-concise-copy';
-import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-concise-copy';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-concise-copy';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
-import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-concise-copy';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-concise-copy';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-layout';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-layout';
+import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-clean-layout';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-layout';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-layout';
+import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-layout';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-layout';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-layout';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -565,7 +565,7 @@ const displayBatchName = (ten) => {
       if (!la_tat_ca) {
         const tieu_de_muc = tao_phan_tu('div', undefined, 'shopping-detail-heading');
         const chi_tieu_thao_tac = tao_nut(
-          dot.tongThucChi === null ? 'Ghi tiền đã chi' : 'Cập nhật chi tiêu',
+          dot.tongThucChi === null ? 'Ghi thực chi' : 'Sửa thực chi',
           () => trang.thuc_te_hop_thoai(dot),
         );
         chi_tieu_thao_tac.classList.add('shopping-actual-btn');
@@ -606,7 +606,7 @@ const displayBatchName = (ten) => {
             `${bua_an.date.split('-').reverse().join('/')} · ${cac_bua_an[bua_an.loaiBua]}`,
           ),
         );
-      const allocated = tao_nut(`Xem các bữa (${dot.meals.length})`, () => {
+      const allocated = tao_nut(`${dot.meals.length} bữa`, () => {
         const hop_thoai_panel = tao_phan_tu(
           'dialog',
           undefined,
@@ -630,7 +630,7 @@ const displayBatchName = (ten) => {
       du_toan_gia_tri.id = 'shopping-extra-amount';
       du_toan_gia_tri.setAttribute('role', 'status');
       const estimateMain = tao_phan_tu('div', undefined, 'shopping-estimate-main');
-      estimateMain.append(tao_phan_tu('span', 'Dự toán tiền cần mua thêm:'), du_toan_gia_tri);
+      estimateMain.append(tao_phan_tu('span', 'Cần mua thêm:'), du_toan_gia_tri);
       const estimateSub = tao_phan_tu('p', undefined, 'auth-copy shopping-estimate-sub');
       const tiet_kiem_nhan_tron = tao_phan_tu('div', undefined, 'shopping-savings-pill');
       const chia_khung = tao_phan_tu('div', undefined, 'shopping-split-box');
@@ -642,13 +642,13 @@ const displayBatchName = (ten) => {
         const san_co_da_luu = tong_du_toan > needEst ? tong_du_toan - needEst : 0n;
         const san_co_so_luong = (dot.ingredients || []).filter((i) => i.daCoSan).length;
         estimateSub.replaceChildren(
-          tao_phan_tu('span', `Tổng dự toán ${dot.meals.length} bữa:`),
+          tao_phan_tu('span', `Tổng ${dot.meals.length} bữa:`),
           tao_phan_tu('strong', dinh_dang_tien(tong_du_toan.toString())),
         );
         tiet_kiem_nhan_tron.hidden = san_co_da_luu <= 0n && san_co_so_luong === 0;
         if (!tiet_kiem_nhan_tron.hidden) {
           tiet_kiem_nhan_tron.replaceChildren(
-            tao_phan_tu('span', 'Tiết kiệm từ tủ lạnh & đồ sẵn:'),
+            tao_phan_tu('span', 'Tiết kiệm đồ sẵn:'),
             tao_phan_tu('strong', dinh_dang_tien(san_co_da_luu.toString())),
           );
         }
@@ -662,7 +662,7 @@ const displayBatchName = (ten) => {
           const splitKind = hasActualSpend ? 'thực chi' : 'dự kiến';
           const chia_van_ban = tao_phan_tu(
             'span',
-            `Chia ${trang.nguoi_so_luong} người${hasActualSpend ? '' : ' (dự kiến)'}: ~${dinh_dang_tien(moi_nguoi)}/người`,
+            `Chia ${trang.nguoi_so_luong} người: ~${dinh_dang_tien(moi_nguoi)}/người`,
             'shopping-split-text',
           );
           const copyBtn = tao_nut('Copy', async () => {
