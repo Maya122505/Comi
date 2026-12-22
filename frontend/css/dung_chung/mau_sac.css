@@ -22,12 +22,12 @@
   --avocado: #15803d;
   --lime: #15803d;
   --success: #15803d;
-  --page: #f4ecea;
+  --page: #ffffff;
   --nav-surface: #ffffff;
-  --card: #ffffff;
+  --card: #faf5f4;
   --surface-white: #ffffff;
-  --soft: #f2e7e5;
-  --soft-alt: #faf4f2;
+  --soft: #ede1df;
+  --soft-alt: #f2e9e7;
   --ink: #241415;
   --muted: #6e5658;
   --line: #e6d8d6;
@@ -1111,19 +1111,19 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 }
 
 /* ─── Unified Aesthetic Cards, Inputs & Layout Rhythm ─── */
-/* Lớp 3: Thẻ nội dung chính nổi khối rõ trên nền #f4ecea */
+/* Lớp 3: Thẻ nội dung chính dùng nền ấm #faf5f4 nổi rõ trên nền trang trắng #ffffff */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .card, .profile-card, .meal-card, .catalog-dish,
   .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
   .pantry-zero-waste-card
 ) {
   background: var(--card) !important;
-  border: 1px solid rgba(190, 140, 135, 0.2) !important;
+  border: 1px solid #efe4e2 !important;
   border-radius: 14px !important;
-  box-shadow: 0 4px 14px rgba(120, 20, 25, 0.06), 0 1px 3px rgba(120, 20, 25, 0.04) !important;
+  box-shadow: 0 2px 10px rgba(120, 20, 25, 0.05) !important;
 }
 
-/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền ấm cùng gam đỏ, tách lớp rõ */
+/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #f2e9e7 tách lớp rõ */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .zw-dish-card,
   .home-budget-item:not(.home-budget-primary),
@@ -1132,23 +1132,23 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .pantry-saved-chip
 ) {
   background: var(--soft-alt) !important;
-  border: 1px solid rgba(190, 140, 135, 0.18) !important;
+  border: 1px solid #e6d8d6 !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 3px rgba(120, 20, 25, 0.04) !important;
+  box-shadow: none !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {
   background: var(--card) !important;
-  box-shadow: 0 8px 20px rgba(120, 20, 25, 0.09), 0 2px 6px rgba(120, 20, 25, 0.05) !important;
+  box-shadow: 0 6px 16px rgba(120, 20, 25, 0.08) !important;
 }
 
-/* Ô nhập liệu tách rõ trên nền thẻ trắng, viền mảnh khi focus */
+/* Ô nhập liệu nền trắng #ffffff nổi rõ trên nền thẻ #faf5f4 */
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
   input:not([type=checkbox], [type=radio], [type=file]), select, textarea
 ) {
-  background: #faf5f4 !important;
+  background: #ffffff !important;
   color: var(--ink) !important;
-  border: 1px solid #e6d8d6 !important;
+  border: 1px solid #e5d7d5 !important;
   border-radius: 8px !important;
   box-shadow: inset 0 1px 2px rgba(90, 20, 25, 0.04) !important;
 }
