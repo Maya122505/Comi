@@ -8,28 +8,28 @@
   --workspace-kpi: 1.375rem;       /* 22px: tổng tiền chính */
   --workspace-kpi-sub: 1.125rem;   /* 18px: số tiền phụ */
   --primary: #cc010a;
-  --primary-hover: #883a61;
-  --primary-dark: #883a61;
-  --accent: #e7a545;
-  --lime: #72b800;
-  --success: #189e01;
-  --amber: #e7a545;
-  --amber-soft: #f7ecdb;
-  --amber-border: #d8cbb8;
-  --amber-dark: #6f6053;
-  --green: #189e01;
-  --green-soft: #edf8e8;
-  --green-border: #72b800;
-  --green-dark: #189e01;
-  --page: #fcecde;
-  --nav-surface: #fcecde;
-  --card: #fff7ee;
-  --soft: #f7ecdb;
-  --soft-border: #d8cbb8;
-  --ink: #2d241e;
-  --muted: #6f6053;
-  --line: #d8cbb8;
-  --border: #d8cbb8;
+  --primary-hover: #b91c1c;
+  --primary-dark: #991b1b;
+  --accent: #f59e0b;
+  --lime: #16a34a;
+  --success: #15803d;
+  --amber: #f59e0b;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --amber-dark: #92400e;
+  --green: #15803d;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --green-dark: #065f46;
+  --page: #f7f8fa;
+  --nav-surface: #ffffff;
+  --card: #ffffff;
+  --soft: #f3f4f6;
+  --soft-border: #e5e7eb;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --border: #e5e7eb;
   --radius: 18px;
   --nav-height: 70px;
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -623,7 +623,7 @@ select {
   font-family: inherit;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03);
   transition: all 0.15s ease;
@@ -632,7 +632,7 @@ select {
 
 select:hover {
   border-color: #cc010a;
-  background-color: #6f6053;
+  background-color: var(--muted);
 }
 
 select:focus, select:focus-visible {
@@ -645,14 +645,14 @@ select:focus, select:focus-visible {
 select option {
   padding: 10px 14px;
   background-color: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 500;
 }
 
 select option:checked {
   background-color: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -699,7 +699,7 @@ select option:checked {
   font-weight: 400;
   background: var(--card);
   border: 1.5px solid var(--line);
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03);
   transition: all 0.15s ease;
@@ -711,7 +711,7 @@ select option:checked {
 .custom-select-trigger:hover {
   border-color: #cc010a;
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
 }
 
 .custom-select-wrapper.open .custom-select-trigger {
@@ -735,7 +735,7 @@ select option:checked {
   align-items: center;
   justify-content: center;
   transition: transform 0.2s ease, color 0.15s ease;
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1;
 }
 
@@ -779,7 +779,7 @@ select option:checked {
   border-radius: 8px;
   font-size: var(--workspace-secondary);
   font-weight: 400;
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -791,7 +791,7 @@ select option:checked {
 
 .custom-select-item:hover {
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -853,7 +853,7 @@ select option:checked {
   border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 600;
   text-align: left;
@@ -933,7 +933,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 .datepicker-month-title {
   font-size: var(--workspace-text);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   letter-spacing: -0.01em;
 }
 
@@ -943,7 +943,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-text);
   cursor: pointer;
   display: flex;
@@ -956,7 +956,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 .datepicker-nav-btn:hover {
   background: var(--soft);
   border-color: #d22701;
-  color: #4e070c;
+  color: var(--ink);
 }
 
 .datepicker-weekdays {
@@ -985,7 +985,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   border-radius: 10px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -998,11 +998,11 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 
 .datepicker-day-cell:hover:not(.selected) {
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
 }
 
 .datepicker-day-cell.other-month {
-  color: #6f6053;
+  color: var(--muted);
   opacity: 0.65;
   font-weight: 500;
 }
@@ -1040,7 +1040,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 .datepicker-today-btn {
   background: var(--soft);
   border: 1px solid var(--line);
-  color: #4e070c;
+  color: var(--ink);
 }
 
 .datepicker-today-btn:hover {
@@ -1052,12 +1052,12 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 .datepicker-close-btn {
   background: transparent;
   border: 1px solid var(--line);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 .datepicker-close-btn:hover {
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
 }
 
 /* Monthpicker Grid Extension */
@@ -1079,7 +1079,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   padding: 11px 4px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   transition: all 0.15s ease;
   text-align: center;
@@ -1088,7 +1088,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
 .monthpicker-cell:hover:not(.selected) {
   background: var(--soft);
   border-color: #d22701;
-  color: #4e070c;
+  color: var(--ink);
   transform: translateY(-1px);
 }
 
@@ -1118,7 +1118,7 @@ dialog:has(.custom-datepicker-wrapper.open) .student-dialog-frame {
   transform: translateX(-50%);
   z-index: 20;
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   border: 1px solid var(--line);
   font-size: var(--workspace-secondary);
   font-weight: 500;
@@ -1251,7 +1251,7 @@ input[type="file"] {
   border: 1px dashed var(--line);
   border-radius: 12px;
   background: var(--card, #fffdf9);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font: inherit;
   font-size: var(--workspace-secondary);
   cursor: pointer;
@@ -1285,7 +1285,7 @@ input[type="file"]::file-selector-button:hover {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -1315,6 +1315,6 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 12px;
   background: color-mix(in srgb, var(--primary, #cc010a) 8%, var(--card, #ffffff));
   border: 1px solid color-mix(in srgb, var(--primary, #cc010a) 28%, var(--line, #e6dccf));
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font-size: var(--workspace-secondary, 15px);
 }

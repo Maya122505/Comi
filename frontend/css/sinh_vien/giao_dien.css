@@ -356,7 +356,7 @@ body[data-role=student] .notification-heading-left {
 body[data-role=student] .notification-heading-left h2 {
   font-size: 18px;
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0;
   letter-spacing: -0.01em;
 }
@@ -378,7 +378,7 @@ body[data-role=student] .notification-count-chip.unread {
 
 body[data-role=student] .notification-count-chip.all-read {
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .notification-heading-right {
@@ -415,7 +415,7 @@ body[data-role=student] .notification-close {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 650;
   cursor: pointer;
@@ -467,14 +467,14 @@ body[data-role=student] .empty-notif-icon .icon {
 body[data-role=student] .notification-empty {
   font-size: var(--workspace-text);
   font-weight: 700;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0;
   padding: 0;
 }
 
 body[data-role=student] .empty-notif-sub {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.45;
   max-width: 280px;
 }
@@ -516,7 +516,7 @@ body[data-role=student] .notification-item[data-unread="false"] {
 
 body[data-role=student] .notification-item[data-unread="false"]:hover {
   background: var(--card);
-  border-color: #6f6053;
+  border-color: var(--muted);
   transform: translateY(-1px);
   box-shadow: 0 3px 10px rgba(78, 7, 12, 0.05);
 }
@@ -535,7 +535,7 @@ body[data-role=student] .notif-avatar {
 
 body[data-role=student] .notif-avatar.avatar-approved {
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   border: 1px solid var(--soft-alt);
 }
 
@@ -567,7 +567,7 @@ body[data-role=student] .notif-kind-title {
 }
 
 body[data-role=student] .notif-kind-title.approved {
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .notif-kind-title.rejected {
@@ -599,7 +599,7 @@ body[data-role=student] .notification-state.unread {
 
 body[data-role=student] .notification-state.read {
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .notif-unread-dot {
@@ -646,12 +646,12 @@ body[data-role=student] .notification-item .notification-read:hover {
 body[data-role=student] .notif-prose {
   margin: 2px 0 0;
   font-size: var(--workspace-secondary);
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1.45;
 }
 
 body[data-role=student] .notif-prose strong {
-  color: #2d241e;
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -662,7 +662,7 @@ body[data-role=student] .notif-quote-reason {
   border-left: 3px solid #cc010a;
   border-radius: 0 8px 8px 0;
   font-size: var(--workspace-secondary);
-  color: #4e070c;
+  color: var(--ink);
   line-height: 1.45;
   font-style: italic;
 }
@@ -686,7 +686,7 @@ body[data-role=student] .notification-item:hover .notif-action-hint {
 body[data-role=student] .notif-full-message {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1.45;
 }
 
@@ -801,10 +801,10 @@ body[data-role=student] .meal-recipe-part + .meal-recipe-part { margin-top: 24px
 /* Recipe dialog: appetizing culinary presentation with real photography & step cards */
 body[data-role=student] dialog.recipe-dialog { width: min(780px, calc(100vw - 32px)); border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); border: 1px solid var(--soft-alt); }
 body[data-role=student] .recipe-dialog .student-dialog-header { padding: 12px 20px; border-bottom: 1px solid #fffaf5; display: flex; align-items: center; justify-content: space-between; }
-body[data-role=student] .recipe-dialog .student-dialog-header h2 { font-size: var(--workspace-text); font-weight: 700; color: #2d241e; margin: 0; outline: none; }
+body[data-role=student] .recipe-dialog .student-dialog-header h2 { font-size: var(--workspace-text); font-weight: 700; color: var(--ink); margin: 0; outline: none; }
 body[data-role=student] .recipe-dialog .student-dialog-header h2:focus { outline: none; }
-body[data-role=student] .recipe-dialog .student-dialog-close { background: transparent; border: none; font-size: 28px; color: #6f6053; cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; line-height: 1; transition: background 0.15s ease, color 0.15s ease; }
-body[data-role=student] .recipe-dialog .student-dialog-close:hover { background: var(--card); color: #2d241e; }
+body[data-role=student] .recipe-dialog .student-dialog-close { background: transparent; border: none; font-size: 28px; color: var(--muted); cursor: pointer; border-radius: 8px; display: flex; align-items: center; justify-content: center; line-height: 1; transition: background 0.15s ease, color 0.15s ease; }
+body[data-role=student] .recipe-dialog .student-dialog-close:hover { background: var(--card); color: var(--ink); }
 body[data-role=student] .recipe-dialog .student-recipe { font-size: var(--workspace-text); line-height: 1.6; }
 
 /* Recipe Hero */
@@ -813,7 +813,7 @@ body[data-role=student] .recipe-hero-image-wrap { flex: 0 0 92px; width: 92px; h
 body[data-role=student] .recipe-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 body[data-role=student] .recipe-hero-info { flex: 1 1 auto; min-width: 0; }
 body[data-role=student] .recipe-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; min-width: 0; }
-body[data-role=student] .recipe-title-row h3 { margin: 0; font-size: var(--workspace-section); font-weight: 700; color: #2d241e; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+body[data-role=student] .recipe-title-row h3 { margin: 0; font-size: var(--workspace-section); font-weight: 700; color: var(--ink); line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
 body[data-role=student] .recipe-diet { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; font-size: var(--workspace-secondary); font-weight: 600; line-height: 1.4; }
 body[data-role=student] .recipe-diet.diet-chay { background: var(--avocado); color: var(--ink); border: 1px solid var(--success); }
 body[data-role=student] .recipe-diet.diet-man { background: var(--card); color: #cc010a; border: 1px solid var(--soft-alt); }
@@ -825,7 +825,7 @@ body[data-role=student] .recipe-dialog .recipe-meta,
 /* 2 Columns: Facts (Left) & Steps (Right) */
 body[data-role=student] .recipe-dialog .student-recipe-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
 body[data-role=student] .recipe-dialog .student-recipe h4 { font-size: var(--workspace-secondary); font-weight: 700; text-transform: none !important;
-  letter-spacing: normal !important; letter-spacing: 0.04em; color: #2d241e; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+  letter-spacing: normal !important; letter-spacing: 0.04em; color: var(--ink); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
 body[data-role=student] .recipe-dialog .student-recipe h4::before { content: ""; display: inline-block; width: 4px; height: 13px; background: #cc010a; border-radius: 2px; }
 
 /* Left Facts Column */
@@ -843,7 +843,7 @@ body[data-role=student] .recipe-dialog .student-recipe ul {
   overscroll-behavior: contain;
   padding-right: 6px;
   scrollbar-width: thin;
-  scrollbar-color: #6f6053 transparent;
+  scrollbar-color: var(--muted) transparent;
 }
 body[data-role=student] .recipe-dialog .recipe-ingredients-list::-webkit-scrollbar,
 body[data-role=student] .student-recipe .recipe-ingredients-list::-webkit-scrollbar {
@@ -859,7 +859,7 @@ body[data-role=student] .student-recipe .recipe-ingredients-list::-webkit-scroll
   border-radius: 999px;
 }
 body[data-role=student] .recipe-dialog .recipe-ingredient,
-body[data-role=student] .student-recipe .recipe-ingredient { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 8px 0; border-bottom: 1px solid #fffaf5; font-size: var(--workspace-secondary); color: #2d241e; }
+body[data-role=student] .student-recipe .recipe-ingredient { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 8px 0; border-bottom: 1px solid #fffaf5; font-size: var(--workspace-secondary); color: var(--ink); }
 body[data-role=student] .recipe-dialog .recipe-ingredient:first-child,
 body[data-role=student] .student-recipe .recipe-ingredient:first-child { padding-top: 0; }
 body[data-role=student] .recipe-dialog .recipe-ingredient:last-child,
@@ -869,7 +869,7 @@ body[data-role=student] .student-recipe .recipe-ingredient > span { flex: 1 1 au
 body[data-role=student] .recipe-dialog .recipe-quantity,
 body[data-role=student] .student-recipe .recipe-quantity { flex: 0 0 auto; white-space: nowrap; text-align: right; font-size: var(--workspace-secondary); font-weight: 600; color: #cc010a; background: var(--card); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--soft-alt); }
 body[data-role=student] .recipe-dialog .recipe-tools { display: flex; flex-wrap: wrap; gap: 6px; }
-body[data-role=student] .recipe-dialog .recipe-tools span { padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: var(--workspace-secondary); font-weight: 500; color: #2d241e; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+body[data-role=student] .recipe-dialog .recipe-tools span { padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: var(--workspace-secondary); font-weight: 500; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
 
 /* Right Cooking Steps Column */
 body[data-role=student] .recipe-dialog .student-recipe-method,
@@ -884,7 +884,7 @@ body[data-role=student] .student-recipe .recipe-steps {
   overscroll-behavior: contain;
   padding-right: 6px;
   scrollbar-width: thin;
-  scrollbar-color: #6f6053 transparent;
+  scrollbar-color: var(--muted) transparent;
 }
 body[data-role=student] .recipe-dialog .recipe-steps::-webkit-scrollbar,
 body[data-role=student] .student-recipe .recipe-steps::-webkit-scrollbar {
@@ -900,17 +900,17 @@ body[data-role=student] .student-recipe .recipe-steps::-webkit-scrollbar-thumb {
   border-radius: 999px;
 }
 body[data-role=student] .recipe-dialog .recipe-step-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: border-color 0.15s ease; }
-body[data-role=student] .recipe-dialog .recipe-step-item:hover { border-color: #6f6053; background: var(--soft); }
+body[data-role=student] .recipe-dialog .recipe-step-item:hover { border-color: var(--muted); background: var(--soft); }
 body[data-role=student] .recipe-dialog .step-badge { display: inline-block; align-self: flex-start; font-size: var(--workspace-secondary); font-weight: 700; text-transform: none !important;
   letter-spacing: normal !important; letter-spacing: 0.05em; color: #cc010a; background: var(--soft-alt); padding: 2px 8px; border-radius: 6px; }
-body[data-role=student] .recipe-dialog .step-text { margin: 0; font-size: var(--workspace-secondary); line-height: 1.65; color: #2d241e; overflow-wrap: anywhere; word-break: break-word; }
+body[data-role=student] .recipe-dialog .step-text { margin: 0; font-size: var(--workspace-secondary); line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
 
 /* Reference Note & Dialog Container */
 body[data-role=student] dialog.recipe-dialog[data-arranged][open] { grid-template-rows: auto minmax(0,1fr) auto; }
 body[data-role=student] .recipe-dialog > .student-dialog-body { max-height: calc(100dvh - 200px); overflow-y: auto; padding: 18px 20px; }
 body[data-role=student] .recipe-dialog .student-dialog-footer { padding: 12px 20px; border-top: 1px solid #fffaf5; display: flex; justify-content: flex-end; }
-body[data-role=student] .recipe-dialog .student-dialog-footer button { padding: 8px 24px; border-radius: 999px; font-weight: 600; font-size: var(--workspace-secondary); background: var(--card); color: #6f6053; border: 1px solid var(--line); cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-body[data-role=student] .recipe-dialog .student-dialog-footer button:hover { background: var(--card); color: #2d241e; border-color: #6f6053; }
+body[data-role=student] .recipe-dialog .student-dialog-footer button { padding: 8px 24px; border-radius: 999px; font-weight: 600; font-size: var(--workspace-secondary); background: var(--card); color: var(--muted); border: 1px solid var(--line); cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+body[data-role=student] .recipe-dialog .student-dialog-footer button:hover { background: var(--card); color: var(--ink); border-color: var(--muted); }
 
 @media (max-width: 599px) {
   body[data-role=student] .recipe-hero { gap: 12px; padding: 12px; }
@@ -953,7 +953,7 @@ body[data-role=student] .proposal-row > .proposal-remove {
   border-radius: 8px;
   background: transparent;
   border: 1px solid transparent;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.15s ease;
   align-self: end;
@@ -1003,7 +1003,7 @@ body[data-role=student] .proposal-not-found-prompt {
   padding: 8px 12px;
   margin-top: 6px;
   font-size: var(--workspace-secondary);
-  color: #4e070c;
+  color: var(--ink);
 }
 body[data-role=student] .proposal-not-found-prompt .not-found-msg {
   font-weight: 500;
@@ -1030,7 +1030,7 @@ body[data-role=student] .ingredient-matched-badge {
   gap: 4px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   background: var(--soft-alt);
   border: 1px solid var(--soft-alt);
   border-radius: 6px;
@@ -1051,8 +1051,8 @@ body[data-role=student] .proposal-suggestions .suggestions-title {
 }
 body[data-role=student] .proposal-suggestion-chip {
   background: var(--card);
-  border: 1px solid #2d241e;
-  color: #2d241e;
+  border: 1px solid var(--ink);
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 600;
   padding: 3px 10px;
@@ -1063,7 +1063,7 @@ body[data-role=student] .proposal-suggestion-chip {
 body[data-role=student] .proposal-suggestion-chip:hover {
   background: var(--soft);
   border-color: #d22701;
-  color: #4e070c;
+  color: var(--ink);
   transform: translateY(-1px);
 }
 body[data-role=student] .proposal-readiness-banner {
@@ -1078,7 +1078,7 @@ body[data-role=student] .proposal-readiness-banner {
 body[data-role=student] .proposal-readiness-banner.is-ready {
   background: var(--soft-alt);
   border: 1px solid var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   font-weight: 650;
 }
 body[data-role=student] .proposal-readiness-banner.is-pending {
@@ -1093,7 +1093,7 @@ body[data-role=student] .proposal-dup-warning {
   border-radius: 8px;
   padding: 10px 12px;
   margin: 10px 0;
-  color: #4e070c;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
 }
 body[data-role=student] .proposal-dup-warning p {
@@ -1391,20 +1391,20 @@ body[data-role=student] #planning-days { display: block; }
 
 
 /* Preview a day at a time, with labeled metrics and appetizing meal cards. */
-body[data-role=student] .planner-preview .preview-heading h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #2d241e; }
-body[data-role=student] .planner-preview .preview-heading p { margin: 0; color: #6f6053; font-size: var(--workspace-text); line-height: 1.5; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
-body[data-role=student] .planner-preview .preview-day-picker { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; padding: 6px; background: #6f6053; border: 1px solid var(--line); border-radius: 16px; margin: 16px 0; }
-body[data-role=student] .planner-preview .preview-day-picker button { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; margin: 0; border: 1.5px solid var(--line); border-radius: 12px; color: #2d241e; background: var(--card); font: inherit; font-size: var(--workspace-secondary); font-weight: 750; min-height: 42px; cursor: pointer; transition: all 0.15s ease; }
+body[data-role=student] .planner-preview .preview-heading h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: var(--ink); }
+body[data-role=student] .planner-preview .preview-heading p { margin: 0; color: var(--muted); font-size: var(--workspace-text); line-height: 1.5; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
+body[data-role=student] .planner-preview .preview-day-picker { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; padding: 6px; background: var(--muted); border: 1px solid var(--line); border-radius: 16px; margin: 16px 0; }
+body[data-role=student] .planner-preview .preview-day-picker button { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; margin: 0; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--card); font: inherit; font-size: var(--workspace-secondary); font-weight: 750; min-height: 42px; cursor: pointer; transition: all 0.15s ease; }
 body[data-role=student] .planner-preview .preview-day-picker button:hover:not([aria-pressed=true]) span,
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] { background: #cc010a !important; color: #fffaf5; border-color: transparent; box-shadow: 0 2px 8px rgba(210, 39, 1, 0.22); transform: translateY(-1px); }
 body[data-role=student] .planner-preview .preview-day-picker button[aria-pressed=true] span,
 body[data-role=student] .planner-preview .preview-day-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 18px 0 16px; }
-body[data-role=student] .planner-preview .preview-day-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
+body[data-role=student] .planner-preview .preview-day-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: var(--ink); }
 body[data-role=student] .planner-preview #preview-meals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch; gap: 16px; }
 body[data-role=student] .planner-preview .preview-meal { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px; min-width: 0; margin: 0; box-shadow: 0 8px 24px rgba(40,25,10,0.04); display: flex; flex-direction: column; gap: 14px; }
-body[data-role=student] .planner-preview .preview-meal:hover { border-color: #6f6053; box-shadow: 0 12px 30px rgba(234,88,12,0.08); }
+body[data-role=student] .planner-preview .preview-meal:hover { border-color: var(--muted); box-shadow: 0 12px 30px rgba(234,88,12,0.08); }
 body[data-role=student] .planner-preview .preview-meal-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); width: 100%; }
-body[data-role=student] .planner-preview .preview-meal-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: #2d241e; }
+body[data-role=student] .planner-preview .preview-meal-heading h3 { margin: 0; font-size: var(--workspace-section); font-weight: 800; color: var(--ink); }
 body[data-role=student] .planner-preview .preview-meal-heading > span { font-size: var(--workspace-secondary); font-weight: 750; color: #cc010a; background: var(--card); border: 1px solid var(--soft-alt); border-radius: 999px; padding: 4px 10px; }
 body[data-role=student] .planner-preview .preview-actions { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; }
 body[data-role=student] .planner-preview #planning-feedback:empty { display: none; }
@@ -1434,7 +1434,7 @@ body[data-role=student] .profile-toast:not(:empty) {
  width: max-content; max-width: min(420px, calc(100vw - 32px));
  box-sizing: border-box; padding: 14px 16px; margin: 0;
  border: 1px solid var(--soft-alt); border-left: 4px solid var(--soft-alt);
- border-radius: 12px; background: var(--soft-alt); color: #6f6053;
+ border-radius: 12px; background: var(--soft-alt); color: var(--muted);
  box-shadow: 0 6px 24px rgb(15 23 42 / 12%);
  font-size: var(--workspace-text); line-height: 1.5; overflow-wrap: anywhere;
 }
@@ -1480,12 +1480,12 @@ body[data-role=student] .student-dialog-header h2:focus-visible {
 body[data-role=student] .diet-intro .diet-section-title {
   font-size: var(--workspace-text);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0 0 4px;
   letter-spacing: -0.01em;
 }
 body[data-role=student] .diet-intro p {
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   margin: 0 0 14px;
   line-height: 1.45;
@@ -1507,7 +1507,7 @@ body[data-role=student] .diet-options label.auth-checkbox {
   min-width: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   cursor: pointer !important;
   background: var(--card) !important;
   transition: all 0.15s ease !important;
@@ -1515,7 +1515,7 @@ body[data-role=student] .diet-options label.auth-checkbox {
 }
 body[data-role=student] .diet-options label.auth-checkbox:hover {
   background: var(--card) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
 }
 body[data-role=student] .diet-options label.auth-checkbox:has(input:checked) {
   background: var(--card) !important;
@@ -1541,7 +1541,7 @@ body[data-role=student] .diet-calendar {
 body[data-role=student] .diet-calendar > .diet-section-title {
   font-size: var(--workspace-text);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0 0 12px;
   letter-spacing: -0.01em;
 }
@@ -1553,7 +1553,7 @@ body[data-role=student] .diet-calendar > label {
   gap: 12px;
   font-size: var(--workspace-secondary);
   font-weight: 650;
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .diet-calendar input.week-picker {
   width: 180px;
@@ -1564,7 +1564,7 @@ body[data-role=student] .diet-calendar input.week-picker {
   border-radius: 12px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #2d241e;
+  color: var(--ink);
   background: var(--card);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1579,7 +1579,7 @@ body[data-role=student] .diet-calendar input.week-picker:focus {
 }
 body[data-role=student] .diet-calendar .calendar-status {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   margin: 6px 0 12px;
   font-weight: 500;
 }
@@ -1590,7 +1590,7 @@ body[data-role=student] .diet-calendar .calendar-guide {
   border-left: 3.5px solid var(--line);
   border-radius: 12px;
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 500;
   line-height: 1.5;
@@ -1621,7 +1621,7 @@ body[data-role=student] .profile-dialog .diet-calendar label.calendar-day {
   box-shadow: 0 1px 3px rgba(78, 7, 12, 0.03) !important;
 }
 body[data-role=student] .profile-dialog .diet-calendar label.calendar-day:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   transform: translateY(-2px) !important;
   box-shadow: 0 4px 12px rgba(210, 39, 1, 0.08) !important;
 }
@@ -1641,7 +1641,7 @@ body[data-role=student] .diet-calendar .calendar-day input[type=checkbox] {
 body[data-role=student] .diet-calendar .calendar-day span {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   line-height: 1.3 !important;
   display: block !important;
 }
@@ -1651,7 +1651,7 @@ body[data-role=student] .diet-calendar label.calendar-day:has(input:checked) spa
 body[data-role=student] .diet-calendar .calendar-day small {
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   background: var(--soft) !important;
   padding: 2px 6px !important;
   border-radius: 6px !important;
@@ -1722,7 +1722,7 @@ body[data-role=student] .planner-quick .planning-title-area {
 body[data-role=student] .planner-quick #planning-title {
   font-size: var(--workspace-title);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   letter-spacing: -0.4px;
   margin: 0;
   line-height: 1.25;
@@ -1734,7 +1734,7 @@ body[data-role=student] .planner-quick .planning-week-picker {
   margin: 0;
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
 }
 body[data-role=student] .planner-quick .planning-week-picker input {
@@ -1763,7 +1763,7 @@ body[data-role=student] .planner-quick .profile-badge {
 body[data-role=student] .planner-quick .badge-people {
   background: var(--soft);
   border: 1.5px solid var(--line);
-  color: #4e070c;
+  color: var(--ink);
 }
 body[data-role=student] .planner-quick .badge-budget {
   background: var(--card);
@@ -1778,12 +1778,12 @@ body[data-role=student] .planner-quick .badge-daily {
 body[data-role=student] .planner-quick .badge-diet {
   background: var(--card);
   border: 1.5px solid var(--line);
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .planner-quick .badge-diet.is-veg {
   background: var(--soft-alt);
   border: 1.5px solid var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .planner-quick .profile-badge strong {
   font-weight: 800;
@@ -1794,7 +1794,7 @@ body[data-role=student] .planner-quick .planning-workflow-note {
   border: 1.5px solid var(--line) !important;
   border-left: 4px solid var(--line) !important;
   border-radius: 14px;
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   line-height: 1.5;
   margin: 0 0 16px;
@@ -1811,7 +1811,7 @@ body[data-role=student] .planner-quick .planning-day-picker {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   padding: 6px;
-  background: #6f6053;
+  background: var(--muted);
   border: 1px solid var(--line);
   border-radius: 16px;
   margin: 14px 0 20px;
@@ -1834,18 +1834,18 @@ body[data-role=student] .planner-quick .planning-day-picker button {
 body[data-role=student] .planner-quick .planning-day-picker button .day-name {
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1;
 }
 body[data-role=student] .planner-quick .planning-day-picker button .day-number {
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1;
 }
 body[data-role=student] .planner-quick .planning-day-picker button:hover:not([aria-pressed=true]) {
   background: var(--card);
-  border-color: #6f6053;
+  border-color: var(--muted);
 }
 body[data-role=student] .planner-quick .planning-day-picker button:hover:not([aria-pressed=true]) .day-name,
 body[data-role=student] .planner-quick .planning-day-picker button:hover:not([aria-pressed=true]) .day-number {
@@ -1924,7 +1924,7 @@ body[data-role=student] .planner-quick .planning-day-header .auth-copy {
   border-radius: 999px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   white-space: nowrap;
 }
 body[data-role=student] .planner-quick .planning-vegetarian {
@@ -1956,7 +1956,7 @@ body[data-role=student] .planner-quick .planning-meal {
   position: relative;
 }
 body[data-role=student] .planner-quick .planning-meal:hover {
-  border-color: #6f6053;
+  border-color: var(--muted);
   box-shadow: 0 14px 32px -4px rgba(210, 39, 1, 0.1), 0 6px 14px -2px rgba(0, 0, 0, 0.03);
   transform: translateY(-2px);
 }
@@ -2017,7 +2017,7 @@ body[data-role=student] .planner-quick .meal-toggle-label {
 body[data-role=student] .planner-quick .meal-title {
   font-size: var(--workspace-section);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   letter-spacing: -0.3px;
   display: inline-flex;
   align-items: center;
@@ -2105,7 +2105,7 @@ body[data-role=student] .planning-rice input[type=text] {
   text-align: center;
   font-size: var(--workspace-secondary);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
 }
@@ -2137,7 +2137,7 @@ body[data-role=student] .planner-quick .planning-type-heading {
   margin: 0;
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .planner-quick .planning-type-slots {
   width: 100%;
@@ -2156,7 +2156,7 @@ body[data-role=student] .planner-quick .planning-type-options label {
   gap: 6px;
   font-size: var(--workspace-secondary);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   width: 100%;
   box-sizing: border-box;
 }
@@ -2170,7 +2170,7 @@ body[data-role=student] .planner-quick .planning-type-options select {
   background: var(--card);
   font: inherit;
   font-size: var(--workspace-secondary);
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -2202,7 +2202,7 @@ body[data-role=student] .planning-rice > label:first-child {
   gap: 12px;
   font-size: var(--workspace-secondary);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   min-width: 0;
   margin: 0;
   cursor: pointer;
@@ -2217,7 +2217,7 @@ body[data-role=student] .planning-rice .rice-tin-hint {
   grid-column: 1 / -1;
   display: block;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.5;
   margin-top: 6px;
   padding: 0;
@@ -2257,7 +2257,7 @@ body[data-role=student] .planner-preview .preview-meal {
   transition: all 0.2s ease;
 }
 body[data-role=student] .planner-preview .preview-meal:hover {
-  border-color: #6f6053;
+  border-color: var(--muted);
   box-shadow: 0 10px 24px rgba(210, 39, 1, 0.08);
 }
 body[data-role=student] .planner-preview .preview-meal-heading {
@@ -2274,7 +2274,7 @@ body[data-role=student] .planner-preview .preview-meal-heading h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   letter-spacing: -0.3px;
 }
 body[data-role=student] .planner-preview .preview-meal-heading > span {
@@ -2299,7 +2299,7 @@ body[data-role=student] .planner-preview .preview-heading {
 body[data-role=student] .planner-preview .preview-heading h2 {
   font-size: 26px;
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   letter-spacing: -0.4px;
   line-height: 1.25;
   margin: 0 0 8px;
@@ -2309,7 +2309,7 @@ body[data-role=student] .planner-preview .preview-heading p {
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-text)!important;
   line-height: 1.5 !important;
   margin: 0 !important;
@@ -2325,7 +2325,7 @@ body[data-role=student] .planner-preview .preview-day-picker {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   padding: 6px;
-  background: #6f6053;
+  background: var(--muted);
   border: 1px solid var(--line);
   border-radius: 16px;
   margin: 16px 0;
@@ -2345,22 +2345,22 @@ body[data-role=student] .planner-preview .preview-day-picker button {
   white-space: nowrap;
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   transition: all 0.15s ease;
 }
 body[data-role=student] .planner-preview .preview-day-picker button span {
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .planner-preview .preview-day-picker button strong {
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .planner-preview .preview-day-picker button:hover:not([aria-pressed=true]) {
   background: var(--card);
-  border-color: #6f6053;
+  border-color: var(--muted);
   color: #cc010a;
 }
 body[data-role=student] .planner-preview .preview-day-picker button:hover:not([aria-pressed=true]) span,
@@ -2402,7 +2402,7 @@ body[data-role=student] .planner-preview .preview-day-heading {
 body[data-role=student] .planner-preview .preview-day-heading h3 {
   font-size: var(--workspace-section);
   font-weight: 800;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0;
 }
 body[data-role=student] #main-content .planner-preview .preview-day-heading p {
@@ -2475,7 +2475,7 @@ body[data-role=student] .stats-back-btn {
   border-radius: 10px;
   background: var(--card, #fffaf5);
   border: 1px solid var(--line, var(--line));
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   cursor: pointer;
   transition: all 0.15s ease;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -2551,16 +2551,16 @@ body[data-role=student] .stats-seg-btn {
   border-radius: 8px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 body[data-role=student] .stats-seg-btn:hover {
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .stats-seg-btn.is-active {
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   font-weight: 700;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
@@ -2580,7 +2580,7 @@ body[data-role=student] .stats-step-btn {
   background: var(--card, #fffaf5);
   border: 1px solid var(--line);
   border-radius: 9px;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -2600,7 +2600,7 @@ body[data-role=student] .stats-hero-card {
 body[data-role=student] .stats-hero-card h2 {
   font-size: var(--workspace-text);
   font-weight: 700;
-  color: #4e070c;
+  color: var(--ink);
   margin: 0 0 6px;
 }
 body[data-role=student] .stats-hero-banner {
@@ -2639,7 +2639,7 @@ body[data-role=student] .stats-hero-inline-row {
 body[data-role=student] .stats-hero-caption {
   font-size: var(--workspace-secondary);
   font-weight: 500;
-  color: #6f6053;
+  color: var(--muted);
   white-space: nowrap;
 }
 body[data-role=student] .stats-hero-caption::after {
@@ -2667,12 +2667,12 @@ body[data-role=student] .stats-hero-subnote {
   border: 1px solid var(--line);
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #4e070c;
+  color: var(--ink);
 }
 body[data-role=student] .stats-hero-subnote.spending-incomplete {
   background: var(--warning-soft);
-  border-color: #6f6053;
-  color: #2d241e;
+  border-color: var(--muted);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -2695,7 +2695,7 @@ body[data-role=student] .stats-progress-box-header {
 body[data-role=student] .stats-progress-box-header .box-title {
   font-size: var(--workspace-secondary);
   font-weight: 650;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-progress-box-header .box-pct {
   font-size: var(--workspace-secondary);
@@ -2735,15 +2735,15 @@ body[data-role=student] .stats-budget-col {
 body[data-role=student] .stats-budget-col .col-lbl {
   font-size: var(--workspace-secondary);
   font-weight: 500;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-budget-col .col-val {
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .stats-budget-col.is-under .col-val {
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-budget-col.is-over .col-val {
   color: #cc010a;
@@ -2768,12 +2768,12 @@ body[data-role=student] .stats-summary-tile {
 body[data-role=student] .stats-summary-tile .tile-label {
   font-size: var(--workspace-secondary);
   font-weight: 500;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-summary-tile .tile-val {
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
 }
 /* Human-designed Chart */
 body[data-role=student] .stats-chart-card {
@@ -2786,7 +2786,7 @@ body[data-role=student] .stats-chart-card {
 body[data-role=student] .stats-chart-card h2 {
   font-size: 18px;
   font-weight: 750;
-  color: #4e070c;
+  color: var(--ink);
   margin: 0;
 }
 body[data-role=student] .stats-human-chart-box {
@@ -2817,7 +2817,7 @@ body[data-role=student] .stats-guide-line {
 }
 body[data-role=student] .stats-guide-line span {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   width: 50px;
   flex-shrink: 0;
   padding-bottom: 2px;
@@ -2844,7 +2844,7 @@ body[data-role=student] .stats-chart-bar-item {
 body[data-role=student] .stats-bar-amount {
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   text-align: center;
   white-space: nowrap;
 }
@@ -2878,11 +2878,11 @@ body[data-role=student] .stats-bar-date-group {
 body[data-role=student] .stats-bar-date {
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #2d241e;
+  color: var(--ink);
 }
 body[data-role=student] .stats-bar-dow {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 /* Transaction Ledger / Batches */
@@ -2896,7 +2896,7 @@ body[data-role=student] .stats-ledger-card {
 body[data-role=student] .stats-ledger-card h2 {
   font-size: 18px;
   font-weight: 750;
-  color: #4e070c;
+  color: var(--ink);
   margin: 0;
 }
 body[data-role=student] .stats-ledger-list {
@@ -2937,11 +2937,11 @@ body[data-role=student] .stats-ledger-details h3 {
   margin: 0;
   font-size: var(--workspace-text);
   font-weight: 650;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-ledger-date {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-ledger-amount-area {
   display: flex;
@@ -2951,7 +2951,7 @@ body[data-role=student] .stats-ledger-amount-area {
 body[data-role=student] .stats-ledger-spent {
   font-size: var(--workspace-text);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .stats-record-btn {
   display: inline-flex;
@@ -2986,13 +2986,13 @@ body[data-role=student] .stats-menu-details {
 body[data-role=student] .stats-menu-details summary {
   font-weight: 650;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
 }
 body[data-role=student] .stats-menu-details-body {
   padding-top: 10px;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .stats-empty-plan {
@@ -3175,7 +3175,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-main strong {
   font-size: var(--workspace-text);
   font-weight: 700;
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1.35;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -3204,7 +3204,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   border-left: 3px solid #cc010a;
   border-radius: 0 6px 6px 0;
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   line-height: 1.4;
 }
@@ -3215,7 +3215,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -3223,8 +3223,8 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-summary:hover .proposal-toggle-btn {
   background: var(--warning-soft);
-  color: #2d241e;
-  border-color: #6f6053;
+  color: var(--ink);
+  border-color: var(--muted);
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-detail-content {
   padding: 14px 16px 16px;
@@ -3241,7 +3241,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   margin: 0;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-recipe-facts {
   display: flex;
@@ -3255,7 +3255,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   gap: 4px;
   padding: 4px 10px;
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: var(--workspace-secondary);
@@ -3272,7 +3272,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   border-left: 3px solid var(--warning-soft);
   border-radius: 0 8px 8px 0;
   font-size: var(--workspace-secondary);
-  color: #4e070c;
+  color: var(--ink);
   line-height: 1.5;
 }
 .proposal-recipe-tip-icon {
@@ -3307,7 +3307,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   margin: 6px 0 2px;
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
   text-transform: none !important;
   letter-spacing: normal !important;
   letter-spacing: 0.02em;
@@ -3329,7 +3329,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   border: 1px solid var(--line);
   border-radius: 6px;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .proposal-ingredients-list li strong {
   color: #cc010a;
@@ -3343,7 +3343,7 @@ body[data-role=student] dialog[aria-labelledby="proposal-history-title"] .propos
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.5;
   white-space: pre-line;
 }
@@ -3384,7 +3384,7 @@ body[data-role=student] .proposal-card-header {
 }
 body[data-role=student] .proposal-card-header h3 {
   margin: 0;
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font-size: var(--workspace-text);
   font-weight: 700;
   line-height: 1.35;
@@ -3392,7 +3392,7 @@ body[data-role=student] .proposal-card-header h3 {
 body[data-role=student] .proposal-card-sub {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.45;
 }
 body[data-role=student] .proposal-card-optional {
@@ -3412,7 +3412,7 @@ body[data-role=student] .proposal-optional-badge {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 600;
 }
@@ -3421,7 +3421,7 @@ body[data-role=student] .proposal-section > p:empty { display: none; }
 body[data-role=student] .proposal-serving-note {
   font-size: var(--workspace-secondary);
   line-height: 1.5;
-  color: #4e070c;
+  color: var(--ink);
   background: var(--soft);
   border-left: 3px solid var(--line);
   padding: 8px 12px;
@@ -3470,7 +3470,7 @@ body[data-role=student] .proposal-chip {
   border-radius: 999px;
   background: var(--card);
   border: 1.5px solid var(--line);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 500;
   cursor: pointer;
@@ -3523,7 +3523,7 @@ body[data-role=student] .proposal-chip input[type=checkbox]:checked::before {
 }
 body[data-role=student] .proposal-chip-add {
   border: 1.5px dashed #d22701 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   background: var(--soft) !important;
   font-weight: 600;
   padding: 8px 14px;
@@ -3571,7 +3571,7 @@ body[data-role=student] #proposal-editor .proposal-new-tool button {
   border-radius: 8px;
   background: transparent;
   border: 1px solid transparent;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -3643,7 +3643,7 @@ body[data-role=student] {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background-color: var(--page) !important;
-  color: #2d241e;
+  color: var(--ink);
 }
 
 /* Warm, Inviting Card Surfaces */
@@ -3682,7 +3682,7 @@ body[data-role=student] .auth-primary:active:not(:disabled) {
 /* Warm Tactile Secondary Buttons */
 body[data-role=student] .auth-secondary {
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   border: 1.5px solid var(--line);
   border-radius: 12px;
   font-weight: 600;
@@ -3691,8 +3691,8 @@ body[data-role=student] .auth-secondary {
 }
 body[data-role=student] .auth-secondary:hover:not(:disabled) {
   background: var(--card);
-  border-color: #6f6053;
-  color: #2d241e;
+  border-color: var(--muted);
+  color: var(--ink);
   transform: translateY(-1px);
 }
 body[data-role=student] .auth-secondary:active:not(:disabled) {
@@ -3724,7 +3724,7 @@ body[data-role=student] textarea {
   border-radius: 12px;
   padding: 10px 14px;
   background-color: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 body[data-role=student] input:not([type=checkbox]):not([type=radio]):focus,
@@ -3746,7 +3746,7 @@ body[data-role=student] .main-nav {
 body[data-role=student] .main-nav a {
   transition: all 0.18s ease;
   border-radius: 12px;
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .main-nav a[aria-current="page"] {
   background: var(--card);
@@ -3756,7 +3756,7 @@ body[data-role=student] .main-nav a[aria-current="page"] {
 }
 body[data-role=student] .main-nav a:hover:not([aria-current="page"]) {
   background: var(--soft-alt);
-  color: #2d241e;
+  color: var(--ink);
 }
 
 /* Home: Human-Crafted Daily Budget Bar (Thoáng đãng, không đóng hộp con, không chữ in hoa) */
@@ -3799,7 +3799,7 @@ body[data-role=student] .home-budget-panel .budget-label {
   text-transform: none !important;
   letter-spacing: normal !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   margin: 0 !important;
 }
 
@@ -3820,7 +3820,7 @@ body[data-role=student] #home-today-cost {
 
 body[data-role=student] .home-budget-item strong {
   font-size: var(--workspace-section) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-weight: 750 !important;
   font-variant-numeric: tabular-nums !important;
   line-height: 1.2 !important;
@@ -3839,14 +3839,14 @@ body[data-role=student] .home-budget-badge {
 
 body[data-role=student] .home-budget-badge.is-safe {
   background: var(--positive-soft) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   border: 1px solid #189e01 !important;
 }
 
 body[data-role=student] .home-budget-badge.is-warn {
   background: #cc010a !important;
   color: #fffaf5 !important;
-  border: 1px solid #4e070c !important;
+  border: 1px solid var(--ink) !important;
 }
 
 body[data-role=student] .home-budget-actions {
@@ -3888,7 +3888,7 @@ body[data-role=student] .home-budget-note {
   width: 100% !important;
   margin: 0 !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   border-top: 1px solid var(--line) !important;
   padding-top: 12px !important;
 }
@@ -3926,7 +3926,7 @@ body[data-role=student] .home-budget-note:empty {
     text-transform: none !important;
     font-size: var(--workspace-secondary)!important;
     letter-spacing: normal !important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
     align-self: flex-start !important;
   }
 
@@ -3980,7 +3980,7 @@ body[data-role=student] .home-budget-note:empty {
   body[data-role=student] .home-budget-item:nth-of-type(2) .budget-label,
   body[data-role=student] .home-budget-item:nth-of-type(3) .budget-label {
     font-size: var(--workspace-secondary)!important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
     font-weight: 600 !important;
     text-transform: none !important;
     letter-spacing: normal !important;
@@ -3991,7 +3991,7 @@ body[data-role=student] .home-budget-note:empty {
   body[data-role=student] .home-budget-item:nth-of-type(3) strong {
     font-size: var(--workspace-text)!important;
     font-weight: 750 !important;
-    color: #2d241e !important;
+    color: var(--ink) !important;
     line-height: 1.25 !important;
     align-self: flex-start !important;
     text-align: left !important;
@@ -4036,7 +4036,7 @@ body[data-role=student] .home-budget-note:empty {
     border-top: none !important;
     font-size: var(--workspace-secondary)!important;
     line-height: 1.4 !important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
     text-align: left !important;
   }
 }
@@ -4060,7 +4060,7 @@ body[data-role=student] #home-today .home-meal-row {
 body[data-role=student] #home-today .home-meal-row:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px -2px rgba(78, 7, 12, 0.07);
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
 }
 
 body[data-role=student] #home-today .home-meal-row h3 {
@@ -4115,7 +4115,7 @@ body[data-role=student] #home-today .home-dish {
 }
 body[data-role=student] #home-today .home-dish:hover {
   background: var(--card) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 4px 14px rgba(78, 7, 12, 0.06) !important;
 }
 body[data-role=student] #home-today .home-dish img.home-dish-photo {
@@ -4136,7 +4136,7 @@ body[data-role=student] #home-today .home-dish:hover img.home-dish-photo {
 body[data-role=student] #home-today .home-dish > span {
   flex: 1 1 auto !important;
   min-width: 0 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-weight: 650 !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.25 !important;
@@ -4186,7 +4186,7 @@ body[data-role=student] #home-today .home-dish > button:hover .icon {
   transform: translateX(2px) !important;
 }
 body[data-role=student] #home-today .home-meal-empty {
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-style: italic;
   padding: 16px 8px;
@@ -4236,7 +4236,7 @@ body[data-role=student] .home-intro h1 {
   font-size: var(--workspace-kpi) !important;
   margin: 0 !important;
   letter-spacing: -0.02em;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-stats-btn {
   display: inline-flex !important;
@@ -4256,7 +4256,7 @@ body[data-role=student] .home-stats-btn {
 body[data-role=student] .home-stats-btn:hover {
   background: var(--soft) !important;
   border-color: #d22701 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 2px 8px rgba(210, 39, 1, 0.1) !important;
 }
@@ -4284,13 +4284,13 @@ body[data-role=student] .home-empty-text {
 body[data-role=student] .home-empty-message {
   font-size: var(--workspace-text);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0;
   line-height: 1.35;
 }
 body[data-role=student] .home-empty-sub {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.45;
   margin: 0;
   max-width: 620px;
@@ -4389,7 +4389,7 @@ body[data-role=student] .home-showcase-info {
 body[data-role=student] .home-showcase-info strong {
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   line-height: 1.35;
 }
 body[data-role=student] .home-showcase-type {
@@ -4444,7 +4444,7 @@ body[data-role=student] .catalog-dish {
   box-sizing: border-box !important;
 }
 body[data-role=student] .catalog-dish:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 10px 24px rgba(78, 7, 12, 0.09) !important;
   transform: translateY(-3px) !important;
 }
@@ -4454,7 +4454,7 @@ body[data-role=student] .catalog-dish .dish-photo-wrap {
   width: 100% !important;
   height: 200px !important;
   overflow: hidden !important;
-  background: #6f6053 !important;
+  background: var(--muted) !important;
   border-bottom: 1px solid var(--line) !important;
   flex-shrink: 0 !important;
   box-sizing: border-box !important;
@@ -4498,7 +4498,7 @@ body[data-role=student] .catalog-dish .dish-title-row {
 body[data-role=student] .catalog-dish h3 {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   line-height: 24px !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -4628,7 +4628,7 @@ body[data-role=student] .catalog-search-field {
 body[data-role=student] .catalog-search-title {
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .search-input-box {
   display: flex !important;
@@ -4652,7 +4652,7 @@ body[data-role=student] #student-catalog-search input {
   background: transparent !important;
   font-size: var(--workspace-text)!important;
   padding: 8px 12px 8px 0 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
   min-width: 0 !important;
@@ -4664,7 +4664,7 @@ body[data-role=student] #student-catalog-search input:focus {
   box-shadow: none !important;
 }
 body[data-role=student] .search-input-box input::placeholder {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
 }
 body[data-role=student] .catalog-search-btn {
@@ -4740,7 +4740,7 @@ body[data-role=student] .catalog-page-current {
 
 body[data-role=student] .catalog-page-num {
   background: var(--card) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   border: 1.5px solid var(--line) !important;
   box-shadow: 0 1px 2px rgba(78, 7, 12, 0.03) !important;
   cursor: pointer !important;
@@ -4749,7 +4749,7 @@ body[data-role=student] .catalog-page-num {
 body[data-role=student] .catalog-page-num:hover {
   background: var(--card) !important;
   color: #cc010a !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   transform: translateY(-1px) !important;
 }
 
@@ -4765,7 +4765,7 @@ body[data-role=student] .catalog-page-arrow {
 
 body[data-role=student] .catalog-page-arrow:hover:not(:disabled) {
   background: var(--card) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   transform: translateY(-1px) !important;
 }
 
@@ -4774,7 +4774,7 @@ body[data-role=student] .catalog-page-arrow:disabled {
   cursor: not-allowed !important;
   transform: none !important;
   border-color: var(--line) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   background: var(--card) !important;
   box-shadow: none !important;
 }
@@ -4784,7 +4784,7 @@ body[data-role=student] .catalog-page-ellipsis {
   align-items: center !important;
   justify-content: center !important;
   width: 28px !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 700 !important;
   font-size: var(--workspace-text)!important;
   user-select: none !important;
@@ -4834,7 +4834,7 @@ body[data-role=student] .menu-day-picker button[aria-pressed=true] strong {
   body[data-role=student] .menu-day-picker strong {
     font-size: var(--workspace-secondary)!important;
     font-weight: 700 !important;
-    color: #2d241e !important;
+    color: var(--ink) !important;
   }
   body[data-role=student] .menu-day-picker span::after {
     content: none !important;
@@ -4854,7 +4854,7 @@ body[data-role=student] .menu-day-picker button[aria-pressed=true] strong {
   body[data-role=student] .menu-day-picker strong {
     font-size: var(--workspace-secondary)!important;
     font-weight: 700 !important;
-    color: #2d241e !important;
+    color: var(--ink) !important;
   }
   body[data-role=student] .menu-day-picker span::after {
     content: none !important;
@@ -4878,7 +4878,7 @@ body[data-role=student] .menu-tabs button {
   border: none !important;
   outline: none !important;
   background: transparent !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
   box-shadow: none !important;
@@ -4886,7 +4886,7 @@ body[data-role=student] .menu-tabs button {
   min-height: 36px !important;
 }
 body[data-role=student] .menu-tabs button:hover:not([aria-pressed=true]) {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   background: rgba(255, 255, 255, 0.6) !important;
 }
 body[data-role=student] .menu-tabs button[aria-pressed=true] {
@@ -4908,7 +4908,7 @@ body[data-role=student] .menu-content-panel .meal-card {
 }
 body[data-role=student] .menu-content-panel .meal-card:hover {
   box-shadow: 0 6px 18px -2px rgba(78, 7, 12, 0.08);
-  border-color: #6f6053;
+  border-color: var(--muted);
 }
 body[data-role=student] #menus .meal-card.meal-empty {
   display: flex !important;
@@ -4923,7 +4923,7 @@ body[data-role=student] #menus .meal-card.meal-empty {
   box-shadow: none !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: none !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty .meal-heading {
@@ -4938,7 +4938,7 @@ body[data-role=student] #menus .meal-card.meal-empty .meal-heading {
   min-height: 32px !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty .meal-heading h3 {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
   margin: 0 !important;
@@ -4952,7 +4952,7 @@ body[data-role=student] #menus .meal-card.meal-empty > p {
   padding: 24px 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-style: italic !important;
 }
 @media (max-width: 599px) {
@@ -4981,12 +4981,12 @@ body[data-role=student] .menu-empty-hero {
 body[data-role=student] .menu-empty-hero h2 {
   font-size: var(--workspace-section);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   margin: 0 0 8px;
 }
 body[data-role=student] .menu-empty-sub {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   max-width: 440px;
   line-height: 1.5;
   margin: 0 0 20px;
@@ -5071,7 +5071,7 @@ body[data-role=student] .meal-diet.is-man {
 }
 body[data-role=student] .meal-diet.is-mixed {
   background: var(--soft-alt) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   border: 1px solid var(--line) !important;
 }
 body[data-role=student] .menu-dish:not(.preview-dish) {
@@ -5093,7 +5093,7 @@ body[data-role=student] .menu-dish:not(.preview-dish) {
 }
 body[data-role=student] .menu-dish:not(.preview-dish):hover {
   background: var(--card) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 4px 14px rgba(78, 7, 12, 0.06) !important;
 }
 body[data-role=student] .menu-dish:not(.preview-dish) img.menu-dish-photo {
@@ -5115,7 +5115,7 @@ body[data-role=student] #menus .menu-dish:not(.preview-dish) strong,
 body[data-role=student] .menu-dish:not(.preview-dish) strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   line-height: 1.25 !important;
   flex: 1 1 auto !important;
   flex-basis: auto !important;
@@ -5186,7 +5186,7 @@ body[data-role=student] .planner-preview .preview-dish {
 }
 body[data-role=student] #menus .planner-preview .preview-dish:hover,
 body[data-role=student] .planner-preview .preview-dish:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 4px 14px rgba(210, 39, 1, 0.08) !important;
   transform: translateY(-1px) !important;
 }
@@ -5223,7 +5223,7 @@ body[data-role=student] .planner-preview .preview-dish-heading > strong {
   align-self: start !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 750 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   line-height: 1.3 !important;
   overflow-wrap: anywhere !important;
   white-space: normal !important;
@@ -5316,7 +5316,7 @@ body[data-role=student] .planner-preview .preview-rice-top {
 body[data-role=student] .planner-preview .preview-rice strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 750 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .planner-preview .preview-rice-cost {
   font-size: var(--workspace-secondary)!important;
@@ -5325,7 +5325,7 @@ body[data-role=student] .planner-preview .preview-rice-cost {
   font-variant-numeric: tabular-nums !important;
 }
 body[data-role=student] .planner-preview .preview-rice-amount {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.35 !important;
 }
@@ -5337,7 +5337,7 @@ body[data-role=student] .planner-preview .preview-rice-note {
   border: 1px solid var(--line) !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.35 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   min-height: auto !important;
   box-sizing: border-box !important;
   display: flex !important;
@@ -5407,12 +5407,12 @@ body[data-role=student] #shopping .shopping-batch-mobile {
   gap: 6px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   margin: 0 !important;
 }
 
 body[data-role=student] #shopping .shopping-batch-mobile > span {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-text)!important;
   font-weight: 750 !important;
 }
@@ -5427,7 +5427,7 @@ body[data-role=student] #shopping .shopping-batch-mobile select {
   background: var(--card) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   outline: none !important;
   box-sizing: border-box !important;
   transition: all 0.15s ease !important;
@@ -5531,7 +5531,7 @@ body[data-role=student] #shopping .shopping-detail-heading h2 {
   margin: 0 !important;
   font-size: 18px !important;
   font-weight: 750 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-detail-heading > button {
@@ -5582,7 +5582,7 @@ body[data-role=student] #shopping .shopping-estimate-main {
 body[data-role=student] #shopping .shopping-estimate-main > span {
   font-size: var(--workspace-text)!important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   text-transform: none !important;
   letter-spacing: normal !important;
   margin: 0 !important;
@@ -5598,7 +5598,7 @@ body[data-role=student] #shopping .shopping-estimate-main > strong#shopping-extr
 
 body[data-role=student] #shopping .shopping-extra-estimate > small {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 450 !important;
   line-height: 1.4 !important;
   margin: 0 !important;
@@ -5640,7 +5640,7 @@ body[data-role=student] #shopping .shopping-purchase-date {
 body[data-role=student] #shopping .shopping-purchase-date dt {
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   text-transform: none !important;
   letter-spacing: normal !important;
   margin: 0 !important;
@@ -5650,7 +5650,7 @@ body[data-role=student] #shopping .shopping-purchase-date dd {
   margin: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-allocation {
@@ -5711,7 +5711,7 @@ body[data-role=student] #shopping .shopping-checklist-heading h2 {
   margin: 0 !important;
   font-size: var(--workspace-section) !important;
   font-weight: 750 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-state-filters {
@@ -5730,7 +5730,7 @@ body[data-role=student] #shopping .shopping-state-filters button {
   font-weight: 650 !important;
   border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
   margin: 0 !important;
@@ -5738,7 +5738,7 @@ body[data-role=student] #shopping .shopping-state-filters button {
 
 body[data-role=student] #shopping .shopping-state-filters button:hover {
   background: var(--card) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   color: #cc010a !important;
 }
 
@@ -5823,7 +5823,7 @@ body[data-role=student] #shopping details.shopping-ingredient-group > summary h3
   margin: 0 !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-group-items {
@@ -5878,7 +5878,7 @@ body[data-role=student] #shopping .shopping-check.shopping-ingredient-name {
 body[data-role=student] #shopping .shopping-check strong {
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   line-height: 1.4 !important;
   word-break: keep-all !important;
   overflow-wrap: normal !important;
@@ -5901,7 +5901,7 @@ body[data-role=student] #shopping .shopping-item-cost {
   flex-shrink: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   white-space: nowrap !important;
 }
 
@@ -5946,7 +5946,7 @@ body[data-role=student] #shopping .shopping-ingredient-state-wrapper .custom-sel
   font-size: var(--workspace-secondary)!important;
   background-color: var(--card) !important;
   border: 1.5px solid var(--line) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-ingredient-state-wrapper .custom-select-menu {
@@ -5967,7 +5967,7 @@ body[data-role=student] #shopping select.shopping-ingredient-state {
   font-size: var(--workspace-secondary)!important;
   background-color: var(--card) !important;
   border: 1.5px solid var(--line) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   cursor: pointer !important;
   outline: none !important;
   transition: all 0.15s ease !important;
@@ -6038,7 +6038,7 @@ body[data-role=student] #shopping .shopping-source {
   border-left: 2px solid var(--soft-alt) !important;
   border-radius: 0 8px 8px 0 !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   line-height: 1.5 !important;
 }
 
@@ -6049,13 +6049,13 @@ body[data-role=student] #shopping .shopping-source .source-meal {
 
 body[data-role=student] #shopping .shopping-source .source-dish {
   font-weight: 500 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] #shopping .shopping-source .source-quantity {
   font-size: inherit !important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 /* Responsive Mobile Breakpoint (< 768px) */
@@ -6211,7 +6211,7 @@ body[data-role=student] .profile-card {
 
 body[data-role=student] .profile-card:hover {
   transform: translateY(-2px) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 8px 24px rgba(210, 39, 1, 0.08) !important;
 }
 
@@ -6230,7 +6230,7 @@ body[data-role=student] .profile-card h2 {
   margin: 0 !important;
   font-size: var(--workspace-text)!important;
   font-weight: 750 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   line-height: 1.3 !important;
   letter-spacing: -0.01em !important;
 }
@@ -6299,14 +6299,14 @@ body[data-role=student] .profile-stat-unit {
 body[data-role=student] .profile-stat-text {
   font-size: var(--workspace-secondary)!important;
   font-weight: 400 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   line-height: 1.4 !important;
 }
 
 body[data-role=student] .profile-stat-diet {
   font-size: var(--workspace-secondary)!important;
   font-weight: 400 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 
 body[data-role=student] .profile-stat-text strong {
@@ -6320,7 +6320,7 @@ body[data-role=student] .profile-stat-avoid {
   gap: 8px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 400 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 
 body[data-role=student] .profile-stat-avoid .profile-summary-line {
@@ -6329,7 +6329,7 @@ body[data-role=student] .profile-stat-avoid .profile-summary-line {
 }
 
 body[data-role=student] .profile-stat-dot {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: normal !important;
   user-select: none !important;
 }
@@ -6480,12 +6480,12 @@ body[data-role=student] .proposal-photo-label {
 body[data-role=student] .proposal-photo-label .field-label-text {
   font-size: var(--workspace-text);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .proposal-photo-sub {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1.4;
 }
 
@@ -6556,13 +6556,13 @@ body[data-role=student] .dropzone-primary-text {
 }
 
 body[data-role=student] .dropzone-muted-text {
-  color: #6f6053;
+  color: var(--muted);
   font-weight: 500;
 }
 
 body[data-role=student] .dropzone-sub-text {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .dropzone-preview-state {
@@ -6662,7 +6662,7 @@ body[data-role=student] .dropzone-action-btn svg {
 
 body[data-role=student] .dropzone-action-btn.change-btn {
   background: rgba(255, 255, 255, 0.95);
-  color: #6f6053;
+  color: var(--muted);
   border: 1px solid var(--line);
 }
 
@@ -6688,7 +6688,7 @@ body[data-role=student] .proposal-form.is-view-mode .proposal-dropzone {
 }
 
 body[data-role=student] .proposal-form.is-view-mode .proposal-dropzone:hover {
-  border-color: #6f6053;
+  border-color: var(--muted);
   background: var(--card);
 }
 
@@ -6709,19 +6709,19 @@ body[data-role=student] .proposal-status-banner {
 body[data-role=student] .proposal-status-banner.banner-rejected {
   background: var(--soft);
   border: 1.5px solid #cc010a;
-  color: #4e070c;
+  color: var(--ink);
 }
 
 body[data-role=student] .proposal-status-banner.banner-approved {
   background: var(--soft-alt);
   border: 1.5px solid var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .proposal-status-banner.banner-pending {
   background: var(--soft);
   border: 1.5px solid var(--warning-soft);
-  color: #4e070c;
+  color: var(--ink);
 }
 
 body[data-role=student] .banner-badge-row {
@@ -6757,13 +6757,13 @@ body[data-role=student] .proposal-status-badge.badge-rejected {
 
 body[data-role=student] .proposal-status-badge.badge-approved {
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   border: 1px solid var(--soft-alt);
 }
 
 body[data-role=student] .proposal-status-badge.badge-pending {
   background: var(--warning-soft);
-  color: #2d241e;
+  color: var(--ink);
   border: 1px solid var(--warning-soft);
 }
 
@@ -6786,14 +6786,14 @@ body[data-role=student] .banner-tip {
   margin: 0;
   font-size: var(--workspace-secondary);
   line-height: 1.5;
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .proposal-form.is-view-mode input,
 body[data-role=student] .proposal-form.is-view-mode select,
 body[data-role=student] .proposal-form.is-view-mode textarea {
   background: #f8f5ef !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   cursor: default !important;
   border-color: var(--line) !important;
   opacity: 0.95;
@@ -6801,7 +6801,7 @@ body[data-role=student] .proposal-form.is-view-mode textarea {
 
 body[data-role=student] .proposal-form.is-view-mode input[type=checkbox] {
   cursor: default !important;
-  accent-color: #6f6053;
+  accent-color: var(--muted);
 }
 
 /* History Modal Proposal Cards */
@@ -6843,7 +6843,7 @@ body[data-role=student] dialog.profile-dialog .proposal-chevron {
   font-size: var(--workspace-title);
   line-height: 1;
   font-weight: 300;
-  color: #6f6053;
+  color: var(--muted);
   flex-shrink: 0;
   transition: transform 0.15s ease, color 0.15s ease;
 }
@@ -6873,19 +6873,19 @@ body[data-role=student] .proposal-title-line .proposal-status-badge {
 body[data-role=student] .proposal-dish-name {
   font-size: var(--workspace-text);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .proposal-sub-meta {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .proposal-reason-box {
   margin-top: 6px;
   font-size: var(--workspace-secondary);
-  color: #4e070c;
+  color: var(--ink);
   background: var(--soft);
   padding: 6px 10px;
   border-radius: 6px;
@@ -6915,13 +6915,13 @@ body[data-role=student] .proposal-action-btn.edit-btn:hover {
 
 body[data-role=student] .proposal-action-btn.view-btn {
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   border: 1px solid var(--line);
 }
 
 body[data-role=student] .proposal-action-btn.view-btn:hover {
   background: var(--soft);
-  color: #4e070c;
+  color: var(--ink);
 }
 
 /* Mobile enhancements for Proposal Form */
@@ -6999,7 +6999,7 @@ body[data-role=student] .proposal-action-btn.view-btn:hover {
     border-radius: 8px;
     background: transparent;
     border: 1px solid transparent;
-    color: #6f6053;
+    color: var(--muted);
     align-self: end;
   }
   body[data-role=student] .proposal-row > .proposal-remove:hover {
@@ -7069,12 +7069,12 @@ body[data-role=student] .proposal-action-btn.view-btn:hover {
   body[data-role=student] .stats-summary-tile .tile-label {
     font-size: var(--workspace-secondary);
     line-height: 1.3;
-    color: #6f6053;
+    color: var(--muted);
   }
   body[data-role=student] .stats-summary-tile .tile-val {
     font-size: var(--workspace-secondary);
     font-weight: 700;
-    color: #2d241e;
+    color: var(--ink);
     margin-top: 2px;
   }
 }
@@ -7171,7 +7171,7 @@ body[data-role=student] textarea {
   border: 1.5px solid var(--line) !important;
   border-radius: 12px !important;
   background: var(--card) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   transition: all 0.15s ease !important;
 }
 body[data-role=student] input:not([type=checkbox]):not([type=radio]):not([type=number]):not([data-rice-amount]):not([name="q"]):focus,
@@ -7241,17 +7241,17 @@ body[data-role=student] .catalog-dish .dish-type {
 body[data-role=student] .shopping-filter-btn[data-filter="NEED_BUY"][aria-pressed="true"] {
   background: var(--card) !important;
   color: #cc010a !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
 }
 body[data-role=student] .shopping-filter-btn[data-filter="ALREADY_HAVE"][aria-pressed="true"] {
   background: var(--soft-alt) !important;
-  color: #6f6053 !important;
-  border-color: #6f6053 !important;
+  color: var(--muted) !important;
+  border-color: var(--muted) !important;
 }
 body[data-role=student] .shopping-filter-btn[data-filter="PURCHASED"][aria-pressed="true"] {
   background: var(--soft-alt) !important;
-  color: #6f6053 !important;
-  border-color: #6f6053 !important;
+  color: var(--muted) !important;
+  border-color: var(--muted) !important;
 }
 
 /* Proposal Form Top Bar & Back Navigation */
@@ -7307,7 +7307,7 @@ body[data-role=student] dialog.confirm-save-dialog .student-dialog-header {
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-header h2 {
   font-size: var(--workspace-text)!important;
   font-weight: 750 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-close {
@@ -7332,7 +7332,7 @@ body[data-role=student] dialog.confirm-save-dialog .student-dialog-body p {
   margin: 0 !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.55 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 body[data-role=student] dialog.confirm-save-dialog .student-dialog-body .confirm-error:not(:empty) {
@@ -7365,18 +7365,18 @@ body[data-role=student] .planner-quick .planning-day-picker button.is-past-day {
 }
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day .day-name,
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day .day-number {
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day .day-past-badge {
   display: block;
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #6f6053;
+  color: var(--muted);
   line-height: 1;
   margin-top: 1px;
 }
 body[data-role=student] .planner-quick .planning-day-picker button.is-past-day[aria-pressed=true] {
-  background: #6f6053 !important;
+  background: var(--muted) !important;
   border-color: transparent !important;
   box-shadow: none !important;
   opacity: 0.9;
@@ -7396,7 +7396,7 @@ body[data-role=student] .planner-quick .planning-day.is-past-day .planning-past-
   background: var(--card);
   border: 1px dashed var(--line);
   border-radius: 12px;
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 600;
   margin-bottom: 4px;
@@ -7411,7 +7411,7 @@ body[data-role=student] .planner-quick .planning-day.is-past-day .planning-day-p
   border-radius: 999px;
   font-size: var(--workspace-secondary);
   font-weight: 700;
-  color: #6f6053;
+  color: var(--muted);
 }
 
 body[data-role=student] .planner-quick .planning-day.is-past-day .planning-meal.is-past-meal {
@@ -7534,7 +7534,7 @@ body[data-role=student] #home-today .home-meal-row {
 body[data-role=student] #home-today .home-meal-row:hover {
   transform: translateY(-2px) !important;
   box-shadow: 0 6px 16px rgba(78, 7, 12, 0.05) !important;
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
 }
 
 body[data-role=student] #home-today .home-meal-row h3 {
@@ -7546,7 +7546,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   justify-content: space-between !important;
   font-size: var(--workspace-text)!important;
   font-weight: 750 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   min-height: 32px !important;
   height: auto !important;
 }
@@ -7571,7 +7571,7 @@ body[data-role=student] #home-today .home-meal-row .meal-diet {
   font-size: var(--workspace-secondary)!important;
   border: none !important;
   background: rgba(45, 36, 30, 0.05) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 
 body[data-role=student] #home-today .home-meal-row .meal-diet.diet-chay {
@@ -7644,7 +7644,7 @@ body[data-role=student] #home-today .home-dish .home-dish-info {
 }
 
 body[data-role=student] #home-today .home-dish strong.home-dish-name {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
@@ -7657,7 +7657,7 @@ body[data-role=student] #home-today .home-dish strong.home-dish-name {
 body[data-role=student] #home-today .home-dish .home-dish-category {
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
@@ -7689,7 +7689,7 @@ body[data-role=student] #home-today .home-dish .home-dish-btn {
 
 body[data-role=student] #home-today .home-dish .home-dish-btn:hover {
   background: var(--soft) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 
 /* Empty Meal State */
@@ -7697,7 +7697,7 @@ body[data-role=student] #home-today .home-meal-empty {
   margin: 0 !important;
   padding: 16px 12px !important;
   text-align: center !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
   background: var(--card) !important;
   border: 1px dashed var(--soft-alt) !important;
@@ -7789,7 +7789,7 @@ body[data-role=student] .catalog-dish .catalog-view-btn:hover {
 body[data-role=student] .preview-meal-heading > span {
   background: transparent !important;
   border: none !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   padding: 0 !important;
@@ -7815,7 +7815,7 @@ body[data-role=student] .proposal-optional-badge {
   border-radius: 6px !important;
   border: none !important;
   background: rgba(45, 36, 30, 0.06) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   padding: 2px 6px !important;
   font-size: var(--workspace-secondary)!important;
 }
@@ -7924,7 +7924,7 @@ body[data-role=student] .catalog-dish {
   box-shadow: 0 1px 4px rgba(78, 7, 12, 0.02) !important;
 }
 body[data-role=student] .catalog-dish:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 6px 18px rgba(78, 7, 12, 0.06) !important;
   transform: translateY(-2px) !important;
 }
@@ -8043,7 +8043,7 @@ body[data-role=student] .profile-card h2 {
   grid-area: title !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   margin: 0 !important;
   line-height: 1.35 !important;
 }
@@ -8053,7 +8053,7 @@ body[data-role=student] .profile-card-body {
   grid-area: desc !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   margin: 0 !important;
   line-height: 1.45 !important;
 }
@@ -8101,7 +8101,7 @@ body[data-role=student] .catalog-toolbar {
 body[data-role=student] .catalog-heading h2 {
   font-size: var(--workspace-section) !important;
   font-weight: 700 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 
 body[data-role=student] #student-catalog-search {
@@ -8164,7 +8164,7 @@ body[data-role=student] .catalog-dish {
 }
 
 body[data-role=student] .catalog-dish:hover {
-  border-color: #6f6053 !important;
+  border-color: var(--muted) !important;
   box-shadow: 0 6px 18px rgba(45, 36, 30, 0.07) !important;
   transform: translateY(-2px) !important;
 }
@@ -8197,7 +8197,7 @@ body[data-role=student] .catalog-dish .dish-card-body {
 body[data-role=student] .catalog-dish h3 {
   font-size: var(--workspace-text)!important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   line-height: 1.35 !important;
 }
 
@@ -8300,7 +8300,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Global Toast ─── */
 .comi-toast {
   position: fixed; top: auto; right: 24px; bottom: 24px; left: auto; transform: none;
-  color: #6f6053; background: var(--soft-alt); border: 1px solid var(--warning-soft);
+  color: var(--muted); background: var(--soft-alt); border: 1px solid var(--warning-soft);
   box-sizing: border-box; width: max-content; max-width: min(420px, calc(100vw - 32px));
   padding: 10px 18px; border-radius: 12px;
   font-size: var(--workspace-secondary); font-weight: 600; z-index: 9999; white-space: normal;
@@ -8331,7 +8331,7 @@ body[data-role=student] .shopping-state-filters button {
 }
 .hybrid-icon svg { width: 18px; height: 18px; }
 .hybrid-budget-heading h2 {
-  font-size: var(--workspace-text); font-weight: 600; color: #2d241e; margin: 0;
+  font-size: var(--workspace-text); font-weight: 600; color: var(--ink); margin: 0;
 }
 .hybrid-budget-edit {
   font-size: var(--workspace-secondary); font-weight: 500; display: inline-flex; align-items: center; gap: 4px;
@@ -8341,14 +8341,14 @@ body[data-role=student] .shopping-state-filters button {
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: var(--workspace-secondary);
 }
-.hybrid-label { color: #6f6053; }
+.hybrid-label { color: var(--muted); }
 .hybrid-eatout-val { color: #cc010a; font-weight: 600; }
 .hybrid-remaining-row {
   border-bottom: none; padding-top: 10px; margin-top: 4px;
 }
-.hybrid-remaining-row .hybrid-label { font-weight: 600; color: #2d241e; }
+.hybrid-remaining-row .hybrid-label { font-weight: 600; color: var(--ink); }
 .hybrid-remaining-val {
-  font-size: var(--workspace-text); font-weight: 700; color: #6f6053;
+  font-size: var(--workspace-text); font-weight: 700; color: var(--muted);
 }
 .hybrid-remaining-val.hybrid-over { color: #cc010a; }
 
@@ -8365,7 +8365,7 @@ body[data-role=student] .shopping-state-filters button {
   font: inherit;
 }
 .home-feature-card:hover {
-  border-color: #6f6053; box-shadow: 0 2px 8px rgba(0,0,0,.06); background: var(--soft);
+  border-color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,.06); background: var(--soft);
 }
 .home-feature-icon-box {
   width: 40px; height: 40px; border-radius: 10px;
@@ -8375,8 +8375,8 @@ body[data-role=student] .shopping-state-filters button {
 }
 .home-feature-icon-box svg { width: 20px; height: 20px; }
 .home-feature-body { display: flex; flex-direction: column; gap: 3px; flex: 1; }
-.home-feature-body strong { font-size: var(--workspace-secondary); font-weight: 600; color: #2d241e; }
-.home-feature-body span { font-size: var(--workspace-secondary); color: #6f6053; line-height: 1.4; }
+.home-feature-body strong { font-size: var(--workspace-secondary); font-weight: 600; color: var(--ink); }
+.home-feature-body span { font-size: var(--workspace-secondary); color: var(--muted); line-height: 1.4; }
 .home-feature-arrow {
   color: #cc010a; display: flex; align-items: center; flex-shrink: 0;
 }
@@ -8408,27 +8408,27 @@ body[data-role=student] .shopping-state-filters button {
   display: inline-flex; align-items: center; color: #cc010a;
 }
 .pantry-dialog-icon svg { width: 20px; height: 20px; }
-.pantry-dialog-header h2 { font-size: var(--workspace-text); font-weight: 600; color: #2d241e; margin: 0; }
+.pantry-dialog-header h2 { font-size: var(--workspace-text); font-weight: 600; color: var(--ink); margin: 0; }
 .pantry-close {
   background: none; border: none; font-size: 18px; cursor: pointer;
-  color: #6f6053; padding: 4px 8px; border-radius: 6px;
+  color: var(--muted); padding: 4px 8px; border-radius: 6px;
 }
 .pantry-close:hover { background: var(--soft); }
-.pantry-hint { font-size: var(--workspace-secondary); color: #6f6053; margin: 0 0 14px; }
+.pantry-hint { font-size: var(--workspace-secondary); color: var(--muted); margin: 0 0 14px; }
 .pantry-section-label {
-  font-size: var(--workspace-secondary); font-weight: 600; color: #6f6053; text-transform: uppercase;
+  font-size: var(--workspace-secondary); font-weight: 600; color: var(--muted); text-transform: uppercase;
   letter-spacing: .3px; margin: 0 0 8px;
 }
 .pantry-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
 .pantry-chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 13px; border-radius: 18px; font-size: var(--workspace-secondary);
-  border: 1px solid var(--line); background: var(--card); color: #2d241e;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
   cursor: pointer; font: inherit; transition: all .15s;
 }
-.pantry-chip:hover { border-color: #6f6053; background: var(--soft); }
+.pantry-chip:hover { border-color: var(--muted); background: var(--soft); }
 .pantry-chip.is-selected {
-  background: var(--soft-alt); border-color: #6f6053; color: #6f6053; font-weight: 600;
+  background: var(--soft-alt); border-color: var(--muted); color: var(--muted); font-weight: 600;
 }
 .pantry-custom-row {
   display: flex; gap: 8px; margin-bottom: 14px;
@@ -8439,22 +8439,22 @@ body[data-role=student] .shopping-state-filters button {
 }
 .pantry-input:focus { outline: 2px solid #cc010a; outline-offset: -1px; }
 .pantry-add-custom {
-  background: #6f6053; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--muted); border: 1px solid var(--line); border-radius: 8px;
   padding: 8px 14px; font-size: var(--workspace-secondary); cursor: pointer; font: inherit;
 }
 .pantry-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-.pantry-results-title { font-size: var(--workspace-secondary); font-weight: 600; color: #2d241e; margin: 0 0 10px; }
+.pantry-results-title { font-size: var(--workspace-secondary); font-weight: 600; color: var(--ink); margin: 0 0 10px; }
 .pantry-match-title { font-size: var(--workspace-secondary); font-weight: 600; margin: 8px 0 6px; }
-.pantry-match-title.is-ready { color: #6f6053; }
+.pantry-match-title.is-ready { color: var(--muted); }
 .pantry-match-title.is-partial { color: #cc010a; }
 .pantry-recipe-item {
-  padding: 10px 12px; border-radius: 8px; background: #6f6053;
+  padding: 10px 12px; border-radius: 8px; background: var(--muted);
   border: 1px solid var(--line); margin-bottom: 6px; display: flex;
   flex-direction: column; gap: 2px;
 }
 .pantry-recipe-match { background: var(--soft-alt); border-color: var(--line); }
-.pantry-recipe-item strong { font-size: var(--workspace-secondary); color: #2d241e; }
-.pantry-recipe-note { font-size: var(--workspace-secondary); color: #6f6053; }
+.pantry-recipe-item strong { font-size: var(--workspace-secondary); color: var(--ink); }
+.pantry-recipe-note { font-size: var(--workspace-secondary); color: var(--muted); }
 
 /* ─── Đột phá 4: Popup & Panel Bữa sáng nhanh sinh viên ─── */
 .breakfast-dialog { max-width: 480px; }
@@ -8462,16 +8462,16 @@ body[data-role=student] .shopping-state-filters button {
 .breakfast-list { display: flex; flex-direction: column; gap: 6px; }
 .breakfast-item {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 12px; border-radius: 8px; background: #6f6053;
+  padding: 9px 12px; border-radius: 8px; background: var(--muted);
   border: 1px solid var(--line); font-size: var(--workspace-secondary);
 }
-.breakfast-name { font-weight: 500; color: #2d241e; }
-.breakfast-time { font-size: var(--workspace-secondary); color: #6f6053; font-weight: 600; background: var(--soft-alt); padding: 2px 8px; border-radius: 10px; }
+.breakfast-name { font-weight: 500; color: var(--ink); }
+.breakfast-time { font-size: var(--workspace-secondary); color: var(--muted); font-weight: 600; background: var(--soft-alt); padding: 2px 8px; border-radius: 10px; }
 .breakfast-item.breakfast-eatout { background: var(--warning-soft); border-color: #cc010a; }
 .breakfast-price { font-size: var(--workspace-secondary); color: #cc010a; font-weight: 600; }
 
 /* Bữa sáng trong Lịch thực đơn */
-.meal-sang { background: #6f6053 !important; }
+.meal-sang { background: var(--muted) !important; }
 .breakfast-panel { margin-top: 6px; }
 .breakfast-quick-row {
   display: flex; flex-direction: column; gap: 6px; padding: 8px 10px;
@@ -8479,42 +8479,42 @@ body[data-role=student] .shopping-state-filters button {
   margin-bottom: 8px;
 }
 .breakfast-quick-label {
-  font-size: var(--workspace-secondary); font-weight: 600; color: #6f6053;
+  font-size: var(--workspace-secondary); font-weight: 600; color: var(--muted);
   display: inline-flex; align-items: center; gap: 5px;
 }
 .breakfast-quick-label svg { width: 14px; height: 14px; }
 .breakfast-quick-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .breakfast-tag {
   background: var(--card); border: 1px solid var(--soft-alt); padding: 2px 8px;
-  border-radius: 10px; font-size: var(--workspace-secondary); color: #6f6053;
+  border-radius: 10px; font-size: var(--workspace-secondary); color: var(--muted);
 }
 
 /* ─── Đột phá 1: Nấu 1 lần ăn cả ngày / 2 ngày (Batch Cooking) ─── */
 .meal-batch-row {
   margin-top: 8px; padding: 8px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed var(--line);
+  background: var(--muted); border-radius: 8px; border: 1px dashed var(--line);
   transition: background .15s, border-color .15s;
 }
 .meal-batch-row.is-active {
-  background: var(--soft-alt); border-color: #6f6053; border-style: solid;
+  background: var(--soft-alt); border-color: var(--muted); border-style: solid;
 }
 .meal-batch2-row.is-active {
-  background: #6f6053; border-color: #6f6053; border-style: solid;
+  background: var(--muted); border-color: var(--muted); border-style: solid;
 }
 .meal-batch-label {
   display: flex; align-items: center; gap: 8px; cursor: pointer;
-  font-size: var(--workspace-secondary); color: #6f6053;
+  font-size: var(--workspace-secondary); color: var(--muted);
 }
-.meal-batch-check { accent-color: #6f6053; width: 16px; height: 16px; cursor: pointer; }
+.meal-batch-check { accent-color: var(--muted); width: 16px; height: 16px; cursor: pointer; }
 .meal-batch-text {
   display: inline-flex; align-items: center; gap: 6px;
 }
-.meal-batch-text svg { width: 15px; height: 15px; color: #6f6053; flex-shrink: 0; }
+.meal-batch-text svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
 
 /* ─── Đột phá 2: Ăn tiệm per-meal trong Menus ─── */
 .meal-eatout-row {
   margin-top: 6px; padding: 8px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed var(--warning-soft);
+  background: var(--muted); border-radius: 8px; border: 1px dashed var(--warning-soft);
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   transition: background .15s, border-color .15s;
 }
@@ -8523,7 +8523,7 @@ body[data-role=student] .shopping-state-filters button {
 }
 .meal-eatout-label {
   display: flex; align-items: center; gap: 8px; cursor: pointer;
-  font-size: var(--workspace-secondary); color: #6f6053; flex: 1;
+  font-size: var(--workspace-secondary); color: var(--muted); flex: 1;
 }
 .meal-eatout-check { accent-color: #fffaf5; width: 16px; height: 16px; cursor: pointer; }
 .meal-eatout-text {
@@ -8539,7 +8539,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Đột phá 3: Ghép nguyên liệu chéo bữa (Zero-Waste) ─── */
 .meal-zerowaste-note {
   margin-top: 8px; padding: 7px 11px; border-radius: 8px;
-  background: #6f6053; border: 1px solid var(--line);
+  background: var(--muted); border: 1px solid var(--line);
   display: flex; align-items: center; gap: 7px;
   font-size: var(--workspace-secondary); color: #fffaf5; font-weight: 500;
 }
@@ -8555,12 +8555,12 @@ body[data-role=student] .shopping-state-filters button {
 .catalog-filter-chip {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 14px; border-radius: 20px; font-size: var(--workspace-secondary);
-  border: 1px solid var(--line); background: var(--card); color: #6f6053;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
   cursor: pointer; font: inherit; font-weight: 500;
   transition: background .15s, border-color .15s, color .15s;
 }
 .catalog-filter-chip svg { width: 15px; height: 15px; }
-.catalog-filter-chip:hover { background: #6f6053; border-color: #6f6053; }
+.catalog-filter-chip:hover { background: var(--muted); border-color: var(--muted); }
 .catalog-filter-chip.is-active {
   background: #cc010a; color: #fffaf5; border-color: #cc010a;
 }
@@ -8573,9 +8573,9 @@ body[data-role=student] .shopping-state-filters button {
   white-space: nowrap;
 }
 .dish-feature-badge svg, .menu-dish-badge svg { width: 12px; height: 12px; }
-.badge-rice-cooker { background: var(--soft-alt); color: #6f6053; border: 1px solid var(--soft-alt); }
-.badge-batch { background: var(--warning-soft); color: #2d241e; border: 1px solid var(--warning-soft); }
-.badge-breakfast { background: #6f6053; color: #fffaf5; border: 1px solid var(--line); }
+.badge-rice-cooker { background: var(--soft-alt); color: var(--muted); border: 1px solid var(--soft-alt); }
+.badge-batch { background: var(--warning-soft); color: var(--ink); border: 1px solid var(--warning-soft); }
+.badge-breakfast { background: var(--muted); color: #fffaf5; border: 1px solid var(--line); }
 .menu-dish-badge { margin-left: 6px; }
 
 
@@ -8592,17 +8592,17 @@ body[data-role=student] .shopping-state-filters button {
   flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
 }
 .pantry-dish-info strong {
-  font-size: var(--workspace-secondary); color: #2d241e;
+  font-size: var(--workspace-secondary); color: var(--ink);
 }
 
 /* ─── Đột phá 1, 2, 4 trong Lập thực đơn (planning.js) ─── */
-.badge-eatout { background: var(--warning-soft) !important; color: #2d241e !important; border: 1px solid var(--warning-soft); }
-.badge-remaining { background: var(--soft-alt) !important; color: #6f6053 !important; border: 1px solid var(--soft-alt); }
+.badge-eatout { background: var(--warning-soft) !important; color: var(--ink) !important; border: 1px solid var(--warning-soft); }
+.badge-remaining { background: var(--soft-alt) !important; color: var(--muted) !important; border: 1px solid var(--soft-alt); }
 .badge-remaining.is-over { background: #cc010a !important; color: #fffaf5 !important; border-color: #cc010a; }
 
 .planning-eatout-bar {
   margin-top: 8px; padding: 7px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed var(--warning-soft);
+  background: var(--muted); border-radius: 8px; border: 1px dashed var(--warning-soft);
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .planning-eatout-bar.is-active {
@@ -8610,12 +8610,12 @@ body[data-role=student] .shopping-state-filters button {
 }
 .planning-eatout-label {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-  font-size: var(--workspace-secondary); color: #6f6053; flex: 1;
+  font-size: var(--workspace-secondary); color: var(--muted); flex: 1;
 }
 .planning-eatout-label span { display: inline-flex; align-items: center; gap: 5px; }
 .planning-eatout-label svg { width: 15px; height: 15px; color: #cc010a; }
 .planning-eatout-check { accent-color: #cc010a; width: 16px; height: 16px; cursor: pointer; }
-.planning-eatout-hint { display: block; width: 100%; color: #6f6053; font-size: var(--workspace-secondary); line-height: 1.4; }
+.planning-eatout-hint { display: block; width: 100%; color: var(--muted); font-size: var(--workspace-secondary); line-height: 1.4; }
 .planning-eatout-input {
   width: 110px; padding: 5px 8px; border: 1px solid var(--warning-soft);
   border-radius: 6px; font-size: var(--workspace-secondary); font: inherit; text-align: right; background: var(--card);
@@ -8627,29 +8627,29 @@ body[data-role=student] .shopping-state-filters button {
 .planning-preset-chip {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 16px; font-size: var(--workspace-secondary); font-weight: 500;
-  border: 1px solid var(--line); background: var(--card); color: #6f6053; cursor: pointer; font: inherit;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; font: inherit;
   transition: background .15s, border-color .15s;
 }
 .planning-preset-chip svg { width: 13px; height: 13px; color: #cc010a; }
-.planning-preset-chip:hover { background: var(--card); border-color: #6f6053; }
+.planning-preset-chip:hover { background: var(--card); border-color: var(--muted); }
 
 .planning-batch-bar {
   margin-top: 8px; padding: 7px 12px;
-  background: #6f6053; border-radius: 8px; border: 1px dashed var(--line);
+  background: var(--muted); border-radius: 8px; border: 1px dashed var(--line);
 }
 .planning-batch-bar.is-active {
-  background: var(--soft-alt); border-color: #6f6053; border-style: solid;
+  background: var(--soft-alt); border-color: var(--muted); border-style: solid;
 }
 .planning-batch-label {
-  display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--workspace-secondary); color: #6f6053;
+  display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--workspace-secondary); color: var(--muted);
 }
-.planning-batch-label input { accent-color: #6f6053; width: 16px; height: 16px; cursor: pointer; }
+.planning-batch-label input { accent-color: var(--muted); width: 16px; height: 16px; cursor: pointer; }
 .planning-batch-label span { display: inline-flex; align-items: center; gap: 5px; }
-.planning-batch-label svg { width: 15px; height: 15px; color: #6f6053; }
+.planning-batch-label svg { width: 15px; height: 15px; color: var(--muted); }
 
 .planning-batch-reused-note, .meal-reused-note {
   margin: 8px 0 0; padding: 7px 11px; border-radius: 8px;
-  background: var(--soft-alt); border: 1px solid var(--soft-alt); color: #6f6053;
+  background: var(--soft-alt); border: 1px solid var(--soft-alt); color: var(--muted);
   font-size: var(--workspace-secondary); font-weight: 500;
   display: flex; align-items: center; gap: 6px;
 }
@@ -8659,7 +8659,7 @@ body[data-role=student] .shopping-state-filters button {
 .shopping-zerowaste-tag {
   display: inline-flex; align-items: center; gap: 4px;
   margin-left: 8px; padding: 2px 8px; border-radius: 10px;
-  background: #6f6053; color: #fffaf5; border: 1px solid var(--line);
+  background: var(--muted); color: #fffaf5; border: 1px solid var(--line);
   font-size: var(--workspace-secondary); font-weight: 500; vertical-align: middle;
 }
 .shopping-zerowaste-tag svg { width: 12px; height: 12px; }
@@ -8677,25 +8677,25 @@ body[data-role=student] .shopping-state-filters button {
   background: var(--soft-alt); border: 1px solid var(--soft-alt);
   display: flex; flex-direction: column; gap: 8px;
 }
-.pantry-shopping-sync p { margin: 0; font-size: var(--workspace-secondary); color: #6f6053; }
+.pantry-shopping-sync p { margin: 0; font-size: var(--workspace-secondary); color: var(--muted); }
 .pantry-sync-btn { align-self: flex-start; font-size: var(--workspace-secondary)!important; padding: 6px 14px !important; }
-.pantry-sync-done { font-weight: 600; color: #6f6053 !important; }
+.pantry-sync-done { font-weight: 600; color: var(--muted) !important; }
 
 /* ─── Liên thông Planning: Chế độ 1 Nồi cơm điện ─── */
 .planning-ricecooker-toggle {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
-  font-size: var(--workspace-secondary); font-weight: 500; color: #2d241e; cursor: pointer;
+  font-size: var(--workspace-secondary); font-weight: 500; color: var(--ink); cursor: pointer;
 }
 .planning-ricecooker-toggle input { accent-color: #cc010a; width: 16px; height: 16px; cursor: pointer; }
 .planning-ricecooker-toggle span { display: inline-flex; align-items: center; gap: 5px; }
 .planning-ricecooker-toggle svg { width: 15px; height: 15px; color: #cc010a; }
 
 /* ─── Liên thông Shopping: Batch ×2 & Eatout note ─── */
-.shopping-eatout-note { display: block; margin-top: 4px; color: #2d241e !important; font-weight: 500; }
+.shopping-eatout-note { display: block; margin-top: 4px; color: var(--ink) !important; font-weight: 500; }
 .shopping-batch-tag {
   display: inline-flex; align-items: center; gap: 4px;
   margin-left: 8px; padding: 2px 8px; border-radius: 10px;
-  background: var(--soft); color: #4e070c; border: 1px solid var(--warning-soft);
+  background: var(--soft); color: var(--ink); border: 1px solid var(--warning-soft);
   font-size: var(--workspace-secondary); font-weight: 500; vertical-align: middle;
 }
 .shopping-batch-tag svg { width: 12px; height: 12px; }
@@ -8705,7 +8705,7 @@ body[data-role=student] .shopping-state-filters button {
 .pantry-dish-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
 .meal-skip-link {
   margin-left: auto; background: none; border: none; padding: 2px 6px;
-  font-size: var(--workspace-secondary); font-weight: 500; color: #6f6053; cursor: pointer;
+  font-size: var(--workspace-secondary); font-weight: 500; color: var(--muted); cursor: pointer;
   font-family: inherit; text-decoration: underline; text-underline-offset: 2px;
   white-space: nowrap; flex-shrink: 0; transition: color .15s;
 }
@@ -8715,7 +8715,7 @@ body[data-role=student] .shopping-state-filters button {
 /* ─── Nấu gộp select (Planning & Menus) ─── */
 .planning-batch-select, .meal-batch-inline-select {
   padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);
-  background: var(--card); color: #2d241e; font-size: var(--workspace-secondary); font-weight: 500;
+  background: var(--card); color: var(--ink); font-size: var(--workspace-secondary); font-weight: 500;
   font-family: inherit; cursor: pointer; max-width: 100%;
 }
 .planning-batch-select:focus, .meal-batch-inline-select:focus {
@@ -8770,14 +8770,14 @@ body[data-role=student] #home-today .home-meal-row h3 {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #6f6053;
+  border: 1px solid var(--muted);
   background: var(--card);
   margin-bottom: 8px;
 }
 .home-eatout-summary strong {
   font-size: var(--workspace-secondary);
   font-weight: 650;
-  color: #2d241e;
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -8804,7 +8804,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   border-radius: 8px;
   border: 1px solid var(--warning-soft);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-family: inherit;
 }
@@ -8817,7 +8817,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   border-radius: 8px;
   border: 1px solid var(--warning-soft);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-family: inherit;
 }
@@ -8840,7 +8840,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   border-radius: 8px;
   border: 1px solid var(--warning-soft);
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   flex-shrink: 0;
   transition: color .15s, border-color .15s, background .15s;
@@ -8891,7 +8891,7 @@ body[data-role=student] #home-today .home-meal-row h3 {
   border-radius: 8px !important;
   border: 1px solid var(--warning-soft) !important;
   background: var(--card) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-family: inherit !important;
 }
@@ -8924,7 +8924,7 @@ body[data-role=student] #menus .menu-dish > strong {
   padding: 4px 9px;
   font-size: var(--workspace-secondary);
   font-weight: 550;
-  color: #6f6053;
+  color: var(--muted);
   cursor: pointer;
   font-family: inherit;
   white-space: nowrap;
@@ -8955,7 +8955,7 @@ body[data-role=student] #menus .menu-dish > strong {
 }
 .meal-swap-status {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
   padding: 8px 0;
 }
 .meal-swap-list {
@@ -8983,14 +8983,14 @@ body[data-role=student] #menus .menu-dish > strong {
 }
 .meal-swap-info strong {
   font-size: var(--workspace-secondary);
-  color: #2d241e;
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .meal-swap-info span {
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 .meal-swap-pick {
   flex-shrink: 0;
@@ -9042,7 +9042,7 @@ body[data-role=student] .planning-meal {
 .planning-mode-btn {
   border: none;
   background: transparent;
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 600;
   font-family: inherit;
@@ -9087,7 +9087,7 @@ body[data-role=student] .planning-meal.is-eatout input.planning-eatout-input {
   background: var(--card) !important;
   font-size: var(--workspace-secondary)!important;
   font-family: inherit !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 
 /* ─── Giao diện Lập thực đơn phẳng, tối giản, bỏ pill màu neon ─── */
@@ -9119,11 +9119,11 @@ body[data-role=student] #planning-profile .profile-badge {
   padding: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 450 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   box-shadow: none !important;
 }
 body[data-role=student] #planning-profile .profile-badge strong {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-weight: 650 !important;
 }
 body[data-role=student] #planning-profile .profile-badge.badge-remaining.is-over strong {
@@ -9134,16 +9134,16 @@ body[data-role=student] .planning-workflow-note {
   border: 1px solid var(--line) !important;
   border-left: 3px solid var(--line) !important;
   border-radius: 8px !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   box-shadow: none !important;
   margin-top: 12px !important;
 }
 body[data-role=student] .planning-workflow-note strong {
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .planning-ricecooker-toggle svg,
 body[data-role=student] .planning-batch-label svg {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .planning-day-picker button {
   border-radius: 8px !important;
@@ -9167,13 +9167,13 @@ body[data-role=student] .rice-amount-control {
 }
 body[data-role=student] .planning-meal-modes {
   border-radius: 8px !important;
-  background: #6f6053 !important;
+  background: var(--muted) !important;
 }
 body[data-role=student] .planning-mode-btn {
   border-radius: 6px !important;
 }
 body[data-role=student] .planning-mode-btn.is-active {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
 }
 
@@ -9185,7 +9185,7 @@ body[data-role=student] #menus .meal-diet {
   font-weight: 600 !important;
   border: none !important;
   background: var(--soft-alt) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] #menus .menu-dish {
   display: flex !important;
@@ -9209,7 +9209,7 @@ body[data-role=student] #menus .menu-dish:not(.preview-dish) .menu-dish-body > s
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] #menus .meal-dish-actions {
   margin-left: 0 !important;
@@ -9228,10 +9228,10 @@ body[data-role=student] #menus .meal-dish-actions .auth-secondary {
   box-shadow: none !important;
 }
 body[data-role=student] #menus .meal-dish-actions .meal-swap-btn {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #menus .meal-dish-actions .meal-swap-btn:hover {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   background: transparent !important;
 }
 body[data-role=student] #menus .meal-dish-actions .auth-secondary {
@@ -9248,7 +9248,7 @@ body[data-role=student] #menus .meal-card-actions .meal-skip-link {
   line-height: 28px !important;
   border-radius: 7px !important;
   border: 1px solid var(--line) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   background: var(--soft) !important;
   box-shadow: none !important;
 }
@@ -9289,7 +9289,7 @@ body[data-role=student] #home-today .home-dish strong.home-dish-name {
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] #home-today .meal-dish-actions {
   margin-left: 0 !important;
@@ -9309,10 +9309,10 @@ body[data-role=student] #home-today .meal-dish-actions .home-dish-btn {
   box-shadow: none !important;
 }
 body[data-role=student] #home-today .meal-dish-actions .meal-swap-btn {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #home-today .meal-dish-actions .meal-swap-btn:hover {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   background: transparent !important;
 }
 body[data-role=student] #home-today .meal-dish-actions .home-dish-btn {
@@ -9327,7 +9327,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
   text-decoration: none !important;
   border: 1px solid var(--line) !important;
   border-radius: 6px !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   background: var(--card) !important;
   margin-left: 6px !important;
 }
@@ -9362,7 +9362,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
 .eatout-inline-cancel {
   background: var(--card);
   border: 1px solid var(--warning-soft);
-  color: #6f6053;
+  color: var(--muted);
 }
 .eatout-inline-ok {
   background: #cc010a;
@@ -9378,7 +9378,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
   padding: 20px !important;
   background: var(--card) !important;
   box-shadow: 0 12px 32px rgba(78, 7, 12, 0.14) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   outline: none !important;
 }
 .eatout-confirm-dialog {
@@ -9394,13 +9394,13 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
   margin: 0 !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 .eatout-confirm-msg {
   margin: 10px 0 18px !important;
   font-size: var(--workspace-secondary)!important;
   line-height: 1.5 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 .eatout-confirm-actions {
   display: flex !important;
@@ -9424,7 +9424,7 @@ body[data-role=student] #home-today .home-meal-row h3 .meal-skip-link {
   margin: 2px 0 0 !important;
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 .meal-swap-dialog .meal-recipe-head .eyebrow {
   margin: 0 !important;
@@ -9470,16 +9470,16 @@ body[data-role=student] .shopping-allocation {
 .shopping-footnote strong {
   font-size: var(--workspace-secondary);
   font-weight: 650;
-  color: #4e070c;
+  color: var(--ink);
 }
 .shopping-footnote p {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #4e070c;
+  color: var(--ink);
   line-height: 1.5;
 }
 .shopping-footnote .shopping-eatout-note {
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-weight: 500;
 }
 .shopping-footnote-link {
@@ -9489,7 +9489,7 @@ body[data-role=student] .shopping-allocation {
   text-underline-offset: 2px;
 }
 .shopping-footnote-link:hover {
-  color: #4e070c;
+  color: var(--ink);
 }
 .menu-day-heading {
   grid-column: 1 / -1;
@@ -9543,7 +9543,7 @@ body[data-role=student] #home-today .meal-dish-actions {
   min-width: 60px;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
   white-space: nowrap;
 }
 body[data-role=student] header.home-intro .home-intro-actions a#home-menu-action,
@@ -9595,7 +9595,7 @@ body[data-role=student] .planning-meal.is-cooked .planning-eatout-bar {
   display: none !important;
 }
 body[data-role=student] .rice-amount-control input {
-  color: #2d241e !important;
+  color: var(--ink) !important;
   min-width: 34px !important;
   text-align: center !important;
 }
@@ -9624,7 +9624,7 @@ body[data-role=student] .meal-not-cook-tag {
   margin-left: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 500 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -9650,7 +9650,7 @@ body[data-role=student] #menus .meal-diet.is-man {
 body[data-role=student] #home-today .home-meal-row .meal-diet.is-mixed,
 body[data-role=student] #menus .meal-diet.is-mixed {
   background: var(--soft-alt) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   border: none !important;
 }
 body[data-role=student] .home-eatout-summary {
@@ -9673,7 +9673,7 @@ body[data-role=student] .home-eatout-summary[hidden] {
 body[data-role=student] .home-eatout-summary strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-eatout-edit-link {
   background: transparent !important;
@@ -9736,7 +9736,7 @@ body[data-role=student] #menus .meal-card.meal-empty .meal-heading {
   min-height: 0 !important;
 }
 body[data-role=student] #menus .meal-card.meal-empty .meal-heading h3 {
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .meal-add-dish-btn {
   min-height: 38px !important;
@@ -9756,7 +9756,7 @@ body[data-role=student] .meal-add-dish-btn:hover {
   border-color: #cc010a !important;
 }
 body[data-role=student] .meal-eatout-row {
-  border: 1px solid #6f6053 !important;
+  border: 1px solid var(--muted) !important;
   background: var(--card) !important;
   border-radius: 10px !important;
   padding: 8px 12px !important;
@@ -9801,7 +9801,7 @@ body[data-role=student] #home-today .meal-dish-actions .meal-remove-btn {
   min-height: 22px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 550 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   cursor: pointer !important;
   box-shadow: none !important;
 }
@@ -9836,7 +9836,7 @@ body[data-role=student] #home-today .meal-dish-actions .meal-remove-btn:hover {
   width: 100%;
   font-size: var(--workspace-secondary);
   font-weight: 600;
-  color: #6f6053;
+  color: var(--muted);
 }
 .pantry-meal-select {
   flex: 1;
@@ -9845,7 +9845,7 @@ body[data-role=student] #home-today .meal-dish-actions .meal-remove-btn:hover {
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font: inherit;
   font-size: var(--workspace-secondary);
 }
@@ -9885,7 +9885,7 @@ body[data-role=student] #main-content .pantry-meal-target .custom-select-trigger
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
 }
 .pantry-meal-target-empty p {
@@ -9975,12 +9975,12 @@ body[data-role=student] .stats-segmented-control {
 }
 body[data-role=student] .stats-seg-btn {
   background: transparent !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   border-radius: 8px !important;
 }
 body[data-role=student] .stats-seg-btn:hover:not(.is-active) {
   background: var(--soft) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-seg-btn.is-active {
   background: #cc010a !important;
@@ -9990,7 +9990,7 @@ body[data-role=student] .stats-seg-btn.is-active {
 body[data-role=student] .stats-step-btn {
   background: var(--card) !important;
   border: 1px solid var(--line) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   border-radius: 8px !important;
 }
 body[data-role=student] .stats-step-btn:hover {
@@ -10001,11 +10001,11 @@ body[data-role=student] .stats-step-btn:hover {
 body[data-role=student] .stats-hero-clean-sub {
   margin: 6px 0 0 !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-hero-clean-sub.spending-incomplete {
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-budget-progress-box {
   background: transparent !important;
@@ -10056,23 +10056,23 @@ body[data-role=student] .stats-student-insights .stats-summary-tile:last-child {
 }
 body[data-role=student] .stats-student-insights .tile-label {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-student-insights .tile-val {
   font-size: var(--workspace-text)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-student-insights .tile-val.is-under {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .stats-student-insights .tile-val.is-over {
   color: #cc010a !important;
 }
 body[data-role=student] .stats-student-insights .tile-sub {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .stats-ratio-bar {
   height: 6px !important;
@@ -10138,7 +10138,7 @@ body[data-role=student] .stats-remain-text {
   font-variant-numeric: tabular-nums !important;
 }
 body[data-role=student] .stats-remain-text.is-under {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .stats-remain-text.is-over {
   color: #cc010a !important;
@@ -10179,13 +10179,13 @@ body[data-role=student] .stats-kpi-item:last-child {
 }
 body[data-role=student] .stats-kpi-item .kpi-label {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-kpi-item .kpi-val {
   font-size: var(--workspace-section) !important;
   font-weight: 750 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-variant-numeric: tabular-nums !important;
 }
 body[data-role=student] .stats-kpi-item .kpi-val.is-primary {
@@ -10193,10 +10193,10 @@ body[data-role=student] .stats-kpi-item .kpi-val.is-primary {
 }
 body[data-role=student] .stats-kpi-item .kpi-sub {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .stats-kpi-item .kpi-sub.is-under {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 @media (max-width: 900px) {
@@ -10264,7 +10264,7 @@ body[data-role=student] .stats-clean-info {
 body[data-role=student] .stats-clean-info strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-clean-meta {
   display: flex !important;
@@ -10272,7 +10272,7 @@ body[data-role=student] .stats-clean-meta {
   align-items: center !important;
   gap: 10px !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .stats-clean-meta .is-under {
   background: transparent !important;
@@ -10293,12 +10293,12 @@ body[data-role=student] .stats-clean-meta .is-over {
 body[data-role=student] .stats-ledger-grid .stats-ledger-card h2 {
   margin: 0 0 2px !important;
   font-size: var(--workspace-text)!important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-clean-amt {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
 }
@@ -10337,7 +10337,7 @@ body[data-role=student] .stats-chart-legend {
   align-items: center !important;
   gap: 14px !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-chart-legend .legend-item {
@@ -10369,7 +10369,7 @@ body[data-role=student] .stats-vchart-y {
   justify-content: space-between !important;
   height: 170px !important;
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   text-align: right !important;
   white-space: nowrap !important;
   font-variant-numeric: tabular-nums !important;
@@ -10409,7 +10409,7 @@ body[data-role=student] .stats-vchart-limit span {
   top: -18px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   background: rgba(255, 255, 255, 0.9) !important;
   padding: 0 4px !important;
 }
@@ -10462,12 +10462,12 @@ body[data-role=student] .stats-vchart-amt {
   top: -20px !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   white-space: nowrap !important;
   font-variant-numeric: tabular-nums !important;
 }
 body[data-role=student] .stats-vchart-amt.is-zero {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 500 !important;
 }
 body[data-role=student] .stats-vchart-x {
@@ -10482,11 +10482,11 @@ body[data-role=student] .stats-vchart-x {
 body[data-role=student] .stats-vchart-x strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-vchart-x span {
   font-size: var(--workspace-secondary)!important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 @media (max-width: 680px) {
   body[data-role=student] #statistics-body > .card,
@@ -10585,7 +10585,7 @@ body[data-role=student] .guide-pill.is-active {
 }
 body[data-role=student] .guide-pill.is-done {
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   border-color: var(--line);
 }
 body[data-role=student] .guide-dismiss {
@@ -10768,7 +10768,7 @@ body[data-role=student] .quick-selected-badge {
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--positive-soft);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 700;
   border: 1px solid #189e01;
@@ -10788,7 +10788,7 @@ body[data-role=student] .menu-plan-status-bar {
 body[data-role=student] .menu-plan-status-bar.is-original {
   background: var(--soft-alt);
   border: 1px solid var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .menu-plan-status-bar.is-modified {
   background: var(--soft-alt);
@@ -10812,7 +10812,7 @@ body[data-role=student] .plan-status-pill {
 }
 body[data-role=student] .plan-status-pill.is-original {
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .plan-status-pill.is-modified {
   background: var(--soft);
@@ -10841,7 +10841,7 @@ body[data-role=student] .menu-diff-strip {
   background: var(--card);
   border: 1px dashed var(--line);
   font-size: var(--workspace-secondary);
-  color: #6f6053;
+  color: var(--muted);
 }
 body[data-role=student] .menu-compare-list {
   display: flex;
@@ -10901,7 +10901,7 @@ body[data-role=student] .pantry-saved-chip {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   border: 1px solid var(--soft-alt);
   font-size: var(--workspace-secondary);
   font-weight: 600;
@@ -10909,7 +10909,7 @@ body[data-role=student] .pantry-saved-chip {
 body[data-role=student] .pantry-chip-del {
   background: transparent;
   border: none;
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-text);
   line-height: 1;
   cursor: pointer;
@@ -10946,7 +10946,7 @@ body[data-role=student] .catalog-dish .dish-fav-btn {
   border-radius: 8px !important;
   border: 1.5px solid var(--line) !important;
   background: var(--card) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: 18px !important;
   line-height: 1 !important;
   cursor: pointer;
@@ -10998,7 +10998,7 @@ body[data-role=student] .shopping-pantry-badge {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   border: 1px solid var(--soft-alt);
   margin-left: 6px;
 }
@@ -11019,7 +11019,7 @@ body[data-role=student] .preview-tag-fav {
   z-index: 950;
   width: min(370px, calc(100vw - 24px));
   background: var(--soft-alt);
-  border: 1px solid #e8c5ab;
+  border: 1px solid var(--line);
   border-left: 4px solid #cc010a;
   border-radius: 16px;
   padding: 14px 16px;
@@ -11032,13 +11032,13 @@ body[data-role=student] .preview-tag-fav {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
 }
 .floating-next-close {
   border: 0;
   background: transparent;
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-section);
   line-height: 1;
   width: 28px;
@@ -11050,7 +11050,7 @@ body[data-role=student] .preview-tag-fav {
   margin: 0;
   font-size: var(--workspace-secondary);
   line-height: 1.45;
-  color: #6f6053;
+  color: var(--muted);
 }
 .floating-next-actions {
   display: flex;
@@ -11119,7 +11119,7 @@ body[data-role=student] .meal-consume-btn {
   border-radius: 8px;
   border: 1px solid var(--soft-alt);
   background: var(--soft-alt);
-  color: #6f6053;
+  color: var(--muted);
   font-size: var(--workspace-secondary);
   font-weight: 700;
   cursor: pointer;
@@ -11151,7 +11151,7 @@ body[data-role=student] .shopping-savings-pill {
   border-radius: 12px;
   background: var(--positive-soft);
   border: 1px solid #189e01;
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 700;
   margin-top: 8px;
@@ -11173,7 +11173,7 @@ body[data-role=student] .guide-cta:hover {
 }
 body[data-role=student] .auth-secondary,
 body[data-role=student] .soft-link {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   border-color: var(--line) !important;
   background: var(--soft-alt) !important;
 }
@@ -11223,7 +11223,7 @@ body[data-role=student] .meal-more-trigger {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--card);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 700;
   cursor: pointer;
@@ -11351,12 +11351,12 @@ body[data-role=student] .home-budget-primary {
 body[data-role=student] .home-budget-primary .budget-label {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #home-today-cost {
   font-size: var(--workspace-kpi) !important;
   font-weight: 800 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   letter-spacing: -0.5px;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) {
@@ -11390,7 +11390,7 @@ body[data-role=student] .pantry-hero-badge {
   display: inline-block;
   font-size: var(--workspace-secondary);
   font-weight: 750;
-  color: #2d241e;
+  color: var(--ink);
   background: var(--soft-alt);
   padding: 4px 10px;
   border-radius: 999px;
@@ -11480,7 +11480,7 @@ body[data-role=student] .home-savings-banner {
   border-radius: 12px;
   background: #edf8e8;
   border: 1px solid var(--positive-soft);
-  color: #2d241e;
+  color: var(--ink);
   font-size: var(--workspace-secondary);
   font-weight: 700;
 }
@@ -11537,12 +11537,12 @@ body[data-role=student] .auth-secondary,
 body[data-role=student] .soft-link {
   background: var(--soft-alt) !important;
   border-color: var(--line) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-budget-primary {
   background: var(--soft) !important;
   border-color: var(--warning-soft) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .pantry-hero-card,
 body[data-role=student] .home-savings-banner,
@@ -11551,17 +11551,17 @@ body[data-role=student] .shopping-pantry-badge,
 body[data-role=student] .preview-tag-pantry {
   background: #edf8e8 !important;
   border-color: var(--positive-soft) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-budget-primary .budget-label {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #home-today-cost {
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .pantry-hero-num-row strong,
 body[data-role=student] .pantry-hero-num-row span {
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary),
 body[data-role=student] .shopping-split-box {
@@ -11621,7 +11621,7 @@ body[data-role=student] .meal-purchased-notice {
   border-radius: 10px !important;
   background: var(--soft) !important;
   border: 1px solid var(--warning-soft) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   line-height: 1.4 !important;
@@ -12483,7 +12483,7 @@ body[data-role=student] .home-budget-primary #home-today-cost {
 body[data-role=student] .home-budget-panel .home-budget-item:not(.home-budget-primary) strong {
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .home-budget-primary .home-budget-badge {
   font-size: var(--workspace-secondary)!important;
@@ -12583,7 +12583,7 @@ body[data-role=student] .home-savings-banner > a {
   overflow-wrap: anywhere;
 }
 .stats-week-amount strong {
-  color: #2d241e;
+  color: var(--ink);
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
@@ -12594,10 +12594,10 @@ body[data-role=student] .home-savings-banner > a {
 }
 .stats-week-budget p {
   margin: 0;
-  color: #6f6053;
+  color: var(--muted);
 }
 .stats-week-budget p strong {
-  color: #2d241e;
+  color: var(--ink);
 }
 .stats-week-progress {
   width: 100%;
@@ -13287,7 +13287,7 @@ body[data-role=student] #menus .meal-more-panel button {
 body[data-role=student] #menus .meal-more-panel button {
   background: var(--card) !important;
   border: 1px solid var(--line) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-weight: 600 !important;
 }
 
@@ -13295,7 +13295,7 @@ body[data-role=student] #menus .meal-more-panel button {
 body[data-role=student] #menus .meal-card-footer .meal-consume-btn:not(.is-cooked) {
   background: var(--soft-alt) !important;
   border: 1px solid var(--soft-alt) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #menus .meal-card-footer .meal-consume-btn.is-cooked {
   background: var(--soft-alt) !important;
@@ -13324,7 +13324,7 @@ body[data-role=student] #menus .menu-dish > .menu-dish-body {
 body[data-role=student] #menus .menu-dish-head .meal-dish-cost {
   font-size: var(--workspace-secondary) !important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] :is(#home-today, #menus) :is(.home-dish, .menu-dish, .home-dish-info, .menu-dish-body) {
   min-width: 0 !important;
@@ -13403,12 +13403,12 @@ body[data-role=student] #main-content :is(#home-today, #menus) :is(.home-dish st
   font-size: var(--workspace-group) !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] #main-content :is(#home-today, #menus) .meal-dish-cost {
   font-size: var(--workspace-text) !important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] #main-content :is(#home-today, #menus) .meal-icon-action .meal-action-icon {
   width: 20px !important;
@@ -13521,7 +13521,7 @@ body[data-role=student] #main-content .pantry-page-card details.pantry-group > s
   margin: 0 !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .pantry-page-card .pantry-group-chips {
   display: flex !important;
@@ -13532,7 +13532,7 @@ body[data-role=student] .pantry-page-card .pantry-group-chips {
 body[data-role=student] .pantry-page-card .pantry-saved-chip {
   background: var(--soft-alt) !important;
   border: 1px solid var(--line) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 
 /* Ẩn mũi tên mặc định của details/summary trong mọi context */
@@ -13543,7 +13543,7 @@ body[data-role=student] summary.pantry-group-summary::-webkit-details-marker {
   display: none;
 }
 body[data-role=student] .pantry-page-card .pantry-saved-chip .pantry-chip-del {
-  color: #6f6053 !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .pantry-page-card .pantry-saved-chip .pantry-chip-del:hover {
   color: #cc010a !important;
@@ -13582,13 +13582,13 @@ body[data-role=student] #shopping .shopping-split-box {
 body[data-role=student] #shopping .shopping-savings-pill {
   background: #edf8e8 !important;
   border: 1px solid var(--positive-soft) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-weight: 600 !important;
 }
 body[data-role=student] #shopping .shopping-split-box {
   background: var(--soft) !important;
   border: 1px solid var(--warning-soft) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -13599,7 +13599,7 @@ body[data-role=student] #shopping .shopping-split-box {
 body[data-role=student] #shopping .shopping-split-text {
   font-size: var(--workspace-secondary) !important;
   font-weight: 600 !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   min-width: 0 !important;
 }
 body[data-role=student] #shopping .shopping-copy-split-btn {
@@ -13609,7 +13609,7 @@ body[data-role=student] #shopping .shopping-copy-split-btn {
   border-radius: 8px !important;
   border: 1px solid var(--line) !important;
   background: var(--card) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary) !important;
   font-weight: 600 !important;
   white-space: nowrap !important;
@@ -13798,7 +13798,7 @@ body[data-role=student] #student-catalog-search .catalog-search-btn:hover {
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #catalog-favorite-filter {
   background: var(--card) !important;
   border-color: var(--line) !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #catalog-favorite-filter[aria-pressed="true"] {
   background: #cc010a !important;
@@ -13862,12 +13862,12 @@ body[data-role=student] .stats-month-total {
   border-radius: 10px;
   background: var(--soft);
   border: 1px solid var(--warning-soft);
-  color: #4e070c;
+  color: var(--ink);
 }
 body[data-role=student] .stats-month-total .kpi-label {
   font-size: var(--workspace-text) !important;
   font-weight: 650 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .stats-month-total .kpi-val.is-primary {
   font-size: var(--workspace-kpi-sub) !important;
@@ -14111,7 +14111,7 @@ body[data-role=student] #shopping .shopping-extra-estimate {
   display: grid !important;
   gap: 6px !important;
   padding: 10px 10px !important;
-  border: 1px solid #e8c5ab !important;
+  border: 1px solid var(--line) !important;
   border-radius: 12px !important;
   background: var(--card) !important;
 }
@@ -14124,7 +14124,7 @@ body[data-role=student] #shopping .shopping-estimate-main {
 }
 
 body[data-role=student] #shopping .shopping-estimate-main > span {
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   line-height: 1.4 !important;
@@ -14176,7 +14176,7 @@ body[data-role=student] #shopping .shopping-split-box {
 body[data-role=student] #shopping .shopping-split-text {
   flex: 1 1 0 !important;
   min-width: 0 !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 550 !important;
   line-height: 1.4 !important;
@@ -14192,7 +14192,7 @@ body[data-role=student] #shopping .shopping-copy-split-btn {
   border: 1px solid var(--line) !important;
   border-radius: 6px !important;
   background: var(--soft-alt) !important;
-  color: #4e070c !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 600 !important;
   line-height: 1 !important;
@@ -14812,7 +14812,7 @@ body[data-role=student] :is(.planner-quick .planning-day-picker, .planner-previe
   font-size: var(--workspace-secondary)!important;
   font-weight: 700 !important;
   line-height: 1 !important;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   background: transparent !important;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
 }
@@ -15194,7 +15194,7 @@ body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day
     border-radius: 16px !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
     font: inherit !important;
     font-size: var(--workspace-secondary)!important;
     font-weight: 600 !important;
@@ -15216,7 +15216,7 @@ body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day
 
   body[data-role=student] .main-nav.is-more-open a[aria-current="page"] {
     background: transparent !important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
     border-color: transparent !important;
   }
 
@@ -15252,7 +15252,7 @@ body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day
     padding: 10px 4px !important;
     border-radius: 12px !important;
     text-decoration: none !important;
-    color: #2d241e !important;
+    color: var(--ink) !important;
     font-size: var(--workspace-secondary)!important;
     font-weight: 650 !important;
     text-align: center !important;
@@ -15261,7 +15261,7 @@ body[data-role=student] .planner-quick .planning-day-picker > button.is-past-day
   .mobile-more-grid a .icon {
     width: 22px !important;
     height: 22px !important;
-    color: #6f6053 !important;
+    color: var(--muted) !important;
   }
 
   .mobile-more-grid a[aria-current="page"],
@@ -15321,7 +15321,7 @@ body[data-role=student] .private-dish-manage-box {
 body[data-role=student] .private-dish-status-note {
   margin: 0 0 10px;
   font-size: var(--workspace-secondary, 15px);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
 }
 body[data-role=student] .private-dish-actions {
   display: flex;
@@ -15358,7 +15358,7 @@ body[data-role=student] .pantry-chip-edit:hover {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -15409,7 +15409,7 @@ body[data-role=student] .pantry-chip-edit:hover {
   border-radius: 50%;
   border: 1px solid var(--line, #e6dccf);
   background: var(--card, #ffffff);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font-weight: 700;
   cursor: pointer;
 }
@@ -15541,7 +15541,7 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
 }
 .gamification-sub {
   margin: 4px 0 0;
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
   font-size: var(--workspace-secondary, 15px);
 }
 .gamification-metrics {
@@ -15561,11 +15561,11 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
 }
 .gamification-tile span {
   font-size: var(--workspace-secondary, 15px);
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
 }
 .gamification-tile strong {
   font-size: var(--workspace-title);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
 }
 .gamification-tile.is-saved strong {
   color: var(--primary, #cc010a);
@@ -15606,7 +15606,7 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
 .badge-item span,
 .challenge-item span {
   font-size: var(--workspace-secondary, 15px);
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
 }
 .guide-search-row {
   margin: 12px 0;
@@ -15626,7 +15626,7 @@ body[data-role=student] .pantry-saved-chip.is-expiring {
   border-radius: 999px;
   border: 1px solid var(--line, #e6dccf);
   background: var(--card, #ffffff);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   font-weight: 600;
   cursor: pointer;
 }
@@ -15730,7 +15730,7 @@ body[data-role=student] .ai-chat-panel {
   display: flex;
   flex-direction: column;
   background: var(--card, var(--card));
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   border: 1px solid var(--line, var(--line));
   border-radius: var(--radius);
   box-shadow: 0 22px 54px rgba(45, 36, 30, 0.26);
@@ -15789,7 +15789,7 @@ body[data-role=student] .ai-chat-online-dot {
   height: 10px;
   border-radius: 50%;
   background: var(--avocado, var(--positive-soft));
-  border: 2px solid var(--primary-dark, #4e070c);
+  border: 2px solid var(--primary-dark, var(--ink));
 }
 body[data-role=student] .ai-chat-title-group {
   display: flex;
@@ -15855,7 +15855,7 @@ body[data-role=student] .ai-chat-memory-bar[hidden] {
 body[data-role=student] .ai-chat-memory-hint {
   margin: 0;
   font-size: var(--workspace-secondary, 15px);
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
   line-height: 1.4;
 }
 body[data-role=student] .ai-chat-memory-form {
@@ -15899,7 +15899,7 @@ body[data-role=student] .ai-chat-memory-list li {
   background: var(--card, var(--card));
   border: 1px solid var(--line, var(--line));
   font-size: var(--workspace-secondary, 15px);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
 }
 body[data-role=student] .ai-chat-memory-del {
   flex: 0 0 auto;
@@ -15908,7 +15908,7 @@ body[data-role=student] .ai-chat-memory-del {
   border-radius: 8px;
   border: 1px solid var(--line, var(--line));
   background: var(--soft, var(--soft));
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -15922,7 +15922,7 @@ body[data-role=student] .ai-chat-memory-status {
   margin: 6px 0 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
 }
 body[data-role=student] .ai-chat-dishes {
   display: flex;
@@ -15947,11 +15947,11 @@ body[data-role=student] .ai-chat-dish-info {
 }
 body[data-role=student] .ai-chat-dish-info strong {
   font-size: var(--workspace-text, 17px);
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
 }
 body[data-role=student] .ai-chat-dish-info span {
   font-size: var(--workspace-secondary, 15px);
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
 }
 body[data-role=student] .ai-chat-dish-actions {
   display: flex;
@@ -15968,7 +15968,7 @@ body[data-role=student] .ai-chat-dish-btn {
   border-radius: 999px;
   border: 1px solid var(--line, var(--line));
   background: var(--soft-alt, var(--soft-alt));
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
   font-size: var(--workspace-secondary, 15px);
   font-weight: 600;
   cursor: pointer;
@@ -16023,7 +16023,7 @@ body[data-role=student] .ai-chat-rich > * + * {
   margin-top: 6px;
 }
 body[data-role=student] .ai-chat-lead {
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
 }
 body[data-role=student] .ai-chat-list,
 body[data-role=student] .ai-chat-steps {
@@ -16044,14 +16044,14 @@ body[data-role=student] .ai-chat-msg.is-user .ai-chat-bubble {
 }
 body[data-role=student] .ai-chat-msg.is-assistant .ai-chat-bubble {
   background: var(--card, var(--card));
-  color: var(--ink, #2d241e);
+  color: var(--ink, var(--ink));
   border: 1px solid var(--line, var(--line));
   border-bottom-left-radius: 5px;
 }
 body[data-role=student] .ai-chat-msg.is-error .ai-chat-bubble {
   border-color: var(--primary, #cc010a);
   background: var(--soft, var(--soft));
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
 }
 body[data-role=student] .ai-chat-typing-dots {
   display: inline-flex;
@@ -16080,14 +16080,14 @@ body[data-role=student] .ai-chat-meta {
 }
 body[data-role=student] .ai-chat-time {
   font-size: 13px;
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
 }
 body[data-role=student] .ai-chat-copy-btn {
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--line, var(--line));
   background: transparent;
-  color: var(--muted, #6f6053);
+  color: var(--muted, var(--muted));
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -16133,7 +16133,7 @@ body[data-role=student] .ai-chat-chip {
   border-radius: 999px;
   border: 1px solid var(--line, var(--line));
   background: var(--soft-alt, var(--soft-alt));
-  color: var(--primary-dark, #4e070c);
+  color: var(--primary-dark, var(--ink));
   font-size: var(--workspace-secondary, 15px);
   font-weight: 550;
   white-space: nowrap;

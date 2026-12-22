@@ -109,7 +109,7 @@ body[data-role=guest] .auth-card input:not([type=checkbox]) {
 }
 body[data-role=guest] .auth-card input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
-    -webkit-text-fill-color: #2d241e;
+    -webkit-text-fill-color: var(--ink);
 }
 body[data-role=guest] .auth-card .auth-primary {
     border-radius: 10px;

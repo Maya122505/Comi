@@ -14,32 +14,32 @@
 
 :root {
   --primary: #cc010a;
-  --primary-hover: #d22701;
-  --primary-dark: #4e070c;
-  --accent: #e7a545;
-  --orange: #ff670e;
-  --plum: #883a61;
-  --avocado: #aad15f;
-  --lime: #72b800;
-  --success: #189e01;
-  --page: #faf5ef;
-  --nav-surface: #fffdf9;
-  --card: #fffdf9;
-  --soft: #f4ebe1;
-  --soft-alt: #efe5d9;
-  --ink: #2b211b;
-  --muted: #6b5d54;
-  --line: #e4d8cc;
-  --border: #e4d8cc;
-  --on-primary: #fffaf5;
-  --danger-soft: #fdf0ef;
-  --danger-border: #eab8b5;
-  --positive-ink: #236028;
-  --positive-soft: #edf6e7;
-  --warning-soft: #fdf3df;
-  --personal-soft: #f6eef3;
-  --personal-border: #d8b6c7;
-  --backdrop: rgba(43, 33, 27, 0.42);
+  --primary-hover: #b91c1c;
+  --primary-dark: #991b1b;
+  --accent: #f59e0b;
+  --orange: #ea580c;
+  --plum: #6d28d9;
+  --avocado: #10b981;
+  --lime: #16a34a;
+  --success: #15803d;
+  --page: #f7f8fa;
+  --nav-surface: #ffffff;
+  --card: #ffffff;
+  --soft: #f3f4f6;
+  --soft-alt: #f9fafb;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --border: #e5e7eb;
+  --on-primary: #ffffff;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --positive-ink: #065f46;
+  --positive-soft: #ecfdf5;
+  --warning-soft: #fffbeb;
+  --personal-soft: #f5f3ff;
+  --personal-border: #ddd6fe;
+  --backdrop: rgba(17, 24, 39, 0.45);
 }
 
 /* Inline feature icons use the same outline and color as the surrounding control. */
@@ -333,7 +333,7 @@ table td {
 
 /* 8. Notifications, Toasts & Alerts */
 .comi-toast {
-  color: #6f6053;
+  color: var(--muted);
   background: var(--soft-alt);
   border: 1px solid var(--warning-soft);
 }
@@ -362,9 +362,9 @@ body[data-role=student] #main-content .stats-month-total .kpi-val.is-primary {
 /* Planning card: reuse the same card, tab and button language as the rest of Comi. */
 body[data-role=student] .planner-quick {
   --primary: #d22701;
-  --ink: #4e070c;
-  --muted: #74615a;
-  --line: #e6d9ce;
+  --ink: var(--ink);
+  --muted: var(--muted);
+  --line: var(--line);
   --card: var(--card);
   --nav-surface: #faf4ed;
   --soft-alt: #f7eadc;
@@ -512,7 +512,7 @@ body[data-role=student] .planner-quick .planning-meal-time input {
   padding: 6px 8px !important;
   background: var(--card) !important;
   color: var(--ink) !important;
-  border: 1px solid #cbb5a3 !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px;
 }
 
@@ -617,7 +617,7 @@ body[data-role=student] .planner-quick .planning-extra-opts > summary {
   gap: 12px;
   color: var(--ink) !important;
   background: var(--soft) !important;
-  border: 1px solid #e8c5ab;
+  border: 1px solid var(--line);
   border-radius: 8px;
   box-sizing: border-box;
   font-size: var(--workspace-text)!important;
@@ -696,10 +696,10 @@ body[data-role=student] #planning-profile .profile-badge {
   min-height: 34px;
   box-sizing: border-box;
   padding: 6px 10px !important;
-  border: 1px solid #e8c5ab !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
   background: var(--card) !important;
-  color: #6f6053 !important;
+  color: var(--muted) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 550 !important;
   line-height: 1.4 !important;
@@ -713,7 +713,7 @@ body[data-role=student] #planning-profile.planning-profile-badges {
 }
 body[data-role=student] #planning-profile .profile-badge strong {
   flex: 0 0 auto;
-  color: #2d241e !important;
+  color: var(--ink) !important;
   font-size: var(--workspace-secondary)!important;
   font-weight: 750 !important;
   text-align: right;
@@ -909,23 +909,26 @@ body:is([data-role=student], [data-role=admin]) dialog.pantry-dialog .student-di
   max-height: calc(85vh - 70px);
 }
 
-/* ─── Unified Structural Typography (authoritative 5-level scale) ─── */
+/* ─── Unified Structural Typography & Text Color Hierarchy ─── */
 body:is([data-role=student], [data-role=admin]) #main-content :is(h1, .page-heading h1) {
   font-size: var(--workspace-title) !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
+  color: var(--ink) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(h2, .card-heading h2) {
   font-size: var(--workspace-section) !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
+  color: var(--ink) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(h3, h4, legend) {
   font-size: var(--workspace-group) !important;
   font-weight: 650 !important;
   line-height: 1.35 !important;
+  color: var(--ink) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(
@@ -936,6 +939,30 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 ) {
   font-size: var(--workspace-text) !important;
   line-height: 1.45 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(p, .auth-copy, .profile-card-body, .field-hint, .home-budget-note) {
+  color: var(--muted) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(li, td, th, dt, dd, label, strong) {
+  color: var(--ink);
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .soft-link,
+body:is([data-role=student], [data-role=admin]) #main-content a:not(.auth-primary, .auth-secondary) {
+  color: var(--primary) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) .main-nav a[aria-current="page"] {
+  color: var(--primary) !important;
+  background: var(--danger-soft) !important;
+  border-color: var(--danger-border) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) .main-nav a:hover {
+  color: var(--primary) !important;
+  background: var(--soft) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(
