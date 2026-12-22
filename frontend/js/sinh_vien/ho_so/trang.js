@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261217-rc1';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261217-rc1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-theme-icons';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261217-rc1';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-ui-fix2';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-ui-fix2';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-ui-fix2';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-ui-fix2';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-fix2';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',
@@ -206,12 +206,14 @@ const dinh_dang_tien = (gia_tri) => {
     const dd_aud = audienceLabels[trang.ho_so.doiTuongSuDung] || 'Sinh viên ở trọ';
     const dd_hlth = healthLabels[trang.ho_so.cheDoSucKhoe] || 'Bình thường';
     the_dd.innerHTML = `
-      <div class="profile-card-head">
-        <h3>Đối tượng, Dinh dưỡng &amp; BMI/TDEE</h3>
+      <div class="profile-card-header">
+        <h2>Đối tượng, Dinh dưỡng &amp; BMI/TDEE</h2>
         <button type="button" class="auth-secondary" id="profile-nutrition-edit">Tính &amp; Cấu hình</button>
       </div>
-      <p class="profile-summary-line">Đối tượng: <strong>${dd_aud}</strong> · Sức khỏe: <strong>${dd_hlth}</strong></p>
-      <p class="profile-summary-line">Mục tiêu: <strong>${dd_goal}</strong> · Calo ngày: <strong>${dd_calo}</strong></p>
+      <div class="profile-card-body">
+        <p class="profile-summary-line">Đối tượng: <strong>${dd_aud}</strong> · Sức khỏe: <strong>${dd_hlth}</strong></p>
+        <p class="profile-summary-line">Mục tiêu: <strong>${dd_goal}</strong> · Calo ngày: <strong>${dd_calo}</strong></p>
+      </div>
     `;
     the_dd.querySelector('#profile-nutrition-edit').onclick = () => trang.mo_tinh_tdee();
     trang.grid.append(the_dd);
@@ -229,25 +231,27 @@ const dinh_dang_tien = (gia_tri) => {
     const the_gia = document.createElement('section');
     the_gia.className = 'card profile-card';
     the_gia.innerHTML = `
-      <div class="profile-card-head">
-        <h3>Giá chợ &amp; Khu vực</h3>
+      <div class="profile-card-header">
+        <h2>Giá chợ &amp; Khu vực</h2>
         <button type="button" class="auth-secondary" id="profile-personal-prices-edit">Tùy chỉnh giá</button>
       </div>
-      <p class="profile-summary-line">Mặt bằng giá: <strong id="profile-region-label">${regionLabel}</strong></p>
-      <p class="auth-copy">Chỉnh giá nguyên liệu theo chợ gần nhà — chỉ áp dụng riêng cho tài khoản của bạn.</p>
+      <div class="profile-card-body">
+        <p class="profile-summary-line">Mặt bằng giá: <strong id="profile-region-label">${regionLabel}</strong></p>
+        <p class="auth-copy">Chỉnh giá nguyên liệu theo chợ gần nhà — chỉ áp dụng riêng cho tài khoản của bạn.</p>
+      </div>
     `;
     the_gia.querySelector('#profile-personal-prices-edit').onclick = () => trang.mo_gia_ca_nhan();
     trang.grid.append(the_gia);
 
     // Thẻ 7: Theo dõi Cân nặng & Uống nước (khép kín vòng lặp sức khỏe)
     const the_sk = document.createElement('section');
-    the_sk.className = 'card profile-card';
+    the_sk.className = 'card profile-card profile-card-wide';
     the_sk.innerHTML = `
-      <div class="profile-card-head">
-        <h3>${bieu_tuong('droplet', 'feature-icon is-accent')} Uống nước &amp; Cân nặng</h3>
+      <div class="profile-card-header">
+        <h2>${bieu_tuong('droplet', 'feature-icon is-accent')} Uống nước &amp; Cân nặng</h2>
         <button type="button" class="auth-primary" id="health-add-water">+1 ly nước</button>
       </div>
-      <div id="health-tracker-body" class="auth-copy">Đang tải nhật ký sức khỏe…</div>
+      <div id="health-tracker-body" class="profile-card-body auth-copy">Đang tải nhật ký sức khỏe…</div>
     `;
     trang.grid.append(the_sk);
     const loadHealth = async () => {

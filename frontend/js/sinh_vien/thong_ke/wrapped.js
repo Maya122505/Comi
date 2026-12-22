@@ -1,5 +1,5 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
-import { yeu_cau_du_lieu, hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261217-rc1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
+import { yeu_cau_du_lieu, hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-ui-fix2';
 
 const vnd = (n) => `${Math.round(Number(n || 0)).toLocaleString('vi-VN')}đ`;
 

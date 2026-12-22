@@ -1,6 +1,6 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-theme-icons';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-ui-fix2';
 
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-unify';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-ui-fix2';
 const CAM_NANG_NHOM = [
   {
     id: 'chon-thit-ca',

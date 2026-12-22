@@ -1,5 +1,5 @@
-import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-theme-icons';
-import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-theme-icons';
+import { lay_anh_mon } from '../hinh_anh/anh_mon_an.js?v=20261222-ui-fix2';
+import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261222-ui-fix2';
 let tiep_theo_hop_thoai_ma = 0;
 
 // Shared presentation for existing student dialogs; native modal/focus behavior stays intact.

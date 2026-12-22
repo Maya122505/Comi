@@ -16561,6 +16561,7 @@ button.recipe-sub-chip.is-selected {
 /* === Ecosystem Features (2026-12-15): Zero-Waste Pantry, Living Expenses, Health Tracker === */
 .pantry-zero-waste-card {
   margin-top: 1rem;
+  grid-column: 1 / -1;
 }
 .zw-group {
   margin-top: 0.75rem;
@@ -16601,6 +16602,12 @@ button.recipe-sub-chip.is-selected {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  height: 100%;
+}
+.zw-dish-card .soft-link {
+  margin-top: auto;
+  align-self: flex-start;
+  white-space: nowrap;
 }
 .zw-dish-card.is-rescue {
   border-color: var(--accent);
@@ -16651,5 +16658,14 @@ button.recipe-sub-chip.is-selected {
   margin-top: 0.45rem;
 }
 .health-inline-form input {
-  width: 145px;
+  width: 190px;
+}
+@media (min-width: 768px) {
+  body[data-role=student] .profile-card.profile-card-wide {
+    grid-column: 1 / -1;
+  }
+}
+body[data-role=student] .catalog-toolbar:has(.catalog-filter-controls) #student-catalog-search {
+  max-width: 100% !important;
+  width: 100% !important;
 }
