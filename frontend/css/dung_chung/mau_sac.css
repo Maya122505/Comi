@@ -22,24 +22,24 @@
   --avocado: #aad15f;
   --lime: #72b800;
   --success: #189e01;
-  --page: #fcecde;
-  --nav-surface: #fcecde;
-  --card: #fff7ee;
-  --soft: #fde4ce;
-  --soft-alt: #f7ecdb;
-  --ink: #2d241e;
-  --muted: #6f6053;
-  --line: #d8cbb8;
-  --border: #d8cbb8;
+  --page: #faf5ef;
+  --nav-surface: #fffdf9;
+  --card: #fffdf9;
+  --soft: #f4ebe1;
+  --soft-alt: #efe5d9;
+  --ink: #2b211b;
+  --muted: #6b5d54;
+  --line: #e4d8cc;
+  --border: #e4d8cc;
   --on-primary: #fffaf5;
-  --danger-soft: color-mix(in srgb, var(--primary) 8%, var(--card));
-  --danger-border: color-mix(in srgb, var(--primary) 38%, var(--line));
-  --positive-ink: #45651a;
-  --positive-soft: color-mix(in srgb, var(--avocado) 24%, var(--card));
-  --warning-soft: color-mix(in srgb, var(--accent) 20%, var(--card));
-  --personal-soft: color-mix(in srgb, var(--plum) 9%, var(--card));
-  --personal-border: color-mix(in srgb, var(--plum) 42%, var(--line));
-  --backdrop: rgba(30, 20, 10, 0.45);
+  --danger-soft: #fdf0ef;
+  --danger-border: #eab8b5;
+  --positive-ink: #236028;
+  --positive-soft: #edf6e7;
+  --warning-soft: #fdf3df;
+  --personal-soft: #f6eef3;
+  --personal-border: #d8b6c7;
+  --backdrop: rgba(43, 33, 27, 0.42);
 }
 
 /* Inline feature icons use the same outline and color as the surrounding control. */
@@ -244,16 +244,16 @@ textarea:focus-visible,
   background: var(--soft);
 }
 
-/* 5. Badges & Pills (Guaranteed AA/AAA Contrast) */
+/* 5. Badges & Pills (Soft Pastel Semantic Contrast) */
 .home-budget-badge.is-safe,
 .status-success,
 .is-success,
 .state-active,
 .approved,
 .badge-remaining:not(.is-over) {
-  color: var(--ink);
-  background: var(--avocado);
-  border-color: var(--success);
+  color: var(--positive-ink);
+  background: var(--positive-soft);
+  border-color: #b7d9a4;
 }
 
 .home-budget-badge.is-warn,
@@ -261,9 +261,9 @@ textarea:focus-visible,
 .is-warning,
 .state-pending,
 .badge-eatout {
-  color: var(--ink);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: #7c4d00;
+  background: var(--warning-soft);
+  border-color: #e9c885;
 }
 
 .status-error,
@@ -271,32 +271,32 @@ textarea:focus-visible,
 .state-rejected,
 .over-budget,
 .badge-remaining.is-over {
-  color: #fffaf5;
-  background: var(--primary);
-  border-color: var(--primary);
+  color: #9b1c1c;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
 }
 
 .meal-diet.is-man,
 .dish-type.is-man {
-  color: var(--primary);
-  background: var(--soft);
-  border-color: var(--primary-hover);
+  color: #9b1c1c;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
 }
 
 .meal-diet:not(.is-man):not(.is-mixed),
 .dish-type:not(.is-man):not(.is-private),
 .recipe-diet.diet-chay {
-  color: var(--ink);
-  background: var(--avocado);
-  border-color: var(--success);
+  color: var(--positive-ink);
+  background: var(--positive-soft);
+  border-color: #b7d9a4;
 }
 
 .meal-not-cook-tag,
 .catalog-dish .dish-type.is-private,
 .plan-status-pill.is-modified {
-  color: var(--plum);
-  background: var(--soft);
-  border-color: var(--plum);
+  color: #6e3050;
+  background: var(--personal-soft);
+  border-color: var(--personal-border);
 }
 
 /* 6. Progress & Meter */
@@ -944,4 +944,44 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 ) {
   font-size: var(--workspace-secondary) !important;
   line-height: 1.35 !important;
+}
+
+/* ─── Unified Aesthetic Cards, Inputs & Layout Rhythm ─── */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .card, .profile-card, .meal-card, .catalog-dish,
+  .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
+  .zw-dish-card, .pantry-zero-waste-card
+) {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(43, 33, 27, 0.04) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {
+  background: var(--card) !important;
+  border-color: #cbb8a6 !important;
+  box-shadow: 0 2px 8px rgba(43, 33, 27, 0.06) !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
+  input:not([type=checkbox], [type=radio], [type=file]), select, textarea
+) {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
+  .card-heading, .profile-card-header, .room-shopping-head
+) {
+  align-items: center;
+  gap: 12px;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  [class*="badge"], [class*="pill"], [class*="tag"]
+) {
+  border-radius: 6px;
 }
