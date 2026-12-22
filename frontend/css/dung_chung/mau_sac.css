@@ -14,32 +14,32 @@
 
 :root {
   --primary: #cc010a;
-  --primary-hover: #b91c1c;
-  --primary-dark: #991b1b;
-  --accent: #f59e0b;
-  --orange: #ea580c;
-  --plum: #6d28d9;
-  --avocado: #10b981;
-  --lime: #16a34a;
-  --success: #15803d;
-  --page: #f7f8fa;
+  --primary-hover: #b30009;
+  --primary-dark: #8c0007;
+  --accent: #e59a28;
+  --orange: #e85d1a;
+  --plum: #7c3b5e;
+  --avocado: #22a04b;
+  --lime: #22a04b;
+  --success: #1b8a3f;
+  --page: #faf8f5;
   --nav-surface: #ffffff;
   --card: #ffffff;
-  --soft: #f3f4f6;
-  --soft-alt: #f9fafb;
-  --ink: #111827;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --border: #e5e7eb;
+  --soft: #f5f1ec;
+  --soft-alt: #f9f6f2;
+  --ink: #1f1a17;
+  --muted: #6e655f;
+  --line: #e7e2dc;
+  --border: #e7e2dc;
   --on-primary: #ffffff;
   --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
-  --positive-ink: #065f46;
-  --positive-soft: #ecfdf5;
-  --warning-soft: #fffbeb;
-  --personal-soft: #f5f3ff;
-  --personal-border: #ddd6fe;
-  --backdrop: rgba(17, 24, 39, 0.45);
+  --danger-border: #f8c7c7;
+  --positive-ink: #146c31;
+  --positive-soft: #edf7f0;
+  --warning-soft: #fef6e6;
+  --personal-soft: #f7eff4;
+  --personal-border: #dec6d4;
+  --backdrop: rgba(31, 26, 23, 0.42);
 }
 
 /* Inline feature icons use the same outline and color as the surrounding control. */

@@ -1,35 +1,35 @@
 /* Shared colors and layout tokens for Comi. */
 :root {
-  --workspace-title: 1.375rem;     /* 22px: tiêu đề trang */
-  --workspace-section: 1.125rem;   /* 18px: tiêu đề khu vực */
-  --workspace-group: 1rem;         /* 16px: tiêu đề nhóm */
-  --workspace-text: 0.9375rem;     /* 15px: nội dung, ô nhập, nút */
-  --workspace-secondary: 0.8125rem;/* 13px: chú thích, trạng thái */
-  --workspace-kpi: 1.375rem;       /* 22px: tổng tiền chính */
-  --workspace-kpi-sub: 1.125rem;   /* 18px: số tiền phụ */
+  --workspace-title: 1.25rem;      /* 20px: tiêu đề trang */
+  --workspace-section: 1.0625rem;  /* 17px: tiêu đề khu vực */
+  --workspace-group: 0.9375rem;    /* 15px: tiêu đề nhóm */
+  --workspace-text: 0.875rem;      /* 14px: nội dung, ô nhập, nút */
+  --workspace-secondary: 0.78125rem;/* 12.5px: chú thích, badge */
+  --workspace-kpi: 1.25rem;        /* 20px: tổng tiền chính */
+  --workspace-kpi-sub: 1.0625rem;  /* 17px: số tiền phụ */
   --primary: #cc010a;
-  --primary-hover: #b91c1c;
-  --primary-dark: #991b1b;
-  --accent: #f59e0b;
-  --lime: #16a34a;
-  --success: #15803d;
-  --amber: #f59e0b;
-  --amber-soft: #fffbeb;
-  --amber-border: #fde68a;
-  --amber-dark: #92400e;
-  --green: #15803d;
-  --green-soft: #ecfdf5;
-  --green-border: #a7f3d0;
-  --green-dark: #065f46;
-  --page: #f7f8fa;
+  --primary-hover: #b30009;
+  --primary-dark: #8c0007;
+  --accent: #e59a28;
+  --lime: #22a04b;
+  --success: #1b8a3f;
+  --amber: #e59a28;
+  --amber-soft: #fef6e6;
+  --amber-border: #f3d79e;
+  --amber-dark: #855200;
+  --green: #1b8a3f;
+  --green-soft: #edf7f0;
+  --green-border: #b6dec2;
+  --green-dark: #146c31;
+  --page: #faf8f5;
   --nav-surface: #ffffff;
   --card: #ffffff;
-  --soft: #f3f4f6;
-  --soft-border: #e5e7eb;
-  --ink: #111827;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --border: #e5e7eb;
+  --soft: #f5f1ec;
+  --soft-border: #e7e2dc;
+  --ink: #1f1a17;
+  --muted: #6e655f;
+  --line: #e7e2dc;
+  --border: #e7e2dc;
   --radius: 18px;
   --nav-height: 70px;
   font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
