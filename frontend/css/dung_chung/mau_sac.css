@@ -1431,3 +1431,59 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
 .zw-more-btn {
   margin-top: 10px;
 }
+
+/* 1. Tối giản nhãn chữ ở thẻ món: bỏ hộp bọc, nhấn bằng màu sắc nét */
+body[data-role=student] #main-content .catalog-dish .dish-type {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-weight: 650 !important;
+}
+
+/* 2. Dải lọc danh mục & tab phân đoạn kiểu app mẫu: viên thuốc trắng, active đỏ nổi */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .catalog-filter-chip,
+  .stats-seg-btn,
+  .shopping-state-filters button
+) {
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(224, 27, 36, 0.16) !important;
+  box-shadow: 0 2px 8px rgba(20, 10, 10, 0.05) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .catalog-filter-chip[aria-pressed="true"],
+  .catalog-filter-chip.is-active,
+  .stats-seg-btn.is-active,
+  .shopping-state-filters button[aria-pressed="true"]
+) {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 6px 14px rgba(224, 27, 36, 0.28) !important;
+}
+
+/* 3. Danh sách Đi chợ kiểu Your Cart: hàng trắng thoáng, bo 16px */
+body[data-role=student] #main-content .shopping-group-items {
+  display: grid !important;
+  gap: 10px !important;
+}
+body[data-role=student] #main-content .shopping-group-items > li {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.12) !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 3px 10px rgba(20, 10, 10, 0.04) !important;
+}
+
+/* 4. Trạng thái trống căn giữa thoáng, gọn */
+body[data-role=student] #main-content :is(.home-empty-intro, .menu-empty-plan, .shopping-empty) {
+  text-align: center !important;
+  padding: 28px 20px !important;
+  border-radius: 20px !important;
+  background: var(--soft-alt) !important;
+  border: 1px solid rgba(224, 27, 36, 0.14) !important;
+}
