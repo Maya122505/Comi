@@ -13,34 +13,34 @@
  */
 
 :root {
-  --primary: #cc010a;
-  --primary-hover: #b30009;
-  --primary-dark: #8c0007;
-  --accent: #e59a28;
-  --orange: #e85d1a;
-  --plum: #7c3b5e;
-  --avocado: #22a04b;
-  --lime: #22a04b;
-  --success: #1b8a3f;
-  --page: #ebe3d8;
-  --nav-surface: #f4ede3;
-  --card: #faf6f0;
+  --primary: #d61f26;
+  --primary-hover: #b8141a;
+  --primary-dark: #8c0d12;
+  --accent: #f59e0b;
+  --orange: #f97316;
+  --plum: #8b3a62;
+  --avocado: #16a34a;
+  --lime: #16a34a;
+  --success: #16a34a;
+  --page: #fff4ea;
+  --nav-surface: #fffdfb;
+  --card: #fffbf7;
   --surface-white: #ffffff;
-  --soft: #e6ddd1;
-  --soft-alt: #efe8de;
-  --ink: #1f1a17;
-  --muted: #665d57;
-  --line: #ddd3c7;
-  --border: #ddd3c7;
+  --soft: #ffe3d3;
+  --soft-alt: #ffefe2;
+  --ink: #261612;
+  --muted: #7a6258;
+  --line: #f2dfd3;
+  --border: #f2dfd3;
   --on-primary: #ffffff;
   --danger-soft: #fef2f2;
-  --danger-border: #f8c7c7;
-  --positive-ink: #146c31;
-  --positive-soft: #edf7f0;
-  --warning-soft: #fef6e6;
-  --personal-soft: #f7eff4;
-  --personal-border: #dec6d4;
-  --backdrop: rgba(31, 26, 23, 0.42);
+  --danger-border: #fecaca;
+  --positive-ink: #15803d;
+  --positive-soft: #ecfdf3;
+  --warning-soft: #fef3c7;
+  --personal-soft: #fdf2f8;
+  --personal-border: #fbcfe8;
+  --backdrop: rgba(38, 22, 18, 0.42);
 }
 
 /* Inline feature icons use the same outline and color as the surrounding control. */
@@ -1011,12 +1011,12 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .catalog-header-actions button:not(.auth-primary),
   .catalog-filter-chip
 ):hover:not(:disabled) {
-  background: #dcd1c2 !important;
+  background: #ffd4be !important;
   color: var(--ink) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
-  background: #fae8e8 !important;
+  background: #ffe6e2 !important;
   border: 0 !important;
   color: var(--primary-hover) !important;
   justify-content: center !important;
@@ -1024,7 +1024,7 @@ body:is([data-role=student], [data-role=admin]) #main-content .soft-link {
 }
 
 body:is([data-role=student], [data-role=admin]) #main-content .soft-link:hover:not(:disabled) {
-  background: #f5d5d5 !important;
+  background: #ffd4cd !important;
   color: var(--primary) !important;
 }
 
@@ -1111,7 +1111,7 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 }
 
 /* ─── Unified Aesthetic Cards, Inputs & Layout Rhythm ─── */
-/* Lớp 3: Thẻ nội dung chính dùng kem ngà #faf6f0, không viền thừa */
+/* Lớp 3: Thẻ nội dung chính dùng kem sữa ấm #fffbf7, không viền thừa */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .card, .profile-card, .meal-card, .catalog-dish,
   .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
@@ -1120,10 +1120,10 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   background: var(--card) !important;
   border: 0 !important;
   border-radius: 14px !important;
-  box-shadow: 0 1px 4px rgba(31, 26, 23, 0.05) !important;
+  box-shadow: 0 2px 10px rgba(140, 45, 18, 0.05) !important;
 }
 
-/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #efe8de, không viền */
+/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #ffefe2, không viền */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .zw-dish-card,
   .home-budget-item:not(.home-budget-primary),
@@ -1139,7 +1139,7 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
 
 body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {
   background: var(--card) !important;
-  box-shadow: 0 4px 12px rgba(31, 26, 23, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(140, 45, 18, 0.08) !important;
 }
 
 /* Chỉ các ô nhập liệu cần nền trắng #ffffff, không viền cứng, chỉ hiện viền khi focus */
