@@ -1,12 +1,12 @@
-import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261222-layers-v1';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-layers-v1';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-layers-v1';
+import { tieu_de_quan_tri, thong_bao_quan_tri } from '../dung_chung/giao_dien.js?v=20261222-clean-inputs';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-inputs';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
 import {
   gui_kem_phien,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
 const trang_thai_thong_tin = {
   CHO_DUYET: {
     label: 'Chờ duyệt',

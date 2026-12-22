@@ -1,12 +1,12 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-layers-v1';
-import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-layers-v1';
-import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
-import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-layers-v1';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-layers-v1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-layers-v1';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-layers-v1';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-clean-inputs';
+import { hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
+import { hien_noi_dung_cong_thuc } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-inputs';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
 const kho_nguyen_lieu_cac_tu_khoa = [
   'Trứng',
   'Đậu phụ',

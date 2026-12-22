@@ -1142,13 +1142,33 @@ body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hove
   box-shadow: 0 4px 12px rgba(31, 26, 23, 0.08) !important;
 }
 
-/* Chỉ các ô nhập liệu cần nền trắng #ffffff để rõ vùng gõ */
+/* Chỉ các ô nhập liệu cần nền trắng #ffffff, không viền cứng, chỉ hiện viền khi focus */
 body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
   input:not([type=checkbox], [type=radio], [type=file]), select, textarea
 ) {
   background: var(--surface-white) !important;
   color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
+  input:not([type=checkbox], [type=radio], [type=file]), select, textarea
+):focus {
+  outline: 1.5px solid var(--primary) !important;
+  outline-offset: 0 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(input, textarea)::placeholder {
+  font-size: var(--workspace-secondary) !important;
+  color: #9a9087 !important;
+  opacity: 1 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) #main-content .search-input-box {
+  border: 0 !important;
+  background: var(--surface-white) !important;
   border-radius: 8px !important;
 }
 

@@ -1,18 +1,18 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-layers-v1';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-layers-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-inputs';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
-} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-layers-v1';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-layers-v1';
-import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-layers-v1';
-import { hien_thi_gamification } from './wrapped.js?v=20261222-layers-v1';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-layers-v1';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
+} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-inputs';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-clean-inputs';
+import { hien_thi_gamification } from './wrapped.js?v=20261222-clean-inputs';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;
@@ -876,7 +876,7 @@ export class TrangThongKe extends TrangCoSo {
                 .map(([k, l]) => `<option value="${thoat_html(k)}">${thoat_html(l)}</option>`)
                 .join('')}
             </select>
-            <input name="moTa" required maxlength="200" placeholder="Nội dung (vd: Tiền điện tháng 12)">
+            <input name="moTa" required maxlength="200" placeholder="Nội dung (vd: Tiền điện)">
             <input name="soTien" type="number" min="1000" step="1000" required placeholder="Số tiền (VNĐ)">
             <button type="submit" class="auth-primary">+ Ghi chi tiêu</button>
           </form>

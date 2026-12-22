@@ -1,19 +1,19 @@
 import {
   sap_xep_hop_thoai,
   dinh_dang_so_luong,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-layers-v1';
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-layers-v1';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-layers-v1';
-import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-layers-v1';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-layers-v1';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-layers-v1';
-import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-layers-v1';
-import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-layers-v1';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-layers-v1';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-inputs';
+import { cai_dat_lua_chon } from '../../dung_chung/bieu_mau/o_lua_chon.js?v=20261222-clean-inputs';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-inputs';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { duong_dan_anh_an_toan } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
+import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-inputs';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -1084,7 +1084,7 @@ const displayBatchName = (ten) => {
         <div id="shopping-receipt-preview"></div>
         <label>
           <span>Nội dung hóa đơn (dán trực tiếp từ BHX / WinMart / ghi chú để bóc tách tự động):</span>
-          <textarea id="shopping-receipt-text" rows="4" placeholder="Ví dụ:\nTHIT BA CHI HEO 500G  1  65,000  65,000\nRAU MUONG\n  1 x 12,000  12,000\nTONG THANH TOAN: 77,000"></textarea>
+          <textarea id="shopping-receipt-text" rows="4" placeholder="Dán nội dung hóa đơn…"></textarea>
         </label>
         <div class="shopping-receipt-btn-row">
           <button type="button" class="auth-secondary" id="shopping-receipt-ocr" disabled>Quét chữ từ ảnh</button>
