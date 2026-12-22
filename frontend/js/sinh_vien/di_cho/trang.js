@@ -96,7 +96,7 @@ const displayBatchName = (ten) => {
 };
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangDiCho extends TrangCoSo {
   constructor(vung_chua, tham_so = new URLSearchParams(), phien_da_xac_minh) {
-    this.vung_chua = vung_chua;
+    super(vung_chua, phien_da_xac_minh);
     this.tham_so = tham_so;
     this.phien_da_xac_minh = phien_da_xac_minh;
   }

@@ -66,7 +66,7 @@ export class TrangThucDon extends TrangCoSo {
     tham_so = new URLSearchParams(),
     phien_da_xac_minh,
   ) {
-    this.vung_chua = vung_chua;
+    super(vung_chua, phien_da_xac_minh);
     this.ban_dau_bat_dau = ban_dau_bat_dau;
     this.da_luu_thong_bao = da_luu_thong_bao;
     this.tham_so = tham_so;

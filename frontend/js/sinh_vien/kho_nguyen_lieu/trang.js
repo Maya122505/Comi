@@ -27,8 +27,7 @@ const kho_nguyen_lieu_cac_tu_khoa = [
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
 class TrangKhoNguyenLieu extends TrangCoSo {
   constructor(vung_chua, phien = null, tham_so = new URLSearchParams()) {
-    this.vung_chua = vung_chua;
-    this.phien = phien;
+    super(vung_chua, phien);
     this.tham_so = tham_so;
   }
   khoi_tao() {

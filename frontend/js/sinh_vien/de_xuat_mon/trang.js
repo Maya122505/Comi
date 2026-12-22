@@ -231,7 +231,7 @@ export { mo_lich_su_de_xuat };
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */
 export class TrangDeXuatMon extends TrangCoSo {
   constructor(vung_chua, khi_san_sang = () => {}, phien_da_xac_minh) {
-    this.vung_chua = vung_chua;
+    super(vung_chua, phien_da_xac_minh);
     this.khi_san_sang = khi_san_sang;
     this.phien_da_xac_minh = phien_da_xac_minh;
   }
