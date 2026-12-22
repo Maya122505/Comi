@@ -1675,3 +1675,71 @@ body[data-role=guest] #main-content input:not([type=checkbox], [type=radio]):foc
   outline: 1.5px solid var(--primary) !important;
   outline-offset: 0 !important;
 }
+
+/* 14. Gỡ bỏ hộp lồng hộp: chỉ giữ 1 lớp thẻ ngoài, bên trong tách bằng khoảng trắng & đường kẻ mảnh */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .home-dish,
+  .menu-dish,
+  .shopping-group-items > li,
+  .recipe-step-item,
+  .personal-price-row,
+  .stats-clean-row
+) {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .home-dish,
+  .menu-dish
+) {
+  padding: 12px 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .shopping-group-items {
+  gap: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .shopping-group-items > li {
+  padding: 12px 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .stats-clean-row {
+  padding: 12px 0 12px 20px !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .home-dish:last-child,
+  .menu-dish:last-child,
+  .shopping-group-items > li:last-child,
+  .recipe-step-item:last-child,
+  .personal-price-row:last-child,
+  .stats-clean-row:last-child
+) {
+  border-bottom: 0 !important;
+}
+
+/* Bên trong Popup cũng bỏ hộp lồng hộp, tách dòng bằng đường kẻ mảnh */
+body:is([data-role=student], [data-role=admin]) dialog :is(
+  .swap-option,
+  .quick-setup-block,
+  .eatout-option,
+  .recipe-step-item
+) {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 4px !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog :is(
+  .swap-option,
+  .quick-setup-block,
+  .eatout-option,
+  .recipe-step-item
+):last-child {
+  border-bottom: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog :is(.swap-option, .eatout-option):hover {
+  background: rgba(224, 27, 36, 0.03) !important;
+}
