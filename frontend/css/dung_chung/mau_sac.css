@@ -1814,3 +1814,16 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(.soft-link, .h
   text-decoration: underline !important;
   transform: none !important;
 }
+
+/* Thực đơn ngày/tuần trên desktop trải đều 3 cột (Sáng | Trưa | Tối) ngang hàng */
+@media (min-width: 1024px) {
+  body[data-role=student] #main-content .menu-day {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  body[data-role=student] #main-content .menu-day > .menu-day-heading {
+    grid-column: 1 / -1 !important;
+  }
+}
