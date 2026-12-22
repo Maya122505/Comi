@@ -807,14 +807,14 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-header h2
 }
 
 body:is([data-role=student], [data-role=admin]) dialog :is(.student-dialog-close, .pantry-close) {
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  min-height: 40px !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
   padding: 0 !important;
   border: 1px solid transparent !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   background: transparent !important;
   color: var(--muted) !important;
   box-shadow: none !important;
@@ -843,23 +843,33 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer {
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, .auth-secondary, .soft-link, dialog .student-dialog-footer button) {
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   box-shadow: none !important;
   transform: none !important;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary) {
+  min-height: 36px !important;
+  padding: 6px 14px !important;
   background: var(--primary) !important;
   color: var(--on-primary) !important;
   border: 1px solid var(--primary) !important;
   font-weight: 650 !important;
 }
 
-body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer .auth-primary,
-body:is([data-role=student], [data-role=admin]) .editor-actions > .auth-primary {
-  min-height: 42px !important;
-  padding: 0 16px !important;
+body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)) {
+  min-height: 36px !important;
+  padding: 6px 14px !important;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  font-weight: 600 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) .soft-link {
+  min-height: 32px !important;
+  padding: 5px 11px !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary):hover:not(:disabled) {
@@ -875,18 +885,7 @@ body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .stude
   transform: none !important;
 }
 
-body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)) {
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
-  font-weight: 600 !important;
-}
 
-body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer button:not(.auth-primary),
-body:is([data-role=student], [data-role=admin]) .editor-actions > button:not(.auth-primary) {
-  min-height: 42px !important;
-  padding: 0 16px !important;
-}
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)):hover:not(:disabled) {
   background: var(--soft) !important;

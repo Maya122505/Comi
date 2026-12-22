@@ -211,22 +211,23 @@ h2 { font-size: calc(16px + 4px); margin: 0; line-height: 1.4; }
 .auth-card input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .auth-card .auth-checkbox { flex-direction: row; align-items: center; gap: 10px; }
 .auth-copy { color: var(--muted); font-size: calc(14px + 4px); overflow-wrap: anywhere; }
-.auth-primary, .auth-secondary { min-height: 44px; border: 0; border-radius: 10px; padding: 12px 16px; font: inherit; font-size: calc(14px + 4px); }
+.auth-primary, .auth-secondary { min-height: 36px; border: 0; border-radius: 8px; padding: 6px 14px; font: inherit; font-size: var(--workspace-text); }
 .auth-primary { background: var(--primary); color: var(--card); margin-right: 10px; }
 .auth-secondary { background: var(--soft); color: var(--primary); }
 body[data-role=student] .auth-primary,
 body[data-role=student] .auth-secondary,
-body[data-role=student] .soft-link { min-height: 44px; border-radius: 12px; }
+body[data-role=student] .soft-link { min-height: 36px; border-radius: 8px; }
+body[data-role=student] .soft-link { min-height: 32px; padding: 5px 11px; }
 body[data-role=student] .auth-primary { margin-right: 0; }
 @media (max-width: 600px) {
   body[data-role=student] .menu-toolbar .auth-primary,
   body[data-role=student] .menu-toolbar .auth-secondary,
   body[data-role=student] .menu-toolbar .soft-link,
   body[data-role=student] #menu-body .auth-primary {
-    min-height: 40px;
-    padding: 6px 10px;
-    border-radius: 10px;
-    font-size: calc(15px + 4px);
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: var(--workspace-text);
   }
   body[data-role=student] .menu-toolbar label { font-size: calc(15px + 4px); }
 }
