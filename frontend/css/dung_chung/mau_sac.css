@@ -844,55 +844,58 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer {
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, .auth-secondary, .soft-link, dialog .student-dialog-footer button) {
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  transform: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  border-radius: 10px !important;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary) {
-  min-height: 36px !important;
-  padding: 6px 14px !important;
+  min-height: 38px !important;
+  padding: 7px 16px !important;
   background: var(--primary) !important;
   color: var(--on-primary) !important;
   border: 1px solid var(--primary) !important;
   font-weight: 650 !important;
+  box-shadow: 0 4px 12px rgba(217, 30, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)) {
-  min-height: 36px !important;
-  padding: 6px 14px !important;
-  background: var(--card) !important;
+  min-height: 38px !important;
+  padding: 7px 15px !important;
+  background: var(--soft) !important;
   color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
+  border: 1px solid rgba(217, 30, 42, 0.2) !important;
   font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(36, 20, 21, 0.05) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) .soft-link {
-  min-height: 32px !important;
-  padding: 5px 11px !important;
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  box-shadow: 0 1px 3px rgba(217, 30, 42, 0.06) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary):hover:not(:disabled) {
   background: var(--primary-hover) !important;
   border-color: var(--primary-hover) !important;
-  transform: none !important;
-  box-shadow: none !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(217, 30, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, dialog .student-dialog-footer .auth-primary):active:not(:disabled) {
   background: var(--primary-dark) !important;
   border-color: var(--primary-dark) !important;
-  transform: none !important;
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 0 2px 6px rgba(217, 30, 42, 0.22) !important;
 }
 
 
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-secondary, dialog .student-dialog-footer button:not(.auth-primary)):hover:not(:disabled) {
-  background: var(--soft) !important;
+  background: #f5e6e4 !important;
   color: var(--primary-dark) !important;
-  border-color: var(--muted) !important;
-  transform: none !important;
+  border-color: rgba(217, 30, 42, 0.4) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 3px 8px rgba(36, 20, 21, 0.08) !important;
 }
 
 body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer button {
@@ -1112,19 +1115,20 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .prof
 }
 
 /* ─── Unified Aesthetic Cards, Inputs & Layout Rhythm ─── */
-/* Lớp 3: Thẻ nội dung chính dùng nền ấm #faf5f4, viền đỏ thương hiệu trên nền trắng #ffffff */
+/* Lớp 3: Thẻ nội dung chính có chiều sâu nổi khối hiện đại trên nền trắng #ffffff */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .card, .profile-card, .meal-card, .catalog-dish,
   .admin-dish-card, .admin-ingredient-card, .admin-proposal-card,
   .pantry-zero-waste-card
 ) {
   background: var(--card) !important;
-  border: 1px solid rgba(217, 30, 42, 0.28) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 2px 10px rgba(217, 30, 42, 0.06) !important;
+  border: 1px solid rgba(217, 30, 42, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px -4px rgba(36, 20, 21, 0.07), 0 2px 6px -1px rgba(217, 30, 42, 0.05) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
-/* Lớp 4: Thẻ con & khối phụ bên trong card dùng nền #f2e9e7 với viền đỏ thương hiệu */
+/* Lớp 4: Thẻ con & khối phụ bên trong card có chiều sâu nhẹ, không phẳng */
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   .zw-dish-card,
   .home-budget-item:not(.home-budget-primary),
@@ -1133,15 +1137,37 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
   .pantry-saved-chip
 ) {
   background: var(--soft-alt) !important;
-  border: 1px solid rgba(217, 30, 42, 0.22) !important;
+  border: 1px solid rgba(217, 30, 42, 0.16) !important;
   border-radius: 12px !important;
-  box-shadow: none !important;
+  box-shadow: 0 2px 8px rgba(36, 20, 21, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
 }
 
-body:is([data-role=student], [data-role=admin]) #main-content .profile-card:hover {
-  background: var(--card) !important;
-  border-color: rgba(217, 30, 42, 0.5) !important;
-  box-shadow: 0 6px 16px rgba(217, 30, 42, 0.1) !important;
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .profile-card, .catalog-dish, .meal-card, .zw-dish-card
+):hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(217, 30, 42, 0.42) !important;
+  box-shadow: 0 12px 28px -4px rgba(36, 20, 21, 0.11), 0 4px 10px -2px rgba(217, 30, 42, 0.08) !important;
+}
+
+/* Ảnh món ăn sắc nét, có chiều sâu nhẹ và hiệu ứng phóng nhẹ khi hover */
+body:is([data-role=student], [data-role=admin]) #main-content .dish-photo-wrap {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .dish-photo {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .catalog-dish:hover .dish-photo {
+  transform: scale(1.03) !important;
+}
+
+/* Hộp thoại & popover nổi khối sâu */
+body:is([data-role=student], [data-role=admin]) :is(dialog, .profile-dialog, .account-popover, .notification-panel) {
+  border-radius: 20px !important;
+  border: 1px solid rgba(217, 30, 42, 0.22) !important;
+  box-shadow: 0 24px 60px rgba(36, 20, 21, 0.22), 0 4px 16px rgba(217, 30, 42, 0.08) !important;
 }
 
 /* Ô nhập liệu nền trắng #ffffff, viền đỏ thương hiệu mảnh, đậm hơn khi focus */
