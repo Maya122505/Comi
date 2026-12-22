@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'comi-static-v48';
+const STATIC_CACHE = 'comi-static-v49';
 const API_CACHE = 'comi-api-offline-v1';
 const OFFLINE_API_PREFIXES = ['/api/shopping/', '/api/menus/week', '/api/catalog/dishes/'];
 

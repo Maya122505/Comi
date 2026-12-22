@@ -1399,7 +1399,7 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
 body:is([data-role=student], [data-role=admin]) #main-content :is(
   [class*="badge"], [class*="pill"], [class*="tag"]
 ) {
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
 /* Scannable key-value grid for Profile cards & Show-more button for Zero-Waste */
