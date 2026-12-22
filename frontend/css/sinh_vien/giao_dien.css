@@ -10553,9 +10553,9 @@ body[data-role=student] .topbar #logout-button:hover:not(:disabled) {
 body[data-role=student] .home-guide-banner {
   margin-bottom: 18px;
   padding: 18px 20px;
-  background: linear-gradient(135deg, #cc010a 0%, #fffaf5 70%);
-  border: 1.5px solid var(--line);
-  border-radius: 18px;
+  background: var(--soft-alt);
+  border: 0;
+  border-radius: 14px;
 }
 body[data-role=student] .guide-banner-top {
   display: flex;
@@ -10615,13 +10615,13 @@ body[data-role=student] .guide-step-badge {
 }
 body[data-role=student] .guide-banner-text h3 {
   margin: 0 0 4px;
-  font-size: var(--workspace-text);
-  color: #cc010a;
+  font-size: var(--workspace-group);
+  color: var(--ink);
 }
 body[data-role=student] .guide-banner-text p {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #cc010a;
+  color: var(--muted);
 }
 body[data-role=student] .guide-cta {
   display: inline-flex;
@@ -10644,17 +10644,18 @@ body[data-role=student] .profile-quick-bar {
   border: 1.5px solid var(--line);
 }
 body[data-role=student] .profile-quick-bar.is-highlight {
-  background: linear-gradient(135deg, #cc010a 0%, #fffaf5 75%);
-  border-color: var(--line);
+  background: var(--soft-alt);
+  border: 0;
 }
 body[data-role=student] .profile-quick-text h2 {
   margin: 0 0 4px;
-  font-size: var(--workspace-text);
+  font-size: var(--workspace-group);
+  color: var(--ink);
 }
 body[data-role=student] .profile-quick-text p {
   margin: 0;
   font-size: var(--workspace-secondary);
-  color: #cc010a;
+  color: var(--muted);
 }
 body[data-role=student] .quick-setup-sections {
   display: grid;
@@ -11343,9 +11344,9 @@ body[data-role=student] .home-budget-panel {
   gap: 14px !important;
 }
 body[data-role=student] .home-budget-primary {
-  background: linear-gradient(135deg, var(--soft-alt) 0%, var(--soft-alt) 100%) !important;
-  border: 1px solid var(--soft-alt) !important;
-  border-radius: 16px !important;
+  background: var(--soft-alt) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
   padding: 16px 18px !important;
 }
 body[data-role=student] .home-budget-primary .budget-label {
@@ -11356,24 +11357,24 @@ body[data-role=student] .home-budget-primary .budget-label {
 body[data-role=student] #home-today-cost {
   font-size: var(--workspace-kpi) !important;
   font-weight: 800 !important;
-  color: var(--muted) !important;
+  color: var(--ink) !important;
   letter-spacing: -0.5px;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) {
-  background: linear-gradient(135deg, #fffaf5 0%, #cc010a 100%) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 16px !important;
+  background: var(--soft-alt) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
   padding: 14px 16px !important;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) .budget-label {
   font-size: var(--workspace-secondary)!important;
   font-weight: 650 !important;
-  color: #cc010a !important;
+  color: var(--muted) !important;
 }
 body[data-role=student] .home-budget-item:not(.home-budget-primary) strong {
   font-size: var(--workspace-section) !important;
   font-weight: 800 !important;
-  color: #cc010a !important;
+  color: var(--ink) !important;
 }
 body[data-role=student] .pantry-hero-card {
   display: flex !important;
@@ -11383,8 +11384,8 @@ body[data-role=student] .pantry-hero-card {
   gap: 16px !important;
   padding: 20px !important;
   margin-bottom: 16px !important;
-  background: linear-gradient(135deg, var(--soft-alt) 0%, #fffaf5 100%) !important;
-  border: 1.5px solid var(--soft-alt) !important;
+  background: var(--card) !important;
+  border: 0 !important;
 }
 body[data-role=student] .pantry-hero-badge {
   display: inline-block;
