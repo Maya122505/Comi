@@ -908,3 +908,40 @@ body:is([data-role=student], [data-role=admin]) dialog.pantry-dialog .student-di
   overflow-y: auto;
   max-height: calc(85vh - 70px);
 }
+
+/* ─── Unified Structural Typography (authoritative 5-level scale) ─── */
+body:is([data-role=student], [data-role=admin]) #main-content :is(h1, .page-heading h1) {
+  font-size: var(--workspace-title) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(h2, .card-heading h2) {
+  font-size: var(--workspace-section) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(h3, h4, legend) {
+  font-size: var(--workspace-group) !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(
+  p, li, dt, dd, td, th, label,
+  input:not([type=checkbox], [type=radio]), select, textarea,
+  button:not(.student-dialog-close, .pantry-close, .catalog-page-arrow, .rice-step, .profile-toast-close, .floating-next-close),
+  .auth-primary, .auth-secondary, .soft-link, .auth-copy, .profile-card-body
+) {
+  font-size: var(--workspace-text) !important;
+  line-height: 1.45 !important;
+}
+
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog, .profile-dialog, .notification-panel) :is(
+  small, .eyebrow, .budget-label, .kpi-sub, .field-hint, .admin-state,
+  [class*="badge"], [class*="pill"], [class*="tag"], .pantry-chip, .pantry-quick-chip
+) {
+  font-size: var(--workspace-secondary) !important;
+  line-height: 1.35 !important;
+}
