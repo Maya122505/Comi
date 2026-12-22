@@ -37,7 +37,7 @@ import {
   khoi_dong_nhac_nho,
   mo_hop_thoai_nhac_nho,
 } from './sinh_vien/cai_dat/nhac_nho.js?v=20261222-polish';
-import { khoi_tao_tro_ly_ai } from './sinh_vien/tro_ly_ai/hop_thoai.js?v=20261222-fab-compact';
+import { khoi_tao_tro_ly_ai } from './sinh_vien/tro_ly_ai/hop_thoai.js?v=20261222-chat-intent';
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

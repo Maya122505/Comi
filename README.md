@@ -16,6 +16,7 @@ Comi là ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơ
 - **Lập & Quản lý thực đơn tuần:** Hỗ trợ 2 chế độ (*Lập nhanh* và *Lập theo từng bữa*), cấu hình số món, loại món (không trùng loại trong cùng bữa), cơm kèm, thời gian nấu tối đa, thứ tự ưu tiên (món đề xuất, món yêu thích, nguyên liệu có sẵn), nấu gộp nhiều bữa, ghi nhận ăn ngoài, xem trước/đổi món và điều chỉnh linh hoạt sau khi xác nhận kèm tự động đồng bộ danh sách đi chợ.
 - **Đi chợ & Thống kê chi tiêu:** Tạo nhiều đợt mua từ thực đơn đã xác nhận, lọc trạng thái nguyên liệu (*Cần mua*, *Đã có đủ*, *Đã mua*, *Tất cả*), tính khoản *Dự kiến cần mua thêm*, sao chép nhanh danh sách kèm chia tiền bình quân, ghi nhận thực chi và xem biểu đồ thống kê tuần/tháng.
 - **Kho món ăn, Đề xuất món & Đánh giá:** Tra cứu công thức, đánh dấu món yêu thích, gửi đề xuất món mới (tự động quy đổi về 1 khẩu phần và hỗ trợ dùng riêng ngay khi đủ điều kiện), nhận thông báo kết quả duyệt và gửi đánh giá ứng dụng (1–5 sao).
+- **Trợ lý Chatbox:** Tra cứu món theo nguyên liệu, giá, thời gian nấu và chế độ ăn; hỗ trợ câu hỏi nối tiếp, lịch sử, ghi nhớ, thông tin cá nhân trong Comi và hướng dẫn sử dụng chức năng. Chế độ `local-rag` nhận diện nhiều cách diễn đạt, ưu tiên kết quả có căn cứ và giải thích giới hạn khi câu hỏi mơ hồ hoặc ngoài phạm vi dữ liệu. Chatbox Firestore chạy trực tiếp trên backend FastAPI, không cần khóa API AI; quota Firestore và hosting vẫn áp dụng.
 
 ### Quản trị viên
 - **Quản lý danh mục món ăn & nguyên liệu:** Thêm, chỉnh sửa công thức theo phiên bản (bảo toàn dữ liệu thực đơn đã chốt), ngừng phục vụ/kích hoạt lại, quản lý giá tham chiếu & hệ số quy đổi đơn vị, hỗ trợ xuất/nhập hàng loạt qua tệp CSV.
@@ -58,7 +59,6 @@ Trong Environment của Web Service Render, cấu hình các biến dưới đâ
 | `FIREBASE_PRIVATE_KEY` | Giá trị `private_key` trong file service account JSON, gồm cả BEGIN/END PRIVATE KEY |
 | `COMI_AUTH_SECRET` | Secret ký phiên hiện hành, tối thiểu 32 bytes |
 | `COMI_PREVIEW_SECRET` | Secret ký preview hiện hành, tối thiểu 32 bytes |
-| `GEMINI_API_KEY` | Key Gemini nếu sử dụng phản hồi từ Gemini |
 
 Lưu biến môi trường và triển khai commit mới nhất của nhánh `master`. Kiểm tra `/api/health`, đăng nhập, kho món, hồ sơ, tạo thực đơn và đi chợ trên điện thoại. Sau khi kiểm chứng ứng dụng đọc/ghi Firestore thành công, có thể ngắt kết nối SQL cũ. Giữ bản sao dữ liệu SQL để phục hồi khi cần.
 

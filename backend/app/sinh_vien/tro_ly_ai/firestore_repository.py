@@ -1,7 +1,11 @@
 """Firestore persistence for AI chat history and memories."""
 
 import datetime as dt
+import json
+import re
 from decimal import Decimal, localcontext
+from functools import lru_cache
+from pathlib import Path
 
 from google.cloud import firestore
 from google.cloud.firestore_v1 import FieldFilter
@@ -17,29 +21,196 @@ from backend.app.sinh_vien.tro_ly_ai.dich_vu import (
 )
 
 
+@lru_cache(maxsize=1)
+def _help_topics():
+    path = Path(__file__).resolve().parents[2] / "data" / "assistant_help.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _help_answer(message):
+    query = _chuan_hoa_chuoi(message)
+    help_cues = (
+        "lam sao",
+        "o dau",
+        "huong dan",
+        "the nao",
+        "nhu the nao",
+        "cach",
+        "khong tao duoc",
+    )
+    specific_actions = (
+        "doi mat khau",
+        "quen mat khau",
+        "ma moi",
+        "quet hoa don",
+        "tao phong tro",
+        "gui de xuat",
+        "cam nang",
+        "bao loi",
+    )
+    if not any(_khop_cum_tu(query, cue) for cue in (*help_cues, *specific_actions)):
+        return None
+    matches = [
+        (len(term), topic)
+        for topic in _help_topics()
+        for term in topic["terms"]
+        if _khop_cum_tu(query, _chuan_hoa_chuoi(term))
+    ]
+    if not matches:
+        return None
+    topic = max(matches, key=lambda match: match[0])[1]
+    return {
+        "reply": topic["answer"],
+        "mode": "local-rag",
+        "suggestions": [],
+        "links": [{"label": topic["title"], "href": topic["link"]}],
+        "dishes": [],
+    }
+
+
+def _reply(text, suggestions=(), links=()):
+    return {
+        "reply": text,
+        "mode": "local-rag",
+        "suggestions": list(suggestions),
+        "links": list(links),
+        "dishes": [],
+    }
+
+
+def _normalize_question(message):
+    query = _chuan_hoa_chuoi(message)
+    aliases = {
+        "an mon gi": "an gi",
+        "an cai gi": "an gi",
+        "lam gi an": "nau gi",
+        "chua biet an gi": "an gi",
+        "nen an mon nao": "an gi",
+        "mon de lam": "mon de nau",
+        "mon don gian": "mon de nau",
+        "de che bien": "de nau",
+        "an dam bac": "mon re",
+        "it ton tien": "mon re",
+        "tui tien eo hep": "mon re",
+        "gia binh dan": "mon re",
+        "khau vi chay": "mon chay",
+        "an thuan chay": "mon chay",
+        "con lai nhung gi": "con gi",
+        "tu mat": "tu lanh",
+        "ngan mat": "tu lanh",
+        "tien an con lai": "ngan sach con lai",
+        "tien an con bao nhieu": "ngan sach con bao nhieu",
+        "da tieu bao nhieu": "chi tieu bao nhieu",
+        "da chi bao nhieu": "chi tieu bao nhieu",
+        "lich an": "thuc don",
+        "ke hoach bua an": "thuc don",
+        "nau nhu the nao": "cach nau",
+        "che bien the nao": "cach nau",
+        "lam nhu nao": "cach lam",
+        "lam the nao de nau": "cach nau",
+        "huong dan che bien": "cach nau",
+        "bao nhieu tien mot suat": "gia mon",
+        "mat may phut": "thoi gian nau",
+        "co cach nao khac": "mon khac",
+        "doi mon khac": "mon khac",
+    }
+    for phrase, replacement in sorted(aliases.items(), key=lambda item: -len(item[0])):
+        query = re.sub(rf"\b{re.escape(phrase)}\b", replacement, query)
+    return query
+
+
+def _conversation_reply(query):
+    if query in {"chao", "xin chao", "hello", "hi", "alo", "hey", "chao ban", "chao comi"}:
+        return _reply(
+            "Chào bạn! Hôm nay bạn muốn tìm món ăn, tính chi phí hay xem nguyên liệu đang có?",
+            ["Có gì trong tủ lạnh?", "Gợi ý món dễ nấu", "Ngân sách tuần còn bao nhiêu?"],
+        )
+    if query in {
+        "cam on",
+        "cam on ban",
+        "thanks",
+        "thank you",
+        "ok",
+        "okay",
+        "duoc roi",
+        "hieu roi",
+        "hay qua",
+    }:
+        return _reply(
+            "Rất vui vì đã hỗ trợ bạn. Khi cần tìm món hoặc kiểm tra chi tiêu, cứ đặt câu hỏi nhé."
+        )
+    if query in {
+        "ban la ai",
+        "may la ai",
+        "chatbot la gi",
+        "comi la gi",
+        "ban lam duoc gi",
+        "ban biet gi",
+        "co the hoi gi",
+        "giup duoc gi",
+    }:
+        return _reply(
+            "Mình là trợ lý Comi. Mình có thể tra cứu công thức, gợi ý món theo nguyên liệu và mức giá, xem thực đơn, ngân sách, tủ lạnh và hướng dẫn dùng ứng dụng.",
+            ["Món nào dưới 25k?", "Cách lập thực đơn?", "Tủ lạnh còn gì?"],
+        )
+    return None
+
+
+def _unknown_reply(query):
+    if any(
+        _khop_cum_tu(query, value)
+        for value in (
+            "cach nau",
+            "cach lam",
+            "cong thuc",
+            "huong dan nau",
+            "nau mon",
+            "gia mon",
+            "thoi gian nau",
+        )
+    ):
+        return _reply(
+            "Mình chưa xác định được đúng món trong Kho món Comi. Bạn có thể nhập tên món đầy đủ để mình kiểm tra, hoặc mở Kho món để tìm công thức có sẵn.",
+            links=[{"label": "Mở Kho món", "href": "#/dishes"}],
+        )
+    return _reply(
+        "Mình chưa có đủ thông tin để trả lời chắc chắn câu này. Nếu câu hỏi liên quan đến Comi, hãy cho mình biết bạn đang cần hỗ trợ về món ăn, chi tiêu, tủ lạnh hay một chức năng cụ thể nhé."
+    )
+
+
 class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
     def __init__(self, client):
         super().__init__(client)
 
     def _rows(self, collection, account_id):
-        return [snapshot.to_dict() for snapshot in self.client.collection(collection).where(
-            filter=FieldFilter("maTaiKhoan", "==", account_id)
-        ).stream()]
+        return [
+            snapshot.to_dict()
+            for snapshot in self.client.collection(collection)
+            .where(filter=FieldFilter("maTaiKhoan", "==", account_id))
+            .stream()
+        ]
 
     def _append(self, collection_name, id_field, values):
         collection = self.client.collection(collection_name)
         sequence = self.client.collection("migration_meta").document(collection_name + "_sequence")
         initial = 1
         if not sequence.get().exists:
-            initial = max((row.to_dict().get(id_field, 0) for row in collection.stream()), default=0) + 1
+            initial = (
+                max((row.to_dict().get(id_field, 0) for row in collection.stream()), default=0) + 1
+            )
 
         @firestore.transactional
         def commit(txn):
             snapshot = sequence.get(transaction=txn)
             first = snapshot.to_dict()["next_id"] if snapshot.exists else initial
-            refs = [collection.document(legacy_document_id(first + offset)) for offset in range(len(values))]
+            refs = [
+                collection.document(legacy_document_id(first + offset))
+                for offset in range(len(values))
+            ]
             if any(ref.get(transaction=txn).exists for ref in refs):
-                raise AuthError(409, "AI_SEQUENCE_CONFLICT", "Vui lòng thử lại thao tác lưu hội thoại.")
+                raise AuthError(
+                    409, "AI_SEQUENCE_CONFLICT", "Vui lòng thử lại thao tác lưu hội thoại."
+                )
             for offset, (ref, value) in enumerate(zip(refs, values, strict=True)):
                 txn.set(ref, {id_field: first + offset, **value})
             txn.set(sequence, {"next_id": first + len(values)})
@@ -58,12 +229,19 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         )[-15:]
         return {
             "messages": [
-                {"id": row["maTinNhan"], "role": row["vaiTro"], "content": row["noiDung"],
-                 "mode": row.get("cheDo"), "createdAt": row.get("ngayTao")}
+                {
+                    "id": row["maTinNhan"],
+                    "role": row["vaiTro"],
+                    "content": row["noiDung"],
+                    "mode": row.get("cheDo"),
+                    "createdAt": row.get("ngayTao"),
+                }
                 for row in messages
             ],
-            "memories": [{"maGhiNho": row["maGhiNho"], "noiDung": row["noiDung"]}
-                         for row in reversed(memories)],
+            "memories": [
+                {"maGhiNho": row["maGhiNho"], "noiDung": row["noiDung"]}
+                for row in reversed(memories)
+            ],
             "memoryAvailable": True,
         }
 
@@ -71,9 +249,11 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         rows = self._rows("legacy_LichSuTroLyAI", account_id)
         batch = self.client.batch()
         for row in rows:
-            batch.delete(self.client.collection("legacy_LichSuTroLyAI").document(
-                legacy_document_id(row["maTinNhan"])
-            ))
+            batch.delete(
+                self.client.collection("legacy_LichSuTroLyAI").document(
+                    legacy_document_id(row["maTinNhan"])
+                )
+            )
         batch.commit()
         return {"cleared": True, "memoryAvailable": True}
 
@@ -82,12 +262,18 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         if not value:
             raise AuthError(422, "EMPTY_MEMORY", "Nội dung ghi nhớ không được để trống.")
         value = value[:300]
-        memory_id = self._append("legacy_GhiNhoTroLyAI", "maGhiNho", [{
-            "maTaiKhoan": account_id, "noiDung": value,
-            "ngayTao": DichVuXacThuc.gio_utc().isoformat(),
-        }])
-        return {"memory": {"maGhiNho": memory_id, "noiDung": value},
-                "memoryAvailable": True}
+        memory_id = self._append(
+            "legacy_GhiNhoTroLyAI",
+            "maGhiNho",
+            [
+                {
+                    "maTaiKhoan": account_id,
+                    "noiDung": value,
+                    "ngayTao": DichVuXacThuc.gio_utc().isoformat(),
+                }
+            ],
+        )
+        return {"memory": {"maGhiNho": memory_id, "noiDung": value}, "memoryAvailable": True}
 
     def delete_memory(self, account_id, memory_id):
         ref = self.client.collection("legacy_GhiNhoTroLyAI").document(legacy_document_id(memory_id))
@@ -96,18 +282,34 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         if row is None or row.get("maTaiKhoan") != account_id:
             return {"deleted": False, "memories": [], "memoryAvailable": True}
         ref.delete()
-        return {"deleted": True, "memories": self.history(account_id)["memories"],
-                "memoryAvailable": True}
+        return {
+            "deleted": True,
+            "memories": self.history(account_id)["memories"],
+            "memoryAvailable": True,
+        }
 
     def save_turn(self, account_id, user_content, assistant_content, mode="local"):
         now = DichVuXacThuc.gio_utc().isoformat()
-        self._append("legacy_LichSuTroLyAI", "maTinNhan", [{
-            "maTaiKhoan": account_id, "vaiTro": "user",
-            "noiDung": user_content[:2000], "cheDo": None, "ngayTao": now,
-        }, {
-            "maTaiKhoan": account_id, "vaiTro": "assistant",
-            "noiDung": assistant_content[:2000], "cheDo": mode[:16], "ngayTao": now,
-        }])
+        self._append(
+            "legacy_LichSuTroLyAI",
+            "maTinNhan",
+            [
+                {
+                    "maTaiKhoan": account_id,
+                    "vaiTro": "user",
+                    "noiDung": user_content[:2000],
+                    "cheDo": None,
+                    "ngayTao": now,
+                },
+                {
+                    "maTaiKhoan": account_id,
+                    "vaiTro": "assistant",
+                    "noiDung": assistant_content[:2000],
+                    "cheDo": mode[:16],
+                    "ngayTao": now,
+                },
+            ],
+        )
 
     def gemini_context(self, account_id):
         from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRepository
@@ -328,12 +530,39 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         from backend.app.sinh_vien.thuc_don.dich_vu import DichVuThucDon
         from backend.app.sinh_vien.thuc_don.firestore_repository import FirestoreMenuRepository
 
+        help_answer = _help_answer(message)
+        if help_answer:
+            return help_answer, {}, False
+
         service = DichVuTroLyAI(None)
 
         def mentions(text, phrases):
             return any(_khop_cum_tu(text, phrase) for phrase in phrases)
 
-        original = _chuan_hoa_chuoi(message)
+        original = _normalize_question(message)
+        conversation = _conversation_reply(original)
+        if conversation:
+            return conversation, {}, False
+        if mentions(
+            original,
+            (
+                "tai sao",
+                "vi sao",
+                "giai thich",
+                "so sanh",
+                "co tot khong",
+                "co hai khong",
+                "co an duoc khong",
+                "co nguy hiem khong",
+            ),
+        ):
+            return (
+                _reply(
+                    "Mình chưa có căn cứ để giải thích hoặc đánh giá chắc chắn câu hỏi này từ dữ liệu Comi. Bạn có thể hỏi về thông tin công thức hoặc một chức năng cụ thể trong ứng dụng."
+                ),
+                {},
+                False,
+            )
         previous_user = next(
             (turn["content"] for turn in reversed(history) if turn.get("role") == "user"), ""
         )
@@ -355,19 +584,7 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
             query += " rẻ nhất"
         if mentions(original, ("nhanh hon",)):
             query += " nấu nhanh"
-        normalized = _chuan_hoa_chuoi(query)
-        profile = FirestoreProfileRepository(self.client).read(account_id)
-        pantry = FirestorePantryRepository(self.client).list(account_id)
-        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
-        start = DichVuThucDon.dau_tuan(today)
-        context = {
-            "hoTen": name,
-            "homNay": today.isoformat(),
-            "dauTuan": start.isoformat(),
-            "hoSo": profile,
-            "tuLanh": pantry,
-            "ghiNho": memories,
-        }
+        normalized = _normalize_question(query)
         health = mentions(
             normalized,
             (
@@ -376,7 +593,8 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
                 "uong nuoc",
                 "bao nhieu ly",
                 "huy hieu",
-                "chuoi",
+                "chuoi ngay",
+                "chuoi nau an",
                 "thanh tich",
             ),
         )
@@ -385,10 +603,8 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
             (
                 "ngan sach",
                 "chi tieu",
-                "con bao nhieu",
                 "tien an",
-                "het bao nhieu",
-                "tiet kiem",
+                "tiet kiem tien an",
                 "thong ke",
                 "di cho",
                 "mua sam",
@@ -409,7 +625,7 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         dish_intent = mentions(
             normalized,
             (
-                "goi y",
+                "goi y mon",
                 "nau gi",
                 "an gi",
                 "mon nao",
@@ -427,12 +643,20 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
                 "yeu thich",
                 "nau duoc",
                 "mon re",
+                "mon de nau",
+                "mon nhanh",
+                "mon gia",
+                "mon duoi",
+                "mon trong",
+                "mon tiet kiem",
+                "gia mon",
+                "thoi gian nau",
             ),
         )
         recommendation = mentions(
             original,
             (
-                "goi y",
+                "goi y mon",
                 "nau gi",
                 "an gi",
                 "mon nao",
@@ -445,8 +669,76 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
                 "mon re",
                 "mon nhanh",
                 "mon phu hop",
+                "mon de nau",
+                "mon gia",
+                "mon duoi",
+                "mon trong",
+                "mon tiet kiem",
+                "mon nao ngon",
+                "an uong the nao",
             ),
         )
+        planned_menu_question = menu and mentions(
+            original,
+            (
+                "thuc don hom nay",
+                "hom nay thuc don",
+                "thuc don tuan",
+                "da len lich",
+                "da lap thuc don",
+                "trong thuc don",
+                "lich an hom nay",
+                "lich an tuan",
+            ),
+        )
+        if planned_menu_question:
+            recommendation = False
+        if len(original.split()) > 3 and not any(
+            (
+                dish_intent,
+                recommendation,
+                alternate,
+                followup,
+                finance,
+                menu,
+                health,
+                profile_question,
+                memory_question,
+            )
+        ):
+            return _unknown_reply(original), {}, False
+        if recommendation and mentions(
+            original,
+            (
+                "khong an",
+                "khong dung",
+                "khong co",
+                "khong can",
+                "khong muon",
+                "tru mon",
+                "ngoai mon",
+            ),
+        ):
+            return (
+                _reply(
+                    "Mình cần biết chính xác nguyên liệu hoặc dụng cụ bạn muốn loại trừ để tránh gợi ý sai. Bạn có thể cập nhật nguyên liệu cần tránh và dụng cụ đang có trong Hồ sơ, sau đó hỏi lại món phù hợp nhé.",
+                    links=[{"label": "Cấu hình Hồ sơ", "href": "#/profile"}],
+                ),
+                {},
+                False,
+            )
+        profile = FirestoreProfileRepository(self.client).read(account_id)
+        pantry = FirestorePantryRepository(self.client).list(account_id)
+        today = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
+        start = DichVuThucDon.dau_tuan(today)
+        context = {
+            "hoTen": name,
+            "homNay": today.isoformat(),
+            "dauTuan": start.isoformat(),
+            "hoSo": profile,
+            "tuLanh": pantry,
+            "ghiNho": memories,
+        }
         if health and not dish_intent:
             reply, suggestions = self.local_answer(account_id, query)
             return (
@@ -484,7 +776,7 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         )
         if menu or shopping:
             context["thucDonTuan"] = FirestoreMenuRepository(self.client).week(account_id, start)
-        if finance or menu or profile_question or memory_question:
+        if finance or menu or profile_question or memory_question or health:
             ordinary = not dish_intent and not alternate
         else:
             ordinary = False
@@ -492,7 +784,18 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         catalog = []
         previous_dishes = []
         if not ordinary:
-            candidates, catalog = self._catalog_candidates(account_id, profile, pantry)
+            try:
+                candidates, catalog = self._catalog_candidates(account_id, profile, pantry)
+            except AuthError as error:
+                if error.code != "CATALOG_UNAVAILABLE":
+                    raise
+                return (
+                    _reply(
+                        "Kho món đang tạm thời không truy cập được. Bạn hãy thử tra cứu lại sau ít phút nhé."
+                    ),
+                    context,
+                    False,
+                )
             if alternate and previous_reply:
                 previous_normalized = _chuan_hoa_chuoi(previous_reply)
                 previous_dishes = [
@@ -534,7 +837,16 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
                 )
                 filters["coLoc"] = True
         recipe_request = mentions(
-            normalized, ("cach nau", "cong thuc", "cach lam", "huong dan nau", "nau mon")
+            normalized,
+            (
+                "cach nau",
+                "cong thuc",
+                "cach lam",
+                "huong dan nau",
+                "nau mon",
+                "gia mon",
+                "thoi gian nau",
+            ),
         )
         if (
             followup
@@ -566,32 +878,29 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
             and (recipe_request or len(normalized.split()) <= 6)
             and not alternate
         ):
-            matched = service._tim_mon_theo_cau_hoi(query, candidates)
+            exact = [row for row in candidates if _khop_cum_tu(normalized, row["tenChuan"])]
+            matched = max(exact, key=lambda row: len(row["tenChuan"]), default=None)
+            if not matched and not recipe_request and len(normalized.split()) <= 3:
+                matched = service._tim_mon_theo_cau_hoi(normalized, candidates)
             if matched and (recipe_request or _khop_cum_tu(normalized, matched["tenChuan"])):
                 context["congThucKhop"] = matched["congThuc"]
         if (
             recommendation or not (finance or menu or profile_question or memory_question)
         ) and not context.get("congThucKhop"):
             context["ragNguyenLieu"] = self._match_ingredients(query, candidates, catalog)
-        general_explanation = mentions(
-            original, ("tai sao", "vi sao", "giai thich", "so sanh")
-        ) and not (dish_intent or finance or menu or profile_question or memory_question)
-        if general_explanation:
-            context.pop("ragNguyenLieu", None)
-            response = {
-                "reply": "Mình chưa có căn cứ để giải thích chắc chắn câu này bằng dữ liệu Comi. Nếu bạn muốn hỏi cách chế biến hoặc bảo quản một nguyên liệu cụ thể, hãy nói rõ tên nguyên liệu nhé.",
-                "suggestions": [],
-                "links": [],
-                "dishes": [],
-            }
-            known = False
-        elif memory_question:
+        if memory_question:
             response = service._tra_loi_ghi_nho(context)
+            known = True
+        elif planned_menu_question:
+            response = service._tra_loi_thuc_don(context)
             known = True
         elif context.get("congThucKhop") and recipe_request:
             response = service._tra_loi_cong_thuc(context["congThucKhop"])
             known = True
-        elif filters["coLoc"] and (dish_intent or not ordinary):
+        elif recipe_request and not recommendation:
+            response = _unknown_reply(original)
+            known = False
+        elif filters["coLoc"] and (dish_intent or alternate):
             rag = context.get("ragNguyenLieu") or {}
             filtered = rag.get("monKhop") if rag.get("nguyenLieuTimThay") else candidates
             response = service._tra_loi_goi_y_mon(
@@ -605,22 +914,41 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         elif mentions(original, ("tu lanh", "kho nguyen lieu")) and not context.get(
             "ragNguyenLieu"
         ):
-            response = self.recipe_or_pantry_answer(account_id, message) or service.tra_loi_noi_bo(
-                query, context
-            )
+            if recommendation:
+                response = self.recipe_or_pantry_answer(
+                    account_id, normalized
+                ) or service._tra_loi_tu_lanh(context)
+            else:
+                names = [item.get("tenNguyenLieu") for item in pantry if item.get("tenNguyenLieu")]
+                text = (
+                    f"Tủ lạnh của bạn có {len(names)} nguyên liệu: {', '.join(names[:20])}."
+                    if names
+                    else "Tủ lạnh của bạn hiện chưa ghi nhận nguyên liệu nào."
+                )
+                response = _reply(
+                    text,
+                    ["Tủ lạnh nấu được món gì?"],
+                    [{"label": "Mở Tủ lạnh", "href": "#/pantry"}],
+                )
             known = True
         elif recommendation:
             rag = context.get("ragNguyenLieu") or {}
-            response = (
-                service._tra_loi_theo_nguyen_lieu(rag)
-                if rag.get("nguyenLieuTimThay")
-                else service._tra_loi_goi_y_mon(context, bo_loc=filters)
+            has_named_ingredient = mentions(
+                original, ("nau voi", "nau cung", "lam voi", "co nguyen lieu", "voi nguyen lieu")
             )
+            if rag.get("nguyenLieuTimThay"):
+                response = service._tra_loi_theo_nguyen_lieu(rag)
+            elif has_named_ingredient:
+                response = _reply(
+                    "Mình chưa nhận diện được nguyên liệu bạn muốn dùng. Hãy nhập tên nguyên liệu cụ thể để mình tìm món phù hợp trong Kho món."
+                )
+            else:
+                response = service._tra_loi_goi_y_mon(context, bo_loc=filters)
             known = True
         elif context.get("congThucKhop"):
             response = service._tra_loi_cong_thuc(context["congThucKhop"])
             known = True
-        elif context.get("ragNguyenLieu"):
+        elif context.get("ragNguyenLieu") and (dish_intent or len(original.split()) <= 3):
             response = service._tra_loi_theo_nguyen_lieu(context["ragNguyenLieu"])
             known = True
         elif shopping:
@@ -638,20 +966,11 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
             response = service._tra_loi_ho_so(context)
             known = True
         elif dish_intent:
-            response = service._tra_loi_goi_y_mon(context, bo_loc=filters)
-            known = True
+            response = _unknown_reply(original)
+            known = False
         else:
             known = False
-            response = {
-                "reply": "Mình chưa có đủ dữ liệu để trả lời chắc chắn câu này. Bạn có thể nói rõ món, nguyên liệu hoặc vấn đề bữa ăn bạn muốn hỏi để mình tra cứu trong Comi nhé.",
-                "suggestions": [
-                    "Nấu món gì với trứng và cà chua?",
-                    "Món chay dưới 25k",
-                    "Tuần này mình còn bao nhiêu tiền ăn?",
-                ],
-                "links": [],
-                "dishes": [],
-            }
+            response = _unknown_reply(original)
         response["mode"] = "local-rag"
         wants_gemini = (
             not known
@@ -669,18 +988,37 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         from backend.app.sinh_vien.kho_nguyen_lieu.firestore_repository import (
             FirestorePantryRepository,
         )
+
         pantry = FirestorePantryRepository(self.client)
         text = message.lower()
         if "ngân sách" in text or "ngan sach" in text:
             from backend.app.sinh_vien.ho_so.firestore_repository import FirestoreProfileRepository
+
             profile = FirestoreProfileRepository(self.client).read(account_id)
             budget = profile.get("nganSachTuan")
-            reply = f"Ngân sách tuần hiện tại của bạn là {budget}đ." if budget else "Bạn chưa thiết lập ngân sách tuần trong Hồ sơ."
+            reply = (
+                f"Ngân sách tuần hiện tại của bạn là {budget}đ."
+                if budget
+                else "Bạn chưa thiết lập ngân sách tuần trong Hồ sơ."
+            )
             return reply, ["Mở Cấu hình", "Xem thống kê"]
-        if any(key in text for key in ("sức khỏe", "suc khoe", "cân nặng", "can nang", "uống nước", "uong nuoc", "bao nhiêu ly", "bao nhieu ly")):
+        if any(
+            key in text
+            for key in (
+                "sức khỏe",
+                "suc khoe",
+                "cân nặng",
+                "can nang",
+                "uống nước",
+                "uong nuoc",
+                "bao nhiêu ly",
+                "bao nhieu ly",
+            )
+        ):
             from backend.app.sinh_vien.thong_ke.firestore_repository import (
                 FirestoreStatisticsRepository,
             )
+
             health = FirestoreStatisticsRepository(self.client).health(account_id)
             weight = health.get("latestWeight")
             water = health.get("todayWater", 0)
@@ -689,10 +1027,17 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
                 reply += f"; cân nặng gần nhất {weight}kg"
             reply += "."
             return reply, ["Mở theo dõi sức khỏe", "Mở Cấu hình"]
-        if "huy hiệu" in text or "huy hieu" in text or "chuỗi" in text or "chuoi" in text or "thành tích" in text:
+        if (
+            "huy hiệu" in text
+            or "huy hieu" in text
+            or "chuỗi" in text
+            or "chuoi" in text
+            or "thành tích" in text
+        ):
             from backend.app.sinh_vien.thong_ke.firestore_repository import (
                 FirestoreStatisticsRepository,
             )
+
             result = FirestoreStatisticsRepository(self.client).gamification(account_id)
             unlocked = [item["title"] for item in result.get("badges", []) if item.get("unlocked")]
             reply = f"Bạn đang có chuỗi {result.get('streakDays', 0)} ngày và đã nấu {result.get('cookedMealsTotal', 0)} bữa."
@@ -702,23 +1047,38 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
         if "ghi nhớ" in text or "ghi nho" in text or "nhớ gì" in text or "nho gi" in text:
             memories = self.history(account_id).get("memories", [])
             if memories:
-                reply = "Mình đang ghi nhớ: " + "; ".join(item["noiDung"] for item in memories[:8]) + "."
+                reply = (
+                    "Mình đang ghi nhớ: "
+                    + "; ".join(item["noiDung"] for item in memories[:8])
+                    + "."
+                )
             else:
                 reply = "Hiện mình chưa có ghi nhớ nào về bạn."
             return reply, ["Ghi nhớ điều mới", "Gợi ý món"]
         if "thực đơn" in text or "thuc don" in text or "tuần này" in text or "tuan nay" in text:
             from backend.app.sinh_vien.thuc_don.dich_vu import DichVuThucDon
             from backend.app.sinh_vien.thuc_don.firestore_repository import FirestoreMenuRepository
+
             week = FirestoreMenuRepository(self.client).week(account_id, DichVuThucDon.dau_tuan())
             meals = [meal for day in week.get("days", []) for meal in day.get("meals", [])]
-            dishes = [dish.get("tenMon") for meal in meals for dish in meal.get("dishes", []) if dish.get("tenMon")]
-            reply = "Tuần này chưa có thực đơn được xác nhận." if not dishes else "Thực đơn tuần này có: " + ", ".join(dishes[:8]) + "."
+            dishes = [
+                dish.get("tenMon")
+                for meal in meals
+                for dish in meal.get("dishes", [])
+                if dish.get("tenMon")
+            ]
+            reply = (
+                "Tuần này chưa có thực đơn được xác nhận."
+                if not dishes
+                else "Thực đơn tuần này có: " + ", ".join(dishes[:8]) + "."
+            )
             return reply, ["Mở thực đơn tuần", "Lập thực đơn"]
         if "thống kê" in text or "thong ke" in text or "chi tiêu" in text or "chi tieu" in text:
             from backend.app.sinh_vien.thong_ke.firestore_repository import (
                 FirestoreStatisticsRepository,
             )
             from backend.app.sinh_vien.thuc_don.dich_vu import DichVuThucDon
+
             if "tháng" in text or "thang" in text:
                 month_result = FirestoreStatisticsRepository(self.client).month(account_id)
                 total = month_result.get("tongThucChi") or "0"
@@ -740,10 +1100,19 @@ class FirestoreAiRepository(KhoDuLieuFirestoreCoSo):
             return reply, ["Gợi ý món từ tủ lạnh", "Mở Tủ lạnh"]
         if any(key in text for key in ("gợi ý", "goi y", "nấu gì", "an gi", "ăn gì")):
             result = pantry.suggestions(account_id)
-            names = [item.get("tenMon") for item in result.get("readyNow", []) if item.get("tenMon")]
-            reply = ("Bạn có thể nấu ngay: " + ", ".join(names[:5]) + ".") if names else "Chưa có món nào đủ nguyên liệu trong tủ lạnh; hãy thêm nguyên liệu hoặc xem món thiếu ít nguyên liệu."
+            names = [
+                item.get("tenMon") for item in result.get("readyNow", []) if item.get("tenMon")
+            ]
+            reply = (
+                ("Bạn có thể nấu ngay: " + ", ".join(names[:5]) + ".")
+                if names
+                else "Chưa có món nào đủ nguyên liệu trong tủ lạnh; hãy thêm nguyên liệu hoặc xem món thiếu ít nguyên liệu."
+            )
             return reply, ["Mở Tủ lạnh", "Lập thực đơn"]
-        return "Mình đang dùng dữ liệu Firebase hiện có. Bạn có thể hỏi về tủ lạnh hoặc yêu cầu gợi ý món để mình tra cứu.", ["Gợi ý món từ tủ lạnh", "Mở Tủ lạnh"]
+        return (
+            "Mình đang dùng dữ liệu Firebase hiện có. Bạn có thể hỏi về tủ lạnh hoặc yêu cầu gợi ý món để mình tra cứu.",
+            ["Gợi ý món từ tủ lạnh", "Mở Tủ lạnh"],
+        )
 
     def recipe_or_pantry_answer(self, account_id, message):
         """Return grounded recipe details and current pantry suggestions, including UI cards."""

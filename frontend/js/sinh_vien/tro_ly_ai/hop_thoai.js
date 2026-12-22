@@ -719,9 +719,7 @@ class HopThoaiTroLyAI {
         dishes: Array.isArray(ket_qua.dishes) ? ket_qua.dishes : [],
         time: gio_hien_tai(),
       });
-      if (Array.isArray(ket_qua.suggestions) && ket_qua.suggestions.length) {
-        this.goiYHienTai = ket_qua.suggestions;
-      }
+      this.goiYHienTai = Array.isArray(ket_qua.suggestions) ? ket_qua.suggestions : [];
       if (Array.isArray(ket_qua.memories)) {
         this.cacGhiNho = ket_qua.memories;
       }

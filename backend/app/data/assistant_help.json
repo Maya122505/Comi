@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Cấu hình hồ sơ ăn uống",
+    "terms": ["thiết lập hồ sơ", "cấu hình hồ sơ", "đổi ngân sách", "đặt ngân sách", "thêm dụng cụ", "thay đổi chế độ ăn", "thêm dị ứng", "đổi số người"],
+    "answer": "Vào Hồ sơ và chọn Bắt đầu hoặc Chỉnh sửa. Bạn có thể cập nhật ngân sách tuần, số người ăn, dụng cụ nấu, chế độ ăn và nguyên liệu cần tránh. Sau khi lưu, Comi sẽ dùng các thiết lập mới cho lần lập thực đơn tiếp theo.",
+    "link": "#/profile"
+  },
+  {
+    "title": "Lập thực đơn tuần",
+    "terms": ["tạo thực đơn", "lập thực đơn", "không tạo được thực đơn", "xem trước thực đơn", "tạo kế hoạch ăn", "đổi món trong thực đơn", "không tìm được món"],
+    "answer": "Trước tiên hãy hoàn thiện ngân sách, chế độ ăn và dụng cụ trong Hồ sơ. Mở Thực đơn, chọn Lập thực đơn rồi chọn cách lập nhanh hoặc theo từng bữa. Bạn có thể xem trước và đổi món trước khi xác nhận. Nếu không tìm được phương án, hãy kiểm tra ngân sách, loại món, dụng cụ và nguyên liệu cần tránh; Comi sẽ không tự nới các điều kiện đó.",
+    "link": "#/menu"
+  },
+  {
+    "title": "Tủ lạnh và nguyên liệu sẵn có",
+    "terms": ["thêm vào tủ lạnh", "thêm nguyên liệu vào kho", "xóa nguyên liệu trong tủ lạnh", "hạn sử dụng trong tủ lạnh", "đánh dấu hết nguyên liệu", "cập nhật tồn kho"],
+    "answer": "Mở Tủ lạnh để tìm và thêm nguyên liệu có sẵn. Bạn có thể nhập lượng, đơn vị và hạn sử dụng nếu biết. Khi đánh dấu đã nấu, Comi hỗ trợ cập nhật nguyên liệu trong tủ lạnh. Mục gợi ý tủ lạnh ưu tiên các món có nguyên liệu chính đã có.",
+    "link": "#/pantry"
+  },
+  {
+    "title": "Đi chợ và thanh toán",
+    "terms": ["tạo chuyến đi chợ", "tạo đợt mua", "danh sách đi chợ", "đánh dấu đã có đủ", "ghi thực chi", "ghi nhận tổng tiền", "quét hóa đơn", "bóc tách hóa đơn", "ảnh hóa đơn", "chia danh sách đi chợ"],
+    "answer": "Sau khi chốt thực đơn, vào Đi chợ và tạo chuyến mua cho các bữa cần mua. Đánh dấu nguyên liệu đã có đủ hoặc đã mua. Khi mua xong, chọn Ghi nhận tổng tiền; bạn có thể nhập tay, đính kèm ảnh hóa đơn hoặc bóc tách văn bản. Kiểm tra kết quả nháp trước khi lưu thực chi vào Thống kê.",
+    "link": "#/shopping"
+  },
+  {
+    "title": "Giá nguyên liệu cá nhân",
+    "terms": ["giá cá nhân", "tùy chỉnh giá", "giá chợ", "khôi phục giá", "gửi báo giá", "đổi mặt bằng giá"],
+    "answer": "Vào Hồ sơ, mở Giá nguyên liệu cá nhân và chọn Tùy chỉnh giá. Tại đây bạn có thể đặt đơn giá riêng theo đơn vị tính giá, chọn hệ số giá khu vực hoặc khôi phục giá hệ thống. Giá mới được dùng cho dự toán tiếp theo.",
+    "link": "#/profile"
+  },
+  {
+    "title": "Kho món và đề xuất công thức",
+    "terms": ["đề xuất món mới", "gửi đề xuất", "món riêng", "duyệt đề xuất", "công khai món", "xem công thức", "tìm món trong kho", "lưu yêu thích", "bỏ yêu thích"],
+    "answer": "Mở Kho món để tìm công thức, xem nguyên liệu, dụng cụ và các bước nấu. Bạn có thể lưu món yêu thích hoặc gửi công thức mới. Đề xuất đủ dữ liệu hợp lệ có thể dùng riêng; sau khi quản trị viên duyệt, món mới được công khai. Kết quả duyệt được thông báo cho bạn.",
+    "link": "#/dishes"
+  },
+  {
+    "title": "Phòng trọ và chi phí chung",
+    "terms": ["tạo phòng trọ", "mã mời", "tham gia phòng", "rời phòng", "chia tiền phòng", "chia tiền bạn cùng phòng", "chi tiêu chung", "chia tiền điện", "đi chợ chung", "quyết toán phòng"],
+    "answer": "Vào Thêm → Cài đặt → Phòng trọ. Bạn có thể tạo phòng hoặc tham gia bằng mã mời. Thành viên ghi các khoản chi chung để Comi tính quyết toán; trưởng phòng chia sẻ thực đơn và chuyến đi chợ đang hoạt động. Kiểm tra khoản chi còn liên quan trước khi rời phòng.",
+    "link": "#/room"
+  },
+  {
+    "title": "Thống kê chi tiêu",
+    "terms": ["xem thống kê", "xem chi tiêu tháng", "chi tiêu sinh hoạt", "xem thực chi", "thành tích tự nấu", "tải wrapped", "huy hiệu"],
+    "answer": "Mở Thống kê để xem chi tiêu theo tuần hoặc tháng. Khoản thực chi được cập nhật từ Đi chợ và các khoản ăn ngoài đã ghi nhận. Bạn cũng có thể xem sổ chi tiêu sinh hoạt và thành tích tự nấu.",
+    "link": "#/statistics"
+  },
+  {
+    "title": "Nhắc nhở và lịch",
+    "terms": ["bật nhắc nhở", "tắt nhắc nhở", "nhắc giờ nấu", "nhắc đi chợ", "lịch nhắc", "lịch ics", "cảnh báo ngân sách"],
+    "answer": "Vào Thêm → Cài đặt → Nhắc nhở & Lịch (.ics) để thiết lập nhắc giờ đi chợ, nấu ăn và cảnh báo ngân sách. Bạn có thể xem các lựa chọn lịch tại màn hình này.",
+    "link": "#/settings"
+  },
+  {
+    "title": "Đổi mật khẩu",
+    "terms": ["đổi mật khẩu", "thay mật khẩu", "đặt lại mật khẩu", "quên mật khẩu", "đổi password"],
+    "answer": "Khi còn đăng nhập, vào Cài đặt và chọn Đổi mật khẩu, hoặc mở menu tài khoản ở đầu trang. Nếu quên mật khẩu và không đăng nhập được, hãy liên hệ quản trị viên Comi để được hỗ trợ cấp lại.",
+    "link": "#/settings"
+  },
+  {
+    "title": "Góp ý và đánh giá",
+    "terms": ["gửi góp ý", "đánh giá ứng dụng", "báo lỗi", "liên hệ quản trị viên", "góp ý comi"],
+    "answer": "Vào Cài đặt → Góp ý & Đánh giá. Chọn số sao và viết nội dung về vấn đề gặp phải, sau đó lưu. Quản trị viên có thể xem đánh giá ứng dụng để xử lý phản hồi.",
+    "link": "#/feedback"
+  },
+  {
+    "title": "Cẩm nang đi chợ và mẹo bếp",
+    "terms": ["cẩm nang", "mẹo bếp", "bảo quản thực phẩm", "bảo quản rau", "chọn rau", "chọn thịt", "chọn cá tươi", "sơ chế thực phẩm", "mẹo nấu phòng trọ"],
+    "answer": "Comi có mục Cẩm nang đi chợ & Mẹo bếp với các nhóm chọn thực phẩm, bảo quản, sơ chế và nấu ăn trong phòng trọ. Bạn có thể mở Cẩm nang và tìm theo tên thực phẩm hoặc kỹ thuật đang cần.",
+    "link": "#/guide"
+  }
+]

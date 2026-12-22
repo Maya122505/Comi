@@ -122,24 +122,11 @@ def chat(body: AiChatBody, request: Request, response: Response):
             }
         repo = FirestoreAiRepository(repository.client)
         account_id = session["maTaiKhoan"]
-        settings = request.app.state.settings
         saved_history = repo.history(account_id)
         history = [turn.model_dump() for turn in body.history] or saved_history["messages"][-8:]
-        answer, context, wants_gemini = repo.prepare_answer(
+        answer, _, _ = repo.prepare_answer(
             account_id, body.message, history, saved_history["memories"], session.get("hoTen", "")
         )
-        if settings.gemini_api_key and wants_gemini:
-            context["ketQuaTraCuu"] = answer["reply"]
-            gemini_reply = DichVuTroLyAI(None)._goi_gemini(
-                body.message,
-                history,
-                context,
-                api_key=settings.gemini_api_key,
-                model=settings.gemini_model,
-            )
-            if gemini_reply:
-                answer["reply"] = gemini_reply
-                answer["mode"] = "gemini"
         repo.save_turn(account_id, body.message, answer["reply"], answer["mode"])
         answer.setdefault("dishes", [])
         response.headers["Cache-Control"] = "no-store"
