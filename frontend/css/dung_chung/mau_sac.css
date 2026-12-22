@@ -1914,3 +1914,52 @@ body[data-role=student] #main-content :is(
 ) {
   max-width: 100% !important;
 }
+
+/* 18. Đồng bộ Popup AI Chat (.ai-chat-panel) */
+body[data-role=student] .ai-chat-panel {
+  background: #ffffff !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-head {
+  background: var(--primary) !important;
+  padding: 14px 18px !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-head h2 {
+  font-size: var(--workspace-group) !important;
+  color: #ffffff !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-mode-badge {
+  font-size: var(--workspace-secondary) !important;
+}
+body[data-role=student] .ai-chat-panel :is(.ai-chat-head-btn, .ai-chat-close-btn, .ai-chat-memory-del, .ai-chat-send, .ai-chat-quick button) {
+  border-radius: 999px !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-quick button {
+  background: #ffffff !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(224, 27, 36, 0.28) !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-memory-bar {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.12) !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-memory-list li {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-memory-list li:last-child {
+  border-bottom: 0 !important;
+}
+body[data-role=student] .ai-chat-panel :is(.ai-chat-input, .ai-chat-memory-input) {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.26) !important;
+  border-radius: 12px !important;
+}
+body[data-role=student] .ai-chat-panel .ai-chat-dish-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.16) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
