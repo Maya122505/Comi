@@ -7,9 +7,9 @@
   --workspace-secondary: 0.78125rem;/* 12.5px: chú thích, badge */
   --workspace-kpi: 1.25rem;        /* 20px: tổng tiền chính */
   --workspace-kpi-sub: 1.0625rem;  /* 17px: số tiền phụ */
-  --primary: #d91e2a;
-  --primary-hover: #b9141f;
-  --primary-dark: #8e0b14;
+  --primary: #e01b24;
+  --primary-hover: #c4141c;
+  --primary-dark: #990d14;
   --accent: #d97706;
   --lime: #15803d;
   --success: #15803d;
@@ -23,9 +23,9 @@
   --green-dark: #15803d;
   --page: #ffffff;
   --nav-surface: #ffffff;
-  --card: #fffdfc;
-  --soft: #faf2f1;
-  --soft-border: rgba(217, 30, 42, 0.3);
+  --card: #ffffff;
+  --soft: #f6f2f1;
+  --soft-border: rgba(224, 27, 36, 0.22);
   --ink: #241415;
   --muted: #6e5658;
   --line: rgba(217, 30, 42, 0.24);
@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .icon { width: 24px; height: 24px; flex: 0 0 auto; }
 .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px; background: var(--card); border-radius: 10px; }
 .skip-link:focus { top: 8px; }
-.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--primary) !important; border-bottom: 0 !important; box-shadow: 0 4px 20px rgba(217, 30, 42, 0.22) !important; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--primary) !important; border-bottom: 0 !important; border-radius: 0 0 20px 20px; box-shadow: 0 8px 24px rgba(224, 27, 36, 0.2) !important; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fffaf5; flex-shrink: 0; text-decoration: none; }
 .brand img { width: 42px; height: 42px; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12)); }
 .brand strong { display: block; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 28px; letter-spacing: -0.3px; line-height: 1; font-weight: 800; color: #fffaf5; }
@@ -70,7 +70,7 @@ body:is([data-role=student], [data-role=admin]) .topbar .brand strong {
 body:is([data-role=student], [data-role=admin]) .brand small { display: none; }
 .preview-badge { font-size: var(--workspace-text); font-weight: 700; color: #fffaf5; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35); padding: 5px 12px; border-radius: 20px; white-space: nowrap; }
 body[data-role=admin] .preview-badge { display: none; }
-.main-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); min-height: var(--nav-height); background: var(--nav-surface) !important; border-top: 1px solid rgba(217, 30, 42, 0.14) !important; box-shadow: 0 -6px 24px rgba(36, 20, 21, 0.08) !important; }
+.main-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); min-height: var(--nav-height); background: var(--nav-surface) !important; border-top: 1px solid rgba(224, 27, 36, 0.12) !important; border-radius: 22px 22px 0 0; box-shadow: 0 -8px 28px rgba(20, 10, 10, 0.08) !important; }
 .main-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1 1 0; max-width: 112px; min-width: 0; min-height: 54px; padding: 4px 2px; border-radius: 14px; color: var(--muted); font-size: var(--workspace-secondary); font-weight: 650; white-space: nowrap; transition: background .15s, color .15s; }
 .main-nav a:hover { background: var(--page); color: var(--primary); }
 .main-nav a[aria-current="page"] { background: var(--soft); color: var(--primary); }
