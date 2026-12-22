@@ -15694,35 +15694,33 @@ body[data-role=student] .ai-chat-panel {
 body[data-role=student] .ai-chat-fab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 50px;
-  padding: 0 18px 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(78, 7, 12, 0.35);
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(78, 7, 12, 0.2);
   background: var(--primary);
   color: #fffaf5;
-  font-size: var(--workspace-secondary, 15px);
-  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(78, 7, 12, 0.28);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  box-shadow: 0 4px 12px rgba(43, 33, 27, 0.16);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 body[data-role=student] .ai-chat-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(78, 7, 12, 0.34);
+  box-shadow: 0 6px 16px rgba(43, 33, 27, 0.22);
   background: var(--primary-hover);
 }
 body[data-role=student] .ai-chat-fab-icon {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 250, 245, 0.2);
+  width: auto;
+  height: auto;
+  background: transparent;
 }
 body[data-role=student] .ai-chat-fab .icon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
 }
 body[data-role=student] .ai-chat-panel {

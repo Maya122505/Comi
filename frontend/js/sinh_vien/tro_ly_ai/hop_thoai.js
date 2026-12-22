@@ -196,9 +196,10 @@ class HopThoaiTroLyAI {
     nutMo.type = 'button';
     nutMo.className = 'ai-chat-fab';
     nutMo.setAttribute('aria-label', 'Mở Trợ lý AI Comi');
+    nutMo.title = 'Trợ lý AI';
     nutMo.setAttribute('aria-expanded', 'false');
     nutMo.setAttribute('aria-controls', 'comi-ai-panel');
-    nutMo.innerHTML = `<span class="ai-chat-fab-icon">${bieu_tuong('message')}</span><span>Trợ lý AI</span>`;
+    nutMo.innerHTML = `<span class="ai-chat-fab-icon">${bieu_tuong('message')}</span>`;
 
     const khung = document.createElement('section');
     khung.id = 'comi-ai-panel';
