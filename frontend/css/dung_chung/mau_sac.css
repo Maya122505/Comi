@@ -814,11 +814,11 @@ body:is([data-role=student], [data-role=admin]) dialog :is(.student-dialog-close
   min-width: 34px !important;
   min-height: 34px !important;
   padding: 0 !important;
-  border: 1px solid transparent !important;
-  border-radius: 8px !important;
-  background: transparent !important;
-  color: var(--muted) !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(224, 27, 36, 0.14) !important;
+  border-radius: 999px !important;
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 2px 6px rgba(20, 10, 10, 0.06) !important;
   transform: none !important;
 }
 
@@ -838,9 +838,9 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-footer {
   justify-content: flex-end !important;
   align-items: center !important;
   gap: 10px !important;
-  padding: 12px 20px !important;
-  border-top: 1px solid var(--line) !important;
-  background: var(--card) !important;
+  padding: 14px 22px 18px !important;
+  border-top: 1px solid rgba(224, 27, 36, 0.12) !important;
+  background: #ffffff !important;
 }
 
 body:is([data-role=student], [data-role=admin]) :is(.auth-primary, .auth-secondary, .soft-link, dialog .student-dialog-footer button) {
@@ -1590,4 +1590,57 @@ body[data-role=student] #main-content :is(.home-dish, .menu-dish) {
 body[data-role=student] #main-content .home-feature-card.pantry-card {
   padding: 12px 16px !important;
   border-radius: 16px !important;
+}
+
+/* 10. Thanh tìm kiếm dạng viên thuốc hiện đại cho cả Sinh viên & Quản trị viên */
+body:is([data-role=student], [data-role=admin]) #main-content .search-input-box {
+  border-radius: 999px !important;
+  padding: 4px 16px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.2) !important;
+  box-shadow: 0 4px 14px rgba(20, 10, 10, 0.05) !important;
+}
+
+/* 11. Nút chọn ngày (Thực đơn, Lập thực đơn) & Tab Quản trị đồng bộ phong cách app mẫu */
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .menu-days button,
+  .planning-day-btn,
+  .admin-tabs button,
+  .admin-filter-chips button,
+  .pantry-chip,
+  .pantry-quick-chip
+) {
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.16) !important;
+  box-shadow: 0 2px 8px rgba(20, 10, 10, 0.04) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content :is(
+  .menu-days button[aria-pressed="true"],
+  .planning-day-btn.is-active,
+  .admin-tabs button[aria-selected="true"],
+  .admin-filter-chips button[aria-pressed="true"],
+  .pantry-chip[aria-pressed="true"]
+) {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 6px 14px rgba(224, 27, 36, 0.28) !important;
+}
+
+/* 12. Đồng bộ mọi Popup (Đổi món, Ăn ngoài, Tủ lạnh, Hồ sơ, Quản trị) sạch thoáng */
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-header {
+  padding: 18px 22px 14px !important;
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body {
+  padding: 18px 22px !important;
+  gap: 14px !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog :is(.swap-option, .quick-setup-block, .eatout-option) {
+  border-radius: 16px !important;
+  border: 1px solid rgba(224, 27, 36, 0.14) !important;
+  background: var(--soft-alt) !important;
+  padding: 12px 14px !important;
 }
