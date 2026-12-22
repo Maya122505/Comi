@@ -1,5 +1,5 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
 function hien_thi_sao(so_luong) {
   const khung = document.createElement('span');
   khung.className = 'feedback-stars';

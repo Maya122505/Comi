@@ -1,5 +1,5 @@
-import { tao_phan_tu } from './thanh_phan.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { tao_phan_tu } from './thanh_phan.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../hop_thoai/noi_dung.js?v=20261222-concise-copy';
 
 /**
  * Lớp cơ sở hướng đối tượng cho các màn hình (Trang*) trên Frontend.

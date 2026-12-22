@@ -1,5 +1,5 @@
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
 function hoi_xac_nhan_vuot_ngan_sach(vung_chua, thong_bao) {
   return new Promise((resolve) => {
     document.querySelector('#eatout-budget-dialog')?.remove();

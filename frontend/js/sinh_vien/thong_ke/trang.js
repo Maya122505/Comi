@@ -1,18 +1,18 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-inputs';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-concise-copy';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
-} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
-import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-clean-inputs';
-import { hien_thi_gamification } from './wrapped.js?v=20261222-clean-inputs';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261222-concise-copy';
+import { hien_thi_gamification } from './wrapped.js?v=20261222-concise-copy';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-concise-copy';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;
@@ -868,7 +868,7 @@ export class TrangThongKe extends TrangCoSo {
           .join('');
         box.innerHTML = `
           <h2>${bieu_tuong('book', 'feature-icon is-accent')} Sổ chi tiêu sinh hoạt tháng ${thoat_html(data.month)}</h2>
-          <p class="auth-copy">Theo dõi thêm tiền trọ, điện nước, wifi, đi lại… ngoài tiền ăn uống. Tổng tháng này: <strong>${thoat_html(fmt(data.total))}</strong></p>
+          <p class="auth-copy">Tổng tháng này: <strong>${thoat_html(fmt(data.total))}</strong></p>
           ${cats ? `<div class="room-cat-pills">${cats}</div>` : ''}
           <form id="living-exp-form" class="room-expense-form">
             <select name="danhMuc" aria-label="Danh mục">

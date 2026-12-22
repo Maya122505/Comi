@@ -3,8 +3,7 @@ function giao_dien_kho_nguyen_lieu() {
   <div class="pantry-page-card">
     <section class="card pantry-section pantry-catalog-add" aria-labelledby="pantry-add-title">
       <h2 id="pantry-add-title"><label for="pantry-catalog-input">Thêm nguyên liệu</label></h2>
-      <p class="auth-copy" id="pantry-add-help">Tìm tên rồi chọn nguyên liệu bạn đang có.</p>
-      <input type="search" class="pantry-input" id="pantry-catalog-input" placeholder="Ví dụ: trứng, thịt, cải…" aria-describedby="pantry-add-help" autocomplete="off">
+      <input type="search" class="pantry-input" id="pantry-catalog-input" placeholder="Tìm nguyên liệu (trứng, thịt, cải…)" autocomplete="off">
       <div id="pantry-catalog-results" class="pantry-catalog-results" aria-live="polite"></div>
       <button type="button" class="auth-secondary" id="pantry-seed-basics">+ Gia vị cơ bản</button>
     </section>
@@ -16,10 +15,7 @@ function giao_dien_kho_nguyen_lieu() {
     </section>
     <section class="card pantry-section pantry-suggestions-card" aria-labelledby="pantry-suggestions-title">
       <div class="pantry-match-head">
-        <div>
-          <h2 id="pantry-suggestions-title">Hôm nay nấu gì?</h2>
-          <p class="auth-copy">Tìm món phù hợp với nguyên liệu đang có trong Tủ lạnh.</p>
-        </div>
+        <h2 id="pantry-suggestions-title">Hôm nay nấu gì?</h2>
         <button type="button" class="auth-primary" id="pantry-search">Gợi ý món</button>
       </div>
       <div id="pantry-results" class="pantry-results" hidden>

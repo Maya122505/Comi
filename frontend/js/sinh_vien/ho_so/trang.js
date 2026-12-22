@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
 import {
   yeu_cau_du_lieu,
   hien_goi_y,
   thay_duong_dan,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-inputs';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-inputs';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-concise-copy';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-concise-copy';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
 const loads = new WeakMap();
 const che_do_an_cac_ten = {
   AN_MAN: 'Ăn bình thường',
@@ -207,7 +207,7 @@ const dinh_dang_tien = (gia_tri) => {
     const dd_hlth = healthLabels[trang.ho_so.cheDoSucKhoe] || 'Bình thường';
     the_dd.innerHTML = `
       <div class="profile-card-header">
-        <h2>Đối tượng, Dinh dưỡng &amp; BMI/TDEE</h2>
+        <h2>Dinh dưỡng &amp; BMI</h2>
         <button type="button" class="auth-secondary" id="profile-nutrition-edit">Cấu hình</button>
       </div>
       <div class="profile-card-body">
@@ -237,7 +237,6 @@ const dinh_dang_tien = (gia_tri) => {
       </div>
       <div class="profile-card-body">
         <p class="profile-summary-line">Mặt bằng giá: <strong id="profile-region-label">${regionLabel}</strong></p>
-        <p class="auth-copy">Chỉnh giá nguyên liệu theo chợ gần nhà — chỉ áp dụng riêng cho tài khoản của bạn.</p>
       </div>
     `;
     the_gia.querySelector('#profile-personal-prices-edit').onclick = () => trang.mo_gia_ca_nhan();

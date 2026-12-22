@@ -1,22 +1,22 @@
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-clean-inputs';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261222-concise-copy';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from './cong_thuc.js?v=20261222-clean-inputs';
-import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-clean-inputs';
-import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261222-clean-inputs';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-clean-inputs';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-inputs';
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-clean-inputs';
-import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+} from './cong_thuc.js?v=20261222-concise-copy';
+import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261222-concise-copy';
+import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261222-concise-copy';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261222-concise-copy';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-concise-copy';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261222-concise-copy';
+import { cai_dat_chon_ngay } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
 const bua_an_cac_ten = {
   SANG: 'Sáng',
   TRUA: 'Trưa',

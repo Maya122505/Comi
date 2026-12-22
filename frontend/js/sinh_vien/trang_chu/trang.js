@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261222-clean-inputs';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-clean-inputs';
-import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-clean-inputs';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-clean-inputs';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-clean-inputs';
+} from '../thuc_don/cong_thuc.js?v=20261222-concise-copy';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261222-concise-copy';
+import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261222-concise-copy';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261222-concise-copy';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261222-concise-copy';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -159,7 +159,7 @@ const dinh_dang_tien = (gia_tri) =>
         trang.da_luu_hang_ngay_ngan_sach = con_lai_hang_tuan / 7n;
         trang.hang_ngay.textContent = dinh_dang_tien(trang.da_luu_hang_ngay_ngan_sach.toString());
         if (trang.ngan_sach_trang_thai && an_ngoai_tong === 0n) {
-          trang.ngan_sach_trang_thai.textContent = `Mức mỗi ngày áp dụng cho tất cả các bữa tự nấu của ${ho_so.soNguoiAn || 1} người.`;
+          trang.ngan_sach_trang_thai.textContent = `Áp dụng cho ${ho_so.soNguoiAn || 1} người ăn.`;
         }
       } else {
         trang.da_luu_hang_ngay_ngan_sach = null;
@@ -256,7 +256,7 @@ const dinh_dang_tien = (gia_tri) =>
           intro.innerHTML = `
             <div class="home-empty-text">
               <h3 class="home-empty-message">Bạn chưa có thực đơn cho tuần này</h3>
-              <p class="home-empty-sub">Lên thực đơn để Comi tự động cân đối dinh dưỡng và chuẩn bị danh sách đi chợ tiết kiệm nhất cho bạn!</p>
+              <p class="home-empty-sub">Tạo thực đơn tuần để tự động tổng hợp danh sách đi chợ.</p>
             </div>
             <a href="#/menu?open=plan" class="auth-primary home-empty-create-btn">Tạo thực đơn tuần mới</a>
           `;

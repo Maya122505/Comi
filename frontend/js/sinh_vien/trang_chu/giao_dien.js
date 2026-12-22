@@ -1,4 +1,4 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-clean-inputs';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261222-concise-copy';
 function giao_dien_trang_chu() {
   return `<header class="home-intro">
     <div class="home-intro-left">
@@ -43,7 +43,7 @@ function giao_dien_trang_chu() {
       <span class="home-feature-icon-box">${bieu_tuong('fridge')}</span>
       <div class="home-feature-body">
         <strong>Dùng đồ sẵn trong tủ lạnh</strong>
-        <span>Chọn nguyên liệu sẵn có để tìm món và thay thế bữa hôm nay</span>
+        <span>Tìm món từ nguyên liệu sẵn có</span>
       </div>
       <span class="home-feature-arrow">${bieu_tuong('arrow')}</span>
     </button>

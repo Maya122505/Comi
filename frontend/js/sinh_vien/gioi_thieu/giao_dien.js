@@ -1,4 +1,4 @@
-import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-clean-inputs';
+import { backHeading } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261222-concise-copy';
 function giao_dien_gioi_thieu() {
   return `${backHeading('Về Comi', 'about-back')}
     <section class="card app-about-card" aria-label="Giới thiệu hệ thống Comi">

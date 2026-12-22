@@ -1,5 +1,5 @@
-import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-clean-inputs';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-clean-inputs';
+import { gui_kem_phien } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261222-concise-copy';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261222-concise-copy';
 
 const HEADER_ALIASES = {
   'Mã món': 'maMon',
