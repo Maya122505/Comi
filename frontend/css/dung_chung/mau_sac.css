@@ -2070,30 +2070,21 @@ body:is([data-role=student], [data-role=admin]) #main-content .card :is(
   border-bottom: 0 !important;
 }
 
-/* Bên trong mọi Popup (dialog): chỉ giữ 1 khung dialog ngoài, toàn bộ bên trong phẳng & thoáng */
+/* Bên trong mọi Popup (dialog): chỉ giữ 1 khung dialog ngoài, toàn bộ khối con bên trong phẳng & thoáng */
 body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body :is(
-  .card,
-  section,
-  article,
-  fieldset,
-  .editor-fields > label,
-  .recipe-hero,
-  .recipe-section-ingredients,
-  .recipe-section-steps,
-  .recipe-avoid-banner,
-  .avoid-group,
-  .dish-review-item,
-  .dish-review-form,
-  .pantry-quick-item,
-  .pantry-group,
-  .planning-confirm-summary
-) {
+  div, section, article, fieldset, details, summary, ul, ol, li, dl, label
+):not(.recipe-hero-image-wrap) {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body li {
+  border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+  padding: 8px 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body li:last-child {
+  border-bottom: 0 !important;
 }
 body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body :is(
   .recipe-meta-chip,
