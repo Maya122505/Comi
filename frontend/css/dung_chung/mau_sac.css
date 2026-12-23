@@ -2014,12 +2014,24 @@ body:is([data-role=student], [data-role=admin]) #main-content .card :is(
   .shopping-extra-estimate,
   .shopping-split-box,
   .shopping-batch-context,
+  .shopping-ingredient,
   .planning-meal,
   .planning-type-slots,
   .planning-rice,
+  .planning-budget-help,
+  .menu-summary > p,
   .pantry-quick-item,
+  .pantry-item-row,
+  .pantry-list-item,
   .dish-review-item,
   .avoid-group,
+  .stats-week-total,
+  .stats-month-total,
+  .stats-living-row,
+  .gamification-tile,
+  .badge-item,
+  .challenge-item,
+  .guide-item,
   .admin-ingredient-facts
 ) {
   background: transparent !important;
@@ -2031,15 +2043,29 @@ body:is([data-role=student], [data-role=admin]) #main-content .card :is(
 body:is([data-role=student], [data-role=admin]) #main-content .card :is(
   .planning-meal,
   .shopping-batch-option,
-  .dish-review-item
+  .shopping-ingredient,
+  .dish-review-item,
+  .badge-item,
+  .challenge-item,
+  .guide-item,
+  .stats-living-row,
+  .pantry-item-row,
+  .pantry-list-item
 ) {
-  padding: 14px 0 !important;
+  padding: 12px 0 !important;
   border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
 }
 body:is([data-role=student], [data-role=admin]) #main-content .card :is(
   .planning-meal,
   .shopping-batch-option,
-  .dish-review-item
+  .shopping-ingredient,
+  .dish-review-item,
+  .badge-item,
+  .challenge-item,
+  .guide-item,
+  .stats-living-row,
+  .pantry-item-row,
+  .pantry-list-item
 ):last-child {
   border-bottom: 0 !important;
 }
@@ -2050,6 +2076,7 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body :is(
   section,
   article,
   fieldset,
+  .editor-fields > label,
   .recipe-hero,
   .recipe-section-ingredients,
   .recipe-section-steps,
