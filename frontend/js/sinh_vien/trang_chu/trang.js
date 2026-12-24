@@ -1,14 +1,14 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import {
   xem_cong_thuc_bua,
   che_do_an_bua,
   suy_ra_che_do_an_ngay,
-} from '../thuc_don/cong_thuc.js?v=20261223-popup-fix';
-import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261223-popup-fix';
-import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261223-popup-fix';
-import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
-import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261223-popup-fix';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261223-popup-fix';
+} from '../thuc_don/cong_thuc.js?v=20261224-hero-contrast-fix';
+import { mo_doi_mon, mo_them_mon } from '../thuc_don/doi_mon.js?v=20261224-hero-contrast-fix';
+import { luu_an_ngoai_co_xac_nhan } from '../thuc_don/an_ngoai.js?v=20261224-hero-contrast-fix';
+import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261224-hero-contrast-fix';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 const cac_bua_an = {
   SANG: 'Sáng',
   TRUA: 'Trưa',
@@ -119,7 +119,7 @@ const dinh_dang_tien = (gia_tri) =>
     if (!bang_nhac || !trang.da_luu_ho_so) return;
     const ngan_sach_bang = trang.vung_chua.querySelector('.home-budget-panel');
     if (ngan_sach_bang) ngan_sach_bang.hidden = !trang.da_luu_ho_so.complete;
-    if (tuan?.plan) {
+    if (tuan?.plan || trang.da_luu_ho_so.complete) {
       bang_nhac.hidden = true;
       return;
     }
@@ -127,11 +127,11 @@ const dinh_dang_tien = (gia_tri) =>
     bang_nhac.innerHTML = `
       <div class="guide-banner-body">
         <div class="guide-banner-text">
-          <h3>Lập thực đơn tuần này</h3>
-          <p>${trang.da_luu_ho_so.complete ? 'Xem các món phù hợp với ngân sách bạn đã đặt.' : 'Chọn ngân sách và dụng cụ đang có để xem các món phù hợp.'}</p>
+          <h3>Hoàn tất hồ sơ ăn uống</h3>
+          <p>Chọn ngân sách và dụng cụ đang có để gợi ý món phù hợp.</p>
         </div>
         <div class="guide-banner-actions">
-          <a class="auth-primary guide-cta" href="#/menu?open=plan">Lập thực đơn tuần này</a>
+          <a class="auth-primary guide-cta" href="#/profile">Cấu hình hồ sơ</a>
         </div>
       </div>
     `;

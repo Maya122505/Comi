@@ -1,4 +1,4 @@
-import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261223-popup-fix';
+import { dat_vi_tri_hop_chon } from './vi_tri_hop_chon.js?v=20261224-hero-contrast-fix';
 
 const _activePickers = new Set();
 let _pickerDocBound = false;

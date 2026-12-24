@@ -1,18 +1,18 @@
-import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261223-popup-fix';
+import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
-import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261223-popup-fix';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261224-hero-contrast-fix';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
-} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261223-popup-fix';
-import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261223-popup-fix';
-import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261223-popup-fix';
-import { hien_thi_gamification } from './wrapped.js?v=20261223-popup-fix';
-import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261223-popup-fix';
-import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261223-popup-fix';
+} from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261224-hero-contrast-fix';
+import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261224-hero-contrast-fix';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261224-hero-contrast-fix';
+import { hien_thi_gamification } from './wrapped.js?v=20261224-hero-contrast-fix';
+import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261224-hero-contrast-fix';
+import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 function phan_tu(the, van_ban, lop_css) {
   const n = document.createElement(the);
   if (van_ban !== undefined) n.textContent = van_ban;

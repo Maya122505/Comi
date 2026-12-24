@@ -1,4 +1,4 @@
-import { gui_kem_phien } from '../ket_noi/yeu_cau_api.js?v=20261223-popup-fix';
+import { gui_kem_phien } from '../ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
 const da_tai_len = new Map();
 async function luu_anh(gia_tri, ma_csrf) {
   if (!gia_tri || !gia_tri.startsWith('data:')) return gia_tri || null;
