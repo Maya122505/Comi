@@ -1413,6 +1413,7 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) :is(
 ) {
   background: #ffffff !important;
   color: var(--ink) !important;
+  font-family: inherit !important;
   border: 1px solid rgba(217, 30, 42, 0.26) !important;
   border-radius: 12px !important;
   box-shadow: inset 0 1px 2px rgba(90, 20, 25, 0.04) !important;
@@ -1517,7 +1518,7 @@ body:is([data-role=student], [data-role=admin]) #main-content :is(
 /* 3. Danh sách Đi chợ kiểu Your Cart: hàng phẳng ngăn cách đường kẻ mảnh */
 body[data-role=student] #main-content .shopping-group-items {
   display: grid !important;
-  gap: 0 !important;
+  row-gap: 0 !important;
 }
 
 /* 4. Trạng thái trống căn giữa thoáng, gọn */
@@ -1529,9 +1530,9 @@ body[data-role=student] #main-content :is(.home-empty-intro, .menu-empty-plan, .
   border: 1px solid rgba(224, 27, 36, 0.14) !important;
 }
 
-/* 5. Dải lọc cuộn ngang gọn trên mobile (giống thanh danh mục app mẫu) */
+/* 5. Dải lọc gọn trên mobile */
 @media (max-width: 640px) {
-  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row, .shopping-state-filters) {
+  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row) {
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -1539,12 +1540,36 @@ body[data-role=student] #main-content :is(.home-empty-intro, .menu-empty-plan, .
     padding-bottom: 4px !important;
     scrollbar-width: none !important;
   }
-  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row, .shopping-state-filters)::-webkit-scrollbar {
+  body[data-role=student] #main-content :is(.catalog-filters, .catalog-filter-row)::-webkit-scrollbar {
     display: none;
   }
-  body[data-role=student] #main-content :is(.catalog-filter-chip, .shopping-state-filters button) {
+  body[data-role=student] #main-content .catalog-filter-chip {
     flex: 0 0 auto !important;
     white-space: nowrap !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-state-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    margin: 4px 0 12px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-state-filters > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 38px !important;
+    max-height: 44px !important;
+    aspect-ratio: auto !important;
+    padding: 8px 10px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+    font-size: 0.875rem !important;
   }
 }
 
@@ -2102,4 +2127,339 @@ body:is([data-role=student], [data-role=admin]) dialog .student-dialog-body .rec
   padding: 0 0 14px !important;
   margin-bottom: 14px !important;
   border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
+}
+
+/* === Visual Audit 2026-12-28: Sửa các lỗi hiển thị thực tế trên Mobile & Desktop === */
+
+/* 1. Kho món ăn Desktop: luôn hiển thị icon trong 2 nút thao tác góc trên */
+body[data-role=student] #main-content .catalog-header-actions .catalog-action-icon {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* 2. Cài đặt: đồng bộ style nút button.app-settings-row với thẻ a.app-settings-row */
+body[data-role=student] #main-content button.app-settings-row {
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  font: inherit !important;
+  color: var(--ink) !important;
+  justify-items: start !important;
+  appearance: none !important;
+}
+body[data-role=student] #main-content button.app-settings-row:hover {
+  background: var(--soft) !important;
+}
+
+/* 3. Quản lý thực đơn: đồng bộ chiều cao nút Đề xuất món với các nút cùng hàng */
+body[data-role=student] #main-content #menus .menu-actions .menu-proposal-link {
+  min-height: 44px !important;
+  padding: 10px 18px !important;
+  box-sizing: border-box !important;
+}
+
+/* 4. Đi chợ Desktop: giữ khoảng hở rõ ràng giữa 2 cột nguyên liệu */
+@media (min-width: 1200px) {
+  body[data-role=student] #main-content #shopping .shopping-group-items {
+    column-gap: 32px !important;
+  }
+}
+
+/* 5. Đi chợ Mobile: tách hàng nút trạng thái và hàng Chi tiết theo món/bữa để không đè chữ */
+@media (max-width: 680px) {
+  body[data-role=student] #main-content #shopping .shopping-item-row > .shopping-item-meta {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-item-row > .shopping-item-meta > .shopping-item-actions {
+    order: 1 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-item-row > .shopping-item-meta > details {
+    order: 2 !important;
+    width: 100% !important;
+  }
+  body[data-role=student] #main-content #shopping .shopping-item-row > .shopping-item-meta > details > summary {
+    max-width: 100% !important;
+  }
+}
+
+/* 6. Thống kê Mobile: co gọn cột biểu đồ vừa khít khung 390px, không cắt ngang mép phải */
+@media (max-width: 680px) {
+  body[data-role=student] #main-content .stats-vchart {
+    gap: 6px !important;
+    overflow-x: visible !important;
+    padding-bottom: 42px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-plot {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-bars {
+    gap: 4px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-track {
+    max-width: 24px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-y {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-amt {
+    font-size: 11px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-x strong {
+    font-size: 11px !important;
+  }
+  body[data-role=student] #main-content .stats-vchart-x span {
+    font-size: 11px !important;
+  }
+}
+
+/* 7. Hồ sơ ăn uống Desktop: tránh kéo giãn khoảng trống thừa trong thẻ ngắn */
+@media (min-width: 768px) {
+  body[data-role=student] #main-content .profile-grid .profile-card {
+    justify-content: flex-start !important;
+    align-content: start !important;
+    grid-template-rows: auto auto !important;
+    gap: 12px !important;
+  }
+}
+
+/* 10. Quản trị viên -> Duyệt đề xuất: giữ mũi tên quay lại hướng sang trái */
+body[data-role=admin] .admin-moderation-header .icon {
+  transform: none !important;
+}
+
+/* 11. Quản trị viên -> Báo cáo trên Mobile: hiển thị gọn nút thao tác thay vì ẩn mất */
+@media (max-width: 680px) {
+  body[data-role=admin] .admin-report-table thead {
+    display: none !important;
+  }
+  body[data-role=admin] .admin-report-table,
+  body[data-role=admin] .admin-report-table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+  body[data-role=admin] .admin-report-table tbody tr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    gap: 8px 10px !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  body[data-role=admin] .admin-report-table tbody tr:last-child {
+    border-bottom: 0 !important;
+  }
+  body[data-role=admin] .admin-report-table tbody th,
+  body[data-role=admin] .admin-report-table tbody td {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  body[data-role=admin] .admin-report-table tbody td.cell-action {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    justify-content: flex-end !important;
+    padding-top: 2px !important;
+  }
+  body[data-role=admin] .admin-report-table tbody td.cell-action :is(a, button) {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+    font-size: var(--workspace-secondary) !important;
+  }
+}
+
+/* 12. Xem trước thực đơn & Quản lý thực đơn: tô nổi tab Theo ngày / Theo tuần đang chọn + tránh nút AI FAB đè nút Lưu */
+body[data-role=student] #main-content .menu-tabs button[aria-pressed="true"] {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 4px 12px rgba(224, 27, 36, 0.24) !important;
+}
+body[data-role=student] #main-content .planner-preview {
+  padding-bottom: 56px !important;
+}
+
+/* 13. Đồng bộ thang cỡ chữ nhất quán trên các màn hình Sinh viên & Quản trị viên */
+body[data-role=student] #main-content :is(#pantry, .pantry-page, .pantry-page-card) h2 {
+  font-size: var(--workspace-section) !important;
+}
+body[data-role=student] #main-content :is(#pantry, .pantry-page, .pantry-page-card) h3 {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content :is(#pantry, .pantry-page, .pantry-page-card) button.auth-secondary {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=student] #main-content .profile-stat-text {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=student] #main-content #shopping button.auth-primary {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=student] #main-content #shopping a.shopping-online-chip {
+  font-size: var(--workspace-secondary) !important;
+}
+body[data-role=student] #main-content #statistics button.stats-seg-btn,
+body[data-role=student] #main-content .stats-seg-btn {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=admin] #main-content .feedback-rating-text {
+  font-size: var(--workspace-group) !important;
+}
+
+/* 14. Popup Công thức (Quản trị viên): tách khoảng cách hàng metadata & làm tròn nút +/- khẩu phần */
+body[data-role=admin] dialog .recipe-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 14px !important;
+  margin-top: 6px !important;
+}
+body[data-role=admin] dialog .recipe-meta-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+body[data-role=admin] dialog .recipe-serving-scaler {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 6px !important;
+}
+body[data-role=admin] dialog .recipe-serving-scaler .scaler-btn {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(224, 27, 36, 0.25) !important;
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  line-height: 1 !important;
+}
+
+/* 15. Popup có 3 nút trên Mobile: xếp 2 nút phụ hàng trên + nút chính đỏ full-width hàng dưới để không rớt chữ 2 dòng */
+@media (max-width: 600px) {
+  body:is([data-role=student], [data-role=admin]) dialog .editor-actions:has(> :nth-child(3)) {
+    display: grid !important;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  body:is([data-role=student], [data-role=admin]) dialog .editor-actions:has(> :nth-child(3)) > button {
+    width: 100% !important;
+    white-space: nowrap !important;
+    padding-inline: 14px !important;
+  }
+  body:is([data-role=student], [data-role=admin]) dialog .editor-actions:has(> :nth-child(3)) > button.auth-primary {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* 16. Đồng bộ 4 nút icon cùng hàng trong Quản lý thực đơn (Đổi món, Xóa, Công thức, Yêu thích) */
+body[data-role=student] #main-content #menus .meal-dish-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content #menus .meal-dish-actions > button {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(224, 27, 36, 0.22) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+body[data-role=student] #main-content #menus .meal-dish-actions > button:is([aria-pressed="true"], .is-active) {
+  background: rgba(224, 27, 36, 0.08) !important;
+  border-color: var(--primary) !important;
+}
+
+/* 17. Đi chợ: đồng bộ nút chọn trạng thái (Cần mua) dạng pill giống BHX / WinMart trên cùng hàng */
+body[data-role=student] #main-content #shopping .shopping-item-row .custom-select-trigger {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(224, 27, 36, 0.24) !important;
+  background: #ffffff !important;
+}
+
+/* 18. Quản trị viên (Mobile): kéo thẳng mép full-width (hoặc 2 cột 50/50) cho bộ lọc Món ăn & Nguyên liệu */
+@media (max-width: 680px) {
+  body[data-role=admin] #main-content .admin-filter-wrap {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body[data-role=admin] #main-content .admin-filter-wrap > .custom-select-wrapper,
+  body[data-role=admin] #main-content .admin-filter-wrap .custom-select-trigger,
+  body[data-role=admin] #main-content .admin-filter-wrap > select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-inline: 10px !important;
+    white-space: nowrap !important;
+  }
+  body[data-role=admin] #main-content .admin-filter-wrap .custom-select-label {
+    font-size: var(--workspace-secondary) !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* 19. Ô tìm kiếm (.search-input-box): bỏ viền lồng bên trong input, chỉ giữ 1 khung ngoài liền mạch */
+body:is([data-role=student], [data-role=admin]) #main-content .search-input-box input {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+body:is([data-role=student], [data-role=admin]) #main-content .search-input-box:focus-within {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(224, 27, 36, 0.12) !important;
+}
+
+/* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
+body[data-role=student] #main-content .room-subcard label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  margin-bottom: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* 9. Popup Công thức hiện hành: căn trái tên nguyên liệu, căn phải định lượng */
+body:is([data-role=student], [data-role=admin]) dialog .recipe-ingredients-list > .recipe-ingredient {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog .recipe-ingredients-list > .recipe-ingredient > .recipe-ing-main {
+  width: 100% !important;
+  justify-content: space-between !important;
+  align-items: center !important;
 }

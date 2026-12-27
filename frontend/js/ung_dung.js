@@ -175,7 +175,7 @@ const quan_tri_dieu_huong = [
   {
     id: 'admin/proposals',
     label: 'Duyệt đề xuất',
-    symbol: 'dishes',
+    symbol: 'book',
   },
   {
     id: 'admin/dishes',
@@ -185,7 +185,7 @@ const quan_tri_dieu_huong = [
   {
     id: 'admin/ingredients',
     label: 'Nguyên liệu',
-    symbol: 'dishes',
+    symbol: 'leaf',
   },
   {
     id: 'admin/feedback',
@@ -749,7 +749,7 @@ function hien_thi_trang(location, phien) {
         </section>`;
       khoi_tao_danh_gia_quan_tri(noi_dung.querySelector('.feedback-admin'));
     } else if (tuyen === 'admin/proposals') {
-      noi_dung.innerHTML = `<header class="admin-moderation-header"><a class="soft-link admin-back-btn" href="#/admin" aria-label="Quay lại">${bieu_tuong('arrow')}</a><h1>Duyệt đề xuất món ăn</h1></header><div id="moderation"></div>`;
+      noi_dung.innerHTML = `<header class="admin-moderation-header"><a class="soft-link admin-back-btn" href="#/admin" aria-label="Quay lại">${bieu_tuong('back')}</a><h1>Duyệt đề xuất món ăn</h1></header><div id="moderation"></div>`;
       khoi_tao_duyet_de_xuat(noi_dung.querySelector('#moderation'), phien);
     } else if (tuyen === 'room') {
       noi_dung.innerHTML = '<div id="room-page"></div>';

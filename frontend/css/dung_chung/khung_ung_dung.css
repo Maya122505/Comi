@@ -1236,7 +1236,7 @@ button, .soft-link, .auth-primary, .auth-secondary {
 .feedback-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .feedback-stars { display: inline-flex; align-items: center; gap: 3px; }
 .feedback-star { width: 16px; height: 16px; fill: none; stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
-.feedback-star.is-filled { fill: var(--warning-soft); stroke: var(--warning-soft); }
+.feedback-star.is-filled { fill: var(--primary); stroke: var(--primary); }
 .feedback-rating-text { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: var(--workspace-secondary); font-weight: 700; font-variant-numeric: tabular-nums; }
 .feedback-item-date { color: var(--muted); font-size: var(--workspace-secondary); }
 .feedback-item-note { margin: 8px 0 0; white-space: pre-wrap; color: var(--ink); font-size: var(--workspace-text); line-height: 1.55; }
