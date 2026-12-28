@@ -2600,14 +2600,33 @@ body[data-role=student] dialog .meal-swap-info {
   gap: 3px !important;
 }
 
-/* 29. Đi chợ (#/shopping): bỏ padding ngang thừa trong khối dự toán/tiết kiệm/chia tiền để thẳng mép trái-phải + bo tròn nút Copy */
+/* 29. Đi chợ (#/shopping): bỏ padding ngang thừa trong khối dự toán/tiết kiệm/chia tiền để thẳng mép trái-phải + đồng bộ cỡ chữ thẻ Đợt mua */
 body[data-role=student] #main-content #shopping :is(.shopping-extra-estimate, .shopping-savings-pill, .shopping-split-box) {
   padding-inline: 0 !important;
+}
+body[data-role=student] #main-content #shopping .shopping-detail-summary .shopping-batch-label,
+body[data-role=student] #main-content #shopping .shopping-batch-mobile > span:first-child {
+  font-size: var(--workspace-section) !important;
+  font-weight: 700 !important;
+}
+body[data-role=student] #main-content #shopping :is(
+  .shopping-extra-estimate span,
+  .shopping-estimate-sub,
+  .shopping-estimate-sub strong,
+  .shopping-savings-pill,
+  .shopping-savings-pill span,
+  .shopping-savings-pill strong,
+  .shopping-split-text
+) {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=student] #main-content #shopping .shopping-copy-split-btn,
+body[data-role=student] #main-content #shopping button.shopping-allocation::after {
+  font-size: var(--workspace-secondary) !important;
 }
 body[data-role=student] #main-content #shopping .shopping-copy-split-btn {
   border-radius: 999px !important;
   padding: 4px 14px !important;
-  font-size: var(--workspace-secondary) !important;
 }
 
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
