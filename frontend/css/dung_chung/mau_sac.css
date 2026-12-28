@@ -2569,10 +2569,26 @@ body[data-role=student] #main-content .home-empty-intro .home-empty-create-btn {
   border-radius: 999px !important;
 }
 
-/* 26. Thống kê tuần: bỏ padding ngang thừa ở .stats-week-total & .stats-week-budget để thẳng mép trái với tiêu đề Tuần */
+/* 26. Thống kê tuần & tháng: bỏ padding ngang thừa + đồng bộ 3 cột KPI tuần thẳng hàng nhau trên Desktop */
 body[data-role=student] #main-content .stats-week-total,
-body[data-role=student] #main-content .stats-week-budget {
+body[data-role=student] #main-content .stats-week-budget,
+body[data-role=student] #main-content .stats-month-total {
   padding-inline: 0 !important;
+}
+body[data-role=student] #main-content .stats-week-total:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+}
+body[data-role=student] #main-content .stats-week-total:first-child .stats-week-amount {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+body[data-role=student] #main-content .stats-week-total:first-child .stats-week-amount strong {
+  text-align: left !important;
 }
 
 /* 27. Thanh chọn 7 ngày trong tuần (.menu-day-picker): bỏ khung viền bọc từng ô ngày, chỉ giữ vòng tròn đỏ ở ngày đang chọn */
@@ -2653,13 +2669,96 @@ body[data-role=student] #main-content #shopping .shopping-copy-split-btn {
   padding: 4px 14px !important;
 }
 
-/* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
+/* 8. Phòng trọ dùng chung: bỏ thụt lề ngang thừa + tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
+body[data-role=student] #main-content .room-subcard {
+  padding-inline: 0 !important;
+}
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
   flex-direction: column !important;
   gap: 6px !important;
   margin-bottom: 12px !important;
   font-weight: 600 !important;
+}
+
+/* 31. Đồng bộ toàn diện sau kiểm tra trực quan từng màn hình:
+   - Nút Thêm ở thanh điều hướng dưới dùng nền hồng nhạt giống 4 tab còn lại
+   - Nút Công thức (Kho món ăn) & Nấu xong (Thực đơn) bo tròn pill
+   - Badge Trong tủ lạnh / + Tủ lạnh & checkbox Đi chợ gọn gàng, tương phản cao
+   - Cài đặt hàng Về Comi đồng bộ nền trắng + hộp icon bo tròn
+   - Hồ sơ Nước uống/cân nặng 1 hàng ngang gọn
+   - Quản trị Báo cáo mobile căn trái đều hàng công cụ */
+body[data-role=student] .main-nav .nav-more-btn[aria-current="page"],
+body[data-role=student] .main-nav.is-more-open .nav-more-btn {
+  background: var(--primary-tint, #fff1f2) !important;
+  color: var(--primary, #cc010a) !important;
+  font-weight: 700 !important;
+}
+body[data-role=student] #main-content .catalog-dish .dish-card-actions .catalog-view-btn,
+body[data-role=student] #main-content .meal-consume-btn {
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content #shopping .shopping-item-head .shopping-pantry-badge,
+body[data-role=student] #main-content #shopping .shopping-pantry-badge {
+  background: #ecfdf5 !important;
+  color: #15803d !important;
+  border: 1px solid rgba(21, 128, 61, 0.28) !important;
+  border-radius: 999px !important;
+  min-height: 24px !important;
+  height: auto !important;
+  padding: 3px 10px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+}
+body[data-role=student] #main-content #shopping .shopping-item-head .shopping-inline-kho-btn {
+  border-radius: 999px !important;
+  min-height: 24px !important;
+  height: auto !important;
+  padding: 3px 10px !important;
+  line-height: 1.25 !important;
+}
+body[data-role=student] #main-content #shopping .shopping-auto-pantry-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  width: auto !important;
+}
+body[data-role=student] #main-content .app-settings-card > a.app-settings-row {
+  background: transparent !important;
+}
+body[data-role=student] #main-content .app-settings-card > a.app-settings-row:hover {
+  background: var(--soft) !important;
+}
+body[data-role=student] #main-content #health-tracker-body .profile-summary-line {
+  display: block !important;
+  line-height: 1.65 !important;
+  margin-bottom: 10px !important;
+}
+body[data-role=student] #main-content #health-weight-form.health-inline-form {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+body[data-role=student] #main-content #health-weight-form.health-inline-form input {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+body[data-role=student] #main-content #health-weight-form.health-inline-form button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+@media (max-width: 767px) {
+  body[data-role=admin] #main-content .admin-report-header .editor-actions {
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
 }
 
 /* 9. Popup Công thức hiện hành: căn trái tên nguyên liệu, căn phải định lượng */

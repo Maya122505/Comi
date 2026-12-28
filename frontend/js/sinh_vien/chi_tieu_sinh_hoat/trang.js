@@ -14,6 +14,10 @@ const DANH_MUC_CHI_TIEU = {
   DI_LAI: 'Đi lại / Xăng xe',
   KHAC: 'Khác',
 };
+const NHAN_DANH_MUC_HIENTHI = {
+  ...DANH_MUC_CHI_TIEU,
+  TIEN_PHONG: 'Tiền phòng',
+};
 
 class TrangChiTieuSinhHoat extends TrangCoSo {
   constructor(vung_chua, phien_da_xac_minh) {
@@ -65,7 +69,7 @@ class TrangChiTieuSinhHoat extends TrangCoSo {
         const cats = Object.entries(data.categoryTotals || {})
           .map(
             ([k, v]) =>
-              `<span class="recipe-sub-chip">${DANH_MUC_CHI_TIEU[k] || k}: <strong>${fmt(v)}</strong></span>`,
+              `<span class="recipe-sub-chip">${NHAN_DANH_MUC_HIENTHI[k] || k}: <strong>${fmt(v)}</strong></span>`,
           )
           .join('');
         body.innerHTML = `
