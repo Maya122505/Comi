@@ -1255,7 +1255,7 @@ const fold = (gia_tri) =>
       const kiem_tra_cac_bua_an = nhom_bat_buoc(bua_an_khung, 'bữa ăn phù hợp'),
         kiem_tra_cac_dung_cu = nhom_bat_buoc(dung_cu_khung, 'dụng cụ'),
         kiem_tra_cac_nguyen_lieu = nhom_bat_buoc(ingredientArea, 'nguyên liệu');
-      const cac_thao_tac = tao_phan_tu('div', undefined, 'editor-actions admin-form-actions flow-wizard-footer');
+      const cac_thao_tac = tao_phan_tu('div', undefined, 'editor-actions admin-form-actions flow-wizard-footer is-single-cta');
       const cancel = tao_nut('Hủy', async () => {
         if (!trang.dirty || (await xac_nhan_quan_tri('Bỏ các thay đổi chưa lưu?'))) {
           clearTimeout(bo_hen_gio);
@@ -1268,18 +1268,18 @@ const fold = (gia_tri) =>
       const gui = tao_phan_tu('button', 'Lưu món ăn', 'auth-primary');
       gui.type = 'submit';
       gui.hidden = true;
-      const adminBack = tao_phan_tu('button', 'Quay lại', 'auth-secondary');
-      adminBack.type = 'button';
-      adminBack.hidden = true;
       const adminNext = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
       adminNext.type = 'button';
-      cac_thao_tac.append(cancel, adminBack, adminNext, gui);
+      cac_thao_tac.append(adminNext, gui);
       const danh_gia = tao_phan_tu('p');
       danh_gia.id = 'dish-error';
       danh_gia.setAttribute('role', 'alert');
       bieu_mau.classList.add('flow-wizard');
       const adminTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-      adminTopbar.innerHTML = `<div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:33%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 3</span>`;
+      adminTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:33%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 3</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
+      const adminBack = adminTopbar.querySelector('.flow-back-icon');
+      const adminClose = adminTopbar.querySelector('.flow-close-icon');
+      adminClose.onclick = () => cancel.click();
       const adminStep3 = tao_phan_tu('div', undefined, 'flow-step');
       adminStep3.append(nau_nuong, chi_tiet_phan);
       const adminSteps = [overview, cac_nguyen_lieu_phan, adminStep3];
@@ -1300,7 +1300,6 @@ const fold = (gia_tri) =>
         adminFill.style.width = `${Math.round((adminCurStep / adminSteps.length) * 100)}%`;
         adminTrack.setAttribute('aria-valuenow', String(adminCurStep));
         adminCounter.textContent = `Bước ${adminCurStep} / ${adminSteps.length}`;
-        cancel.hidden = adminCurStep !== 1;
         adminBack.hidden = adminCurStep === 1;
         adminNext.hidden = adminCurStep === adminSteps.length;
         gui.hidden = adminCurStep !== adminSteps.length;

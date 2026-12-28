@@ -325,11 +325,13 @@ export class TrangLapThucDon extends TrangCoSo {
     if (!trang.vung_chua.isConnected) return;
     trang.vung_chua.innerHTML = `<section class="card planner planner-quick flow-wizard">
       <div class="flow-wizard-topbar">
-        <div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
-          <span class="flow-wizard-fill" style="display:block;width:33%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
+        <button type="button" class="wizard-icon-btn flow-back-icon" id="planning-step-back" aria-label="Quay lại bước trước" hidden>←</button>
+        <div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <span class="flow-wizard-fill" style="display:block;width:33%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
         </div>
         <span class="flow-wizard-counter" id="planning-step-counter">Bước 1 / 3</span>
         <button type="button" class="flow-wizard-skip" id="planning-step-skip" hidden>Bỏ qua &amp; Xem gợi ý</button>
+        <button type="button" class="wizard-icon-btn flow-close-icon" id="planning-cancel" aria-label="Đóng">×</button>
       </div>
       <div class="flow-step is-active" data-flow-step="1">
         <p class="flow-wizard-eyebrow">Thời gian &amp; ngân sách</p>
@@ -378,9 +380,7 @@ export class TrangLapThucDon extends TrangCoSo {
         </section>
       </div>
       <p id="planning-feedback" role="alert" aria-live="polite"></p>
-      <div class="editor-actions flow-wizard-footer">
-        <button type="button" class="auth-secondary" id="planning-step-back" hidden>Quay lại</button>
-        <button type="button" class="auth-secondary" id="planning-cancel">Hủy</button>
+      <div class="editor-actions flow-wizard-footer is-single-cta">
         <button type="button" class="auth-primary" id="planning-step-next">Tiếp tục</button>
         <button type="button" class="auth-primary" id="planning-generate" hidden>Xem gợi ý</button>
       </div>
@@ -412,7 +412,6 @@ export class TrangLapThucDon extends TrangCoSo {
       flowFill.style.width = `${Math.round((planningStep / flowSteps.length) * 100)}%`;
       flowTrack.setAttribute('aria-valuenow', String(planningStep));
       flowCounter.textContent = `Bước ${planningStep} / ${flowSteps.length}`;
-      flowCancel.hidden = planningStep !== 1;
       flowBack.hidden = planningStep === 1;
       flowNext.hidden = planningStep === flowSteps.length;
       flowGen.hidden = planningStep !== flowSteps.length;

@@ -372,7 +372,7 @@ const displayBatchName = (ten) => {
     const danh_sach = tao_phan_tu('fieldset');
     danh_sach.append(tao_phan_tu('legend', 'Chọn các bữa cần mua nguyên liệu'));
     const topbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-    topbar.innerHTML = `<div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:50%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 2</span>`;
+    topbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:50%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 2</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
     const step1 = tao_phan_tu('div', undefined, 'flow-step is-active');
     const selectAllBtn = tao_phan_tu('button', 'Chọn tất cả các bữa', 'auth-secondary');
     selectAllBtn.type = 'button';
@@ -403,12 +403,13 @@ const displayBatchName = (ten) => {
     d.content.prepend(topbar, step1, step2);
     d.save.textContent = 'Tạo chuyến đi chợ';
     d.save.hidden = true;
-    const backStepBtn = tao_phan_tu('button', 'Quay lại', 'auth-secondary');
-    backStepBtn.type = 'button';
-    backStepBtn.hidden = true;
+    d.cancel.hidden = true;
+    const backStepBtn = topbar.querySelector('.flow-back-icon');
+    const closeTopBtn = topbar.querySelector('.flow-close-icon');
+    closeTopBtn.onclick = () => d.cancel.click();
     const nextStepBtn = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
     nextStepBtn.type = 'button';
-    d.cancel.after(backStepBtn, nextStepBtn);
+    d.cancel.after(nextStepBtn);
     const fillEl = topbar.querySelector('.flow-wizard-fill');
     const trackEl = topbar.querySelector('.flow-wizard-track');
     const counterEl = topbar.querySelector('.flow-wizard-counter');
@@ -425,7 +426,6 @@ const displayBatchName = (ten) => {
       fillEl.style.width = curStep === 1 ? '50%' : '100%';
       trackEl.setAttribute('aria-valuenow', String(curStep));
       counterEl.textContent = `Bước ${curStep} / 2`;
-      d.cancel.hidden = curStep !== 1;
       backStepBtn.hidden = curStep === 1;
       nextStepBtn.hidden = curStep === 2;
       d.save.hidden = curStep !== 2;

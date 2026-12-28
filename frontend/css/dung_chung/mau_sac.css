@@ -3293,6 +3293,50 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow
   margin: 0 !important;
 }
 
+/* 35. Thanh đầu chuẩn Duolingo: nút ← bên trái, thanh tiến độ ở giữa, nút × bên đối diện; chân trang 1 nút chính full-width */
+body:is([data-role=student], [data-role=admin]) dialog:is(.wizard-dialog, .flow-wizard) :is(.student-dialog-head, .student-dialog-header, .dialog-header, .profile-dialog-head) {
+  display: none !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-icon-btn {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  background: #f6f7f9 !important;
+  color: #334155 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-icon-btn:hover {
+  background: #fff1f2 !important;
+  border-color: rgba(204, 1, 10, 0.25) !important;
+  color: var(--primary, #cc010a) !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-icon-btn[hidden] {
+  display: none !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog.profile-dialog.wizard-dialog[data-arranged="true"] .student-dialog-footer,
+body:is([data-role=student], [data-role=admin]) dialog.profile-dialog.flow-wizard[data-arranged="true"] .student-dialog-footer,
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .is-single-cta {
+  display: flex !important;
+  grid-template-columns: 1fr !important;
+}
+body:is([data-role=student], [data-role=admin]) dialog.profile-dialog.wizard-dialog[data-arranged="true"] .student-dialog-footer > button:not([hidden]),
+body:is([data-role=student], [data-role=admin]) dialog.profile-dialog.flow-wizard[data-arranged="true"] .student-dialog-footer > button:not([hidden]),
+body:is([data-role=student], [data-role=admin]) #main-content .flow-wizard .flow-wizard-footer.is-single-cta > button:not([hidden]),
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .is-single-cta > button:not([hidden]) {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
 /* 9. Popup Công thức hiện hành: căn trái tên nguyên liệu, căn phải định lượng */
 body:is([data-role=student], [data-role=admin]) dialog .recipe-ingredients-list > .recipe-ingredient {
   display: flex !important;

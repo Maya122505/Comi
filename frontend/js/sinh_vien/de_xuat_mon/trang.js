@@ -878,20 +878,20 @@ export class TrangDeXuatMon extends TrangCoSo {
     if (!la_giao_dien_che_do) {
       bieu_mau.classList.add('flow-wizard');
       const propTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-      propTopbar.innerHTML = `<div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:25%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 4</span><button type="button" class="flow-wizard-skip" hidden>Bỏ qua &amp; Gửi</button>`;
+      propTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:25%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 4</span><button type="button" class="flow-wizard-skip" hidden>Bỏ qua &amp; Gửi</button><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
       const propSteps = [s1, s2, s3, s4];
       const propFill = propTopbar.querySelector('.flow-wizard-fill');
       const propTrack = propTopbar.querySelector('.flow-wizard-track');
       const propCounter = propTopbar.querySelector('.flow-wizard-counter');
       const propSkip = propTopbar.querySelector('.flow-wizard-skip');
-      const propBack = tao_phan_tu('button', 'Quay lại', 'auth-secondary');
-      propBack.type = 'button';
-      propBack.hidden = true;
+      const propBack = propTopbar.querySelector('.flow-back-icon');
+      const propClose = propTopbar.querySelector('.flow-close-icon');
+      propClose.onclick = () => cancel.click();
       const propNext = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
       propNext.type = 'button';
       gui.hidden = true;
-      cac_thao_tac.classList.add('flow-wizard-footer');
-      cac_thao_tac.replaceChildren(cancel, propBack, propNext, gui);
+      cac_thao_tac.classList.add('flow-wizard-footer', 'is-single-cta');
+      cac_thao_tac.replaceChildren(propNext, gui);
       let propStep = 1;
       const setPropStep = (idx, dir = 'next') => {
         propStep = idx;
@@ -906,7 +906,6 @@ export class TrangDeXuatMon extends TrangCoSo {
         propFill.style.width = `${Math.round((propStep / propSteps.length) * 100)}%`;
         propTrack.setAttribute('aria-valuenow', String(propStep));
         propCounter.textContent = `Bước ${propStep} / ${propSteps.length}`;
-        cancel.hidden = propStep !== 1;
         propBack.hidden = propStep === 1;
         propNext.hidden = propStep === propSteps.length;
         gui.hidden = propStep !== propSteps.length;

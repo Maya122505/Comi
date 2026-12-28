@@ -665,11 +665,13 @@ const dinh_dang_tien = (gia_tri) => {
     const skippedSteps = new Set();
     hop_thoai.innerHTML = `<form novalidate class="wizard-form">
       <div class="wizard-topbar">
-        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
-          <span class="wizard-progress-fill" style="display:block;width:${Math.round((1 / totalSteps) * 100)}%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
+        <button type="button" class="wizard-icon-btn wizard-back-icon" id="quick-setup-back" aria-label="Quay lại bước trước" hidden>←</button>
+        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <span class="wizard-progress-fill" style="display:block;width:${Math.round((1 / totalSteps) * 100)}%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
         </div>
         <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / ${totalSteps}</span>
         <button type="button" class="wizard-skip-btn" id="quick-setup-skip" hidden>Bỏ qua</button>
+        <button type="button" class="wizard-icon-btn wizard-close-icon" id="quick-setup-close" aria-label="Đóng">×</button>
       </div>
       <h2 id="quick-setup-title" class="sr-only">Thiết lập nhanh hồ sơ ăn uống</h2>
       <div class="wizard-stage">
@@ -769,8 +771,7 @@ const dinh_dang_tien = (gia_tri) => {
         </section>
       </div>
       <p class="editor-error" role="alert" aria-live="polite"></p>
-      <div class="editor-actions wizard-footer">
-        <button type="button" class="auth-secondary" id="quick-setup-back">Hủy</button>
+      <div class="editor-actions wizard-footer is-single-cta">
         <button type="button" class="auth-primary" id="quick-setup-next">Tiếp tục</button>
         <button type="submit" class="auth-primary" id="quick-setup-save" hidden>Hoàn tất hồ sơ</button>
       </div>
@@ -785,8 +786,10 @@ const dinh_dang_tien = (gia_tri) => {
     const stepCounter = bieu_mau.querySelector('#wizard-step-counter');
     const skipBtn = bieu_mau.querySelector('#quick-setup-skip');
     const backBtn = bieu_mau.querySelector('#quick-setup-back');
+    const closeIconBtn = bieu_mau.querySelector('#quick-setup-close');
     const nextBtn = bieu_mau.querySelector('#quick-setup-next');
     const saveBtn = bieu_mau.querySelector('#quick-setup-save');
+    closeIconBtn.onclick = () => hop_thoai.close();
     const steps = [...bieu_mau.querySelectorAll('.wizard-step')];
     let currentStep = 1;
 
@@ -843,7 +846,7 @@ const dinh_dang_tien = (gia_tri) => {
       progressFill.style.width = `${pct}%`;
       progressTrack.setAttribute('aria-valuenow', String(currentStep));
       stepCounter.textContent = `Bước ${currentStep} / ${steps.length}`;
-      backBtn.textContent = currentStep === 1 ? 'Hủy' : 'Quay lại';
+      backBtn.hidden = currentStep === 1;
       skipBtn.hidden = currentStep < 4;
       skipBtn.textContent = currentStep === steps.length ? 'Bỏ qua & Lưu' : 'Bỏ qua';
       nextBtn.hidden = currentStep === steps.length;
