@@ -2563,6 +2563,13 @@ body[data-role=student] #main-content .stats-week-budget {
   padding-inline: 0 !important;
 }
 
+/* 27. Thanh chọn 7 ngày trong tuần (.menu-day-picker): bỏ khung viền bọc từng ô ngày, chỉ giữ vòng tròn đỏ ở ngày đang chọn */
+body[data-role=student] #main-content :is(.menu-day-picker, .preview-day-picker, .planning-day-picker) button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
