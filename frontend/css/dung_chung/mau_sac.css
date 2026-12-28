@@ -690,8 +690,8 @@ body[data-role=student] .planner-quick .editor-actions {
 
 body[data-role=student] #planning-profile.planning-profile-badges {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
-  gap: 8px 16px !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 8px 20px !important;
   padding: 10px 0 !important;
   border-top: 1px solid rgba(224, 27, 36, 0.1) !important;
   border-bottom: 1px solid rgba(224, 27, 36, 0.1) !important;
@@ -725,6 +725,9 @@ body[data-role=student] #planning-profile .profile-badge.badge-diet {
   justify-content: flex-start;
 }
 body[data-role=student] #planning-profile .profile-badge.badge-diet.is-veg {
+  width: fit-content !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
   border-color: var(--positive-soft) !important;
   background: #eef6e2 !important;
   color: #45651a !important;
