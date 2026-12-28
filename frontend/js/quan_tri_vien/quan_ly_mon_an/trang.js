@@ -1276,15 +1276,14 @@ const fold = (gia_tri) =>
       danh_gia.setAttribute('role', 'alert');
       bieu_mau.classList.add('flow-wizard');
       const adminTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-      adminTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:33%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 3</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
+      adminTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 3</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
       const adminBack = adminTopbar.querySelector('.flow-back-icon');
       const adminClose = adminTopbar.querySelector('.flow-close-icon');
       adminClose.onclick = () => cancel.click();
       const adminStep3 = tao_phan_tu('div', undefined, 'flow-step');
       adminStep3.append(nau_nuong, chi_tiet_phan);
       const adminSteps = [overview, cac_nguyen_lieu_phan, adminStep3];
-      const adminFill = adminTopbar.querySelector('.flow-wizard-fill');
-      const adminTrack = adminTopbar.querySelector('.flow-wizard-track');
+      const adminTrack = adminTopbar.querySelector('.wizard-segments');
       const adminCounter = adminTopbar.querySelector('.flow-wizard-counter');
       let adminCurStep = 1;
       const setAdminStep = (idx, dir = 'next') => {
@@ -1297,7 +1296,9 @@ const fold = (gia_tri) =>
           sec.classList.remove('is-active', 'anim-next', 'anim-prev');
           if (on) sec.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
         });
-        adminFill.style.width = `${Math.round((adminCurStep / adminSteps.length) * 100)}%`;
+        adminTrack.querySelectorAll('.wizard-seg').forEach((seg, i) => {
+          seg.classList.toggle('is-filled', i < adminCurStep);
+        });
         adminTrack.setAttribute('aria-valuenow', String(adminCurStep));
         adminCounter.textContent = `Bước ${adminCurStep} / ${adminSteps.length}`;
         adminBack.hidden = adminCurStep === 1;

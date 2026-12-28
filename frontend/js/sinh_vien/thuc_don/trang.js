@@ -10,7 +10,7 @@ import {
 } from './cong_thuc.js?v=20261224-hero-contrast-fix';
 import { mo_doi_mon, mo_them_mon } from './doi_mon.js?v=20261224-hero-contrast-fix';
 import { luu_an_ngoai_co_xac_nhan } from './an_ngoai.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261228-duolingo-header-v1';
+import { khoi_tao_lap_thuc_don } from '../lap_thuc_don/trang.js?v=20261228-step-segments-v1';
 import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261224-hero-contrast-fix';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261224-hero-contrast-fix';

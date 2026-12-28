@@ -326,9 +326,7 @@ export class TrangLapThucDon extends TrangCoSo {
     trang.vung_chua.innerHTML = `<section class="card planner planner-quick flow-wizard">
       <div class="flow-wizard-topbar">
         <button type="button" class="wizard-icon-btn flow-back-icon" id="planning-step-back" aria-label="Quay lại bước trước" hidden>←</button>
-        <div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
-          <span class="flow-wizard-fill" style="display:block;width:33%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
-        </div>
+        <div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div>
         <span class="flow-wizard-counter" id="planning-step-counter">Bước 1 / 3</span>
         <button type="button" class="flow-wizard-skip" id="planning-step-skip" hidden>Bỏ qua &amp; Xem gợi ý</button>
         <button type="button" class="wizard-icon-btn flow-close-icon" id="planning-cancel" aria-label="Đóng">×</button>
@@ -386,8 +384,7 @@ export class TrangLapThucDon extends TrangCoSo {
       </div>
     </section>`;
     const flowSteps = [...trang.vung_chua.querySelectorAll('.flow-step')];
-    const flowFill = trang.vung_chua.querySelector('.flow-wizard-fill');
-    const flowTrack = trang.vung_chua.querySelector('.flow-wizard-track');
+    const flowTrack = trang.vung_chua.querySelector('.wizard-segments');
     const flowCounter = trang.vung_chua.querySelector('#planning-step-counter');
     const flowSkip = trang.vung_chua.querySelector('#planning-step-skip');
     const flowBack = trang.vung_chua.querySelector('#planning-step-back');
@@ -409,7 +406,9 @@ export class TrangLapThucDon extends TrangCoSo {
         el.classList.remove('is-active', 'anim-next', 'anim-prev');
         if (on) el.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
       });
-      flowFill.style.width = `${Math.round((planningStep / flowSteps.length) * 100)}%`;
+      flowTrack.querySelectorAll('.wizard-seg').forEach((seg, i) => {
+        seg.classList.toggle('is-filled', i < planningStep);
+      });
       flowTrack.setAttribute('aria-valuenow', String(planningStep));
       flowCounter.textContent = `Bước ${planningStep} / ${flowSteps.length}`;
       flowBack.hidden = planningStep === 1;

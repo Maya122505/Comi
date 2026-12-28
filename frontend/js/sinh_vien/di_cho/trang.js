@@ -372,7 +372,7 @@ const displayBatchName = (ten) => {
     const danh_sach = tao_phan_tu('fieldset');
     danh_sach.append(tao_phan_tu('legend', 'Chọn các bữa cần mua nguyên liệu'));
     const topbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-    topbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:50%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 2</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
+    topbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 2</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
     const step1 = tao_phan_tu('div', undefined, 'flow-step is-active');
     const selectAllBtn = tao_phan_tu('button', 'Chọn tất cả các bữa', 'auth-secondary');
     selectAllBtn.type = 'button';
@@ -410,8 +410,7 @@ const displayBatchName = (ten) => {
     const nextStepBtn = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
     nextStepBtn.type = 'button';
     d.cancel.after(nextStepBtn);
-    const fillEl = topbar.querySelector('.flow-wizard-fill');
-    const trackEl = topbar.querySelector('.flow-wizard-track');
+    const trackEl = topbar.querySelector('.wizard-segments');
     const counterEl = topbar.querySelector('.flow-wizard-counter');
     let curStep = 1;
     const setStep = (idx, dir = 'next') => {
@@ -423,7 +422,9 @@ const displayBatchName = (ten) => {
         s.classList.remove('is-active', 'anim-next', 'anim-prev');
         if (on) s.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
       });
-      fillEl.style.width = curStep === 1 ? '50%' : '100%';
+      trackEl.querySelectorAll('.wizard-seg').forEach((seg, i) => {
+        seg.classList.toggle('is-filled', i < curStep);
+      });
       trackEl.setAttribute('aria-valuenow', String(curStep));
       counterEl.textContent = `Bước ${curStep} / 2`;
       backStepBtn.hidden = curStep === 1;

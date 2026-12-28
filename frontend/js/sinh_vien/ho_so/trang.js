@@ -663,12 +663,12 @@ const dinh_dang_tien = (gia_tri) => {
     const currentRegion = String(Number(trang.ho_so.heSoGiaKhuVuc || 1));
     const totalSteps = 7;
     const skippedSteps = new Set();
+    const buildSegments = (n, active) =>
+      Array.from({ length: n }, (_, i) => `<span class="wizard-seg${i < active ? ' is-filled' : ''}"></span>`).join('');
     hop_thoai.innerHTML = `<form novalidate class="wizard-form">
       <div class="wizard-topbar">
         <button type="button" class="wizard-icon-btn wizard-back-icon" id="quick-setup-back" aria-label="Quay lại bước trước" hidden>←</button>
-        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
-          <span class="wizard-progress-fill" style="display:block;width:${Math.round((1 / totalSteps) * 100)}%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
-        </div>
+        <div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1">${buildSegments(totalSteps, 1)}</div>
         <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / ${totalSteps}</span>
         <button type="button" class="wizard-skip-btn" id="quick-setup-skip" hidden>Bỏ qua</button>
         <button type="button" class="wizard-icon-btn wizard-close-icon" id="quick-setup-close" aria-label="Đóng">×</button>
@@ -781,8 +781,7 @@ const dinh_dang_tien = (gia_tri) => {
     const peopleInp = bieu_mau.querySelector('[name=soNguoiAn]');
     const budgetHint = bieu_mau.querySelector('#wizard-budget-hint');
     const loi_phan_tu = bieu_mau.querySelector('.editor-error');
-    const progressFill = bieu_mau.querySelector('.wizard-progress-fill');
-    const progressTrack = bieu_mau.querySelector('.wizard-progress-track');
+    const progressTrack = bieu_mau.querySelector('.wizard-segments');
     const stepCounter = bieu_mau.querySelector('#wizard-step-counter');
     const skipBtn = bieu_mau.querySelector('#quick-setup-skip');
     const backBtn = bieu_mau.querySelector('#quick-setup-back');
@@ -842,8 +841,9 @@ const dinh_dang_tien = (gia_tri) => {
           sec.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
         }
       });
-      const pct = Math.round((currentStep / steps.length) * 100);
-      progressFill.style.width = `${pct}%`;
+      progressTrack.querySelectorAll('.wizard-seg').forEach((seg, i) => {
+        seg.classList.toggle('is-filled', i < currentStep);
+      });
       progressTrack.setAttribute('aria-valuenow', String(currentStep));
       stepCounter.textContent = `Bước ${currentStep} / ${steps.length}`;
       backBtn.hidden = currentStep === 1;

@@ -878,10 +878,9 @@ export class TrangDeXuatMon extends TrangCoSo {
     if (!la_giao_dien_che_do) {
       bieu_mau.classList.add('flow-wizard');
       const propTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-      propTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:25%;height:12px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 4</span><button type="button" class="flow-wizard-skip" hidden>Bỏ qua &amp; Gửi</button><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
+      propTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 4</span><button type="button" class="flow-wizard-skip" hidden>Bỏ qua &amp; Gửi</button><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
       const propSteps = [s1, s2, s3, s4];
-      const propFill = propTopbar.querySelector('.flow-wizard-fill');
-      const propTrack = propTopbar.querySelector('.flow-wizard-track');
+      const propTrack = propTopbar.querySelector('.wizard-segments');
       const propCounter = propTopbar.querySelector('.flow-wizard-counter');
       const propSkip = propTopbar.querySelector('.flow-wizard-skip');
       const propBack = propTopbar.querySelector('.flow-back-icon');
@@ -903,7 +902,9 @@ export class TrangDeXuatMon extends TrangCoSo {
           sec.classList.remove('is-active', 'anim-next', 'anim-prev');
           if (on) sec.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
         });
-        propFill.style.width = `${Math.round((propStep / propSteps.length) * 100)}%`;
+        propTrack.querySelectorAll('.wizard-seg').forEach((seg, i) => {
+          seg.classList.toggle('is-filled', i < propStep);
+        });
         propTrack.setAttribute('aria-valuenow', String(propStep));
         propCounter.textContent = `Bước ${propStep} / ${propSteps.length}`;
         propBack.hidden = propStep === 1;

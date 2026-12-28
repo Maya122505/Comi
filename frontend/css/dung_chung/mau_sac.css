@@ -3293,6 +3293,27 @@ body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow
   margin: 0 !important;
 }
 
+/* 36. Thanh tiến độ phân đoạn theo từng bước (.wizard-segments) — nhìn rõ ngay tổng số bước và đang ở bước nào */
+body:is([data-role=student], [data-role=admin]) .wizard-segments {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 80px !important;
+  height: 10px !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-segments .wizard-seg {
+  flex: 1 1 0% !important;
+  display: block !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: #e2e8f0 !important;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s ease !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-segments .wizard-seg.is-filled {
+  background: linear-gradient(90deg, #e11d48, #cc010a) !important;
+}
+
 /* 35. Thanh đầu chuẩn Duolingo: nút ← bên trái, thanh tiến độ ở giữa, nút × bên đối diện; chân trang 1 nút chính full-width */
 body:is([data-role=student], [data-role=admin]) dialog:is(.wizard-dialog, .flow-wizard) :is(.student-dialog-head, .student-dialog-header, .dialog-header, .profile-dialog-head) {
   display: none !important;
