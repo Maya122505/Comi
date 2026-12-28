@@ -131,3 +131,5 @@ backend/scripts_firestore/
 backend/migrate_*_firestore.py
 backend/verify_*_firestore.py
 scripts/
+/requirements.txt
+/requirements.lock.txt
