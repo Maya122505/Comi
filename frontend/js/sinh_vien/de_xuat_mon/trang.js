@@ -4,14 +4,14 @@ import {
   hien_goi_y,
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
 import { ban_nhap, gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261224-hero-contrast-fix';
 import {
   lay_anh_mon,
   lay_anh_nguyen_lieu,
 } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261224-hero-contrast-fix';
 import { tao_o_tai_anh_nguyen_lieu } from '../../dung_chung/hinh_anh/o_tai_anh.js?v=20261224-hero-contrast-fix';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261224-hero-contrast-fix';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261228-audit-fix-v1';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 const mealLabels = {
   SANG: 'Sáng',
@@ -537,7 +537,10 @@ export class TrangDeXuatMon extends TrangCoSo {
       const tep = tep_o_nhap.files?.[0];
       if (!tep) return;
       if (!tep.type.startsWith('image/')) {
-        alert('Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).');
+        hien_goi_y({
+          title: 'Tệp ảnh chưa hợp lệ',
+          body: 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).',
+        });
         return;
       }
       const reader = new FileReader();
@@ -561,7 +564,10 @@ export class TrangDeXuatMon extends TrangCoSo {
       const tep = e.dataTransfer?.files?.[0];
       if (!tep) return;
       if (!tep.type.startsWith('image/')) {
-        alert('Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).');
+        hien_goi_y({
+          title: 'Tệp ảnh chưa hợp lệ',
+          body: 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).',
+        });
         return;
       }
       const reader = new FileReader();

@@ -605,4 +605,56 @@ function mo_che_do_nau(tenMon, cacBuoc, thoiGianNauMacDinh) {
   sap_xep_hop_thoai(dlg, { size: 'wide' });
   dlg.showModal();
 }
-export { hien_noi_dung_cong_thuc };
+function xac_nhan_hop_thoai({
+  title = 'Xác nhận',
+  message = '',
+  confirmText = 'Xác nhận',
+  cancelText = 'Hủy',
+} = {}) {
+  return new Promise((resolve) => {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'profile-dialog';
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    const body = document.createElement('p');
+    body.className = 'auth-copy';
+    body.textContent = message;
+    const actions = document.createElement('div');
+    actions.className = 'editor-actions';
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'auth-secondary';
+    cancelBtn.textContent = cancelText;
+    const okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'auth-primary';
+    okBtn.textContent = confirmText;
+    let settled = false;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      dlg.close();
+      dlg.remove();
+      resolve(val);
+    };
+    cancelBtn.onclick = () => finish(false);
+    okBtn.onclick = () => finish(true);
+    dlg.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      finish(false);
+    });
+    dlg.addEventListener('close', () => {
+      if (!settled) {
+        settled = true;
+        dlg.remove();
+        resolve(false);
+      }
+    });
+    actions.append(cancelBtn, okBtn);
+    dlg.append(heading, body, actions);
+    document.body.append(dlg);
+    sap_xep_hop_thoai(dlg, { size: 'compact' });
+    dlg.showModal();
+  });
+}
+export { hien_noi_dung_cong_thuc, xac_nhan_hop_thoai };

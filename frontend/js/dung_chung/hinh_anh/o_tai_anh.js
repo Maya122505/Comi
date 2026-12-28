@@ -1,5 +1,6 @@
 import { lay_anh_nguyen_lieu } from './anh_mon_an.js?v=20261224-hero-contrast-fix';
 import { bieu_tuong } from './bieu_tuong.js?v=20261224-hero-contrast-fix';
+import { hien_goi_y } from '../ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
 function tao_o_tai_anh_nguyen_lieu({
   labelText: nhan_van_ban = 'Ảnh nguyên liệu',
   subText = 'Tải ảnh chụp thực tế hoặc hiển thị theo kho ảnh nguyên liệu',
@@ -108,11 +109,17 @@ function tao_o_tai_anh_nguyen_lieu({
   function xu_ly_tep(tep) {
     if (!tep) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(tep.type)) {
-      alert('Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).');
+      hien_goi_y({
+        title: 'Tệp ảnh chưa hợp lệ',
+        body: 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP).',
+      });
       return;
     }
     if (tep.size > 5 * 1024 * 1024) {
-      alert('Kích thước ảnh tối đa là 5MB.');
+      hien_goi_y({
+        title: 'Ảnh quá lớn',
+        body: 'Kích thước ảnh tối đa là 5MB.',
+      });
       return;
     }
     const reader = new FileReader();

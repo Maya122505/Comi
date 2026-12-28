@@ -2,7 +2,8 @@ import {
   yeu_cau_du_lieu,
   yeu_cau_xac_thuc,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
+import { xac_nhan_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261229-inapp-dialogs-v1';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261224-hero-contrast-fix';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 
@@ -207,7 +208,13 @@ export class TrangPhongTro extends TrangCoSo {
     };
     const leaveBtn = el.querySelector('#room-leave-btn');
     leaveBtn.onclick = async () => {
-      if (!window.confirm('Bạn có chắc muốn rời khỏi phòng trọ này?')) return;
+      const ok = await xac_nhan_hop_thoai({
+        title: 'Rời khỏi phòng trọ?',
+        message: 'Bạn có chắc muốn rời khỏi phòng trọ này?',
+        confirmText: 'Rời phòng',
+        cancelText: 'Hủy',
+      });
+      if (!ok) return;
       leaveBtn.disabled = true;
       const fb = el.querySelector('#room-exp-feedback');
       try {

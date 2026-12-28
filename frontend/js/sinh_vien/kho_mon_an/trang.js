@@ -1,22 +1,23 @@
 import {
   sap_xep_hop_thoai,
   hien_noi_dung_cong_thuc,
-} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261224-hero-contrast-fix';
+  xac_nhan_hop_thoai,
+} from '../../dung_chung/hop_thoai/noi_dung.js?v=20261229-inapp-dialogs-v1';
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
   thay_duong_dan,
   hien_goi_y,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
 import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261224-hero-contrast-fix';
 import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261228-step-segments-v1';
+} from '../de_xuat_mon/trang.js?v=20261229-inapp-dialogs-v1';
 import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261224-hero-contrast-fix';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
-import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261224-hero-contrast-fix';
+import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261228-audit-fix-v1';
 import { tao_phan_tu } from '../../dung_chung/khung_trang/thanh_phan.js?v=20261224-hero-contrast-fix';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 const cac_bua_an = {
@@ -97,12 +98,22 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       trang.tham_so?.get('fav') === '1' || trang.tham_so?.get('type') === 'FAVORITE';
     trang.chi_yeu_thich = trang.ban_dau_yeu_thich;
     trang.chi_mon_rieng = false;
-    trang.dang_chon_loai = '';
-    trang.dang_chon_muc_tieu = '';
     trang.loai_loc = trang.vung_chua.querySelector('#catalog-dish-type');
     trang.muc_tieu_loc = trang.vung_chua.querySelector('#catalog-nutrition-goal');
     trang.yeu_thich_loc = trang.vung_chua.querySelector('#catalog-favorite-filter');
     trang.mon_rieng_loc = trang.vung_chua.querySelector('#catalog-private-filter');
+    const dishTypeParam = trang.tham_so?.get('dishType') || '';
+    const goalParam = trang.tham_so?.get('goal') || '';
+    const validDishType = [...trang.loai_loc.options].some((o) => o.value === dishTypeParam)
+      ? dishTypeParam
+      : '';
+    const validGoal = [...trang.muc_tieu_loc.options].some((o) => o.value === goalParam)
+      ? goalParam
+      : '';
+    trang.dang_chon_loai = validDishType;
+    trang.dang_chon_muc_tieu = validGoal;
+    trang.loai_loc.value = validDishType;
+    trang.muc_tieu_loc.value = validGoal;
     const summaryEl = trang.vung_chua.querySelector('#catalog-filter-summary');
     const resetEl = trang.vung_chua.querySelector('#catalog-filter-reset');
     const cap_nhat_dem_loc = () => {
@@ -341,9 +352,13 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
           an_nut.type = 'button';
           an_nut.onclick = async () => {
             if (!trang.csrf_ma_xac_thuc) return;
-            const ok = window.confirm(
-              'Ẩn món riêng này khỏi Kho món ăn và ngừng gợi ý cho thực đơn mới? Thực đơn đã lập trước đó vẫn được giữ nguyên.',
-            );
+            const ok = await xac_nhan_hop_thoai({
+              title: 'Ẩn món riêng?',
+              message:
+                'Ẩn món riêng này khỏi Kho món ăn và ngừng gợi ý cho thực đơn mới? Thực đơn đã lập trước đó vẫn được giữ nguyên.',
+              confirmText: 'Ẩn món này',
+              cancelText: 'Hủy',
+            });
             if (!ok) return;
             an_nut.disabled = true;
             phan_hoi_rieng.textContent = 'Đang ẩn món riêng…';

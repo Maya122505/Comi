@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'comi-static-v101';
+const STATIC_CACHE = 'comi-static-v103';
 const API_CACHE = 'comi-api-offline-v1';
 const OFFLINE_API_PREFIXES = ['/api/shopping/', '/api/menus/week', '/api/catalog/dishes/'];
 
@@ -38,6 +38,21 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) {
             const copy = res.clone();
             caches.open(API_CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req)),
+    );
+    return;
+  }
+
+  if (url.pathname === '/' || url.pathname === '/manifest.webmanifest') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(STATIC_CACHE).then((c) => c.put(req, copy));
           }
           return res;
         })
