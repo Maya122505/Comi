@@ -2394,18 +2394,25 @@ body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-action
   align-items: center !important;
   gap: 8px !important;
 }
-body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button {
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button,
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button.dish-fav-inline,
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button.dish-fav-btn {
   display: inline-grid !important;
   place-items: center !important;
   width: 34px !important;
   height: 34px !important;
   min-width: 34px !important;
   min-height: 34px !important;
+  max-width: 34px !important;
   padding: 0 !important;
   border-radius: 10px !important;
   border: 1px solid rgba(224, 27, 36, 0.22) !important;
   background: #ffffff !important;
   box-shadow: none !important;
+}
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button svg {
+  width: 17px !important;
+  height: 17px !important;
 }
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button:is([aria-pressed="true"], .is-active) {
   background: rgba(224, 27, 36, 0.08) !important;
