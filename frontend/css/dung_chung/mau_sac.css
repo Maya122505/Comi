@@ -2283,14 +2283,19 @@ body[data-role=admin] .admin-moderation-header .icon {
   }
 }
 
-/* 12. Xem trước thực đơn & Quản lý thực đơn: tô nổi tab Theo ngày / Theo tuần đang chọn + tránh nút AI FAB đè nút Lưu */
+/* 12. Xem trước thực đơn & Quản lý thực đơn: tô nổi tab Theo ngày / Theo tuần đang chọn (kể cả khi hover/focus) + tránh nút AI FAB đè */
+body[data-role=student] #main-content .menu-tabs button.auth-secondary[aria-pressed="true"],
+body[data-role=student] #main-content .menu-tabs button.auth-secondary[aria-pressed="true"]:hover,
+body[data-role=student] #main-content .menu-tabs button.auth-secondary[aria-pressed="true"]:focus,
+body[data-role=student] #main-content .menu-tabs button.auth-secondary[aria-pressed="true"]:focus-visible,
 body[data-role=student] #main-content .menu-tabs button[aria-pressed="true"] {
   background: var(--primary) !important;
   color: #ffffff !important;
   border-color: var(--primary) !important;
   box-shadow: 0 4px 12px rgba(224, 27, 36, 0.24) !important;
 }
-body[data-role=student] #main-content .planner-preview {
+body[data-role=student] #main-content .planner-preview,
+body[data-role=student] #main-content .planning-form {
   padding-bottom: 56px !important;
 }
 
@@ -2454,6 +2459,17 @@ body[data-role=student] #main-content #home-today .meal-skip-link {
 }
 body[data-role=student] #main-content .zw-dish-head strong {
   font-size: var(--workspace-group) !important;
+}
+
+/* 21. Tạo thực đơn & Xem trước thực đơn: đồng bộ cỡ chữ tiêu đề bữa (15px), mục Lịch tự nấu (15px) và giá món (14px) */
+body[data-role=student] #main-content span.meal-title {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content .quick-schedule-head > strong {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content :is(.preview-dish-cost, .preview-rice-cost, .preview-rice strong) {
+  font-size: var(--workspace-text) !important;
 }
 
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
