@@ -89,7 +89,8 @@ class TrangKhoNguyenLieu extends TrangCoSo {
       the.append(chan);
     }
     trang.tai_da_luu_kho_nguyen_lieu();
-    if (!trang.thiet_lap_che_do) {
+    const pageCard = trang.vung_chua.querySelector('.pantry-page-card');
+    if (!trang.thiet_lap_che_do && pageCard) {
       const zwCard = document.createElement('section');
       zwCard.className = 'card pantry-zero-waste-card';
       zwCard.innerHTML = `
@@ -99,7 +100,6 @@ class TrangKhoNguyenLieu extends TrangCoSo {
         </div>
         <div id="pantry-zw-body" class="auth-copy">Đang phân tích tủ lạnh…</div>
       `;
-      const pageCard = trang.vung_chua.querySelector('.pantry-page-card') || trang.vung_chua;
       pageCard.append(zwCard);
       const zwBody = zwCard.querySelector('#pantry-zw-body');
       const loadZeroWaste = async () => {
