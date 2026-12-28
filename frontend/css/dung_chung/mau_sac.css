@@ -2532,6 +2532,26 @@ body[data-role=student] #main-content .proposal-form .field-label-text {
   font-size: var(--workspace-text) !important;
 }
 
+/* 25. Thẻ trống chưa có thực đơn ở Trang Hôm nay: bỏ flex-basis 320px gây khoảng trắng dọc khổng lồ trên Mobile & căn giữa nút */
+body[data-role=student] #main-content .home-empty-intro {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  padding: 24px 20px !important;
+}
+body[data-role=student] #main-content .home-empty-intro .home-empty-text {
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body[data-role=student] #main-content .home-empty-intro .home-empty-create-btn {
+  align-self: center !important;
+  font-size: var(--workspace-text) !important;
+  border-radius: 999px !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
