@@ -2501,6 +2501,21 @@ body[data-role=student] #main-content .pantry-results-close {
   }
 }
 
+/* 23. Đi chợ (#/shopping): tên nguyên liệu & giá (14px) nổi hơn nút trạng thái Cần mua (12.5px), tiêu đề nhóm 15px */
+body[data-role=student] #main-content #shopping .shopping-ingredient-group > summary h3 {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content #shopping .shopping-item-head > label.shopping-ingredient-name strong,
+body[data-role=student] #main-content #shopping .shopping-item-head > .shopping-item-cost {
+  font-size: var(--workspace-text) !important;
+}
+body[data-role=student] #main-content #shopping .shopping-item-row .custom-select-label {
+  font-size: var(--workspace-secondary) !important;
+}
+body[data-role=student] dialog details > summary {
+  font-size: var(--workspace-text) !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
