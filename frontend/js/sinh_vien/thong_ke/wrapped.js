@@ -133,15 +133,17 @@ export async function hien_thi_gamification(vung_chua, phien) {
   try {
     const data = await yeu_cau_du_lieu('/statistics/gamification');
     if (!vung_chua.isConnected) return;
+    const unlockedCount = data.badges.filter((b) => b.unlocked).length;
+    const doneChallenges = data.challenges.filter((c) => c.completed).length;
     const sec = document.createElement('section');
-    sec.className = 'card gamification-card';
+    sec.className = 'card gamification-card gamification-compact';
     sec.innerHTML = `
       <div class="gamification-head">
         <div>
           <h2>Thành tích tự nấu · ${data.monthLabel}</h2>
-          <p class="gamification-sub">Giữ chuỗi ngày tự nấu để tiết kiệm tối đa ngân sách sinh viên.</p>
+          <p class="gamification-sub">Tự nấu đều đặn để tối ưu ngân sách sinh viên.</p>
         </div>
-        <button type="button" class="auth-primary" id="comi-wrapped-btn">Tải ảnh khoe Wrapped</button>
+        <button type="button" class="auth-secondary" id="comi-wrapped-btn">Tải ảnh Wrapped</button>
       </div>
       <div class="gamification-metrics">
         <div class="gamification-tile is-streak">
@@ -149,38 +151,41 @@ export async function hien_thi_gamification(vung_chua, phien) {
           <strong>${bieu_tuong('flame', 'feature-icon is-accent')} ${data.streakDays} ngày</strong>
         </div>
         <div class="gamification-tile is-saved">
-          <span>Tiết kiệm tháng (so với ăn quán)</span>
+          <span>Tiết kiệm ước tính</span>
           <strong>~${vnd(data.savedVsEatOutMonth)}</strong>
         </div>
         <div class="gamification-tile">
-          <span>Bữa tự nấu tháng này</span>
+          <span>Bữa tự nấu tháng</span>
           <strong>${data.cookedMealsMonth} bữa</strong>
         </div>
       </div>
-      <div class="gamification-split">
-        <div class="gamification-block">
-          <h3>Huy hiệu (${data.badges.filter((b) => b.unlocked).length}/${data.badges.length})</h3>
-          <ul class="badge-list">
-            ${data.badges
-              .map(
-                (b) =>
-                  `<li class="badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}"><strong>${bieu_tuong(b.unlocked ? 'star' : 'circle', `feature-icon ${b.unlocked ? 'is-accent' : ''}`)} ${b.title}</strong><span>${b.desc}</span></li>`,
-              )
-              .join('')}
-          </ul>
+      <details class="gamification-details">
+        <summary>Huy hiệu (${unlockedCount}/${data.badges.length}) &amp; Thử thách tuần (${doneChallenges}/${data.challenges.length})</summary>
+        <div class="gamification-split">
+          <div class="gamification-block">
+            <h3>Huy hiệu</h3>
+            <ul class="badge-list">
+              ${data.badges
+                .map(
+                  (b) =>
+                    `<li class="badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}"><strong>${bieu_tuong(b.unlocked ? 'star' : 'circle', `feature-icon ${b.unlocked ? 'is-accent' : ''}`)} ${b.title}</strong><span>${b.desc}</span></li>`,
+                )
+                .join('')}
+            </ul>
+          </div>
+          <div class="gamification-block">
+            <h3>Thử thách tuần</h3>
+            <ul class="challenge-list">
+              ${data.challenges
+                .map(
+                  (c) =>
+                    `<li class="challenge-item ${c.completed ? 'is-done' : ''}"><strong>${c.completed ? bieu_tuong('check', 'feature-icon is-positive') + ' ' : ''}${c.title}</strong><span>${c.statusText}</span></li>`,
+                )
+                .join('')}
+            </ul>
+          </div>
         </div>
-        <div class="gamification-block">
-          <h3>Thử thách tuần</h3>
-          <ul class="challenge-list">
-            ${data.challenges
-              .map(
-                (c) =>
-                  `<li class="challenge-item ${c.completed ? 'is-done' : ''}"><strong>${c.completed ? bieu_tuong('check', 'feature-icon is-positive') + ' ' : ''}${c.title}</strong><span>${c.statusText}</span></li>`,
-              )
-              .join('')}
-          </ul>
-        </div>
-      </div>
+      </details>
     `;
     sec.querySelector('#comi-wrapped-btn').onclick = () =>
       tai_anh_wrapped(data, phien?.account?.hoTen || 'Sinh viên Comi');

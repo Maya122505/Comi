@@ -2,10 +2,10 @@ import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-h
 import { yeu_cau_du_lieu } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
 
 const GOI_Y_BAN_DAU = [
-  'Tủ lạnh hiện tại nấu được món gì?',
+  'Gợi ý món rẻ nấu dưới 15 phút',
   'Có trứng và cà chua nấu được món gì?',
+  'Tủ lạnh hiện tại nấu được món gì?',
   'Ngân sách tuần này của mình còn bao nhiêu?',
-  'Bạn đang ghi nhớ gì về mình?',
 ];
 
 const TOI_DA_TIN_LUU = 30;

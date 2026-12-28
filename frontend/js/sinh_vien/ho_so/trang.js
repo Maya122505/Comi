@@ -119,12 +119,33 @@ const dinh_dang_tien = (gia_tri) => {
     });
     trang.vung_chua.querySelector('#profile-quick-setup').onclick = () =>
       trang.mo_nhanh_thiet_lap();
+    const autoWizardKey = `comi:auto-quick-setup:${trang.phien.account.maTaiKhoan}`;
     if (window.location.hash.includes('quick=1')) {
       const [tuyen, truy_van] = window.location.hash.split('?', 2);
       const tham_so = new URLSearchParams(truy_van);
       tham_so.delete('quick');
       thay_duong_dan(tuyen + (tham_so.size ? '?' + tham_so : ''));
+      try {
+        sessionStorage.setItem(autoWizardKey, '1');
+      } catch {
+        /* ignore */
+      }
       trang.mo_nhanh_thiet_lap();
+    } else if (!trang.ho_so.complete) {
+      let da_tu_mo = false;
+      try {
+        da_tu_mo = sessionStorage.getItem(autoWizardKey) === '1';
+      } catch {
+        da_tu_mo = false;
+      }
+      if (!da_tu_mo) {
+        try {
+          sessionStorage.setItem(autoWizardKey, '1');
+        } catch {
+          /* ignore */
+        }
+        trang.mo_nhanh_thiet_lap();
+      }
     }
     trang.grid = trang.vung_chua.querySelector('.profile-grid');
     trang.cac_phan = [
@@ -667,11 +688,11 @@ const dinh_dang_tien = (gia_tri) => {
       Array.from({ length: n }, (_, i) => `<span class="wizard-seg${i < active ? ' is-filled' : ''}"></span>`).join('');
     hop_thoai.innerHTML = `<form novalidate class="wizard-form">
       <div class="wizard-topbar">
-        <button type="button" class="wizard-icon-btn wizard-back-icon" id="quick-setup-back" aria-label="Quay lại bước trước" hidden>←</button>
+        <button type="button" class="wizard-icon-btn wizard-back-icon" id="quick-setup-back" aria-label="Quay lại bước trước" hidden>${bieu_tuong('back', 'feature-icon')}</button>
         <div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1">${buildSegments(totalSteps, 1)}</div>
         <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / ${totalSteps}</span>
         <button type="button" class="wizard-skip-btn" id="quick-setup-skip" hidden>Bỏ qua</button>
-        <button type="button" class="wizard-icon-btn wizard-close-icon" id="quick-setup-close" aria-label="Đóng">×</button>
+        <button type="button" class="wizard-icon-btn wizard-close-icon" id="quick-setup-close" aria-label="Đóng">${bieu_tuong('close', 'feature-icon')}</button>
       </div>
       <h2 id="quick-setup-title" class="sr-only">Thiết lập nhanh hồ sơ ăn uống</h2>
       <div class="wizard-stage">
@@ -1134,8 +1155,14 @@ const dinh_dang_tien = (gia_tri) => {
         if (dau_thiet_lap) {
           const tiep_theo = document.createElement('dialog');
           tiep_theo.className = 'profile-dialog pantry-setup-question';
-          tiep_theo.innerHTML = `<h2>Nhà bạn đang có sẵn thực phẩm nào không?</h2>
-            <p>Nếu phòng trọ đã có sẵn gạo, trứng, rau củ, gia vị… hãy thêm vào Tủ lạnh để Comi tận dụng nấu trước và chỉ tính tiền những thứ cần mua thêm.</p>
+          const tieu_de_tl = wantSeedBasics
+            ? 'Đã thêm gia vị cơ bản! Nhà bạn còn sẵn đồ tươi nào không?'
+            : 'Nhà bạn đang có sẵn thực phẩm nào không?';
+          const mo_ta_tl = wantSeedBasics
+            ? 'Ngoài gia vị vừa lưu, nếu phòng trọ có sẵn gạo, trứng, thịt, rau củ… hãy thêm vào Tủ lạnh để Comi tận dụng nấu trước.'
+            : 'Nếu phòng trọ đã có sẵn gạo, trứng, thịt, rau củ… hãy thêm vào Tủ lạnh để Comi tận dụng nấu trước và chỉ tính tiền những thứ cần mua thêm.';
+          tiep_theo.innerHTML = `<h2>${tieu_de_tl}</h2>
+            <p>${mo_ta_tl}</p>
             <div class="editor-actions">
               <button type="button" class="auth-secondary" data-setup-no>Chưa có, lập thực đơn ngay</button>
               <button type="button" class="auth-primary" data-setup-yes>Có, thêm vào Tủ lạnh</button>

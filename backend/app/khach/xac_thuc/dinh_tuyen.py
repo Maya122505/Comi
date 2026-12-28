@@ -56,17 +56,18 @@ class RegisterBody(LoginBody):
 
     @model_validator(mode="after")
     def passwords_match(self):
-        if not 15 <= len(self.password.get_secret_value()) <= 128:
-            raise ValueError("Password must have15–128 characters")
+        if not 8 <= len(self.password.get_secret_value()) <= 128:
+            raise ValueError("Mật khẩu phải có từ 8 đến 128 ký tự.")
         if self.password.get_secret_value() != self.confirmPassword.get_secret_value():
-            raise ValueError("Password confirmation mismatch")
+            raise ValueError("Mật khẩu xác nhận chưa trùng khớp.")
         return self
 
 
 @router.post("/register", status_code=201)
-def register(body: RegisterBody, request: Request):
+def register(body: RegisterBody, request: Request, response: Response):
     kiem_tra_cung_nguon(request)
     if request.app.state.settings.storage_backend == "firestore":
+        now = auth.DichVuXacThuc.gio_utc()
         account = {
             "hoTen": body.hoTen.strip(),
             "email": auth.DichVuXacThuc.chuan_hoa_email(body.email),
@@ -75,21 +76,43 @@ def register(body: RegisterBody, request: Request):
             "trangThai": auth.ACTIVE,
             "soLanDangNhapSai": 0,
             "khoaDangNhapDen": None,
-            "ngayTao": auth.DichVuXacThuc.gio_utc(),
+            "ngayTao": now,
         }
+        repository = lay_firestore(request)
         try:
-            account_id = lay_firestore(request).register(account)
+            account_id = repository.register(account)
         except DuplicateEmailError:
             raise auth.AuthError(
                 409, "EMAIL_IN_USE", "Email đã được sử dụng để đăng ký tài khoản."
             ) from None
-        return {
-            "maTaiKhoan": account_id,
-            "message": "Đăng ký tài khoản thành công. Vui lòng đăng nhập.",
-        }
-    return auth.DichVuXacThuc.dang_ky(
-        lay_bo_ket_noi(request), body.hoTen, body.email, body.password.get_secret_value()
+        token = auth.DichVuXacThuc.cap_ma_phien(account_id, now)
+        session_result = repository.session_response(token, now)
+    else:
+        engine = lay_bo_ket_noi(request)
+        created = auth.DichVuXacThuc.dang_ky(
+            engine, body.hoTen, body.email, body.password.get_secret_value()
+        )
+        account_id = created["maTaiKhoan"]
+        now = auth.DichVuXacThuc.gio_utc()
+        token = auth.DichVuXacThuc.cap_ma_phien(account_id, now)
+        with engine.connect() as cn:
+            session = auth.DichVuXacThuc(cn).tim_phien(token, now)
+        session_result = auth.DichVuXacThuc.du_lieu_phien(engine, session, token)
+    response.set_cookie(
+        auth.COOKIE,
+        token,
+        httponly=True,
+        secure=request.app.state.settings.app_env == "production",
+        samesite="strict",
+        max_age=86400,
+        path="/api",
     )
+    response.headers["Cache-Control"] = "no-store"
+    return {
+        **session_result,
+        "maTaiKhoan": account_id,
+        "message": "Đăng ký tài khoản thành công.",
+    }
 
 
 @router.post("/login")
@@ -177,8 +200,8 @@ class ChangePasswordBody(RequestBody):
         new = self.newPassword.get_secret_value()
         if not 1 <= len(cur) <= 128:
             raise ValueError("Vui lòng nhập mật khẩu hiện tại.")
-        if not 15 <= len(new) <= 128:
-            raise ValueError("Mật khẩu mới phải có từ 15 đến 128 ký tự.")
+        if not 8 <= len(new) <= 128:
+            raise ValueError("Mật khẩu mới phải có từ 8 đến 128 ký tự.")
         if new != self.confirmPassword.get_secret_value():
             raise ValueError("Xác nhận mật khẩu mới không khớp.")
         return self

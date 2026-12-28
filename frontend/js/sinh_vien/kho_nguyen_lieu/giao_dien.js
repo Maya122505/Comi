@@ -1,5 +1,5 @@
 function giao_dien_kho_nguyen_lieu() {
-  return `<div class="page-heading"><h1>Kho nguyên liệu</h1></div>
+  return `<div class="page-heading"><h1>Tủ lạnh</h1></div>
   <div class="pantry-page-card">
     <section class="card pantry-section pantry-catalog-add" aria-labelledby="pantry-add-title">
       <h2 id="pantry-add-title"><label for="pantry-catalog-input">Thêm nguyên liệu</label></h2>

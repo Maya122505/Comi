@@ -2397,27 +2397,29 @@ body[data-role=admin] dialog .recipe-serving-scaler .scaler-btn {
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
 }
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button,
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button.dish-fav-inline,
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button.dish-fav-btn {
   display: inline-grid !important;
   place-items: center !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
-  max-width: 34px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
   padding: 0 !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   border: 1px solid rgba(224, 27, 36, 0.22) !important;
   background: #ffffff !important;
   box-shadow: none !important;
 }
-body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button svg {
-  width: 17px !important;
-  height: 17px !important;
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button svg,
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions .meal-icon-action .meal-action-icon,
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions .dish-fav-inline .feature-icon {
+  width: 14px !important;
+  height: 14px !important;
 }
 body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button:is([aria-pressed="true"], .is-active) {
   background: rgba(224, 27, 36, 0.08) !important;
@@ -3319,22 +3321,565 @@ body:is([data-role=student], [data-role=admin]) dialog:is(.wizard-dialog, .flow-
   display: none !important;
 }
 body:is([data-role=student], [data-role=admin]) .wizard-icon-btn {
-  flex: 0 0 36px !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  min-height: 36px !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
   padding: 0 !important;
   margin: 0 !important;
   border-radius: 999px !important;
   border: 1px solid rgba(15, 23, 42, 0.1) !important;
   background: #f6f7f9 !important;
   color: #334155 !important;
-  font-size: 18px !important;
+  font-size: 24px !important;
+  font-weight: 500 !important;
   line-height: 1 !important;
   display: inline-grid !important;
   place-items: center !important;
   cursor: pointer !important;
+}
+body:is([data-role=student], [data-role=admin]) .wizard-icon-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+}
+
+/* Popup Giá chợ & Nguyên liệu cá nhân: không bóp dọc nút Lưu / Báo giá trên mobile */
+body[data-role=student] dialog.personal-prices-dialog .personal-price-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+body[data-role=student] dialog.personal-prices-dialog .pp-info {
+  flex: 1 1 200px !important;
+  min-width: 0 !important;
+}
+body[data-role=student] dialog.personal-prices-dialog .pp-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 1 240px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+body[data-role=student] dialog.personal-prices-dialog .pp-input {
+  flex: 1 1 100px !important;
+  width: auto !important;
+  min-width: 84px !important;
+}
+body[data-role=student] dialog.personal-prices-dialog .pp-controls > button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  white-space: nowrap !important;
+  padding: 8px 14px !important;
+}
+
+/* Thiết kế lại thanh công cụ Kho món ăn: gọn gàng, rõ chữ, đồng bộ bo góc & giảm chọi màu đỏ */
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) {
+  display: grid !important;
+  gap: 12px !important;
+  padding: 16px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-heading {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-heading h2 {
+  margin: 0 !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-width: auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions > button:not(.auth-primary) {
+  background: #f6f7f9 !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions > button:not(.auth-primary):hover:not(:disabled) {
+  background: #fff1f2 !important;
+  color: var(--primary) !important;
+  border-color: rgba(204, 1, 10, 0.3) !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions .catalog-action-icon {
+  display: inline-block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 auto !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-header-actions .catalog-action-label {
+  display: inline !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .search-input-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 4px 4px 14px !important;
+  min-height: 44px !important;
+  border-radius: 12px !important;
+  background: #f8f9fb !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .search-input-box:focus-within {
+  background: #ffffff !important;
+  border-color: rgba(204, 1, 10, 0.45) !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .search-input-box input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-search-btn {
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  background: #2d241e !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-search-btn:hover {
+  background: #1a1410 !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-summary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: #f6f7f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: #475569 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls > .custom-select-wrapper,
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls > select {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls .custom-select-trigger {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  background: #ffffff !important;
+  font-size: 13.5px !important;
+  padding: 0 12px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-chips-row {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-width: auto !important;
+  flex: 0 0 auto !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: #f8f9fb !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-chip .feature-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-chip:is(.is-active, [aria-pressed="true"]) {
+  background: #fff1f2 !important;
+  border-color: rgba(204, 1, 10, 0.45) !important;
+  color: #cc010a !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  margin-left: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: #64748b !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-reset[hidden] {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls > .custom-select-wrapper,
+  body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-controls > select {
+    width: auto !important;
+    min-width: 175px !important;
+  }
+  body[data-role=student] #main-content .catalog-toolbar:has(.catalog-filter-controls) .catalog-filter-chips-row {
+    grid-column: auto !important;
+  }
+}
+
+/* Thiết kế lại màn hình Thống kê chi tiêu dạng thẻ (App-style Cards) với độ ưu tiên CSS cao hơn quy tắc phẳng cũ */
+body[data-role=student] #main-content #statistics {
+  display: grid !important;
+  gap: 14px !important;
+}
+body[data-role=student] #main-content #statistics #statistics-body {
+  display: grid !important;
+  gap: 14px !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-card {
+  display: grid !important;
+  gap: 14px !important;
+  padding: 18px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf9 100%) !important;
+  border: 1px solid rgba(204, 1, 10, 0.14) !important;
+  box-shadow: 0 8px 24px -10px rgba(20, 10, 10, 0.08) !important;
+}
+body[data-role=student] #main-content #statistics .stats-overview-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content #statistics .stats-period-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: #f6f7f9 !important;
+  color: #475569 !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+}
+body[data-role=student] #main-content #statistics .stats-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  white-space: nowrap !important;
+}
+body[data-role=student] #main-content #statistics .stats-status-pill.is-under {
+  background: #ecfdf3 !important;
+  color: #067647 !important;
+  border: 1px solid #abefc6 !important;
+}
+body[data-role=student] #main-content #statistics .stats-status-pill.is-over {
+  background: #fef3f2 !important;
+  color: #b42318 !important;
+  border: 1px solid #fecdca !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-main {
+  display: grid !important;
+  gap: 4px !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-amount {
+  font-size: clamp(28px, 5vw, 36px) !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ink) !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-amount.is-empty {
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-hero-sub {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-box {
+  display: grid !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-bar {
+  display: flex !important;
+  height: 10px !important;
+  width: 100% !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  background: #edf0f5 !important;
+  gap: 2px !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-market {
+  background: #8bb63d !important;
+  height: 100% !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-eatout {
+  background: #d48b28 !important;
+  height: 100% !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-labels {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 8px 16px !important;
+  font-size: 13px !important;
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-labels > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-labels i {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content #statistics .dot-market {
+  background: #8bb63d !important;
+}
+body[data-role=student] #main-content #statistics .dot-eatout {
+  background: #d48b28 !important;
+}
+body[data-role=student] #main-content #statistics .stats-budget-strip {
+  display: grid !important;
+  gap: 8px !important;
+  padding-top: 12px !important;
+  border-top: 1px dashed rgba(15, 23, 42, 0.1) !important;
+}
+body[data-role=student] #main-content #statistics .stats-budget-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+}
+body[data-role=student] #main-content #statistics .stats-card-grid-2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-card {
+  display: grid !important;
+  gap: 8px !important;
+  padding: 16px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.08) !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-icon {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+  flex: 0 0 auto !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-icon.is-market {
+  background: #eff7e0 !important;
+  color: #5c8415 !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-icon.is-eatout {
+  background: #fdf2e3 !important;
+  color: #b4690e !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-title {
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-value {
+  font-size: clamp(18px, 3vw, 22px) !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  line-height: 1.2 !important;
+}
+body[data-role=student] #main-content #statistics .stats-mini-sub {
+  font-size: 12.5px !important;
+  color: var(--muted) !important;
+}
+body[data-role=student] #main-content #statistics .stats-pending-card {
+  border-color: rgba(217, 119, 6, 0.3) !important;
+  background: #fffbeb !important;
+  padding: 16px !important;
+  border-radius: 18px !important;
+}
+body[data-role=student] #main-content #statistics .stats-empty-cta-card {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 16px !important;
+  border-radius: 18px !important;
+}
+body[data-role=student] #main-content #statistics .stats-empty-cta-card p {
+  margin: 0 !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress {
+  width: 100% !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-safe::-webkit-progress-value {
+  background: #16a34a !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-warn::-webkit-progress-value {
+  background: #d97706 !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-over::-webkit-progress-value {
+  background: #dc2626 !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-safe::-moz-progress-bar {
+  background: #16a34a !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-warn::-moz-progress-bar {
+  background: #d97706 !important;
+}
+body[data-role=student] #main-content #statistics .stats-week-progress.is-over::-moz-progress-bar {
+  background: #dc2626 !important;
+}
+body[data-role=student] #main-content #statistics .stats-clean-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+body[data-role=student] #main-content #statistics .stats-edit-btn {
+  padding: 4px 10px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  background: #f8f9fb !important;
+  color: #475569 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+body[data-role=student] #main-content #statistics .stats-edit-btn:hover {
+  background: #fff1f2 !important;
+  border-color: rgba(204, 1, 10, 0.35) !important;
+  color: #cc010a !important;
+}
+body[data-role=student] #main-content #statistics .gamification-compact {
+  border-radius: 20px !important;
+  padding: 18px !important;
+}
+body[data-role=student] #main-content #statistics .gamification-compact .gamification-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+body[data-role=student] #main-content #statistics .gamification-compact .gamification-tile {
+  background: #f8f9fb !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+}
+body[data-role=student] #main-content #statistics .gamification-details {
+  margin-top: 12px !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  padding-top: 10px !important;
+}
+body[data-role=student] #main-content #statistics .gamification-details > summary {
+  cursor: pointer !important;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  color: #334155 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+body[data-role=student] #main-content #statistics .gamification-details > summary::after {
+  content: '▾';
+  font-size: 13px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+body[data-role=student] #main-content #statistics .gamification-details[open] > summary::after {
+  transform: rotate(180deg);
+}
+body[data-role=student] #main-content #statistics .gamification-details .gamification-split {
+  margin-top: 12px !important;
+}
+@media (max-width: 520px) {
+  body[data-role=student] #main-content #statistics .gamification-compact .gamification-metrics {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }
 body:is([data-role=student], [data-role=admin]) .wizard-icon-btn:hover {
   background: #fff1f2 !important;

@@ -232,10 +232,10 @@ export class TrangLapThucDon extends TrangCoSo {
         ? `Hồ sơ còn thiếu: ${thieu.join(', ')}.`
         : 'Vui lòng kiểm tra lại hồ sơ ăn uống.';
       const mac_dinh = [];
-      if (trang.ho_so.nganSachTuan == null) mac_dinh.push(`${trang.ho_so.soNguoiAn || 1} người ăn`);
-      if (!trang.ho_so.dungCu.length) mac_dinh.push('bộ dụng cụ nấu gợi ý');
-      if (!trang.ho_so.cheDoAn) mac_dinh.push('Ăn bình thường');
-      trang.vung_chua.querySelector('#planning-default-values').textContent = mac_dinh.join(' · ');
+      if (trang.ho_so.nganSachTuan == null) mac_dinh.push(`Ngân sách gợi ý cho ${trang.ho_so.soNguoiAn || 1} người ăn`);
+      if (!trang.ho_so.dungCu.length) mac_dinh.push('Dụng cụ: Nồi + Chảo + Bếp');
+      if (!trang.ho_so.cheDoAn) mac_dinh.push('Chế độ ăn: Ăn bình thường');
+      trang.vung_chua.querySelector('#planning-default-values').textContent = `Sẽ áp dụng: ${mac_dinh.join(' · ')}.`;
       const instantBtn = trang.vung_chua.querySelector('#planning-instant-default');
       const instantBudget = trang.vung_chua.querySelector('#planning-instant-budget');
       instantBtn.onclick = async () => {
@@ -325,14 +325,14 @@ export class TrangLapThucDon extends TrangCoSo {
     if (!trang.vung_chua.isConnected) return;
     trang.vung_chua.innerHTML = `<section class="card planner planner-quick flow-wizard">
       <div class="flow-wizard-topbar">
-        <button type="button" class="wizard-icon-btn flow-back-icon" id="planning-step-back" aria-label="Quay lại bước trước" hidden>←</button>
-        <div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div>
-        <span class="flow-wizard-counter" id="planning-step-counter">Bước 1 / 3</span>
+        <button type="button" class="wizard-icon-btn flow-back-icon" id="planning-step-back" aria-label="Quay lại bước trước" hidden>${bieu_tuong('back', 'feature-icon')}</button>
+        <div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span></div>
+        <span class="flow-wizard-counter" id="planning-step-counter">Bước 1 / 2</span>
         <button type="button" class="flow-wizard-skip" id="planning-step-skip" hidden>Bỏ qua &amp; Xem gợi ý</button>
-        <button type="button" class="wizard-icon-btn flow-close-icon" id="planning-cancel" aria-label="Đóng">×</button>
+        <button type="button" class="wizard-icon-btn flow-close-icon" id="planning-cancel" aria-label="Đóng">${bieu_tuong('close', 'feature-icon')}</button>
       </div>
       <div class="flow-step is-active" data-flow-step="1">
-        <p class="flow-wizard-eyebrow">Thời gian &amp; ngân sách</p>
+        <p class="flow-wizard-eyebrow">Thời gian &amp; lịch nấu ăn</p>
         <header class="planning-top-bar"><div class="planning-title-area"><h2 id="planning-title">Tạo thực đơn</h2><label class="planning-week-picker"><span>Chọn tuần</span><input id="planning-week" type="date"></label></div></header>
         <div id="planning-profile" class="planning-profile-badges" aria-label="Ngân sách và chế độ ăn"></div>
         <details class="planning-budget-help">
@@ -340,9 +340,6 @@ export class TrangLapThucDon extends TrangCoSo {
           <p>Chỉ tính nguyên liệu cần mua thêm. Nguyên liệu trong tủ lạnh được xem là đã đủ.</p>
           <p>Tiền tự nấu và ăn ngoài cùng tính vào mức tối đa mỗi ngày. Bạn có thể chi ít hơn mức này.</p>
         </details>
-      </div>
-      <div class="flow-step" data-flow-step="2" hidden>
-        <p class="flow-wizard-eyebrow">Lịch nấu ăn trong tuần</p>
         <h3 class="flow-wizard-question">Bạn muốn tự nấu những bữa nào?</h3>
         <div class="planning-mode-switch" role="group" aria-label="Chế độ lập thực đơn">
           <button type="button" class="planning-mode-btn" data-plan-mode="quick" aria-pressed="true">Lập nhanh</button>
@@ -362,7 +359,7 @@ export class TrangLapThucDon extends TrangCoSo {
         <div id="planning-days" hidden></div>
         <div id="planning-custom-types" hidden></div>
       </div>
-      <div class="flow-step" data-flow-step="3" hidden>
+      <div class="flow-step" data-flow-step="2" hidden>
         <p class="flow-wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
         <section aria-labelledby="planning-priority-title">
           <h3 id="planning-priority-title" class="flow-wizard-question">Ưu tiên gợi ý món theo tiêu chí nào?</h3>
@@ -418,7 +415,7 @@ export class TrangLapThucDon extends TrangCoSo {
     };
     flowBack.onclick = () => setPlanningStep(Math.max(1, planningStep - 1), 'prev');
     flowNext.onclick = () => {
-      if (planningStep === 2 && trang.da_chon.size === 0) {
+      if (planningStep === 1 && trang.da_chon.size === 0) {
         const fbEl = trang.vung_chua.querySelector('#planning-feedback');
         if (fbEl) trang.hien_loi(fbEl, 'Vui lòng chọn ít nhất 1 bữa tự nấu trước khi tiếp tục.');
         return;
@@ -1304,7 +1301,7 @@ export class TrangLapThucDon extends TrangCoSo {
       };
     });
     if (trang.da_chon.size === 0 && !trang.co_da_luu_lua_chon && !Array.isArray(trang.presetDays)) {
-      trang.vung_chua.querySelector('[data-quick-preset="all"]')?.click();
+      trang.vung_chua.querySelector('[data-quick-preset="lunch-dinner"]')?.click();
     }
     tap_ke_hoach_che_do(trang.ke_hoach_che_do);
     trang.vung_chua

@@ -187,7 +187,7 @@ def create_app():
 
     @app.get("/", include_in_schema=False)
     def frontend():
-        return FileResponse(FRONTEND / "index.html")
+        return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/manifest.webmanifest", include_in_schema=False)
     def pwa_manifest():

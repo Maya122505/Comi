@@ -10,7 +10,7 @@ import {
 } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261224-hero-contrast-fix';
 import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261224-hero-contrast-fix';
 import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261224-hero-contrast-fix';
-import { hien_thi_gamification } from './wrapped.js?v=20261228-wrapped-fix1';
+import { hien_thi_gamification } from './wrapped.js?v=20261228-first-time-ux-v7';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261224-hero-contrast-fix';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 function phan_tu(the, van_ban, lop_css) {
@@ -84,7 +84,6 @@ export class TrangThongKe extends TrangCoSo {
     }
     if (!trang.vung_chua.isConnected) return;
     trang.vung_chua.innerHTML = `
-    <div id="statistics-gamification"></div>
     <!-- Modern Balanced Toolbar: Segmented Switcher + Period Navigator -->
     <section class="card statistics-toolbar stats-clean-toolbar">
       <!-- Left: Segmented Switcher (Tuần / Tháng) -->
@@ -120,6 +119,7 @@ export class TrangThongKe extends TrangCoSo {
     </section>
 
     <div id="statistics-body" aria-live="polite"></div>
+    <div id="statistics-gamification"></div>
   `;
     trang.che_do = trang.vung_chua.querySelector('#statistics-mode');
     trang.tuan = trang.vung_chua.querySelector('#statistics-week');
@@ -414,10 +414,19 @@ export class TrangThongKe extends TrangCoSo {
         }
         thong_tin.append(phan_tu('strong', displayBatchName(dot.tenDot)), meta);
         const phai = phan_tu('div', undefined, 'stats-clean-right');
+        const dot_nhan = displayBatchName(dot.tenDot);
         if (dot.tongThucChi === null) {
-          phai.append(phan_tu('span', 'Chưa ghi tiền', 'auth-copy'));
+          const nut = phan_tu('button', 'Ghi tiền', 'stats-record-btn stats-inline-record');
+          nut.type = 'button';
+          nut.setAttribute('aria-label', `Ghi tiền đã chi cho ${dot_nhan}`);
+          nut.onclick = () => trang.mo_ghi_tien_hop_thoai(dot);
+          phai.append(nut);
         } else if (dot.tongThucChi != null) {
-          phai.append(phan_tu('strong', dinh_dang_tien(dot.tongThucChi), 'stats-clean-amt'));
+          const sua = phan_tu('button', 'Sửa', 'stats-edit-btn');
+          sua.type = 'button';
+          sua.setAttribute('aria-label', `Sửa số tiền cho ${dot_nhan}`);
+          sua.onclick = () => trang.mo_ghi_tien_hop_thoai(dot);
+          phai.append(phan_tu('strong', dinh_dang_tien(dot.tongThucChi), 'stats-clean-amt'), sua);
         }
         dong.append(thong_tin, phai);
         danh_sach.append(dong);
@@ -532,6 +541,36 @@ export class TrangThongKe extends TrangCoSo {
       trang.hien_thi_hang_thang(du_lieu);
     }
   };
+  tao_thanh_ty_trong = (di_cho, an_ngoai) => {
+    const tong = di_cho + an_ngoai;
+    if (tong <= 0n) return null;
+    const marketPct = Number((di_cho * 1000n) / tong) / 10;
+    const eatPct = Math.max(0, Math.round((100 - marketPct) * 10) / 10);
+    const wrap = phan_tu('div', undefined, 'stats-ratio-box');
+    const bar = phan_tu('div', undefined, 'stats-ratio-bar');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute(
+      'aria-label',
+      `Tỷ trọng chi tiêu: Đi chợ ${Math.round(marketPct)}%, Ăn ngoài ${Math.round(eatPct)}%`,
+    );
+    if (di_cho > 0n) {
+      const mSeg = phan_tu('span', undefined, 'stats-ratio-market');
+      mSeg.style.width = `${marketPct}%`;
+      bar.append(mSeg);
+    }
+    if (an_ngoai > 0n) {
+      const eSeg = phan_tu('span', undefined, 'stats-ratio-eatout');
+      eSeg.style.width = `${eatPct}%`;
+      bar.append(eSeg);
+    }
+    const labels = phan_tu('div', undefined, 'stats-ratio-labels');
+    labels.innerHTML = `
+      <span><i class="dot-market"></i>Đi chợ <strong>${Math.round(marketPct)}%</strong></span>
+      <span><i class="dot-eatout"></i>Ăn ngoài <strong>${Math.round(eatPct)}%</strong></span>
+    `;
+    wrap.append(bar, labels);
+    return wrap;
+  };
   hien_thi_hang_tuan = (du_lieu) => {
     const trang = this;
     const di_cho_da_ghi = du_lieu.tongThucChi != null;
@@ -541,152 +580,201 @@ export class TrangThongKe extends TrangCoSo {
     const co_thuc_te = di_cho_da_ghi || an_ngoai_cac_bua_an.length > 0 || thuc_te_an_ngoai > 0n;
     const thuc_te_tong = thuc_te_di_cho + thuc_te_an_ngoai;
     const ngan_sach_da_dung = thuc_te_tong;
-    const the = phan_tu('section', undefined, 'card spending-overview stats-overview-card');
+
+    const nodes = [];
+
+    // Thẻ 1: Hero Tổng chi tiêu & Ngân sách tuần
+    const heroCard = phan_tu('section', undefined, 'card spending-overview stats-hero-card');
     const dau = phan_tu('div', undefined, 'stats-overview-head');
-    dau.append(phan_tu('h2', `Tuần ${ngay_nhan(du_lieu.start)} – ${ngay_nhan(du_lieu.end)}`));
-    the.append(dau);
-    const cac_tong = phan_tu('dl', undefined, 'stats-week-totals');
-    for (const [nhan, so_tien, mo_ta] of [
-      [
-        'Tổng đã chi',
-        co_thuc_te ? thuc_te_tong : null,
-        co_thuc_te ? `Bình quân ${exactVnd(thuc_te_tong / 7n)}/ngày` : 'Chưa ghi nhận khoản chi',
-      ],
-      [
-        'Đi chợ',
-        di_cho_da_ghi ? thuc_te_di_cho : null,
-        du_lieu.totalBatches
-          ? `${du_lieu.recordedBatches}/${du_lieu.totalBatches} đợt đã ghi tiền`
-          : 'Chưa tạo đợt mua',
-      ],
-      [
-        'Ăn ngoài',
-        an_ngoai_cac_bua_an.length || thuc_te_an_ngoai > 0n ? thuc_te_an_ngoai : null,
-        `${an_ngoai_cac_bua_an.length} bữa đã ghi nhận`,
-      ],
-    ]) {
-      const tile = phan_tu('div', undefined, 'stats-week-total');
-      const gia_tri = phan_tu('dd', undefined, 'stats-week-amount');
-      gia_tri.append(
-        phan_tu('strong', so_tien == null ? 'Chưa ghi' : exactVnd(so_tien)),
-        phan_tu('small', mo_ta),
+    dau.append(phan_tu('span', `Tuần ${ngay_nhan(du_lieu.start)} – ${ngay_nhan(du_lieu.end)}`, 'stats-period-pill'));
+    if (du_lieu.plan && co_thuc_te) {
+      const ngan_sach = BigInt(String(du_lieu.plan.nganSachChot).split('.')[0]);
+      const con_lai = ngan_sach - ngan_sach_da_dung;
+      dau.append(
+        phan_tu(
+          'span',
+          con_lai < 0n ? `Vượt ${exactVnd(-con_lai)}` : `Còn dư ${exactVnd(con_lai)}`,
+          `stats-status-pill ${con_lai < 0n ? 'is-over' : 'is-under'}`,
+        ),
       );
-      tile.append(phan_tu('dt', nhan), gia_tri);
-      cac_tong.append(tile);
     }
-    the.append(cac_tong);
+    heroCard.append(dau);
+
+    const heroMain = phan_tu('div', undefined, 'stats-hero-main');
+    heroMain.append(
+      phan_tu('span', 'Tổng đã chi trong tuần', 'stats-hero-label'),
+      phan_tu(
+        'strong',
+        co_thuc_te ? exactVnd(thuc_te_tong) : '0 VNĐ',
+        `stats-hero-amount${co_thuc_te ? '' : ' is-empty'}`,
+      ),
+      phan_tu(
+        'p',
+        co_thuc_te
+          ? `Bình quân ${exactVnd(thuc_te_tong / 7n)} / ngày`
+          : 'Chưa ghi nhận khoản chi nào trong tuần này.',
+        'stats-hero-sub',
+      ),
+    );
+    heroCard.append(heroMain);
+
+    const tyTrong = trang.tao_thanh_ty_trong(thuc_te_di_cho, thuc_te_an_ngoai);
+    if (tyTrong) heroCard.append(tyTrong);
+
     if (du_lieu.plan) {
       const ngan_sach = BigInt(String(du_lieu.plan.nganSachChot).split('.')[0]);
       const con_lai = ngan_sach - ngan_sach_da_dung;
-      const co_chi_phi_da_ghi =
-        di_cho_da_ghi || an_ngoai_cac_bua_an.length > 0 || thuc_te_an_ngoai > 0n;
-      const ngan_sach_bang = phan_tu('section', undefined, 'stats-week-budget');
-      const ngan_sach_dau = phan_tu('div', undefined, 'stats-overview-head');
-      ngan_sach_dau.append(
-        phan_tu('h3', 'Ngân sách khi chốt thực đơn'),
-        phan_tu('strong', exactVnd(ngan_sach)),
+      const ngan_sach_bang = phan_tu('div', undefined, 'stats-budget-strip');
+      const percent =
+        co_thuc_te && ngan_sach > 0n
+          ? Number((ngan_sach_da_dung * 1000n) / ngan_sach) / 10
+          : 0;
+      const budgetHead = phan_tu('div', undefined, 'stats-budget-head');
+      budgetHead.append(
+        phan_tu('span', 'Ngân sách thực đơn'),
+        phan_tu(
+          'strong',
+          co_thuc_te ? `${exactVnd(ngan_sach)} · ${percent}%` : exactVnd(ngan_sach),
+        ),
       );
-      ngan_sach_bang.append(ngan_sach_dau);
-      if (co_chi_phi_da_ghi) {
-        const percent = ngan_sach > 0n ? Number((ngan_sach_da_dung * 1000n) / ngan_sach) / 10 : null;
-        if (percent !== null) {
-          const thanh = phan_tu('progress', undefined, 'stats-week-progress');
-          thanh.max = 100;
-          thanh.value = Math.min(percent, 100);
-          thanh.setAttribute('aria-label', 'Tỷ lệ ngân sách đã dùng');
-          ngan_sach_bang.append(thanh);
-          kiem_tra_canh_bao_ngan_sach(du_lieu.start || 'current', percent);
-        }
+      ngan_sach_bang.append(budgetHead);
+      if (co_thuc_te) {
+        const thanh = phan_tu(
+          'progress',
+          undefined,
+          `stats-week-progress ${percent > 100 ? 'is-over' : percent >= 80 ? 'is-warn' : 'is-safe'}`,
+        );
+        thanh.max = 100;
+        thanh.value = Math.min(percent, 100);
+        thanh.setAttribute('aria-label', 'Tỷ lệ ngân sách đã dùng');
+        ngan_sach_bang.append(thanh);
+        kiem_tra_canh_bao_ngan_sach(du_lieu.start || 'current', percent);
         ngan_sach_bang.append(
           phan_tu(
             'p',
             con_lai < 0n
-              ? `Vượt ${exactVnd(-con_lai)}`
+              ? `Vượt ${exactVnd(-con_lai)} so với ngân sách`
               : `Ngân sách đi chợ còn lại ${exactVnd(con_lai)}`,
             `stats-remain-text ${con_lai < 0n ? 'is-over' : 'is-under'}`,
           ),
         );
       } else {
         ngan_sach_bang.append(
-          phan_tu('p', 'Ghi tiền đi chợ hoặc ăn ngoài để xem phần ngân sách còn lại.', 'auth-copy'),
+          phan_tu('p', 'Ghi tiền đi chợ hoặc ăn ngoài để xem phần ngân sách còn lại.', 'stats-hero-sub'),
         );
       }
-      the.append(ngan_sach_bang);
+      heroCard.append(ngan_sach_bang);
     } else {
       const rong = phan_tu('div', undefined, 'stats-empty-plan');
       const lien_ket = phan_tu('a', 'Lập thực đơn', 'auth-primary stats-create-btn');
-      lien_ket.href = '#/menu';
+      lien_ket.href = '#/menu?open=plan';
       rong.append(
-        phan_tu('p', 'Lưu thực đơn để Comi tính dự toán đi chợ cho tuần này.', 'stats-empty-text'),
+        phan_tu('p', 'Lưu thực đơn để Comi tính dự toán và theo dõi hạn mức tuần này.', 'stats-empty-text'),
         lien_ket,
       );
-      the.append(rong);
+      heroCard.append(rong);
     }
-    const dang_cho = trang.dang_cho_cac_chi_tieu(du_lieu.batches || [], du_lieu.start);
-    if (dang_cho) the.append(dang_cho);
-    if (!co_thuc_te && du_lieu.plan && !dang_cho) {
-      const hanh_dong = phan_tu('a', 'Mở Đi chợ', 'soft-link');
-      hanh_dong.href = `#/shopping?start=${encodeURIComponent(du_lieu.start)}`;
-      const rong = phan_tu('div', undefined, 'stats-empty-plan');
-      rong.append(phan_tu('p', 'Ghi số tiền đã trả để theo dõi chi tiêu tuần này.'), hanh_dong);
-      the.append(rong);
-    }
-    trang.noi_dung.replaceChildren(the);
-    if (!co_thuc_te) return;
+    nodes.push(heroCard);
 
-    // 7-day breakdown chart for the week (Market + Eat-out stacked)
-    const dowLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-    const tuan_cac_cot = [];
-    for (let i = 0; i < 7; i++) {
-      const dt = new Date(`${du_lieu.start}T00:00:00Z`);
-      dt.setUTCDate(dt.getUTCDate() + i);
-      const iso = dt.toISOString().slice(0, 10);
-      const di_cho_tong = (du_lieu.batches || [])
-        .filter((b) => b.tongThucChi !== null && b.ngayMuaThucTe === iso)
-        .reduce((s, b) => s + BigInt(String(b.tongThucChi).split('.')[0]), 0n);
-      const an_tong = an_ngoai_cac_bua_an
-        .filter((e) => e.ngayAn === iso)
-        .reduce((s, e) => s + BigInt(String(e.chiPhi || '0').split('.')[0]), 0n);
-      tuan_cac_cot.push({
-        label: dowLabels[i],
-        subLabel: `${iso.slice(8, 10)}/${iso.slice(5, 7)}`,
-        market: di_cho_tong,
-        eatout: an_tong,
-        total: di_cho_tong + an_tong,
-      });
-    }
-    trang.noi_dung.append(
-      trang.tao_bieu_do_cot_chong('Khoản đã ghi nhận theo ngày', tuan_cac_cot),
-    );
-
-    // Unified Ledger Card (2 clean columns inside 1 card)
-    const ledgerCard = trang.tao_the_chi_tieu(du_lieu.batches, an_ngoai_cac_bua_an);
-    if (ledgerCard) {
-      trang.noi_dung.append(ledgerCard);
-    }
-    if (!du_lieu.plan) return;
-    // Menu details (Hidden from view per Option A, kept in DOM for test automation)
-    const chi_tiet = phan_tu('details', undefined, 'spending-plan stats-test-shim');
-    chi_tiet.append(
-      phan_tu('summary', 'Chi tiết thực đơn'),
-      phan_tu('div', undefined, 'stats-menu-details-body'),
-    );
-    const detailBody = chi_tiet.querySelector('.stats-menu-details-body');
-    detailBody.append(
-      phan_tu('p', `Tổng dự toán thực đơn tuần: ${dinh_dang_tien(du_lieu.plan.tongDuToan)}`),
-    );
-    if (du_lieu.unallocatedMeals) {
-      detailBody.append(
-        phan_tu('p', `Còn ${du_lieu.unallocatedMeals} bữa chưa phân bổ vào đợt mua.`),
+    // Thẻ 2 & 3: Lưới 2 thẻ KPI độc lập (Đi chợ | Ăn ngoài)
+    const kpiGrid = phan_tu('div', undefined, 'stats-card-grid-2');
+    for (const [nhan, so_tien, mo_ta, dotCls, iconName] of [
+      [
+        'Đi chợ',
+        di_cho_da_ghi ? exactVnd(thuc_te_di_cho) : 'Chưa ghi',
+        du_lieu.totalBatches
+          ? `${du_lieu.recordedBatches}/${du_lieu.totalBatches} đợt đã ghi tiền`
+          : 'Chưa tạo đợt mua',
+        'is-market',
+        'shopping',
+      ],
+      [
+        'Ăn ngoài',
+        an_ngoai_cac_bua_an.length || thuc_te_an_ngoai > 0n ? exactVnd(thuc_te_an_ngoai) : '0 VNĐ',
+        `${an_ngoai_cac_bua_an.length} bữa đã ghi nhận`,
+        'is-eatout',
+        'dishes',
+      ],
+    ]) {
+      const kCard = phan_tu('article', undefined, `card stats-mini-card ${dotCls}`);
+      const top = phan_tu('div', undefined, 'stats-mini-head');
+      const ico = phan_tu('span', undefined, `stats-mini-icon ${dotCls}`);
+      ico.innerHTML = bieu_tuong(iconName, 'feature-icon');
+      top.append(ico, phan_tu('span', nhan, 'stats-mini-title'));
+      kCard.append(
+        top,
+        phan_tu('strong', so_tien, 'stats-mini-value'),
+        phan_tu('small', mo_ta, 'stats-mini-sub'),
       );
+      kpiGrid.append(kCard);
     }
-    trang.noi_dung.append(chi_tiet);
+    nodes.push(kpiGrid);
+
+    // Thẻ Cần xử lý (nếu còn đợt chưa ghi tiền)
+    const dang_cho = trang.dang_cho_cac_chi_tieu(du_lieu.batches || [], du_lieu.start);
+    if (dang_cho) {
+      dang_cho.classList.add('card', 'stats-pending-card');
+      nodes.push(dang_cho);
+    } else if (!co_thuc_te && du_lieu.plan) {
+      const ctaCard = phan_tu('section', undefined, 'card stats-empty-cta-card');
+      const hanh_dong = phan_tu('a', 'Mở Đi chợ', 'auth-primary stats-create-btn');
+      hanh_dong.href = `#/shopping?start=${encodeURIComponent(du_lieu.start)}`;
+      ctaCard.append(
+        phan_tu('p', 'Bạn đã có thực đơn tuần — ghi số tiền đi chợ để xem biểu đồ chi tiêu.'),
+        hanh_dong,
+      );
+      nodes.push(ctaCard);
+    }
+
+    if (co_thuc_te) {
+      const dowLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const tuan_cac_cot = [];
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(`${du_lieu.start}T00:00:00Z`);
+        dt.setUTCDate(dt.getUTCDate() + i);
+        const iso = dt.toISOString().slice(0, 10);
+        const di_cho_tong = (du_lieu.batches || [])
+          .filter((b) => b.tongThucChi !== null && b.ngayMuaThucTe === iso)
+          .reduce((s, b) => s + BigInt(String(b.tongThucChi).split('.')[0]), 0n);
+        const an_tong = an_ngoai_cac_bua_an
+          .filter((e) => e.ngayAn === iso)
+          .reduce((s, e) => s + BigInt(String(e.chiPhi || '0').split('.')[0]), 0n);
+        tuan_cac_cot.push({
+          label: dowLabels[i],
+          subLabel: `${iso.slice(8, 10)}/${iso.slice(5, 7)}`,
+          market: di_cho_tong,
+          eatout: an_tong,
+          total: di_cho_tong + an_tong,
+        });
+      }
+      nodes.push(trang.tao_bieu_do_cot_chong('Chi tiêu theo ngày trong tuần', tuan_cac_cot));
+
+      const ledgerCard = trang.tao_the_chi_tieu(du_lieu.batches, an_ngoai_cac_bua_an);
+      if (ledgerCard) nodes.push(ledgerCard);
+
+      if (du_lieu.plan) {
+        const chi_tiet = phan_tu('details', undefined, 'spending-plan stats-test-shim');
+        chi_tiet.append(
+          phan_tu('summary', 'Chi tiết thực đơn'),
+          phan_tu('div', undefined, 'stats-menu-details-body'),
+        );
+        const detailBody = chi_tiet.querySelector('.stats-menu-details-body');
+        detailBody.append(
+          phan_tu('p', `Tổng dự toán thực đơn tuần: ${dinh_dang_tien(du_lieu.plan.tongDuToan)}`),
+        );
+        if (du_lieu.unallocatedMeals) {
+          detailBody.append(
+            phan_tu('p', `Còn ${du_lieu.unallocatedMeals} bữa chưa phân bổ vào đợt mua.`),
+          );
+        }
+        nodes.push(chi_tiet);
+      }
+    }
+    trang.noi_dung.replaceChildren(...nodes);
   };
   hien_thi_hang_thang = (du_lieu) => {
     const trang = this;
     const [nam, thang_so] = du_lieu.month.split('-');
-    const the = phan_tu('section', undefined, 'card spending-overview stats-overview-card');
-    the.append(phan_tu('h2', `Tháng ${thang_so}/${nam}`));
     const thuc_te_di_cho_thang =
       du_lieu.tongThucChi != null ? BigInt(String(du_lieu.tongThucChi).split('.')[0]) : 0n;
     const an_ngoai_thang = du_lieu.tongAnNgoai
@@ -695,17 +783,24 @@ export class TrangThongKe extends TrangCoSo {
     const an_ngoai_cac_bua_an = du_lieu.eatOutMeals || [];
     const co_thuc_te =
       du_lieu.tongThucChi != null || an_ngoai_thang > 0n || an_ngoai_cac_bua_an.length > 0;
+
     if (!co_thuc_te) {
-      const hanh_dong = phan_tu('a', 'Mở Đi chợ', 'soft-link');
+      const heroCard = phan_tu('section', undefined, 'card spending-overview stats-hero-card');
+      heroCard.append(phan_tu('span', `Tháng ${thang_so}/${nam}`, 'stats-period-pill'));
+      const rong = phan_tu('div', undefined, 'stats-empty-plan');
+      const hanh_dong = phan_tu('a', 'Mở Đi chợ', 'auth-primary stats-create-btn');
       hanh_dong.href = '#/shopping';
-      the.append(phan_tu('p', 'Tháng này chưa ghi khoản chi.'), hanh_dong);
-      trang.noi_dung.replaceChildren(the);
+      rong.append(
+        phan_tu('p', 'Tháng này chưa ghi nhận khoản chi tiêu ăn uống nào.', 'stats-empty-text'),
+        hanh_dong,
+      );
+      heroCard.append(rong);
+      trang.noi_dung.replaceChildren(heroCard);
       return;
     }
+
     const combinedMonth = thuc_te_di_cho_thang + an_ngoai_thang;
     const tong_cac_dot_so_luong = du_lieu.batches?.length || 0;
-
-    // Combine market + eat-out by date for accurate daily chart
     const ngay_cac_tong = new Map();
     for (const d of du_lieu.days || []) {
       const k = d.date || d.ngayMuaThucTe || '';
@@ -734,64 +829,79 @@ export class TrangThongKe extends TrangCoSo {
       .reduce((s, b) => s + BigInt(String(b.tongDuToan).split('.')[0]), 0n);
     const di_cho_da_luu =
       du_lieu.tongThucChi !== null ? da_ghi_du_toan_thang - thuc_te_di_cho_thang : 0n;
-    const eatShare =
-      combinedMonth > 0n ? (an_ngoai_thang * 100n + combinedMonth / 2n) / combinedMonth : 0n;
     const trung_binh_so_tien = cac_ngay.length
       ? cac_ngay.reduce((tong, d) => tong + d.amount, 0n) / BigInt(cac_ngay.length)
       : 0n;
     const lon_nhat_ngay = cac_ngay.length
       ? cac_ngay.reduce((lon_nhat, d) => (d.amount > lon_nhat.amount ? d : lon_nhat), cac_ngay[0])
       : null;
-    const tong = phan_tu('div', undefined, 'stats-month-total');
-    tong.append(
-      phan_tu('span', 'Tổng đã chi', 'kpi-label'),
+
+    const nodes = [];
+
+    // Thẻ 1: Hero Tổng chi tiêu tháng
+    const heroCard = phan_tu('section', undefined, 'card spending-overview stats-hero-card');
+    const dau = phan_tu('div', undefined, 'stats-overview-head');
+    dau.append(phan_tu('span', `Tháng ${thang_so}/${nam}`, 'stats-period-pill'));
+    if (du_lieu.tongThucChi !== null && da_ghi_du_toan_thang > 0n) {
+      dau.append(
+        phan_tu(
+          'span',
+          di_cho_da_luu >= 0n
+            ? `Tiết kiệm ${dinh_dang_tien(di_cho_da_luu.toString())}`
+            : `Vượt dự toán ${dinh_dang_tien((-di_cho_da_luu).toString())}`,
+          `stats-status-pill ${di_cho_da_luu >= 0n ? 'is-under' : 'is-over'}`,
+        ),
+      );
+    }
+    heroCard.append(dau);
+    const heroMain = phan_tu('div', undefined, 'stats-hero-main');
+    heroMain.append(
+      phan_tu('span', 'Tổng đã chi trong tháng', 'stats-hero-label'),
+      phan_tu('strong', dinh_dang_tien(combinedMonth.toString()), 'stats-hero-amount'),
       phan_tu(
-        'strong',
-        co_thuc_te ? dinh_dang_tien(combinedMonth.toString()) : '0 VNĐ',
-        'kpi-val is-primary',
+        'p',
+        `Bình quân ${dinh_dang_tien(trung_binh_so_tien.toString())} / ngày có chi${lon_nhat_ngay ? ` · Cao nhất ${ngay_nhan(lon_nhat_ngay.date).slice(0, 5)} (${dinh_dang_tien(lon_nhat_ngay.tongThucChi)})` : ''}`,
+        'stats-hero-sub',
       ),
     );
-    const breakdown = phan_tu('dl', undefined, 'stats-month-breakdown');
-    for (const [nhan, so_tien] of [
-      [`Đi chợ (${tong_cac_dot_so_luong} đợt)`, dinh_dang_tien(thuc_te_di_cho_thang.toString())],
-      [`Ăn ngoài (${an_ngoai_cac_bua_an.length} bữa)`, dinh_dang_tien(an_ngoai_thang.toString())],
-      [
-        'Trung bình mỗi ngày có chi',
-        cac_ngay.length ? dinh_dang_tien(trung_binh_so_tien.toString()) : '0 VNĐ',
-      ],
-    ]) {
-      const dong = phan_tu('div');
-      dong.append(phan_tu('dt', nhan), phan_tu('dd', so_tien));
-      breakdown.append(dong);
-    }
-    const cac_ghi_chu = phan_tu('details', undefined, 'stats-month-notes');
-    cac_ghi_chu.append(phan_tu('summary', 'Xem thêm về chi tiêu'));
-    const mSub =
-      du_lieu.tongThucChi === null
-        ? 'Chưa ghi tiền đi chợ'
-        : di_cho_da_luu >= 0n
-          ? `Thấp hơn ${dinh_dang_tien(di_cho_da_luu.toString())}`
-          : `Cao hơn ${dinh_dang_tien((-di_cho_da_luu).toString())}`;
-    const comparisons = phan_tu('dl', undefined, 'stats-month-breakdown');
-    for (const [nhan, gia_tri] of [
-      ['Tiền đi chợ so với dự toán', mSub],
-      ['Ăn ngoài / tổng chi', combinedMonth > 0n ? `${eatShare}%` : 'Chưa có tổng chi'],
-      [
-        'Ngày chi nhiều nhất',
-        lon_nhat_ngay
-          ? `${ngay_nhan(lon_nhat_ngay.date).slice(0, 5)} · ${dinh_dang_tien(lon_nhat_ngay.tongThucChi)}`
-          : 'Chưa có dữ liệu',
-      ],
-    ]) {
-      const dong = phan_tu('div');
-      dong.append(phan_tu('dt', nhan), phan_tu('dd', gia_tri));
-      comparisons.append(dong);
-    }
-    cac_ghi_chu.append(comparisons);
-    the.append(tong, breakdown, cac_ghi_chu);
-    trang.noi_dung.replaceChildren(the);
+    heroCard.append(heroMain);
+    const tyTrong = trang.tao_thanh_ty_trong(thuc_te_di_cho_thang, an_ngoai_thang);
+    if (tyTrong) heroCard.append(tyTrong);
+    nodes.push(heroCard);
 
-    // Group monthly spending into Weeks (Tuần 1 .. Tuần 4/5)
+    // Thẻ 2 & 3: Lưới 2 thẻ KPI độc lập (Đi chợ | Ăn ngoài)
+    const kpiGrid = phan_tu('div', undefined, 'stats-card-grid-2');
+    for (const [nhan, so_tien, mo_ta, dotCls, iconName] of [
+      [
+        'Đi chợ',
+        dinh_dang_tien(thuc_te_di_cho_thang.toString()),
+        `${tong_cac_dot_so_luong} đợt đã ghi nhận`,
+        'is-market',
+        'shopping',
+      ],
+      [
+        'Ăn ngoài',
+        dinh_dang_tien(an_ngoai_thang.toString()),
+        `${an_ngoai_cac_bua_an.length} bữa đã ghi nhận`,
+        'is-eatout',
+        'dishes',
+      ],
+    ]) {
+      const kCard = phan_tu('article', undefined, `card stats-mini-card ${dotCls}`);
+      const top = phan_tu('div', undefined, 'stats-mini-head');
+      const ico = phan_tu('span', undefined, `stats-mini-icon ${dotCls}`);
+      ico.innerHTML = bieu_tuong(iconName, 'feature-icon');
+      top.append(ico, phan_tu('span', nhan, 'stats-mini-title'));
+      kCard.append(
+        top,
+        phan_tu('strong', so_tien, 'stats-mini-value'),
+        phan_tu('small', mo_ta, 'stats-mini-sub'),
+      );
+      kpiGrid.append(kCard);
+    }
+    nodes.push(kpiGrid);
+
+    // Thẻ 4: Biểu đồ theo tuần trong tháng
     const cac_ngay_trong_thang = new Date(Number(nam), Number(thang_so), 0).getDate();
     const weekBuckets = [];
     for (
@@ -829,12 +939,17 @@ export class TrangThongKe extends TrangCoSo {
       ...w,
       total: w.market + w.eatout,
     }));
-    trang.noi_dung.append(
+    nodes.push(
       trang.tao_bieu_do_cot_chong(
         `Chi tiêu theo tuần trong tháng ${thang_so}/${nam}`,
         thang_cac_cot,
       ),
     );
+
+    const ledgerCard = trang.tao_the_chi_tieu(du_lieu.batches || [], an_ngoai_cac_bua_an);
+    if (ledgerCard) nodes.push(ledgerCard);
+
+    trang.noi_dung.replaceChildren(...nodes);
   };
   hien_thi_chi_tieu_sinh_hoat = async (box, phien) => {
     const trang = this;

@@ -1498,8 +1498,9 @@ body[data-role=student] .diet-options {
 body[data-role=student] .diet-options label.auth-checkbox {
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  padding: 14px 12px !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  padding: 14px 16px !important;
   margin: 0 !important;
   border: 1.5px solid var(--line) !important;
   border-radius: 14px !important;
@@ -13412,8 +13413,8 @@ body[data-role=student] #main-content :is(#home-today, #menus) .meal-dish-cost {
   color: var(--muted) !important;
 }
 body[data-role=student] #main-content :is(#home-today, #menus) .meal-icon-action .meal-action-icon {
-  width: 20px !important;
-  height: 20px !important;
+  width: 14px !important;
+  height: 14px !important;
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -16343,13 +16344,21 @@ body[data-role=student] .ai-chat-send .icon {
   gap: 0.15rem;
 }
 .pp-controls {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 8px;
+  flex-wrap: nowrap;
+  max-width: 100%;
 }
 .pp-input {
+  flex: 1 1 110px;
   width: 115px;
-  padding: 0.35rem 0.5rem;
+  min-width: 90px;
+  padding: 0.35rem 0.6rem;
+}
+.pp-controls button {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .menu-day-nutrition {
@@ -16695,4 +16704,37 @@ body[data-role=student] .room-expense-form input[name="moTa"] {
     justify-content: center;
     text-align: center;
   }
+}
+
+body[data-role=student] .app-settings-group-title {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+body[data-role=student] a.home-showcase-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body[data-role=student] a.home-showcase-card:hover {
+  transform: translateY(-2px);
+}
+
+body[data-role=student] a.home-feature-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+body[data-role=student] .catalog-header-actions .auth-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }

@@ -76,11 +76,11 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
       <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@example.com" autocapitalize="none" spellcheck="false" required maxlength="255"></label>
       <label>Mật khẩu
         <span class="auth-password-wrap">
-          <input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="15" aria-describedby="password-help"' : ''}>
+          <input name="password" type="password" autocomplete="${dang_ky ? 'new-password' : 'current-password'}" required maxlength="128" ${dang_ky ? 'minlength="8" aria-describedby="password-help"' : ''}>
           <button type="button" id="show-password" class="auth-eye-btn" aria-label="Hiện mật khẩu" aria-pressed="false" title="Hiện mật khẩu">${bieu_tuong('eye', 'feature-icon')}</button>
         </span>
       </label>
-      ${dang_ky ? '<p class="auth-copy" id="password-help">Mật khẩu dài từ 15 đến 128 ký tự; có thể dùng cụm từ dễ nhớ.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></label>' : ''}
+      ${dang_ky ? '<div class="password-strength" id="password-strength" hidden><div class="password-strength-bar"><span id="password-strength-fill"></span></div><span class="password-strength-label" id="password-strength-label"></span></div><p class="auth-copy" id="password-help">Mật khẩu dài từ 8 đến 128 ký tự; nên kết hợp chữ và số để an toàn hơn.</p><label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>' : ''}
       ${!dang_ky ? '<p class="auth-forgot-row"><button type="button" id="forgot-password-btn" class="auth-text-link">Quên mật khẩu?</button></p>' : ''}
       <p id="auth-message" role="${loi ? 'alert' : 'status'}" aria-live="polite"></p>
       <button class="auth-primary" type="submit">${dang_ky ? 'Đăng ký' : 'Đăng nhập'}</button>
@@ -123,11 +123,45 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
           o_nhap.type = tiep_theo ? 'text' : 'password';
         });
     });
+    if (dang_ky) {
+      const pwInput = bieu_mau.querySelector('[name="password"]');
+      const strengthBox = bieu_mau.querySelector('#password-strength');
+      const strengthFill = bieu_mau.querySelector('#password-strength-fill');
+      const strengthLabel = bieu_mau.querySelector('#password-strength-label');
+      const updateStrength = () => {
+        const val = pwInput?.value || '';
+        if (!val) {
+          if (strengthBox) strengthBox.hidden = true;
+          return;
+        }
+        if (strengthBox) strengthBox.hidden = false;
+        let score = 0;
+        if (val.length >= 8) score += 1;
+        if (val.length >= 12) score += 1;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 1;
+        if (/[0-9]/.test(val)) score += 1;
+        if (/[^A-Za-z0-9]/.test(val)) score += 1;
+        const level =
+          val.length < 8 ? 'weak' : score <= 2 ? 'weak' : score <= 3 ? 'medium' : 'strong';
+        const labels = {
+          weak: val.length < 8 ? `Cần thêm ${8 - val.length} ký tự nữa` : 'Độ mạnh: Yếu',
+          medium: 'Độ mạnh: Trung bình',
+          strong: 'Độ mạnh: Mạnh',
+        };
+        if (strengthBox) strengthBox.dataset.level = level;
+        if (strengthFill)
+          strengthFill.style.width =
+            level === 'strong' ? '100%' : level === 'medium' ? '66%' : '33%';
+        if (strengthLabel) strengthLabel.textContent = labels[level];
+      };
+      pwInput?.addEventListener('input', updateStrength);
+      updateStrength();
+    }
     trang.vung_chua_noi_dung.querySelector('#forgot-password-btn')?.addEventListener('click', () => {
       const danh_gia = trang.vung_chua_noi_dung.querySelector('#auth-message');
       danh_gia.setAttribute('role', 'status');
       danh_gia.textContent =
-        'Nếu quên mật khẩu, hãy liên hệ Quản trị viên Comi kèm email đăng ký để được cấp lại mật khẩu tạm thời miễn phí, sau đó đăng nhập và đổi mật khẩu trong mục Cài đặt.';
+        'Cách lấy lại mật khẩu: (1) Gửi email bạn đã đăng ký cho Quản trị viên Comi để nhận mật khẩu tạm thời miễn phí. (2) Đăng nhập bằng mật khẩu tạm và đổi lại mật khẩu mới trong mục Cài đặt → Đổi mật khẩu.';
     });
     trang.vung_chua_noi_dung.querySelector('#toggle-auth').addEventListener('click', () => {
       trang.che_do = dang_ky ? 'login' : 'register';
@@ -162,7 +196,7 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
         dang_ky_ban_nhap.clear();
         che_do_kho_luu.clear();
         bieu_mau.reset();
-        if (dang_ky) {
+        if (dang_ky && !du_lieu?.account) {
           trang.che_do = 'login';
           trang.hien(du_lieu.message);
         } else {
@@ -170,7 +204,9 @@ import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=2026122
           trang.hien(
             trang.phien.profileLoadError
               ? 'Đã đăng nhập. Chưa thể tải thông tin hồ sơ. Vui lòng thử lại.'
-              : 'Đăng nhập thành công.',
+              : dang_ky
+                ? 'Đăng ký thành công! Đang chuyển đến thiết lập hồ sơ…'
+                : 'Đăng nhập thành công.',
           );
           window.dispatchEvent(
             new CustomEvent('mamplan-auth-changed', {

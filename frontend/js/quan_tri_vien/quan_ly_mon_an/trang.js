@@ -1276,7 +1276,7 @@ const fold = (gia_tri) =>
       danh_gia.setAttribute('role', 'alert');
       bieu_mau.classList.add('flow-wizard');
       const adminTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-      adminTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 3</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
+      adminTopbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>${bieu_tuong('back', 'feature-icon')}</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 3</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">${bieu_tuong('close', 'feature-icon')}</button>`;
       const adminBack = adminTopbar.querySelector('.flow-back-icon');
       const adminClose = adminTopbar.querySelector('.flow-close-icon');
       adminClose.onclick = () => cancel.click();

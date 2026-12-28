@@ -298,6 +298,9 @@ const displayBatchName = (ten) => {
         ? 'Tuần này chưa có bữa tự nấu cần mua nguyên liệu.'
         : 'Tạo chuyến đi chợ để gom nguyên liệu theo bữa.';
       rong.append(tao_phan_tu('h2', 'Chưa có chuyến đi chợ'), tao_phan_tu('p', goi_y));
+      if (!trang.tao.disabled) {
+        rong.append(tao_nut('Tạo chuyến đi chợ', () => trang.tao_hop_thoai(), true));
+      }
       trang.noi_dung.append(rong);
     }
     if (trang.du_lieu.batches.length >= 2) {
@@ -371,8 +374,6 @@ const displayBatchName = (ten) => {
     ten.value = `Đợt ${trang.du_lieu.batches.length + 1}`;
     const danh_sach = tao_phan_tu('fieldset');
     danh_sach.append(tao_phan_tu('legend', 'Chọn các bữa cần mua nguyên liệu'));
-    const topbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
-    topbar.innerHTML = `<button type="button" class="wizard-icon-btn flow-back-icon" aria-label="Quay lại bước trước" hidden>←</button><div class="wizard-segments" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1"><span class="wizard-seg is-filled"></span><span class="wizard-seg"></span></div><span class="flow-wizard-counter">Bước 1 / 2</span><button type="button" class="wizard-icon-btn flow-close-icon" aria-label="Đóng">×</button>`;
     const step1 = tao_phan_tu('div', undefined, 'flow-step is-active');
     const selectAllBtn = tao_phan_tu('button', 'Chọn tất cả các bữa', 'auth-secondary');
     selectAllBtn.type = 'button';
@@ -385,65 +386,16 @@ const displayBatchName = (ten) => {
       });
       selectAllBtn.textContent = allOn ? 'Chọn tất cả các bữa' : 'Bỏ chọn tất cả';
     };
+    ten_khung.hidden = true;
     step1.append(
-      tao_phan_tu('p', 'Chọn bữa gom đi chợ', 'flow-wizard-eyebrow'),
+      tao_phan_tu('p', `${ten.value} · Gom nguyên liệu theo bữa`, 'flow-wizard-eyebrow'),
       tao_phan_tu('h3', 'Chuyến này bạn mua đồ cho những bữa nào?', 'flow-wizard-question'),
+      ten_khung,
       selectAllBtn,
       danh_sach,
     );
-    const step2 = tao_phan_tu('div', undefined, 'flow-step');
-    step2.hidden = true;
-    const summaryText = tao_phan_tu('p', '', 'auth-copy');
-    step2.append(
-      tao_phan_tu('p', 'Xác nhận chuyến đi chợ', 'flow-wizard-eyebrow'),
-      tao_phan_tu('h3', 'Kiểm tra lại tên đợt mua trước khi tạo', 'flow-wizard-question'),
-      ten_khung,
-      summaryText,
-    );
-    d.content.prepend(topbar, step1, step2);
-    d.save.textContent = 'Tạo chuyến đi chợ';
-    d.save.hidden = true;
-    d.cancel.hidden = true;
-    const backStepBtn = topbar.querySelector('.flow-back-icon');
-    const closeTopBtn = topbar.querySelector('.flow-close-icon');
-    closeTopBtn.onclick = () => d.cancel.click();
-    const nextStepBtn = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
-    nextStepBtn.type = 'button';
-    d.cancel.after(nextStepBtn);
-    const trackEl = topbar.querySelector('.wizard-segments');
-    const counterEl = topbar.querySelector('.flow-wizard-counter');
-    let curStep = 1;
-    const setStep = (idx, dir = 'next') => {
-      curStep = idx;
-      d.feedback.textContent = '';
-      [step1, step2].forEach((s, i) => {
-        const on = i + 1 === curStep;
-        s.hidden = !on;
-        s.classList.remove('is-active', 'anim-next', 'anim-prev');
-        if (on) s.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
-      });
-      trackEl.querySelectorAll('.wizard-seg').forEach((seg, i) => {
-        seg.classList.toggle('is-filled', i < curStep);
-      });
-      trackEl.setAttribute('aria-valuenow', String(curStep));
-      counterEl.textContent = `Bước ${curStep} / 2`;
-      backStepBtn.hidden = curStep === 1;
-      nextStepBtn.hidden = curStep === 2;
-      d.save.hidden = curStep !== 2;
-      if (curStep === 2) {
-        const cnt = danh_sach.querySelectorAll('input:checked').length;
-        summaryText.textContent = `Đã chọn ${cnt} bữa ăn cho ${ten.value}. Hệ thống sẽ tự động gom nguyên liệu theo nhóm và đối chiếu tủ lạnh.`;
-      }
-    };
-    backStepBtn.onclick = () => setStep(1, 'prev');
-    nextStepBtn.onclick = () => {
-      const cnt = danh_sach.querySelectorAll('input:checked').length;
-      if (!cnt) {
-        d.feedback.textContent = 'Vui lòng chọn ít nhất một bữa để tạo đợt mua.';
-        return;
-      }
-      setStep(2, 'next');
-    };
+    d.content.prepend(step1);
+    d.save.textContent = `Tạo chuyến đi chợ (${ten.value})`;
     const ve = (da_chon) => {
       danh_sach.querySelectorAll('label').forEach((phan_tu) => phan_tu.remove());
       for (const bua_an of trang.du_lieu.unallocatedMeals) {

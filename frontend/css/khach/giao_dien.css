@@ -315,3 +315,101 @@ body[data-role=pending] main {
     width: 100% !important;
     max-width: 440px !important;
 }
+
+.guest-intro-column {
+    min-width: 0;
+}
+
+.guest-intro-title {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--ink);
+}
+
+.guest-intro-copy {
+    margin: 0 0 22px;
+    font-size: var(--workspace-text);
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.guest-feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.guest-feature-list li {
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.guest-feature-list strong {
+    font-size: var(--workspace-text);
+    color: var(--ink);
+}
+
+.guest-feature-list span {
+    font-size: var(--workspace-secondary);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.password-strength {
+    display: grid;
+    gap: 6px;
+    margin-top: -4px;
+}
+
+.password-strength-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--soft);
+    overflow: hidden;
+}
+
+.password-strength-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.password-strength[data-level="weak"] .password-strength-bar > span {
+    background: #b42318;
+}
+
+.password-strength[data-level="medium"] .password-strength-bar > span {
+    background: #b54708;
+}
+
+.password-strength[data-level="strong"] .password-strength-bar > span {
+    background: #067647;
+}
+
+.password-strength-label {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--muted);
+}
+
+.password-strength[data-level="weak"] .password-strength-label {
+    color: #b42318;
+}
+
+.password-strength[data-level="medium"] .password-strength-label {
+    color: #b54708;
+}
+
+.password-strength[data-level="strong"] .password-strength-label {
+    color: #067647;
+}

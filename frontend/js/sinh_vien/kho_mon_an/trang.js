@@ -25,7 +25,7 @@ const cac_bua_an = {
   TOI: 'Tối',
 };
 function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
-  return bieu_tuong(ky_hieu, 'catalog-action-icon');
+  return `${bieu_tuong(ky_hieu, 'catalog-action-icon')}<span class="catalog-action-label">${nhan}</span>`;
 }
 /* Mỗi lần mở tạo một đối tượng trang, giữ dữ liệu và các thao tác của lần mở đó. */ export class TrangKhoMonAn extends TrangCoSo {
   constructor(vung_chua, tham_so = new URLSearchParams(), phien_da_xac_minh) {
@@ -40,7 +40,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       trang.tham_so?.get('type') === 'FAVORITE' ||
       Boolean(trang.tham_so?.get('dishType')) ||
       Boolean(trang.tham_so?.get('goal'));
-    trang.vung_chua.innerHTML = `<section class="card catalog-toolbar"><div class="catalog-heading"><h2>Kho món ăn</h2><div class="catalog-header-actions" aria-busy="true"><button type="button" class="auth-primary" aria-label="Đề xuất món ăn" disabled>${de_xuat_thao_tac_noi_dung('Đề xuất món ăn', 'plus')}</button></div></div><form id="student-catalog-search"><label class="catalog-search-field"><div class="search-input-box"><input name="q" type="search" placeholder="Tìm tên món…" aria-label="Tìm tên món"><button type="submit" class="catalog-search-btn"><span>Tìm món</span></button></div></label></form><details class="catalog-filter-disclosure"${co_loc_ban_dau ? ' open' : ''}><summary class="catalog-filter-summary">Bộ lọc món ăn</summary><div class="catalog-filter-controls" role="group" aria-label="Lọc kho món">
+    trang.vung_chua.innerHTML = `<section class="card catalog-toolbar"><div class="catalog-heading"><h2>Kho món ăn</h2><div class="catalog-header-actions" aria-busy="true"><button type="button" class="auth-primary" aria-label="Đề xuất món ăn" disabled>${de_xuat_thao_tac_noi_dung('Đề xuất món', 'plus')}</button></div></div><form id="student-catalog-search"><label class="catalog-search-field"><div class="search-input-box"><input name="q" type="search" placeholder="Tìm tên món ăn…" aria-label="Tìm tên món"><button type="submit" class="catalog-search-btn"><span>Tìm</span></button></div></label></form><details class="catalog-filter-disclosure"${co_loc_ban_dau ? ' open' : ''}><summary class="catalog-filter-summary" id="catalog-filter-summary">Bộ lọc</summary><div class="catalog-filter-controls" role="group" aria-label="Lọc kho món">
     <select id="catalog-dish-type" aria-label="Loại món">
       <option value="">Tất cả loại món</option><option value="CANH">Canh</option><option value="KHO">Kho</option>
       <option value="XAO">Xào</option><option value="CHIEN_RAN">Chiên/rán</option><option value="LUOC_HAP">Luộc/hấp</option>
@@ -53,8 +53,11 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       <option value="CAN_BANG">Cân bằng</option>
       <option value="HEALTHY">Healthy</option>
     </select>
-    <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">Yêu thích</button>
-    <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false">Món riêng</button>
+    <div class="catalog-filter-chips-row">
+      <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">${bieu_tuong('heart', 'feature-icon')}<span>Yêu thích</span></button>
+      <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false"><span>Món riêng</span></button>
+      <button type="button" class="catalog-filter-reset" id="catalog-filter-reset" hidden>Xóa lọc</button>
+    </div>
   </div></details><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
     trang.trang_thai = trang.vung_chua.querySelector('#student-catalog-status');
     trang.danh_sach = trang.vung_chua.querySelector('#student-catalog-list');
@@ -100,17 +103,31 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
     trang.muc_tieu_loc = trang.vung_chua.querySelector('#catalog-nutrition-goal');
     trang.yeu_thich_loc = trang.vung_chua.querySelector('#catalog-favorite-filter');
     trang.mon_rieng_loc = trang.vung_chua.querySelector('#catalog-private-filter');
+    const summaryEl = trang.vung_chua.querySelector('#catalog-filter-summary');
+    const resetEl = trang.vung_chua.querySelector('#catalog-filter-reset');
+    const cap_nhat_dem_loc = () => {
+      const so_loc =
+        (trang.dang_chon_loai ? 1 : 0) +
+        (trang.dang_chon_muc_tieu ? 1 : 0) +
+        (trang.chi_yeu_thich ? 1 : 0) +
+        (trang.chi_mon_rieng ? 1 : 0);
+      if (summaryEl) summaryEl.textContent = so_loc > 0 ? `Bộ lọc (${so_loc})` : 'Bộ lọc';
+      if (resetEl) resetEl.hidden = so_loc === 0;
+    };
     if (trang.chi_yeu_thich) {
       trang.yeu_thich_loc.setAttribute('aria-pressed', 'true');
       trang.yeu_thich_loc.classList.add('is-active');
     }
+    cap_nhat_dem_loc();
     trang.loai_loc.onchange = () => {
       trang.dang_chon_loai = trang.loai_loc.value;
+      cap_nhat_dem_loc();
       trang.trang = 1;
       trang.tai();
     };
     trang.muc_tieu_loc.onchange = () => {
       trang.dang_chon_muc_tieu = trang.muc_tieu_loc.value;
+      cap_nhat_dem_loc();
       trang.trang = 1;
       trang.tai();
     };
@@ -118,6 +135,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       trang.chi_yeu_thich = !trang.chi_yeu_thich;
       trang.yeu_thich_loc.setAttribute('aria-pressed', String(trang.chi_yeu_thich));
       trang.yeu_thich_loc.classList.toggle('is-active', trang.chi_yeu_thich);
+      cap_nhat_dem_loc();
       trang.trang = 1;
       trang.tai();
     };
@@ -125,9 +143,29 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       trang.chi_mon_rieng = !trang.chi_mon_rieng;
       trang.mon_rieng_loc.setAttribute('aria-pressed', String(trang.chi_mon_rieng));
       trang.mon_rieng_loc.classList.toggle('is-active', trang.chi_mon_rieng);
+      cap_nhat_dem_loc();
       trang.trang = 1;
       trang.tai();
     };
+    if (resetEl) {
+      resetEl.onclick = () => {
+        trang.dang_chon_loai = '';
+        trang.dang_chon_muc_tieu = '';
+        trang.chi_yeu_thich = false;
+        trang.chi_mon_rieng = false;
+        trang.loai_loc.value = '';
+        trang.muc_tieu_loc.value = '';
+        trang.loai_loc._customSync?.();
+        trang.muc_tieu_loc._customSync?.();
+        trang.yeu_thich_loc.setAttribute('aria-pressed', 'false');
+        trang.yeu_thich_loc.classList.remove('is-active');
+        trang.mon_rieng_loc.setAttribute('aria-pressed', 'false');
+        trang.mon_rieng_loc.classList.remove('is-active');
+        cap_nhat_dem_loc();
+        trang.trang = 1;
+        trang.tai();
+      };
+    }
     trang.vung_chua.querySelector('#student-catalog-search').onsubmit = (su_kien) => {
       su_kien.preventDefault();
       trang.trang = 1;
@@ -142,7 +180,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
       historyBtn.type = 'button';
       historyBtn.setAttribute('aria-label', 'Đề xuất của tôi');
       historyBtn.title = 'Đề xuất của tôi';
-      historyBtn.innerHTML = de_xuat_thao_tac_noi_dung('Đề xuất của tôi', 'book');
+      historyBtn.innerHTML = de_xuat_thao_tac_noi_dung('Đã gửi', 'book');
       historyBtn.onclick = () => mo_lich_su_de_xuat(trang.vung_chua);
       cac_thao_tac.prepend(historyBtn);
       const chuan_bi_cac_de_xuat = khoi_tao_de_xuat(
@@ -151,7 +189,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
           if (!trang.vung_chua.isConnected) return;
           mo.setAttribute('aria-label', 'Đề xuất món ăn');
           mo.title = 'Đề xuất món ăn';
-          mo.innerHTML = de_xuat_thao_tac_noi_dung('Đề xuất món ăn', 'plus');
+          mo.innerHTML = de_xuat_thao_tac_noi_dung('Đề xuất món', 'plus');
           cac_thao_tac.replaceChildren(historyBtn, mo);
           phan.className = 'catalog-feedback';
           phan.querySelector('h2').remove();
@@ -167,6 +205,11 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
         trang.vung_chua.querySelector('#student-catalog-search'),
         'student-catalog-search',
       );
+      const qParam = trang.tham_so?.get('q');
+      if (qParam) {
+        const qInput = trang.vung_chua.querySelector('#student-catalog-search [name=q]');
+        if (qInput) qInput.value = qParam;
+      }
       await Promise.allSettled([trang.tai(), chuan_bi_cac_de_xuat]);
       if (trang.tham_so?.get('propose') === '1' || location.hash.includes('propose=1')) {
         const mo_de_xuat = trang.vung_chua.querySelector('#proposal-open');

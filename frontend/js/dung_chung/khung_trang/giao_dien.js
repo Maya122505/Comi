@@ -3,10 +3,10 @@ import { danh_gia_giao_dien } from '../../sinh_vien/danh_gia/giao_dien.js?v=2026
 import { giao_dien_di_cho } from '../../sinh_vien/di_cho/giao_dien.js?v=20261224-hero-contrast-fix';
 import { giao_dien_ho_so } from '../../sinh_vien/ho_so/giao_dien.js?v=20261224-hero-contrast-fix';
 import { giao_dien_kho_mon } from '../../sinh_vien/kho_mon_an/giao_dien.js?v=20261224-hero-contrast-fix';
-import { giao_dien_kho_nguyen_lieu } from '../../sinh_vien/kho_nguyen_lieu/giao_dien.js?v=20261224-hero-contrast-fix';
+import { giao_dien_kho_nguyen_lieu } from '../../sinh_vien/kho_nguyen_lieu/giao_dien.js?v=20261228-first-time-ux-v1';
 import { giao_dien_thuc_don } from '../../sinh_vien/thuc_don/giao_dien.js?v=20261224-hero-contrast-fix';
-import { giao_dien_trang_chu } from '../../sinh_vien/trang_chu/giao_dien.js?v=20261224-hero-contrast-fix';
-import { giao_dien_cai_dat } from '../../sinh_vien/cai_dat/giao_dien.js?v=20261228-settings-dedup-v1';
+import { giao_dien_trang_chu } from '../../sinh_vien/trang_chu/giao_dien.js?v=20261228-first-time-ux-v1';
+import { giao_dien_cai_dat } from '../../sinh_vien/cai_dat/giao_dien.js?v=20261228-first-time-ux-v1';
 const danh_muc_dieu_huong = [
   {
     id: 'home',
@@ -30,7 +30,7 @@ const danh_muc_dieu_huong = [
   },
   {
     id: 'dishes',
-    label: 'Đề xuất món',
+    label: 'Kho món ăn',
     symbol: 'dishes',
   },
   {

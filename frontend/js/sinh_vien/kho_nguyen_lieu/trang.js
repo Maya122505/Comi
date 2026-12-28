@@ -57,6 +57,7 @@ class TrangKhoNguyenLieu extends TrangCoSo {
     trang.da_chon = new Set();
     trang.da_luu_kho_nguyen_lieu = [];
     trang.mo_kho_nguyen_lieu_cac_nhom = new Set();
+    trang.da_hien_goi_y_them = false;
     trang.thiet_lap_che_do =
       trang.tham_so.get('setup') === '1' &&
       Boolean(trang.vung_chua.querySelector('.pantry-page-card'));
@@ -182,7 +183,8 @@ class TrangKhoNguyenLieu extends TrangCoSo {
                   trang.kho_nguyen_lieu_danh_muc_o_nhap.value = '';
                   trang.kho_nguyen_lieu_danh_muc_cac_ket_qua.replaceChildren();
                   trang.hien_thi_da_luu_kho_nguyen_lieu();
-                  if (trang.thiet_lap_che_do) return;
+                  if (trang.thiet_lap_che_do || trang.da_hien_goi_y_them) return;
+                  trang.da_hien_goi_y_them = true;
                   const tiep_theo_thao_tac = await trang.lay_kho_nguyen_lieu_tiep_theo_thao_tac();
                   hien_goi_y({
                     title: 'Đã lưu vào tủ lạnh!',

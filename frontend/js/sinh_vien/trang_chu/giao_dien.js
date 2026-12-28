@@ -7,7 +7,7 @@ function giao_dien_trang_chu() {
       <h1 id="welcome-title">Hôm nay mình ăn gì?</h1>
       <div class="home-hero-actions">
         <a href="#/menu?open=plan" class="home-hero-cta">Lập thực đơn</a>
-        <a href="#/dishes" class="home-hero-sub-cta">Kho món</a>
+        <a href="#/dishes" class="home-hero-sub-cta">Kho món ăn</a>
       </div>
     </div>
     <div class="home-hero-visual">
@@ -45,42 +45,16 @@ function giao_dien_trang_chu() {
     </section>
   </div>
 
-  <!-- Đột phá 8: Dùng đồ sẵn trong tủ lạnh (liên thông thực đơn & đi chợ) -->
+  <!-- Đột phá 8: Liên thông sang Tủ lạnh -->
   <section class="home-feature-row home-feature-single">
-    <button type="button" class="home-feature-card pantry-card" id="pantry-open">
+    <a class="home-feature-card pantry-card" id="pantry-open" href="#/pantry">
       <span class="home-feature-icon-box">${bieu_tuong('fridge')}</span>
       <div class="home-feature-body">
-        <strong>Dùng đồ sẵn trong tủ lạnh</strong>
-        <span>Tìm món từ nguyên liệu sẵn có</span>
+        <strong>Tủ lạnh của bạn</strong>
+        <span>Lưu đồ sẵn có để tìm món nấu ngay</span>
       </div>
       <span class="home-feature-arrow">${bieu_tuong('arrow')}</span>
-    </button>
-  </section>
-
-  <!-- Đột phá 8: Popup Dùng đồ sẵn trong tủ lạnh -->
-  <dialog class="profile-dialog pantry-dialog" id="pantry-dialog">
-    <div class="student-dialog-frame pantry-dialog-inner">
-      <div class="student-dialog-header pantry-dialog-header">
-        <div class="pantry-dialog-title-group">
-          <span class="pantry-dialog-icon">${bieu_tuong('fridge')}</span>
-          <h2>Dùng đồ sẵn trong tủ lạnh</h2>
-        </div>
-        <button type="button" class="student-dialog-close pantry-close" id="pantry-close" aria-label="Đóng cửa sổ">${bieu_tuong('close', 'feature-icon')}</button>
-      </div>
-      <div class="student-dialog-body">
-        <p class="pantry-hint">Lưu nguyên liệu còn sẵn (đồ quê gửi, đồ dư trong tủ lạnh) để Comi ưu tiên gợi ý món khi lập thực đơn:</p>
-        <div class="pantry-actions">
-          <button type="button" class="auth-primary" id="pantry-search">Tìm món phù hợp</button>
-        </div>
-        <div class="pantry-results" id="pantry-results" hidden>
-          <div class="pantry-results-head">
-            <p class="pantry-results-title">Món phù hợp từ kho Comi:</p>
-            <button type="button" class="pantry-results-close" id="pantry-results-close">Thu gọn</button>
-          </div>
-          <div id="pantry-results-list"></div>
-        </div>
-      </div>
-    </div>
-  </dialog>`;
+    </a>
+  </section>`;
 }
 export { giao_dien_trang_chu };

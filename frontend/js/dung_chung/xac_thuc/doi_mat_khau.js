@@ -15,11 +15,11 @@ export function mo_hop_thoai_doi_mat_khau(phien) {
     <label>Mật khẩu hiện tại
       <input type="password" name="currentPassword" autocomplete="current-password" required maxlength="128">
     </label>
-    <label>Mật khẩu mới (tối thiểu 15 ký tự)
-      <input type="password" name="newPassword" autocomplete="new-password" required minlength="15" maxlength="128">
+    <label>Mật khẩu mới (tối thiểu 8 ký tự)
+      <input type="password" name="newPassword" autocomplete="new-password" required minlength="8" maxlength="128">
     </label>
     <label>Xác nhận mật khẩu mới
-      <input type="password" name="confirmPassword" autocomplete="new-password" required minlength="15" maxlength="128">
+      <input type="password" name="confirmPassword" autocomplete="new-password" required minlength="8" maxlength="128">
     </label>
     <p class="password-feedback" role="status"></p>
     <div class="editor-actions">
@@ -35,8 +35,8 @@ export function mo_hop_thoai_doi_mat_khau(phien) {
     const cur = form.currentPassword.value;
     const nw = form.newPassword.value;
     const cf = form.confirmPassword.value;
-    if (nw.length < 15 || nw.length > 128) {
-      feedback.textContent = 'Mật khẩu mới phải có từ 15 đến 128 ký tự.';
+    if (nw.length < 8 || nw.length > 128) {
+      feedback.textContent = 'Mật khẩu mới phải có từ 8 đến 128 ký tự.';
       return;
     }
     if (nw !== cf) {

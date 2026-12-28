@@ -234,8 +234,9 @@ const dinh_dang_tien = (gia_tri) =>
           },
         ];
         for (const mon_an of sampleDishes) {
-          const the = document.createElement('div');
+          const the = document.createElement('a');
           the.className = 'home-showcase-card';
+          the.href = `#/dishes?q=${encodeURIComponent(mon_an.name)}`;
           the.innerHTML = `
             <div class="home-showcase-img-wrap">
               <img src="${mon_an.img}" alt="${mon_an.name}" class="home-showcase-img" loading="lazy">

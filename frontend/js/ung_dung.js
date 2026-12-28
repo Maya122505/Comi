@@ -1,36 +1,36 @@
-import { giao_dien_xac_thuc } from './khach/xac_thuc/giao_dien.js?v=20261224-hero-contrast-fix';
+import { giao_dien_xac_thuc } from './khach/xac_thuc/giao_dien.js?v=20261228-first-time-ux-v1';
 import {
   kiem_tra_may_chu,
   yeu_cau_xac_thuc,
   thay_duong_dan,
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261228-home-clean-v2';
+import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261228-first-time-ux-v1';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261228-step-segments-v1';
+import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261228-first-time-ux-v2';
 import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261228-step-segments-v1';
-import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261228-step-segments-v1';
-import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261228-living-moved-v1';
+import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261228-first-time-ux-v1';
+import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261228-first-time-ux-v2';
+import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261228-first-time-ux-v2';
+import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261228-first-time-ux-v8';
 import { khoi_tao_chi_tieu_sinh_hoat } from './sinh_vien/chi_tieu_sinh_hoat/trang.js?v=20261228-eye-audit-v2';
-import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261228-step-segments-v1';
+import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261228-first-time-ux-v6';
 import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261224-hero-contrast-fix';
-import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261228-step-segments-v1';
+import { hien_thi_ho_so } from './sinh_vien/ho_so/trang.js?v=20261228-first-time-ux-v2';
 import { bieu_tuong } from './dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_danh_gia_quan_tri } from './quan_tri_vien/danh_gia/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261224-hero-contrast-fix';
 import {
   danh_muc_dieu_huong,
   cac_giao_dien,
-} from './dung_chung/khung_trang/giao_dien.js?v=20261228-settings-dedup-v1';
-import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261228-pantry-merged-v1';
+} from './dung_chung/khung_trang/giao_dien.js?v=20261228-first-time-ux-v1';
+import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261228-first-time-ux-v2';
 import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261224-hero-contrast-fix';
 import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261224-hero-contrast-fix';
 import {
   mo_hop_thoai_doi_mat_khau,
   mo_hop_thoai_cap_lai_mat_khau,
-} from './dung_chung/xac_thuc/doi_mat_khau.js?v=20261224-hero-contrast-fix';
+} from './dung_chung/xac_thuc/doi_mat_khau.js?v=20261228-first-time-ux-v1';
 import { khoi_tao_phong_tro } from './sinh_vien/phong_tro/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_cam_nang } from './sinh_vien/cam_nang/trang.js?v=20261224-hero-contrast-fix';
 import {
@@ -38,7 +38,7 @@ import {
   khoi_dong_nhac_nho,
   mo_hop_thoai_nhac_nho,
 } from './sinh_vien/cai_dat/nhac_nho.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_tro_ly_ai } from './sinh_vien/tro_ly_ai/hop_thoai.js?v=20261224-hero-contrast-fix';
+import { khoi_tao_tro_ly_ai } from './sinh_vien/tro_ly_ai/hop_thoai.js?v=20261228-first-time-ux-v1';
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
@@ -314,7 +314,7 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
     if (!quan_tri) {
       const cac_mon_an_lien_ket = document.createElement('a');
       cac_mon_an_lien_ket.href = '#/dishes';
-      cac_mon_an_lien_ket.innerHTML = `${bieu_tuong('dishes')}<span>Món ăn &amp; Yêu thích</span>`;
+      cac_mon_an_lien_ket.innerHTML = `${bieu_tuong('dishes')}<span>Kho món ăn</span>`;
       cac_mon_an_lien_ket.addEventListener('click', () => {
         hop_noi.hidden = true;
         trigger.setAttribute('aria-expanded', 'false');
@@ -387,7 +387,7 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
   dieu_huong.innerHTML = cac_muc
     .map(
       ({ id: ma, label: nhan, symbol: ky_hieu }) =>
-        `<a href="#/${!quan_tri && ma === 'dishes' ? 'dishes?propose=1' : ma}" data-route="${ma}">${bieu_tuong(ky_hieu)}<span>${nhan}</span></a>`,
+        `<a href="#/${ma}" data-route="${ma}">${bieu_tuong(ky_hieu)}<span>${nhan}</span></a>`,
     )
     .join('');
   document.querySelector('#mobile-more-sheet')?.remove();
@@ -412,8 +412,8 @@ function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
         symbol: 'chart',
       },
       {
-        id: 'dishes?propose=1',
-        label: 'Đề xuất món',
+        id: 'dishes',
+        label: 'Kho món ăn',
         symbol: 'dishes',
       },
       {
