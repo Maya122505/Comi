@@ -2224,7 +2224,8 @@ body[data-role=student] #main-content #menus .menu-actions .menu-proposal-link {
     font-size: 11px !important;
   }
   body[data-role=student] #main-content .stats-vchart-x span {
-    font-size: 11px !important;
+    font-size: 9.5px !important;
+    letter-spacing: -0.2px !important;
   }
 }
 
@@ -2513,6 +2514,14 @@ body[data-role=student] #main-content #shopping .shopping-item-row .custom-selec
   font-size: var(--workspace-secondary) !important;
 }
 body[data-role=student] dialog details > summary {
+  font-size: var(--workspace-text) !important;
+}
+
+/* 24. Thống kê theo tháng & Form Đề xuất món: đồng bộ nhãn Tổng đã chi (15px) và nhãn trường nhập đề xuất (14px) */
+body[data-role=student] #main-content .stats-month-total > .kpi-label {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content .proposal-form .field-label-text {
   font-size: var(--workspace-text) !important;
 }
 
