@@ -2481,7 +2481,9 @@ body[data-role=student] #main-content :is(.preview-dish-cost, .preview-rice-cost
 }
 
 /* 22. Tủ lạnh (#/pantry): căn giữa icon nút Chọn món, đồng bộ tiêu đề Thêm nguyên liệu (17px), bỏ khoảng trống cột trái Desktop */
-body[data-role=student] #main-content .pantry-catalog-add label {
+body[data-role=student] #main-content .pantry-catalog-add label,
+body[data-role=student] #main-content #pantry-add-title,
+body[data-role=student] #main-content #pantry-add-title label {
   font-size: var(--workspace-section) !important;
   font-weight: 700 !important;
 }
