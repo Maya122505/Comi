@@ -89,94 +89,6 @@ class TrangKhoNguyenLieu extends TrangCoSo {
       the.append(chan);
     }
     trang.tai_da_luu_kho_nguyen_lieu();
-    const pageCard = trang.vung_chua.querySelector('.pantry-page-card');
-    if (!trang.thiet_lap_che_do && pageCard) {
-      const zwCard = document.createElement('section');
-      zwCard.className = 'card pantry-zero-waste-card';
-      zwCard.innerHTML = `
-        <div class="room-shopping-head">
-          <h2>${bieu_tuong('fridge', 'feature-icon is-accent')} Tủ lạnh có gì nấu nấy</h2>
-          <button type="button" class="auth-secondary" id="pantry-zw-refresh">Làm mới gợi ý</button>
-        </div>
-        <div id="pantry-zw-body" class="auth-copy">Đang phân tích tủ lạnh…</div>
-      `;
-      pageCard.append(zwCard);
-      const zwBody = zwCard.querySelector('#pantry-zw-body');
-      const loadZeroWaste = async () => {
-        if (!zwCard.isConnected) return;
-        zwBody.textContent = 'Đang phân tích món ăn từ tủ lạnh…';
-        try {
-          const data = await yeu_cau_du_lieu('/pantry/suggestions');
-          if (!zwCard.isConnected) return;
-          if (!data.pantryCount) {
-            zwBody.textContent = 'Hãy thêm vài nguyên liệu vào Tủ lạnh phía trên để Comi gợi ý món nấu ngay!';
-            return;
-          }
-          const formatList = (arr) => {
-            if (!arr?.length) return '';
-            return arr.length > 3
-              ? `${arr.slice(0, 3).join(', ')} +${arr.length - 3}`
-              : arr.join(', ');
-          };
-          const renderCard = (d, isReady) => `<article class="zw-dish-card${d.giaiCuuSapHetHan?.length ? ' is-rescue' : ''}">
-            <div class="zw-dish-head">
-              <strong>${thoat_html(d.tenMon)}</strong>
-              <span class="zw-match-pill ${isReady ? 'is-ready' : ''}">${isReady ? 'Nấu ngay' : `Thiếu ${d.conThieu.length}`}</span>
-            </div>
-            ${
-              d.giaiCuuSapHetHan?.length
-                ? `<p class="zw-rescue-tag">${bieu_tuong('warning', 'feature-icon is-warning')} Sắp hết hạn: <strong>${thoat_html(formatList(d.giaiCuuSapHetHan))}</strong></p>`
-                : ''
-            }
-            <p class="auth-copy">${
-              isReady
-                ? `Có sẵn: ${thoat_html(formatList(d.daCo))}`
-                : `Thiếu: <strong>${thoat_html(formatList(d.conThieu))}</strong>`
-            }</p>
-            <a class="soft-link" href="#/dishes">Xem món</a>
-          </article>`;
-          const renderGroup = (title, list, isReady, key) => {
-            if (!list.length) return '';
-            const visible = list.slice(0, 6);
-            const hiddenCount = list.length - visible.length;
-            return `<div class="zw-group" data-zw-group="${key}">
-              <h3 class="zw-group-heading"><span>${title}</span><span class="zw-group-count">${list.length}</span></h3>
-              <div class="zw-grid">
-                ${visible.map((d) => renderCard(d, isReady)).join('')}
-              </div>
-              ${
-                hiddenCount > 0
-                  ? `<button type="button" class="auth-secondary zw-more-btn" data-zw-more="${key}">Xem thêm (${hiddenCount})</button>`
-                  : ''
-              }
-            </div>`;
-          };
-          const readyList = data.readyNow || [];
-          const almostList = data.almostReady || [];
-          const html =
-            renderGroup(`${bieu_tuong('check', 'feature-icon is-positive')} Nấu được luôn`, readyList, true, 'ready') +
-            renderGroup(`${bieu_tuong('shopping', 'feature-icon is-accent')} Mua thêm 1–2 món`, almostList, false, 'almost');
-          zwBody.innerHTML =
-            html ||
-            'Chưa có món khớp đủ nguyên liệu chính. Thử thêm thịt, cá, trứng hoặc rau vào tủ lạnh.';
-          zwBody.querySelectorAll('[data-zw-more]').forEach((btn) => {
-            btn.onclick = () => {
-              const key = btn.dataset.zwMore;
-              const isReady = key === 'ready';
-              const list = isReady ? readyList : almostList;
-              const grid = btn.closest('.zw-group')?.querySelector('.zw-grid');
-              if (grid) grid.innerHTML = list.map((d) => renderCard(d, isReady)).join('');
-              btn.remove();
-            };
-          });
-        } catch (err) {
-          if (zwCard.isConnected) zwBody.textContent = err.message || 'Chưa tải được gợi ý.';
-        }
-      };
-      zwCard.querySelector('#pantry-zw-refresh').onclick = loadZeroWaste;
-      trang.tai_goi_y_tu_lanh = loadZeroWaste;
-      loadZeroWaste();
-    }
     trang.them_co_ban_nut = trang.vung_chua.querySelector('#pantry-seed-basics');
     if (trang.them_co_ban_nut) {
       trang.them_co_ban_nut.onclick = async () => {
@@ -952,9 +864,31 @@ class TrangKhoNguyenLieu extends TrangCoSo {
         }
         trang.kho_nguyen_lieu_cac_ket_qua_danh_sach.append(dich_thong_bao);
       }
-      for (const mon_an of da_khop) {
+      const zwById = new Map();
+      try {
+        const zwData = await yeu_cau_du_lieu('/pantry/suggestions');
+        for (const d of zwData?.readyNow || []) {
+          zwById.set(d.maMon, { isReady: true, conThieu: [], giaiCuuSapHetHan: d.giaiCuuSapHetHan || [] });
+        }
+        for (const d of zwData?.almostReady || []) {
+          if (!zwById.has(d.maMon)) {
+            zwById.set(d.maMon, { isReady: false, conThieu: d.conThieu || [], giaiCuuSapHetHan: d.giaiCuuSapHetHan || [] });
+          }
+        }
+      } catch {
+        /* Giữ gợi ý cơ bản nếu endpoint /pantry/suggestions không khả dụng. */
+      }
+      const da_khop_sap_xep = [...da_khop].sort((a, b) => {
+        const za = zwById.get(a.maMon);
+        const zb = zwById.get(b.maMon);
+        const ra = (za?.isReady ? 2 : 0) + (za?.giaiCuuSapHetHan?.length ? 1 : 0);
+        const rb = (zb?.isReady ? 2 : 0) + (zb?.giaiCuuSapHetHan?.length ? 1 : 0);
+        return rb - ra;
+      });
+      for (const mon_an of da_khop_sap_xep) {
         const the = document.createElement('div');
-        the.className = 'pantry-recipe-item pantry-recipe-match pantry-dish-row';
+        const zwInfo = zwById.get(mon_an.maMon);
+        the.className = `pantry-recipe-item pantry-recipe-match pantry-dish-row${zwInfo?.giaiCuuSapHetHan?.length ? ' is-rescue' : ''}`;
         const anh = document.createElement('img');
         anh.className = 'pantry-dish-thumb';
         anh.src = lay_anh_mon(
@@ -966,13 +900,29 @@ class TrangKhoNguyenLieu extends TrangCoSo {
         anh.alt = mon_an.tenMon;
         const thong_tin = document.createElement('div');
         thong_tin.className = 'pantry-dish-info';
+        const tieu_de_hang = document.createElement('div');
+        tieu_de_hang.className = 'zw-dish-head';
         const tieu_de = document.createElement('strong');
         tieu_de.textContent = mon_an.tenMon;
+        tieu_de_hang.append(tieu_de);
+        if (zwInfo) {
+          const pill = document.createElement('span');
+          pill.className = `zw-match-pill${zwInfo.isReady ? ' is-ready' : ''}`;
+          pill.textContent = zwInfo.isReady ? 'Nấu ngay' : `Thiếu ${zwInfo.conThieu.length}`;
+          tieu_de_hang.append(pill);
+        }
         const meta = document.createElement('span');
         meta.className = 'pantry-recipe-note';
         const hits = score.get(mon_an.maMon) || 1;
         meta.textContent = `${mon_an.loaiChayMan === 'CHAY' ? 'Chay' : 'Mặn'}, khớp ${hits} nguyên liệu`;
-        thong_tin.append(tieu_de, meta);
+        thong_tin.append(tieu_de_hang, meta);
+        if (zwInfo?.giaiCuuSapHetHan?.length) {
+          const rescue = document.createElement('p');
+          rescue.className = 'zw-rescue-tag';
+          const listStr = zwInfo.giaiCuuSapHetHan.slice(0, 3).join(', ');
+          rescue.innerHTML = `${bieu_tuong('warning', 'feature-icon is-warning')} Sắp hết hạn: <strong>${thoat_html(listStr)}</strong>`;
+          thong_tin.append(rescue);
+        }
         const cac_thao_tac_khung = document.createElement('div');
         cac_thao_tac_khung.className = 'pantry-dish-actions';
         const nut = document.createElement('button');
