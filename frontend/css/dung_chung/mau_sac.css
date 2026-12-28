@@ -2472,6 +2472,35 @@ body[data-role=student] #main-content :is(.preview-dish-cost, .preview-rice-cost
   font-size: var(--workspace-text) !important;
 }
 
+/* 22. Tủ lạnh (#/pantry): căn giữa icon nút Chọn món, đồng bộ tiêu đề Thêm nguyên liệu (17px), bỏ khoảng trống cột trái Desktop */
+body[data-role=student] #main-content .pantry-catalog-add label {
+  font-size: var(--workspace-section) !important;
+  font-weight: 700 !important;
+}
+body[data-role=student] #main-content .pantry-recipe-btn {
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+body[data-role=student] #main-content .pantry-recipe-btn.is-loading {
+  width: auto !important;
+  padding: 0 12px !important;
+}
+body[data-role=student] #main-content .pantry-results-close {
+  background: #ffffff !important;
+  border: 1px solid rgba(224, 27, 36, 0.25) !important;
+  color: var(--primary) !important;
+}
+@media (min-width: 960px) {
+  body[data-role=student] #main-content .pantry-page-card:not(.is-setup) {
+    grid-template-rows: auto 1fr !important;
+  }
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
