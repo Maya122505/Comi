@@ -3,11 +3,6 @@ import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-h
 function giao_dien_cai_dat() {
   return `${backHeading('Cài đặt', 'settings-back')}
     <section class="card app-settings-card" aria-label="Các mục cài đặt">
-      <a class="app-settings-row" href="#/profile">
-        <span class="app-settings-icon">${bieu_tuong('profile')}</span>
-        <span><strong>Hồ sơ ăn uống</strong><small>Ngân sách, khẩu phần và chế độ ăn</small></span>
-        <span class="app-settings-chevron" aria-hidden="true">›</span>
-      </a>
       <a class="app-settings-row" href="#/room">
         <span class="app-settings-icon">${bieu_tuong('home')}</span>
         <span><strong>Phòng trọ dùng chung</strong><small>Xem thực đơn chung và chia tiền ở ghép</small></span>
@@ -33,11 +28,6 @@ function giao_dien_cai_dat() {
         <span><strong>Đổi mật khẩu</strong><small>Cập nhật mật khẩu đăng nhập tài khoản</small></span>
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </button>
-      <a class="app-settings-row" href="#/feedback">
-        <span class="app-settings-icon">${bieu_tuong('star')}</span>
-        <span><strong>Góp ý &amp; Đánh giá</strong><small>Chấm sao và gửi nhận xét về Comi</small></span>
-        <span class="app-settings-chevron" aria-hidden="true">›</span>
-      </a>
       <a class="app-settings-row" href="#/about">
         <span class="app-settings-icon"><img src="/assets/brand.svg" width="22" height="22" alt=""></span>
         <span><strong>Về Comi</strong><small>Giới thiệu hệ thống và hướng dẫn sử dụng</small></span>
