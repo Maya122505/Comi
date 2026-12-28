@@ -2554,6 +2554,12 @@ body[data-role=student] #main-content .home-empty-intro .home-empty-create-btn {
   border-radius: 999px !important;
 }
 
+/* 26. Thống kê tuần: bỏ padding ngang thừa ở .stats-week-total & .stats-week-budget để thẳng mép trái với tiêu đề Tuần */
+body[data-role=student] #main-content .stats-week-total,
+body[data-role=student] #main-content .stats-week-budget {
+  padding-inline: 0 !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
