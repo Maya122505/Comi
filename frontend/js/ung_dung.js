@@ -4,7 +4,7 @@ import {
   yeu_cau_xac_thuc,
   thay_duong_dan,
 } from './dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261224-hero-contrast-fix';
+import { khoi_tao_trang_chu } from './sinh_vien/trang_chu/trang.js?v=20261228-home-clean-v2';
 import { khoi_tao_bao_cao } from './quan_tri_vien/bao_cao/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_quan_ly_mon_an } from './quan_tri_vien/quan_ly_mon_an/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lieu/trang.js?v=20261224-hero-contrast-fix';

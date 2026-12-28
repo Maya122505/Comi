@@ -258,7 +258,6 @@ const dinh_dang_tien = (gia_tri) =>
               <h3 class="home-empty-message">Bạn chưa có thực đơn cho tuần này</h3>
               <p class="home-empty-sub">Tạo thực đơn tuần để tự động tổng hợp danh sách đi chợ.</p>
             </div>
-            <a href="#/menu?open=plan" class="auth-primary home-empty-create-btn">Tạo thực đơn tuần mới</a>
           `;
           rong_khung.append(showcase, intro);
         }
