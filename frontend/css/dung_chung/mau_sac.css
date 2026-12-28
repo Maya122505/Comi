@@ -2987,6 +2987,21 @@ body[data-role=student] dialog.wizard-dialog .wizard-step-label {
   font-weight: 700 !important;
   color: #64748b !important;
 }
+body[data-role=student] dialog.wizard-dialog .wizard-skip-btn {
+  flex: 0 0 auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #64748b !important;
+  font-size: var(--workspace-secondary) !important;
+  font-weight: 700 !important;
+  padding: 4px 8px !important;
+  min-height: 0 !important;
+  width: auto !important;
+  cursor: pointer !important;
+}
+body[data-role=student] dialog.wizard-dialog .wizard-skip-btn:hover {
+  color: var(--primary, #cc010a) !important;
+}
 body[data-role=student] dialog.wizard-dialog .wizard-step.anim-next {
   animation: wizardSlideNext 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

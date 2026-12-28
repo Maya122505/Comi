@@ -648,12 +648,28 @@ const dinh_dang_tien = (gia_tri) => {
       CHAY_TRUONG: '100% món chay thanh đạm cho tất cả các bữa',
       CHAY_LINH_HOAT: 'Ăn chay vào mùng 1, ngày rằm hoặc ngày bạn chọn',
     };
+    const goalChoices = [
+      ['CAN_BANG', 'Cân bằng & tiết kiệm', 'Đủ đạm, rau và tinh bột tối ưu cho ngân sách sinh viên'],
+      ['GIAM_CAN', 'Giảm cân', 'Ưu tiên món thanh đạm, ít dầu mỡ và kiểm soát calo'],
+      ['TANG_CAN', 'Tăng cân', 'Ưu tiên món giàu năng lượng và đạm để tăng cân lành mạnh'],
+      ['HEALTHY', 'Healthy / Ăn sạch', 'Ưu tiên món hấp, luộc, nhiều rau củ tươi'],
+    ];
+    const regionChoices = [
+      ['0.9', 'Chợ bình dân (-10%)', 'Mua ở chợ sinh viên, chợ đầu mối giá mềm'],
+      ['1', 'Mức tiêu chuẩn (0%)', 'Mặt bằng giá chợ truyền thống phổ biến'],
+      ['1.1', 'Siêu thị / TP lớn (+10%)', 'Mua tại siêu thị, cửa hàng tiện lợi hoặc khu trung tâm'],
+    ];
+    const currentGoal = trang.ho_so.mucTieuDinhDuong || '';
+    const currentRegion = String(Number(trang.ho_so.heSoGiaKhuVuc || 1));
+    const totalSteps = 7;
+    const skippedSteps = new Set();
     hop_thoai.innerHTML = `<form novalidate class="wizard-form">
       <div class="wizard-topbar">
-        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
-          <span class="wizard-progress-fill" style="display:block;width:25%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
+        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${totalSteps}" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <span class="wizard-progress-fill" style="display:block;width:${Math.round((1 / totalSteps) * 100)}%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
         </div>
-        <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / 4</span>
+        <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / ${totalSteps}</span>
+        <button type="button" class="wizard-skip-btn" id="quick-setup-skip" hidden>Bỏ qua</button>
       </div>
       <h2 id="quick-setup-title" class="sr-only">Thiết lập nhanh hồ sơ ăn uống</h2>
       <div class="wizard-stage">
@@ -704,9 +720,52 @@ const dinh_dang_tien = (gia_tri) => {
         </section>
 
         <section class="wizard-step" data-step="4" hidden>
-          <p class="wizard-eyebrow">Không bắt buộc</p>
+          <p class="wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
           <h3 class="wizard-question">Có nguyên liệu nào bạn bị dị ứng hoặc không ăn không?</h3>
           <div class="quick-avoid-groups"></div>
+        </section>
+
+        <section class="wizard-step" data-step="5" hidden>
+          <p class="wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
+          <h3 class="wizard-question">Mục tiêu ăn uống của bạn là gì?</h3>
+          <div class="wizard-diet-cards">
+            ${goalChoices
+              .map(
+                ([val, label, sub]) =>
+                  `<label class="wizard-diet-card"><input type="radio" name="mucTieuDinhDuong" value="${val}" ${currentGoal === val ? 'checked' : ''}><span class="wizard-diet-card-body"><strong>${label}</strong><small>${sub}</small></span><span class="wizard-diet-check" aria-hidden="true">✓</span></label>`,
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="6" hidden>
+          <p class="wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
+          <h3 class="wizard-question">Bạn thường đi chợ ở khu vực nào?</h3>
+          <div class="wizard-diet-cards">
+            ${regionChoices
+              .map(
+                ([val, label, sub]) =>
+                  `<label class="wizard-diet-card"><input type="radio" name="heSoGiaKhuVuc" value="${val}" ${currentRegion === val ? 'checked' : ''}><span class="wizard-diet-card-body"><strong>${label}</strong><small>${sub}</small></span><span class="wizard-diet-check" aria-hidden="true">✓</span></label>`,
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="wizard-step" data-step="7" hidden>
+          <p class="wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
+          <h3 class="wizard-question">Phòng bạn đã có sẵn gia vị cơ bản chưa?</h3>
+          <div class="wizard-diet-cards">
+            <label class="wizard-diet-card">
+              <input type="radio" name="seedBasicSpices" value="yes">
+              <span class="wizard-diet-card-body"><strong>Có sẵn rồi — thêm vào Tủ lạnh</strong><small>Tự động đánh dấu sẵn dầu ăn, nước mắm, muối, đường, hành tỏi để đi chợ không bị mua trùng</small></span>
+              <span class="wizard-diet-check" aria-hidden="true">✓</span>
+            </label>
+            <label class="wizard-diet-card">
+              <input type="radio" name="seedBasicSpices" value="no" checked>
+              <span class="wizard-diet-card-body"><strong>Chưa có, mình sẽ tự thêm sau</strong><small>Giữ nguyên tủ lạnh hiện tại, bạn có thể thêm bất cứ lúc nào</small></span>
+              <span class="wizard-diet-check" aria-hidden="true">✓</span>
+            </label>
+          </div>
         </section>
       </div>
       <p class="editor-error" role="alert" aria-live="polite"></p>
@@ -724,6 +783,7 @@ const dinh_dang_tien = (gia_tri) => {
     const progressFill = bieu_mau.querySelector('.wizard-progress-fill');
     const progressTrack = bieu_mau.querySelector('.wizard-progress-track');
     const stepCounter = bieu_mau.querySelector('#wizard-step-counter');
+    const skipBtn = bieu_mau.querySelector('#quick-setup-skip');
     const backBtn = bieu_mau.querySelector('#quick-setup-back');
     const nextBtn = bieu_mau.querySelector('#quick-setup-next');
     const saveBtn = bieu_mau.querySelector('#quick-setup-save');
@@ -784,15 +844,26 @@ const dinh_dang_tien = (gia_tri) => {
       progressTrack.setAttribute('aria-valuenow', String(currentStep));
       stepCounter.textContent = `Bước ${currentStep} / ${steps.length}`;
       backBtn.textContent = currentStep === 1 ? 'Hủy' : 'Quay lại';
+      skipBtn.hidden = currentStep < 4;
+      skipBtn.textContent = currentStep === steps.length ? 'Bỏ qua & Lưu' : 'Bỏ qua';
       nextBtn.hidden = currentStep === steps.length;
       saveBtn.hidden = currentStep !== steps.length;
     };
 
+    skipBtn.onclick = () => {
+      skippedSteps.add(currentStep);
+      if (currentStep === steps.length) {
+        bieu_mau.requestSubmit();
+      } else {
+        goToStep(currentStep + 1, 'next');
+      }
+    };
     backBtn.onclick = () => {
       if (currentStep === 1) hop_thoai.close();
       else goToStep(currentStep - 1, 'prev');
     };
     nextBtn.onclick = () => {
+      skippedSteps.delete(currentStep);
       if (currentStep === 1) {
         const goc_van_ban = budgetInp.value.trim();
         if (
@@ -1002,11 +1073,55 @@ const dinh_dang_tien = (gia_tri) => {
             csrf: trang.phien.csrfToken,
           }),
         ]);
+        const optionalTasks = [];
+        let updatedGoal = trang.ho_so.mucTieuDinhDuong ?? null;
+        let updatedRegion = trang.ho_so.heSoGiaKhuVuc ?? 1;
+        const chosenGoal = bieu_mau.querySelector('[name=mucTieuDinhDuong]:checked')?.value || '';
+        if (!skippedSteps.has(5) && chosenGoal) {
+          updatedGoal = chosenGoal;
+          optionalTasks.push(
+            yeu_cau_du_lieu('/profile/nutrition', {
+              method: 'PUT',
+              body: {
+                mucTieuDinhDuong: chosenGoal,
+                mucTieuCaloNgay: trang.ho_so.mucTieuCaloNgay ?? null,
+                doiTuongSuDung: trang.ho_so.doiTuongSuDung || 'SINH_VIEN',
+                cheDoSucKhoe: trang.ho_so.cheDoSucKhoe || 'BINH_THUONG',
+              },
+              csrf: trang.phien.csrfToken,
+            }).catch(() => null),
+          );
+        }
+        const chosenRegion = bieu_mau.querySelector('[name=heSoGiaKhuVuc]:checked')?.value;
+        if (!skippedSteps.has(6) && chosenRegion) {
+          updatedRegion = Number(chosenRegion);
+          optionalTasks.push(
+            yeu_cau_du_lieu('/personal-prices/region', {
+              method: 'PUT',
+              body: { heSoGiaKhuVuc: updatedRegion },
+              csrf: trang.phien.csrfToken,
+            }).catch(() => null),
+          );
+        }
+        const wantSeedBasics =
+          !skippedSteps.has(7) &&
+          bieu_mau.querySelector('[name=seedBasicSpices]:checked')?.value === 'yes';
+        if (wantSeedBasics) {
+          optionalTasks.push(
+            yeu_cau_du_lieu('/pantry/seed-basics', {
+              method: 'POST',
+              csrf: trang.phien.csrfToken,
+            }).catch(() => null),
+          );
+        }
+        if (optionalTasks.length) await Promise.all(optionalTasks);
         const ho_so_moi = {
           ...kq_che_do,
           dungCu: kq_dung_cu.dungCu,
           diUng: kq_tranh.diUng,
           khongMuonAn: kq_tranh.khongMuonAn,
+          mucTieuDinhDuong: updatedGoal,
+          heSoGiaKhuVuc: updatedRegion,
           complete: Boolean(kq_che_do.nganSachTuan && kq_che_do.cheDoAn && kq_dung_cu.dungCu?.length),
         };
         hop_thoai.close();
