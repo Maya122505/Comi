@@ -2600,6 +2600,16 @@ body[data-role=student] dialog .meal-swap-info {
   gap: 3px !important;
 }
 
+/* 29. Đi chợ (#/shopping): bỏ padding ngang thừa trong khối dự toán/tiết kiệm/chia tiền để thẳng mép trái-phải + bo tròn nút Copy */
+body[data-role=student] #main-content #shopping :is(.shopping-extra-estimate, .shopping-savings-pill, .shopping-split-box) {
+  padding-inline: 0 !important;
+}
+body[data-role=student] #main-content #shopping .shopping-copy-split-btn {
+  border-radius: 999px !important;
+  padding: 4px 14px !important;
+  font-size: var(--workspace-secondary) !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
