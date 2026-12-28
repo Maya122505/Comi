@@ -89,29 +89,34 @@ export function tai_anh_wrapped(data, tenNguoiDung = 'Sinh viên Comi') {
   const favTxt = data.favoriteCookedDish
     ? `${data.favoriteCookedDish.tenMon} (${data.favoriteCookedDish.soLan} lần)`
     : 'Bắt đầu nấu để ghi nhận món ruột!';
-  ctx.fillText(favTxt.slice(0, 36), 124, 1210);
+  ctx.fillText(favTxt, 124, 1210, 832);
 
   // Unlocked Badges
   const unlocked = (data.badges || []).filter((b) => b.unlocked);
-  ve_the_bo_goc(ctx, 72, 1320, 936, 360, 32, color('card'), color('line'));
+  ve_the_bo_goc(ctx, 72, 1320, 936, 390, 32, color('card'), color('line'));
   ctx.fillStyle = color('muted');
   ctx.font = '600 30px "Be Vietnam Pro", system-ui, sans-serif';
-  ctx.fillText(`HUY HIỆU ĐÃ MỞ KHÓA (${unlocked.length}/${(data.badges || []).length})`, 124, 1395);
-  ctx.fillStyle = color('ink');
-  ctx.font = '600 36px "Be Vietnam Pro", system-ui, sans-serif';
+  ctx.fillText(`HUY HIỆU ĐÃ MỞ KHÓA (${unlocked.length}/${(data.badges || []).length})`, 124, 1390, 832);
   if (unlocked.length) {
     unlocked.slice(0, 4).forEach((b, i) => {
-      ctx.fillText(`★  ${b.title} — ${b.desc}`, 124, 1470 + i * 54);
+      const yBase = 1448 + i * 70;
+      ctx.fillStyle = color('ink');
+      ctx.font = '700 30px "Be Vietnam Pro", system-ui, sans-serif';
+      ctx.fillText(`★  ${b.title}`, 124, yBase, 832);
+      ctx.fillStyle = color('muted');
+      ctx.font = '500 24px "Be Vietnam Pro", system-ui, sans-serif';
+      ctx.fillText(b.desc || '', 164, yBase + 32, 792);
     });
   } else {
     ctx.fillStyle = color('muted');
-    ctx.fillText('Hoàn thành bữa tự nấu đầu tiên để mở khóa huy hiệu!', 124, 1485);
+    ctx.font = '500 28px "Be Vietnam Pro", system-ui, sans-serif';
+    ctx.fillText('Hoàn thành bữa tự nấu đầu tiên để mở khóa huy hiệu!', 124, 1485, 832);
   }
 
   // Footer branding
   ctx.fillStyle = color('primary-dark');
   ctx.font = '700 34px "Be Vietnam Pro", system-ui, sans-serif';
-  ctx.fillText('Comi — Bữa cơm sinh viên thông minh & tiết kiệm', 84, 1810);
+  ctx.fillText('Comi — Bữa cơm sinh viên thông minh & tiết kiệm', 84, 1810, 912);
 
   const link = document.createElement('a');
   link.download = `comi-wrapped-${data.month || 'thang'}.png`;
