@@ -2372,13 +2372,13 @@ body[data-role=admin] dialog .recipe-serving-scaler .scaler-btn {
   }
 }
 
-/* 16. Đồng bộ 4 nút icon cùng hàng trong Quản lý thực đơn (Đổi món, Xóa, Công thức, Yêu thích) */
-body[data-role=student] #main-content #menus .meal-dish-actions {
+/* 16. Đồng bộ 4 nút icon cùng hàng trong Quản lý thực đơn & Trang Hôm nay (Đổi món, Xóa, Công thức, Yêu thích) */
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
 }
-body[data-role=student] #main-content #menus .meal-dish-actions > button {
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button {
   display: inline-grid !important;
   place-items: center !important;
   width: 34px !important;
@@ -2391,7 +2391,7 @@ body[data-role=student] #main-content #menus .meal-dish-actions > button {
   background: #ffffff !important;
   box-shadow: none !important;
 }
-body[data-role=student] #main-content #menus .meal-dish-actions > button:is([aria-pressed="true"], .is-active) {
+body[data-role=student] #main-content :is(#menus, #home-today) .meal-dish-actions > button:is([aria-pressed="true"], .is-active) {
   background: rgba(224, 27, 36, 0.08) !important;
   border-color: var(--primary) !important;
 }
@@ -2440,6 +2440,20 @@ body:is([data-role=student], [data-role=admin]) #main-content .search-input-box 
 body:is([data-role=student], [data-role=admin]) #main-content .search-input-box:focus-within {
   border-color: var(--primary) !important;
   box-shadow: 0 0 0 2px rgba(224, 27, 36, 0.12) !important;
+}
+
+/* 20. Trang Hôm nay (#/home): đồng bộ cỡ chữ giữa các khối và trong cùng một câu */
+body[data-role=student] #main-content .zw-rescue-tag strong {
+  font-size: inherit !important;
+}
+body[data-role=student] #main-content .home-feature-card strong {
+  font-size: var(--workspace-group) !important;
+}
+body[data-role=student] #main-content #home-today .meal-skip-link {
+  font-size: var(--workspace-secondary) !important;
+}
+body[data-role=student] #main-content .zw-dish-head strong {
+  font-size: var(--workspace-group) !important;
 }
 
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
