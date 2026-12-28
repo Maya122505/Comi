@@ -364,14 +364,85 @@ const displayBatchName = (ten) => {
     const trang = this;
     if (!trang.du_lieu?.plan || !trang.du_lieu.unallocatedMeals.length) return;
     const d = trang.hop_thoai('Tạo chuyến đi chợ');
+    d.el.classList.add('flow-wizard');
     const [ten_khung, ten] = o_nhap('Tên chuyến đi chợ', 'text', 'tenDot');
     ten.maxLength = 200;
     ten.readOnly = true;
     ten.value = `Đợt ${trang.du_lieu.batches.length + 1}`;
     const danh_sach = tao_phan_tu('fieldset');
     danh_sach.append(tao_phan_tu('legend', 'Chọn các bữa cần mua nguyên liệu'));
-    d.content.prepend(ten_khung, danh_sach);
+    const topbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
+    topbar.innerHTML = `<div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:50%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 2</span>`;
+    const step1 = tao_phan_tu('div', undefined, 'flow-step is-active');
+    const selectAllBtn = tao_phan_tu('button', 'Chọn tất cả các bữa', 'auth-secondary');
+    selectAllBtn.type = 'button';
+    selectAllBtn.style.marginBottom = '10px';
+    selectAllBtn.onclick = () => {
+      const cbs = [...danh_sach.querySelectorAll('input[type=checkbox]')];
+      const allOn = cbs.length > 0 && cbs.every((c) => c.checked);
+      cbs.forEach((c) => {
+        c.checked = !allOn;
+      });
+      selectAllBtn.textContent = allOn ? 'Chọn tất cả các bữa' : 'Bỏ chọn tất cả';
+    };
+    step1.append(
+      tao_phan_tu('p', 'Chọn bữa gom đi chợ', 'flow-wizard-eyebrow'),
+      tao_phan_tu('h3', 'Chuyến này bạn mua đồ cho những bữa nào?', 'flow-wizard-question'),
+      selectAllBtn,
+      danh_sach,
+    );
+    const step2 = tao_phan_tu('div', undefined, 'flow-step');
+    step2.hidden = true;
+    const summaryText = tao_phan_tu('p', '', 'auth-copy');
+    step2.append(
+      tao_phan_tu('p', 'Xác nhận chuyến đi chợ', 'flow-wizard-eyebrow'),
+      tao_phan_tu('h3', 'Kiểm tra lại tên đợt mua trước khi tạo', 'flow-wizard-question'),
+      ten_khung,
+      summaryText,
+    );
+    d.content.prepend(topbar, step1, step2);
     d.save.textContent = 'Tạo chuyến đi chợ';
+    d.save.hidden = true;
+    const backStepBtn = tao_phan_tu('button', 'Quay lại', 'auth-secondary');
+    backStepBtn.type = 'button';
+    backStepBtn.hidden = true;
+    const nextStepBtn = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
+    nextStepBtn.type = 'button';
+    d.cancel.after(backStepBtn, nextStepBtn);
+    const fillEl = topbar.querySelector('.flow-wizard-fill');
+    const trackEl = topbar.querySelector('.flow-wizard-track');
+    const counterEl = topbar.querySelector('.flow-wizard-counter');
+    let curStep = 1;
+    const setStep = (idx, dir = 'next') => {
+      curStep = idx;
+      d.feedback.textContent = '';
+      [step1, step2].forEach((s, i) => {
+        const on = i + 1 === curStep;
+        s.hidden = !on;
+        s.classList.remove('is-active', 'anim-next', 'anim-prev');
+        if (on) s.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
+      });
+      fillEl.style.width = curStep === 1 ? '50%' : '100%';
+      trackEl.setAttribute('aria-valuenow', String(curStep));
+      counterEl.textContent = `Bước ${curStep} / 2`;
+      d.cancel.hidden = curStep !== 1;
+      backStepBtn.hidden = curStep === 1;
+      nextStepBtn.hidden = curStep === 2;
+      d.save.hidden = curStep !== 2;
+      if (curStep === 2) {
+        const cnt = danh_sach.querySelectorAll('input:checked').length;
+        summaryText.textContent = `Đã chọn ${cnt} bữa ăn cho ${ten.value}. Hệ thống sẽ tự động gom nguyên liệu theo nhóm và đối chiếu tủ lạnh.`;
+      }
+    };
+    backStepBtn.onclick = () => setStep(1, 'prev');
+    nextStepBtn.onclick = () => {
+      const cnt = danh_sach.querySelectorAll('input:checked').length;
+      if (!cnt) {
+        d.feedback.textContent = 'Vui lòng chọn ít nhất một bữa để tạo đợt mua.';
+        return;
+      }
+      setStep(2, 'next');
+    };
     const ve = (da_chon) => {
       danh_sach.querySelectorAll('label').forEach((phan_tu) => phan_tu.remove());
       for (const bua_an of trang.du_lieu.unallocatedMeals) {

@@ -3213,23 +3213,27 @@ body[data-role=student] dialog.wizard-dialog .editor-actions.wizard-footer > but
   }
 }
 
-/* 34. Luồng từng bước (.flow-wizard) cho Lập thực đơn (3 bước) & Đề xuất món (4 bước) */
-body[data-role=student] #main-content .flow-wizard .flow-wizard-topbar {
+/* 34. Luồng từng bước (.flow-wizard) cho Lập thực đơn, Đề xuất món, Tạo chuyến đi chợ & Thêm/Sửa món Admin */
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-topbar,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-topbar {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
   margin-bottom: 16px !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-fill {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-fill,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-fill {
   transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-counter {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-counter,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-counter {
   flex: 0 0 auto !important;
   font-size: var(--workspace-secondary) !important;
   font-weight: 700 !important;
   color: #64748b !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-skip {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-skip,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-skip {
   flex: 0 0 auto !important;
   border: 0 !important;
   background: transparent !important;
@@ -3241,10 +3245,12 @@ body[data-role=student] #main-content .flow-wizard .flow-wizard-skip {
   width: auto !important;
   cursor: pointer !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-skip:hover {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-skip:hover,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-skip:hover {
   color: var(--primary, #cc010a) !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-eyebrow {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-eyebrow,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-eyebrow {
   margin: 0 0 6px !important;
   font-size: var(--workspace-secondary) !important;
   font-weight: 700 !important;
@@ -3252,25 +3258,28 @@ body[data-role=student] #main-content .flow-wizard .flow-wizard-eyebrow {
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-question {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-question,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-wizard-question {
   margin: 0 0 14px !important;
   font-size: 17px !important;
   font-weight: 750 !important;
   color: var(--ink) !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-step.anim-next {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-step.anim-next,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-step.anim-next {
   animation: wizardSlideNext 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-body[data-role=student] #main-content .flow-wizard .flow-step.anim-prev {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-step.anim-prev,
+body:is([data-role=student], [data-role=admin]) dialog.flow-wizard .flow-step.anim-prev {
   animation: wizardSlidePrev 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-footer {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-footer {
   display: grid !important;
   grid-template-columns: 1fr 1.5fr !important;
   gap: 10px !important;
   margin-top: 16px !important;
 }
-body[data-role=student] #main-content .flow-wizard .flow-wizard-footer > button:not([hidden]) {
+body:is([data-role=student], [data-role=admin]) :is(#main-content, dialog) .flow-wizard .flow-wizard-footer > button:not([hidden]) {
   width: 100% !important;
   margin: 0 !important;
 }
