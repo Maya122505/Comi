@@ -2571,8 +2571,13 @@ body[data-role=student] #main-content .stats-week-budget {
 }
 
 /* 27. Thanh chọn 7 ngày trong tuần (.menu-day-picker): bỏ khung viền bọc từng ô ngày, chỉ giữ vòng tròn đỏ ở ngày đang chọn */
+body[data-role=student] #main-content #menus .menu-day-picker button.auth-secondary,
+body[data-role=student] #main-content #menus .menu-day-picker button,
+body[data-role=student] #main-content :is(.menu-day-picker, .preview-day-picker, .planning-day-picker) button.auth-secondary,
 body[data-role=student] #main-content :is(.menu-day-picker, .preview-day-picker, .planning-day-picker) button {
   border: 0 !important;
+  border-color: transparent !important;
+  outline: none !important;
   background: transparent !important;
   box-shadow: none !important;
 }
