@@ -641,70 +641,184 @@ const dinh_dang_tien = (gia_tri) => {
     const trang = this;
     const dau_thiet_lap = !trang.ho_so.complete;
     const hop_thoai = document.createElement('dialog');
-    hop_thoai.className = 'profile-dialog quick-setup-dialog';
+    hop_thoai.className = 'profile-dialog quick-setup-dialog wizard-dialog';
     hop_thoai.setAttribute('aria-labelledby', 'quick-setup-title');
-    hop_thoai.innerHTML = `<form novalidate>
-      <h2 id="quick-setup-title">Thiết lập nhanh hồ sơ ăn uống</h2>
-      <p class="auth-copy">Chọn mức ngân sách hoặc nhập số tiền của bạn.</p>
-      <div class="quick-setup-sections">
-        <div class="quick-setup-block">
-          <h3>1. Ngân sách &amp; Khẩu phần</h3>
-          <div class="quick-preset-row" aria-label="Gợi ý ngân sách phổ biến">
-            <button type="button" class="quick-chip" data-budget="300000">300.000đ / tuần</button>
-            <button type="button" class="quick-chip" data-budget="500000">500.000đ / tuần</button>
-            <button type="button" class="quick-chip" data-budget="700000">700.000đ / tuần</button>
+    const dietSubtitles = {
+      AN_MAN: 'Đầy đủ món mặn và món rau quen thuộc hằng ngày',
+      CHAY_TRUONG: '100% món chay thanh đạm cho tất cả các bữa',
+      CHAY_LINH_HOAT: 'Ăn chay vào mùng 1, ngày rằm hoặc ngày bạn chọn',
+    };
+    hop_thoai.innerHTML = `<form novalidate class="wizard-form">
+      <div class="wizard-topbar">
+        <div class="wizard-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <span class="wizard-progress-fill" style="display:block;width:25%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
+        </div>
+        <span class="wizard-step-label" id="wizard-step-counter">Bước 1 / 4</span>
+      </div>
+      <h2 id="quick-setup-title" class="sr-only">Thiết lập nhanh hồ sơ ăn uống</h2>
+      <div class="wizard-stage">
+        <section class="wizard-step is-active" data-step="1">
+          <p class="wizard-eyebrow">Ngân sách &amp; khẩu phần</p>
+          <h3 class="wizard-question">Ngân sách đi chợ mỗi tuần của bạn khoảng bao nhiêu?</h3>
+          <div class="quick-preset-row wizard-presets" aria-label="Gợi ý ngân sách phổ biến">
+            <button type="button" class="quick-chip wizard-choice-chip" data-budget="300000">300.000đ</button>
+            <button type="button" class="quick-chip wizard-choice-chip" data-budget="500000">500.000đ</button>
+            <button type="button" class="quick-chip wizard-choice-chip" data-budget="700000">700.000đ</button>
+            <button type="button" class="quick-chip wizard-choice-chip" data-budget="1000000">1.000.000đ</button>
           </div>
-          <div class="quick-setup-row">
+          <div class="quick-setup-row wizard-budget-inputs">
             <label>Ngân sách tuần (VNĐ)<input name="nganSachTuan" type="text" inputmode="numeric" placeholder="Ví dụ: 500.000"></label>
-            <label>Số người ăn<input name="soNguoiAn" type="number" min="1" step="1" value="${trang.ho_so.soNguoiAn || 1}"></label>
+            <div class="wizard-stepper-field">
+              <span class="wizard-stepper-label">Số người ăn</span>
+              <div class="wizard-stepper">
+                <button type="button" class="wizard-step-dec" aria-label="Giảm số người">−</button>
+                <input name="soNguoiAn" type="number" min="1" step="1" value="${trang.ho_so.soNguoiAn || 1}" aria-label="Số người ăn">
+                <button type="button" class="wizard-step-inc" aria-label="Tăng số người">+</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="quick-setup-block">
-          <h3>2. Bạn có thể nấu bằng gì?</h3>
-          <div class="quick-preset-row">
-            <button type="button" class="quick-chip" data-tool-preset="ricecooker">Chỉ có Nồi cơm điện</button>
-            <button type="button" class="quick-chip" data-tool-preset="basic">Nồi + Chảo + Bếp</button>
+          <p class="wizard-live-hint" id="wizard-budget-hint"></p>
+        </section>
+
+        <section class="wizard-step" data-step="2" hidden>
+          <p class="wizard-eyebrow">Dụng cụ nấu nướng</p>
+          <h3 class="wizard-question">Phòng trọ bạn đang có những dụng cụ nấu nào?</h3>
+          <div class="quick-preset-row wizard-presets">
+            <button type="button" class="quick-chip wizard-choice-chip" data-tool-preset="ricecooker">Chỉ có Nồi cơm điện</button>
+            <button type="button" class="quick-chip wizard-choice-chip" data-tool-preset="basic">Nồi + Chảo + Bếp</button>
           </div>
-          <details class="quick-tools-options">
-            <summary>Chọn từng dụng cụ</summary>
-            <div class="quick-tools-list">Đang tải dụng cụ…</div>
-          </details>
-        </div>
-        <div class="quick-setup-block">
-          <h3>3. Chế độ ăn</h3>
-          <div class="quick-diet-row">
+          <div class="quick-tools-list wizard-tools-grid">Đang tải dụng cụ…</div>
+        </section>
+
+        <section class="wizard-step" data-step="3" hidden>
+          <p class="wizard-eyebrow">Chế độ ăn</p>
+          <h3 class="wizard-question">Bạn đang theo chế độ ăn nào?</h3>
+          <div class="wizard-diet-cards">
             ${Object.entries(che_do_an_cac_ten)
               .map(
                 ([gia_tri, nhan]) =>
-                  `<label class="quick-radio-pill"><input type="radio" name="cheDoAn" value="${gia_tri}" ${(trang.ho_so.cheDoAn || 'AN_MAN') === gia_tri ? 'checked' : ''}><span>${nhan}</span></label>`,
+                  `<label class="wizard-diet-card"><input type="radio" name="cheDoAn" value="${gia_tri}" ${(trang.ho_so.cheDoAn || 'AN_MAN') === gia_tri ? 'checked' : ''}><span class="wizard-diet-card-body"><strong>${nhan}</strong><small>${dietSubtitles[gia_tri] || ''}</small></span><span class="wizard-diet-check" aria-hidden="true">✓</span></label>`,
               )
               .join('')}
           </div>
-        </div>
-        <div class="quick-setup-block">
-          <h3>4. Nguyên liệu cần tránh (không bắt buộc)</h3>
+        </section>
+
+        <section class="wizard-step" data-step="4" hidden>
+          <p class="wizard-eyebrow">Không bắt buộc</p>
+          <h3 class="wizard-question">Có nguyên liệu nào bạn bị dị ứng hoặc không ăn không?</h3>
           <div class="quick-avoid-groups"></div>
-        </div>
+        </section>
       </div>
       <p class="editor-error" role="alert" aria-live="polite"></p>
-      <div class="editor-actions">
-        <button type="button" class="auth-secondary" id="quick-setup-cancel">Hủy</button>
-        <button type="submit" class="auth-primary" id="quick-setup-save">Lưu hồ sơ</button>
+      <div class="editor-actions wizard-footer">
+        <button type="button" class="auth-secondary" id="quick-setup-back">Hủy</button>
+        <button type="button" class="auth-primary" id="quick-setup-next">Tiếp tục</button>
+        <button type="submit" class="auth-primary" id="quick-setup-save" hidden>Hoàn tất hồ sơ</button>
       </div>
     </form>`;
     const bieu_mau = hop_thoai.querySelector('form');
     const budgetInp = bieu_mau.querySelector('[name=nganSachTuan]');
+    const peopleInp = bieu_mau.querySelector('[name=soNguoiAn]');
+    const budgetHint = bieu_mau.querySelector('#wizard-budget-hint');
+    const loi_phan_tu = bieu_mau.querySelector('.editor-error');
+    const progressFill = bieu_mau.querySelector('.wizard-progress-fill');
+    const progressTrack = bieu_mau.querySelector('.wizard-progress-track');
+    const stepCounter = bieu_mau.querySelector('#wizard-step-counter');
+    const backBtn = bieu_mau.querySelector('#quick-setup-back');
+    const nextBtn = bieu_mau.querySelector('#quick-setup-next');
+    const saveBtn = bieu_mau.querySelector('#quick-setup-save');
+    const steps = [...bieu_mau.querySelectorAll('.wizard-step')];
+    let currentStep = 1;
+
+    const updateBudgetHint = () => {
+      const raw = budgetInp.value.trim().replaceAll('.', '');
+      const people = Math.max(1, Number(peopleInp.value || 1));
+      bieu_mau.querySelectorAll('[data-budget]').forEach((chip) => {
+        chip.classList.toggle('is-selected', raw === chip.dataset.budget);
+      });
+      if (/^[0-9]+$/.test(raw) && BigInt(raw) > 0n) {
+        const daily = Math.floor(Number(raw) / 7);
+        budgetHint.textContent = `Tương đương tối đa ~${new Intl.NumberFormat('vi-VN').format(daily)} VNĐ / ngày cho ${people} người.`;
+      } else {
+        budgetHint.textContent = 'Chọn nhanh một mức phía trên hoặc tự nhập ngân sách tuần.';
+      }
+    };
+
     if (trang.ho_so.nganSachTuan != null) {
       budgetInp.value = new Intl.NumberFormat('vi-VN').format(
         BigInt(trang.ho_so.nganSachTuan.split('.')[0]),
       );
     }
+    updateBudgetHint();
+    budgetInp.addEventListener('input', updateBudgetHint);
+    peopleInp.addEventListener('input', updateBudgetHint);
+    bieu_mau.querySelector('.wizard-step-dec').onclick = () => {
+      peopleInp.value = String(Math.max(1, Number(peopleInp.value || 1) - 1));
+      updateBudgetHint();
+    };
+    bieu_mau.querySelector('.wizard-step-inc').onclick = () => {
+      peopleInp.value = String(Math.min(20, Number(peopleInp.value || 1) + 1));
+      updateBudgetHint();
+    };
     bieu_mau.querySelectorAll('[data-budget]').forEach((nut) => {
       nut.onclick = () => {
         budgetInp.value = new Intl.NumberFormat('vi-VN').format(BigInt(nut.dataset.budget));
+        updateBudgetHint();
       };
     });
-    bieu_mau.querySelector('#quick-setup-cancel').onclick = () => hop_thoai.close();
+
+    const goToStep = (nextIdx, dir = 'next') => {
+      loi_phan_tu.textContent = '';
+      currentStep = nextIdx;
+      steps.forEach((sec) => {
+        const idx = Number(sec.dataset.step);
+        const active = idx === currentStep;
+        sec.hidden = !active;
+        sec.classList.remove('is-active', 'anim-next', 'anim-prev');
+        if (active) {
+          sec.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
+        }
+      });
+      const pct = Math.round((currentStep / steps.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressTrack.setAttribute('aria-valuenow', String(currentStep));
+      stepCounter.textContent = `Bước ${currentStep} / ${steps.length}`;
+      backBtn.textContent = currentStep === 1 ? 'Hủy' : 'Quay lại';
+      nextBtn.hidden = currentStep === steps.length;
+      saveBtn.hidden = currentStep !== steps.length;
+    };
+
+    backBtn.onclick = () => {
+      if (currentStep === 1) hop_thoai.close();
+      else goToStep(currentStep - 1, 'prev');
+    };
+    nextBtn.onclick = () => {
+      if (currentStep === 1) {
+        const goc_van_ban = budgetInp.value.trim();
+        if (
+          !goc_van_ban ||
+          !/^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$/.test(goc_van_ban) ||
+          BigInt(goc_van_ban.replaceAll('.', '')) <= 0n
+        ) {
+          loi_phan_tu.textContent = 'Vui lòng nhập ngân sách tuần lớn hơn 0.';
+          budgetInp.focus();
+          return;
+        }
+        const nguoi = Number(peopleInp.value || 1);
+        if (!Number.isInteger(nguoi) || nguoi < 1) {
+          loi_phan_tu.textContent = 'Số người ăn phải là số nguyên từ 1 trở lên.';
+          return;
+        }
+      } else if (currentStep === 2) {
+        const checkedCount = bieu_mau.querySelectorAll('.quick-tools-list input:checked').length;
+        if (!checkedCount) {
+          loi_phan_tu.textContent = 'Vui lòng chọn ít nhất 1 dụng cụ nấu nướng.';
+          return;
+        }
+      }
+      goToStep(currentStep + 1, 'next');
+    };
+
     hop_thoai.addEventListener('close', () => hop_thoai.remove());
     sap_xep_hop_thoai(hop_thoai, {
       size: 'wide',
@@ -841,7 +955,9 @@ const dinh_dang_tien = (gia_tri) => {
         Number(x.value),
       );
       if (!dungCu.length) {
-        cac_dung_cu_vung_chua.closest('details').open = true;
+        const dt = cac_dung_cu_vung_chua.closest('details');
+        if (dt) dt.open = true;
+        goToStep(2, 'prev');
         loi_phan_tu.textContent = 'Vui lòng chọn ít nhất 1 dụng cụ nấu nướng.';
         return;
       }
