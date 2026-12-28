@@ -1625,12 +1625,15 @@ body[data-role=student] #main-content .home-budget-panel .home-budget-item {
   border-radius: 0 !important;
   padding: 4px 12px !important;
 }
+body[data-role=student] #main-content .home-budget-panel .home-budget-primary {
+  padding-left: 0 !important;
+}
 body[data-role=student] #main-content .home-budget-panel .home-budget-item + .home-budget-item {
   border-left: 1px solid rgba(224, 27, 36, 0.14) !important;
 }
 body[data-role=student] #main-content .home-budget-panel :is(.home-budget-note, .home-budget-actions) {
   grid-column: 1 / -1 !important;
-  padding: 8px 12px 0 !important;
+  padding: 8px 0 0 !important;
   margin: 8px 0 0 !important;
   border-top: 1px solid rgba(224, 27, 36, 0.1) !important;
 }
@@ -1643,10 +1646,12 @@ body[data-role=student] #main-content .home-budget-panel :is(.home-budget-note, 
   body[data-role=student] #main-content .home-budget-panel .home-budget-primary {
     grid-column: 1 / -1 !important;
     border-bottom: 1px solid rgba(224, 27, 36, 0.12) !important;
+    padding-inline: 0 !important;
     padding-bottom: 10px !important;
   }
   body[data-role=student] #main-content .home-budget-panel .home-budget-primary + .home-budget-item {
     border-left: 0 !important;
+    padding-left: 0 !important;
   }
 }
 
@@ -2600,9 +2605,28 @@ body[data-role=student] dialog .meal-swap-info {
   gap: 3px !important;
 }
 
-/* 29. Đi chợ (#/shopping): bỏ padding ngang thừa trong khối dự toán/tiết kiệm/chia tiền để thẳng mép trái-phải + đồng bộ cỡ chữ thẻ Đợt mua */
+/* 29. Đi chợ (#/shopping): bỏ padding ngang thừa trong khối dự toán/tiết kiệm/chia tiền để thẳng mép trái-phải (thắng cả selector 3 ID mobile) + đồng bộ cỡ chữ thẻ Đợt mua */
+body[data-role=student] #main-content #shopping #shopping-body > .shopping-detail-summary > .shopping-extra-estimate,
+body[data-role=student] #main-content #shopping #shopping-body :is(.shopping-extra-estimate, .shopping-savings-pill, .shopping-split-box),
 body[data-role=student] #main-content #shopping :is(.shopping-extra-estimate, .shopping-savings-pill, .shopping-split-box) {
   padding-inline: 0 !important;
+}
+/* 30. Kho món ăn (#/dishes) & Quản trị: bỏ double-padding trên thẻ ảnh mobile + nút tim bằng đúng 38px + Lập theo từng bữa 15px */
+body:is([data-role=student], [data-role=admin]) #main-content :is(.catalog-dish, .admin-dish-card, .admin-proposal-card, .admin-ingredient-card).card,
+body:is([data-role=student], [data-role=admin]) #main-content :is(.catalog-dish, .admin-dish-card, .admin-proposal-card, .admin-ingredient-card) {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body[data-role=student] #main-content .catalog-dish .dish-card-actions > .dish-fav-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  flex: 0 0 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+}
+body[data-role=student] #main-content #menus .planning-meal .meal-title,
+body[data-role=student] #main-content #menus .planning-form span.meal-title {
+  font-size: var(--workspace-group) !important;
 }
 body[data-role=student] #main-content #shopping .shopping-detail-summary .shopping-batch-label,
 body[data-role=student] #main-content #shopping .shopping-batch-mobile > span:first-child {
