@@ -2577,6 +2577,24 @@ body[data-role=student] #main-content :is(.menu-day-picker, .preview-day-picker,
   box-shadow: none !important;
 }
 
+/* 28. Popup Đổi món (.meal-swap-item): thêm khoảng cách 12px giữa ảnh món và tên món + tránh thanh cuộn chạm nút Chọn */
+body[data-role=student] dialog .meal-swap-list {
+  padding-right: 6px !important;
+}
+body[data-role=student] dialog .meal-swap-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 0 !important;
+}
+body[data-role=student] dialog .meal-swap-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
 /* 8. Phòng trọ dùng chung: tách nhãn Tên phòng / Mã mời khỏi ô nhập liệu */
 body[data-role=student] #main-content .room-subcard label {
   display: flex !important;
