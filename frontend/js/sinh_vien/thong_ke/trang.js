@@ -120,7 +120,6 @@ export class TrangThongKe extends TrangCoSo {
     </section>
 
     <div id="statistics-body" aria-live="polite"></div>
-    <section class="card stats-living-card" id="statistics-living-expenses"></section>
   `;
     trang.che_do = trang.vung_chua.querySelector('#statistics-mode');
     trang.tuan = trang.vung_chua.querySelector('#statistics-week');
@@ -128,10 +127,6 @@ export class TrangThongKe extends TrangCoSo {
     trang.noi_dung = trang.vung_chua.querySelector('#statistics-body');
     const phien_hien_tai = trang.phien_da_xac_minh || (await yeu_cau_xac_thuc('me').catch(() => null));
     hien_thi_gamification(trang.vung_chua.querySelector('#statistics-gamification'), phien_hien_tai);
-    trang.hien_thi_chi_tieu_sinh_hoat(
-      trang.vung_chua.querySelector('#statistics-living-expenses'),
-      phien_hien_tai,
-    );
     trang.segButtons = trang.vung_chua.querySelectorAll('.stats-seg-btn');
     trang.tuan_nhan = trang.vung_chua.querySelector('#statistics-week-label');
     trang.thang_nhan = trang.vung_chua.querySelector('#statistics-month-label');

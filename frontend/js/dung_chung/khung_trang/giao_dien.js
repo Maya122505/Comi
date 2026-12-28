@@ -6,7 +6,7 @@ import { giao_dien_kho_mon } from '../../sinh_vien/kho_mon_an/giao_dien.js?v=202
 import { giao_dien_kho_nguyen_lieu } from '../../sinh_vien/kho_nguyen_lieu/giao_dien.js?v=20261224-hero-contrast-fix';
 import { giao_dien_thuc_don } from '../../sinh_vien/thuc_don/giao_dien.js?v=20261224-hero-contrast-fix';
 import { giao_dien_trang_chu } from '../../sinh_vien/trang_chu/giao_dien.js?v=20261224-hero-contrast-fix';
-import { giao_dien_cai_dat } from '../../sinh_vien/cai_dat/giao_dien.js?v=20261224-hero-contrast-fix';
+import { giao_dien_cai_dat } from '../../sinh_vien/cai_dat/giao_dien.js?v=20261228-living-moved-v1';
 const danh_muc_dieu_huong = [
   {
     id: 'home',

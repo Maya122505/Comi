@@ -13,6 +13,11 @@ function giao_dien_cai_dat() {
         <span><strong>Phòng trọ dùng chung</strong><small>Xem thực đơn chung và chia tiền ở ghép</small></span>
         <span class="app-settings-chevron" aria-hidden="true">›</span>
       </a>
+      <a class="app-settings-row" href="#/living-expenses">
+        <span class="app-settings-icon">${bieu_tuong('book')}</span>
+        <span><strong>Sổ chi tiêu sinh hoạt</strong><small>Ghi chép tiền điện nước, phòng trọ và chi tiêu tháng</small></span>
+        <span class="app-settings-chevron" aria-hidden="true">›</span>
+      </a>
       <a class="app-settings-row" href="#/guide">
         <span class="app-settings-icon">${bieu_tuong('dishes')}</span>
         <span><strong>Cẩm nang đi chợ &amp; Mẹo bếp</strong><small>Chọn đồ tươi, bảo quản tủ lạnh mini, mẹo nấu phòng trọ</small></span>

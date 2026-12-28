@@ -11,7 +11,8 @@ import { khoi_tao_quan_ly_nguyen_lieu } from './quan_tri_vien/quan_ly_nguyen_lie
 import { khoi_tao_xac_thuc } from './khach/xac_thuc/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_thuc_don } from './sinh_vien/thuc_don/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_di_cho } from './sinh_vien/di_cho/trang.js?v=20261224-hero-contrast-fix';
-import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261228-wrapped-fix1';
+import { khoi_tao_thong_ke } from './sinh_vien/thong_ke/trang.js?v=20261228-living-moved-v1';
+import { khoi_tao_chi_tieu_sinh_hoat } from './sinh_vien/chi_tieu_sinh_hoat/trang.js?v=20261228-living-moved-v1';
 import { khoi_tao_kho_mon_an } from './sinh_vien/kho_mon_an/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_duyet_de_xuat } from './quan_tri_vien/duyet_de_xuat/trang.js?v=20261224-hero-contrast-fix';
 import { khoi_tao_thong_bao } from './dung_chung/thong_bao/danh_sach.js?v=20261224-hero-contrast-fix';
@@ -22,7 +23,7 @@ import { khoi_tao_danh_gia } from './sinh_vien/danh_gia/trang.js?v=20261224-hero
 import {
   danh_muc_dieu_huong,
   cac_giao_dien,
-} from './dung_chung/khung_trang/giao_dien.js?v=20261224-hero-contrast-fix';
+} from './dung_chung/khung_trang/giao_dien.js?v=20261228-living-moved-v1';
 import { khoi_tao_kho_nguyen_lieu } from './sinh_vien/kho_nguyen_lieu/trang.js?v=20261228-pantry-merged-v1';
 import { cai_dat_lua_chon } from './dung_chung/bieu_mau/o_lua_chon.js?v=20261224-hero-contrast-fix';
 import { cai_dat_chon_ngay } from './dung_chung/bieu_mau/o_chon_ngay.js?v=20261224-hero-contrast-fix';
@@ -200,6 +201,7 @@ const sinh_vien_cac_tuyen = new Set([
   'about',
   'room',
   'guide',
+  'living-expenses',
 ]);
 function cap_nhat_khung_ung_dung(phien, dang_cho = false) {
   const truoc_do = shellSession;
@@ -721,6 +723,12 @@ function hien_thi_trang(location, phien) {
             id: 'guide',
             label: 'Cẩm nang đi chợ & Mẹo bếp',
           }
+        : null) ??
+      (tuyen === 'living-expenses'
+        ? {
+            id: 'living-expenses',
+            label: 'Sổ chi tiêu sinh hoạt',
+          }
         : null));
   if (!dang_chon) {
     ghi_nho_trang(phien);
@@ -759,6 +767,10 @@ function hien_thi_trang(location, phien) {
       noi_dung.innerHTML = '<div id="guide-page"></div>';
       khoi_tao_cam_nang(noi_dung.querySelector('#guide-page'));
       document.title = 'Comi - Cẩm nang đi chợ & Mẹo bếp';
+    } else if (tuyen === 'living-expenses') {
+      noi_dung.innerHTML = '<div id="living-expenses-page"></div>';
+      khoi_tao_chi_tieu_sinh_hoat(noi_dung.querySelector('#living-expenses-page'), phien);
+      document.title = 'Comi - Sổ chi tiêu sinh hoạt';
     } else {
       noi_dung.innerHTML =
         tuyen === 'statistics'
