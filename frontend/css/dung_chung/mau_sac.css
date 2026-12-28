@@ -2761,6 +2761,146 @@ body[data-role=student] #main-content #health-weight-form.health-inline-form but
   }
 }
 
+/* 32. Tối giản kiểu Duolingo: gom chức năng phụ gọn gàng, giảm viền hồng dày đặc để mắt tập trung vào 1 thao tác chính */
+body[data-role=student] #main-content .card {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+}
+body[data-role=student] #main-content :is(#home-today, #menus) .meal-dish-actions > button:not(.is-fav) {
+  background: #f6f7f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #475569 !important;
+}
+body[data-role=student] #main-content :is(#home-today, #menus) .meal-dish-actions > button:not(.is-fav):hover {
+  background: #fff1f2 !important;
+  border-color: rgba(204, 1, 10, 0.24) !important;
+  color: #cc010a !important;
+}
+body[data-role=student] #main-content #shopping a.shopping-store-link,
+body[data-role=student] #main-content #shopping .shopping-buy-link {
+  background: #f6f7f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: #475569 !important;
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content #shopping a.shopping-store-link:hover,
+body[data-role=student] #main-content #shopping .shopping-buy-link:hover {
+  background: #fff1f2 !important;
+  color: #cc010a !important;
+}
+
+/* Hồ sơ ăn uống: 2 tab gọn gàng thay vì 8 thẻ chồng dài */
+body[data-role=student] #main-content .profile-section-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  margin: 0 0 14px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content .profile-tab-btn {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: var(--workspace-text) !important;
+  font-weight: 600 !important;
+  min-height: 40px !important;
+  padding: 8px 14px !important;
+  cursor: pointer !important;
+}
+body[data-role=student] #main-content .profile-tab-btn.is-active {
+  background: var(--primary, #cc010a) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+body[data-role=student] #main-content .profile-grid[data-active-tab="core"] > [data-profile-group="extra"],
+body[data-role=student] #main-content .profile-grid[data-active-tab="extra"] > [data-profile-group="core"] {
+  display: none !important;
+}
+
+/* Quản lý thực đơn: 1 CTA chính nổi bật, gom tiện ích phụ vào menu thu gọn */
+body[data-role=student] #main-content #menus .menu-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+body[data-role=student] #main-content #menus .menu-more-tools {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+body[data-role=student] #main-content #menus .menu-more-summary {
+  list-style: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  font-size: var(--workspace-text) !important;
+  font-weight: 600 !important;
+  background: #f6f7f9 !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-sizing: border-box !important;
+}
+body[data-role=student] #main-content #menus .menu-more-summary::-webkit-details-marker {
+  display: none !important;
+}
+body[data-role=student] #main-content #menus .menu-more-summary::after {
+  content: '▾';
+  font-size: 12px;
+}
+body[data-role=student] #main-content #menus .menu-more-tools[open] .menu-more-summary::after {
+  content: '▴';
+}
+body[data-role=student] #main-content #menus .menu-more-panel {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+
+/* Kho món ăn: thu gọn bộ lọc phụ để hiện món ngay đầu màn hình */
+body[data-role=student] #main-content .catalog-filter-disclosure {
+  margin-top: 10px !important;
+}
+body[data-role=student] #main-content .catalog-filter-summary {
+  list-style: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: #f6f7f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: #334155 !important;
+  font-size: var(--workspace-secondary) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+body[data-role=student] #main-content .catalog-filter-summary::-webkit-details-marker {
+  display: none !important;
+}
+body[data-role=student] #main-content .catalog-filter-summary::after {
+  content: '▾';
+}
+body[data-role=student] #main-content .catalog-filter-disclosure[open] .catalog-filter-summary::after {
+  content: '▴';
+}
+body[data-role=student] #main-content .catalog-filter-disclosure[open] .catalog-filter-controls {
+  margin-top: 10px !important;
+}
+
 /* 9. Popup Công thức hiện hành: căn trái tên nguyên liệu, căn phải định lượng */
 body:is([data-role=student], [data-role=admin]) dialog .recipe-ingredients-list > .recipe-ingredient {
   display: flex !important;

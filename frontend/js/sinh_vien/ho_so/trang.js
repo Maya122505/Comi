@@ -100,7 +100,23 @@ const dinh_dang_tien = (gia_tri) => {
       </div>
       <button type="button" class="${!trang.ho_so.complete ? 'auth-primary' : 'auth-secondary'}" id="profile-quick-setup">${trang.ho_so.complete ? 'Chỉnh sửa' : 'Bắt đầu'}</button>
     </section>
-    <div class="profile-grid"></div>`;
+    <div class="profile-section-tabs" role="tablist" aria-label="Nhóm cấu hình hồ sơ">
+      <button type="button" role="tab" aria-selected="true" class="profile-tab-btn is-active" data-profile-tab="core">Ăn uống</button>
+      <button type="button" role="tab" aria-selected="false" class="profile-tab-btn" data-profile-tab="extra">Sức khỏe &amp; Giá</button>
+    </div>
+    <div class="profile-grid" data-active-tab="core"></div>`;
+    trang.vung_chua.querySelectorAll('.profile-tab-btn').forEach((tabBtn) => {
+      tabBtn.onclick = () => {
+        const nextTab = tabBtn.dataset.profileTab;
+        const gridEl = trang.vung_chua.querySelector('.profile-grid');
+        if (gridEl) gridEl.dataset.activeTab = nextTab;
+        trang.vung_chua.querySelectorAll('.profile-tab-btn').forEach((b) => {
+          const on = b === tabBtn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+      };
+    });
     trang.vung_chua.querySelector('#profile-quick-setup').onclick = () =>
       trang.mo_nhanh_thiet_lap();
     if (window.location.hash.includes('quick=1')) {
@@ -125,6 +141,7 @@ const dinh_dang_tien = (gia_tri) => {
       const the = document.createElement('section');
       the.className = 'card profile-card';
       the.dataset.kind = kind;
+      the.dataset.profileGroup = 'core';
       the.innerHTML = `<div class="profile-card-header"><h2></h2><button type="button" class="auth-secondary">Cấu hình</button></div><p class="profile-card-body"></p>`;
       the.querySelector('h2').textContent = tieu_de;
       const p = the.querySelector('p');
@@ -197,6 +214,7 @@ const dinh_dang_tien = (gia_tri) => {
     };
     const the_dd = document.createElement('section');
     the_dd.className = 'card profile-card';
+    the_dd.dataset.profileGroup = 'extra';
     const dd_goal = trang.ho_so.mucTieuDinhDuong
       ? goalLabels[trang.ho_so.mucTieuDinhDuong] || trang.ho_so.mucTieuDinhDuong
       : 'Chưa đặt mục tiêu';
@@ -232,6 +250,7 @@ const dinh_dang_tien = (gia_tri) => {
             : `Tùy chỉnh (${factorNum.toFixed(2)}x)`;
     const the_gia = document.createElement('section');
     the_gia.className = 'card profile-card';
+    the_gia.dataset.profileGroup = 'extra';
     the_gia.innerHTML = `
       <div class="profile-card-header">
         <h2>Giá khu vực</h2>
@@ -247,6 +266,7 @@ const dinh_dang_tien = (gia_tri) => {
     // Thẻ 7: Theo dõi Cân nặng & Uống nước (khép kín vòng lặp sức khỏe)
     const the_sk = document.createElement('section');
     the_sk.className = 'card profile-card profile-card-wide';
+    the_sk.dataset.profileGroup = 'extra';
     the_sk.innerHTML = `
       <div class="profile-card-header">
         <h2>${bieu_tuong('droplet', 'feature-icon is-accent')} Nước uống, cân nặng</h2>

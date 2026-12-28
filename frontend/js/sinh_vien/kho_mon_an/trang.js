@@ -35,7 +35,12 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
   }
   async khoi_tao() {
     const trang = this;
-    trang.vung_chua.innerHTML = `<section class="card catalog-toolbar"><div class="catalog-heading"><h2>Kho món ăn</h2><div class="catalog-header-actions" aria-busy="true"><button type="button" class="auth-primary" aria-label="Đề xuất món ăn" disabled>${de_xuat_thao_tac_noi_dung('Đề xuất món ăn', 'plus')}</button></div></div><form id="student-catalog-search"><label class="catalog-search-field"><div class="search-input-box"><input name="q" type="search" placeholder="Tìm tên món…" aria-label="Tìm tên món"><button type="submit" class="catalog-search-btn"><span>Tìm món</span></button></div></label></form><div class="catalog-filter-controls" role="group" aria-label="Lọc kho món">
+    const co_loc_ban_dau =
+      trang.tham_so?.get('fav') === '1' ||
+      trang.tham_so?.get('type') === 'FAVORITE' ||
+      Boolean(trang.tham_so?.get('dishType')) ||
+      Boolean(trang.tham_so?.get('goal'));
+    trang.vung_chua.innerHTML = `<section class="card catalog-toolbar"><div class="catalog-heading"><h2>Kho món ăn</h2><div class="catalog-header-actions" aria-busy="true"><button type="button" class="auth-primary" aria-label="Đề xuất món ăn" disabled>${de_xuat_thao_tac_noi_dung('Đề xuất món ăn', 'plus')}</button></div></div><form id="student-catalog-search"><label class="catalog-search-field"><div class="search-input-box"><input name="q" type="search" placeholder="Tìm tên món…" aria-label="Tìm tên món"><button type="submit" class="catalog-search-btn"><span>Tìm món</span></button></div></label></form><details class="catalog-filter-disclosure"${co_loc_ban_dau ? ' open' : ''}><summary class="catalog-filter-summary">Bộ lọc món ăn</summary><div class="catalog-filter-controls" role="group" aria-label="Lọc kho món">
     <select id="catalog-dish-type" aria-label="Loại món">
       <option value="">Tất cả loại món</option><option value="CANH">Canh</option><option value="KHO">Kho</option>
       <option value="XAO">Xào</option><option value="CHIEN_RAN">Chiên/rán</option><option value="LUOC_HAP">Luộc/hấp</option>
@@ -50,7 +55,7 @@ function de_xuat_thao_tac_noi_dung(nhan, ky_hieu) {
     </select>
     <button type="button" class="catalog-filter-chip" id="catalog-favorite-filter" aria-pressed="false">Yêu thích</button>
     <button type="button" class="catalog-filter-chip" id="catalog-private-filter" aria-pressed="false">Món riêng</button>
-  </div><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
+  </div></details><p id="student-catalog-status" role="status"></p></section><div id="catalog-proposals" data-loading="true"></div><div id="student-catalog-list"></div><nav id="student-catalog-pagination" aria-label="Phân trang kho món"></nav>`;
     trang.trang_thai = trang.vung_chua.querySelector('#student-catalog-status');
     trang.danh_sach = trang.vung_chua.querySelector('#student-catalog-list');
     trang.pagination = trang.vung_chua.querySelector('#student-catalog-pagination');
