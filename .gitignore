@@ -112,6 +112,9 @@ documentation/
 !/README.md
 *.doc
 *.docx
+!ba-specification/
+!ba-specification/README.md
+!ba-specification/*.docx
 *.pdf
 *.odt
 *.rtf

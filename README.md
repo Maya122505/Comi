@@ -5,12 +5,13 @@
 **Ứng dụng web hỗ trợ sinh viên tự nấu ăn lập thực đơn tuần theo ngân sách, dụng cụ bếp, chế độ ăn và nguyên liệu có sẵn trong tủ lạnh — kết nối liền mạch từ lên thực đơn, đi chợ theo đợt đến thống kê chi tiêu.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-comi--1.onrender.com-e01b24?style=for-the-badge)](https://comi-1.onrender.com/)
+[![BA Specification](https://img.shields.io/badge/Tài%20liệu%20đặc%20tả-BA%20Specification-1f6feb?style=for-the-badge)](./ba-specification/)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Firestore](https://img.shields.io/badge/Cloud%20Firestore-Database-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 [![PWA](https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20ES%20Modules%20(PWA)-E34F26?style=for-the-badge)](#công-nghệ-sử-dụng)
 
-[Trải nghiệm trực tiếp](https://comi-1.onrender.com/) · [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng-cho-người-mới) · [Tính năng chính](#tính-năng-chính) · [Cài đặt cục bộ](#cài-đặt--chạy-cục-bộ) · [Triển khai Production](#triển-khai-production-render--docker)
+[Trải nghiệm trực tiếp](https://comi-1.onrender.com/) · [Tài liệu đặc tả (BA)](./ba-specification/) · [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng-cho-người-mới) · [Tính năng chính](#tính-năng-chính) · [Cài đặt cục bộ](#cài-đặt--chạy-cục-bộ) · [Triển khai Production](#triển-khai-production-render--docker)
 
 </div>
 
@@ -89,6 +90,7 @@ Backend và Frontend được tổ chức đối xứng theo mô hình **Vai tr�
 
 ```text
 Comi/
+├── ba-specification/          # Tài liệu đặc tả phân tích & thiết kế hệ thống (BA Specification)
 ├── backend/
 │   ├── app/
 │   │   ├── khach/             # Đăng ký, đăng nhập, xác thực
