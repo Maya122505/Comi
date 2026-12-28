@@ -13,7 +13,7 @@ import {
   khoi_tao_de_xuat,
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../de_xuat_mon/trang.js?v=20261224-hero-contrast-fix';
+} from '../de_xuat_mon/trang.js?v=20261228-duolingo-flows-v1';
 import { lay_anh_mon } from '../../dung_chung/hinh_anh/anh_mon_an.js?v=20261224-hero-contrast-fix';
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import { luu_anh } from '../../dung_chung/hinh_anh/tai_anh.js?v=20261224-hero-contrast-fix';

@@ -872,9 +872,66 @@ export class TrangDeXuatMon extends TrangCoSo {
     // Section 4: Thêm chi tiết
     const s4 = tao_phan_tu('section', undefined, 'proposal-section proposal-card');
     const h4 = tao_phan_tu('div', undefined, 'proposal-card-header');
-    h4.append(tao_phan_tu('h3', '4. Thêm chi tiết'));
+    h4.append(tao_phan_tu('h3', '4. Thêm chi tiết (không bắt buộc)'));
     s4.append(h4, anh_phan, nau_nuong_thong_tin, mo_ta_khung, meo_khung);
-    bieu_mau.append(s1, s2, s3, s4, danh_gia, cac_thao_tac);
+
+    if (!la_giao_dien_che_do) {
+      bieu_mau.classList.add('flow-wizard');
+      const propTopbar = tao_phan_tu('div', undefined, 'flow-wizard-topbar');
+      propTopbar.innerHTML = `<div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;"><span class="flow-wizard-fill" style="display:block;width:25%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span></div><span class="flow-wizard-counter">Bước 1 / 4</span><button type="button" class="flow-wizard-skip" hidden>Bỏ qua &amp; Gửi</button>`;
+      const propSteps = [s1, s2, s3, s4];
+      const propFill = propTopbar.querySelector('.flow-wizard-fill');
+      const propTrack = propTopbar.querySelector('.flow-wizard-track');
+      const propCounter = propTopbar.querySelector('.flow-wizard-counter');
+      const propSkip = propTopbar.querySelector('.flow-wizard-skip');
+      const propBack = tao_phan_tu('button', 'Quay lại', 'auth-secondary');
+      propBack.type = 'button';
+      propBack.hidden = true;
+      const propNext = tao_phan_tu('button', 'Tiếp tục', 'auth-primary');
+      propNext.type = 'button';
+      gui.hidden = true;
+      cac_thao_tac.classList.add('flow-wizard-footer');
+      cac_thao_tac.replaceChildren(cancel, propBack, propNext, gui);
+      let propStep = 1;
+      const setPropStep = (idx, dir = 'next') => {
+        propStep = idx;
+        danh_gia.textContent = '';
+        propSteps.forEach((sec, i) => {
+          const on = i + 1 === propStep;
+          sec.hidden = !on;
+          sec.classList.add('flow-step');
+          sec.classList.remove('is-active', 'anim-next', 'anim-prev');
+          if (on) sec.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
+        });
+        propFill.style.width = `${Math.round((propStep / propSteps.length) * 100)}%`;
+        propTrack.setAttribute('aria-valuenow', String(propStep));
+        propCounter.textContent = `Bước ${propStep} / ${propSteps.length}`;
+        cancel.hidden = propStep !== 1;
+        propBack.hidden = propStep === 1;
+        propNext.hidden = propStep === propSteps.length;
+        gui.hidden = propStep !== propSteps.length;
+        propSkip.hidden = propStep !== propSteps.length;
+      };
+      propBack.onclick = () => setPropStep(Math.max(1, propStep - 1), 'prev');
+      propNext.onclick = () => {
+        if (propStep === 1 && !ten.value.trim()) {
+          danh_gia.textContent = 'Vui lòng nhập tên món ăn trước khi tiếp tục.';
+          ten.focus();
+          return;
+        }
+        if (propStep === 3 && !huong_dan.value.trim()) {
+          danh_gia.textContent = 'Vui lòng nhập các bước nấu trước khi tiếp tục.';
+          huong_dan.focus();
+          return;
+        }
+        setPropStep(Math.min(propSteps.length, propStep + 1), 'next');
+      };
+      propSkip.onclick = () => bieu_mau.requestSubmit();
+      setPropStep(1, 'next');
+      bieu_mau.append(propTopbar, s1, s2, s3, s4, danh_gia, cac_thao_tac);
+    } else {
+      bieu_mau.append(s1, s2, s3, s4, danh_gia, cac_thao_tac);
+    }
     function hien_thi_chua_xac_dinh() {
       gui.disabled = uncertain;
       if (uncertain) {

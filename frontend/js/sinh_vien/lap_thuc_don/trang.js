@@ -323,46 +323,111 @@ export class TrangLapThucDon extends TrangCoSo {
   hien_thi_cau_hinh = () => {
     const trang = this;
     if (!trang.vung_chua.isConnected) return;
-    trang.vung_chua.innerHTML = `<section class="card planner planner-quick"><header class="planning-top-bar"><div class="planning-title-area"><h2 id="planning-title">Tạo thực đơn</h2><label class="planning-week-picker"><span>Chọn tuần</span><input id="planning-week" type="date"></label></div></header>
-      <div id="planning-profile" class="planning-profile-badges" aria-label="Ngân sách và chế độ ăn"></div>
-      <details class="planning-budget-help">
-        <summary>Cách tính dự toán</summary>
-        <p>Chỉ tính nguyên liệu cần mua thêm. Nguyên liệu trong tủ lạnh được xem là đã đủ.</p>
-        <p>Tiền tự nấu và ăn ngoài cùng tính vào mức tối đa mỗi ngày. Bạn có thể chi ít hơn mức này.</p>
-      </details>
-      <div class="planning-mode-switch" role="group" aria-label="Chế độ lập thực đơn">
-        <button type="button" class="planning-mode-btn" data-plan-mode="quick" aria-pressed="true">Lập nhanh</button>
-        <button type="button" class="planning-mode-btn" data-plan-mode="custom" aria-pressed="false">Lập theo từng bữa</button>
-      </div>
-      <div id="planning-quick-panel" class="planning-quick-panel">
-        <div class="quick-panel-head">
-          <strong>Lịch tự nấu</strong>
-          <span class="quick-selected-badge" id="planning-quick-count">0 bữa đã chọn</span>
+    trang.vung_chua.innerHTML = `<section class="card planner planner-quick flow-wizard">
+      <div class="flow-wizard-topbar">
+        <div class="flow-wizard-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" style="flex:1;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <span class="flow-wizard-fill" style="display:block;width:33%;height:10px;border-radius:999px;background:linear-gradient(90deg,#e11d48,#cc010a);">&nbsp;</span>
         </div>
-        <div class="quick-preset-row">
-          <button type="button" class="quick-chip" data-quick-preset="all">Cả ngày (3 bữa)</button>
-          <button type="button" class="quick-chip" data-quick-preset="lunch-dinner">Trưa, tối (2 bữa)</button>
-        </div>
+        <span class="flow-wizard-counter" id="planning-step-counter">Bước 1 / 3</span>
+        <button type="button" class="flow-wizard-skip" id="planning-step-skip" hidden>Bỏ qua &amp; Xem gợi ý</button>
       </div>
-      <div class="planning-day-picker" aria-label="Chọn ngày" hidden></div>
-      <div id="planning-days" hidden></div>
-      <div id="planning-custom-types" hidden>
+      <div class="flow-step is-active" data-flow-step="1">
+        <p class="flow-wizard-eyebrow">Thời gian &amp; ngân sách</p>
+        <header class="planning-top-bar"><div class="planning-title-area"><h2 id="planning-title">Tạo thực đơn</h2><label class="planning-week-picker"><span>Chọn tuần</span><input id="planning-week" type="date"></label></div></header>
+        <div id="planning-profile" class="planning-profile-badges" aria-label="Ngân sách và chế độ ăn"></div>
+        <details class="planning-budget-help">
+          <summary>Cách tính dự toán</summary>
+          <p>Chỉ tính nguyên liệu cần mua thêm. Nguyên liệu trong tủ lạnh được xem là đã đủ.</p>
+          <p>Tiền tự nấu và ăn ngoài cùng tính vào mức tối đa mỗi ngày. Bạn có thể chi ít hơn mức này.</p>
+        </details>
       </div>
-      <section aria-labelledby="planning-priority-title">
-        <h3 id="planning-priority-title">Thứ tự ưu tiên gợi ý</h3>
-      <details class="planning-extra-opts">
-        <summary><span>Chọn tiêu chí ưu tiên</span><span class="planning-details-chevron" aria-hidden="true"></span></summary>
-        <p class="auth-copy" id="planning-priority-help">Chọn tiêu chí quan trọng nhất trước.</p>
-        <div class="planning-priority-toggles">
-          <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="OWN" aria-describedby="planning-priority-help"><span>Món mình đề xuất</span><output class="planning-priority-rank" aria-live="polite"></output></label>
-          <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="FAVORITES" aria-describedby="planning-priority-help"><span>Món yêu thích</span><output class="planning-priority-rank" aria-live="polite"></output></label>
-          <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="PANTRY" aria-describedby="planning-priority-help"><span>Món dùng nguyên liệu có sẵn</span><output class="planning-priority-rank" aria-live="polite"></output></label>
+      <div class="flow-step" data-flow-step="2" hidden>
+        <p class="flow-wizard-eyebrow">Lịch nấu ăn trong tuần</p>
+        <h3 class="flow-wizard-question">Bạn muốn tự nấu những bữa nào?</h3>
+        <div class="planning-mode-switch" role="group" aria-label="Chế độ lập thực đơn">
+          <button type="button" class="planning-mode-btn" data-plan-mode="quick" aria-pressed="true">Lập nhanh</button>
+          <button type="button" class="planning-mode-btn" data-plan-mode="custom" aria-pressed="false">Lập theo từng bữa</button>
         </div>
-      </details>
-      </section>
+        <div id="planning-quick-panel" class="planning-quick-panel">
+          <div class="quick-panel-head">
+            <strong>Lịch tự nấu</strong>
+            <span class="quick-selected-badge" id="planning-quick-count">0 bữa đã chọn</span>
+          </div>
+          <div class="quick-preset-row">
+            <button type="button" class="quick-chip" data-quick-preset="all">Cả ngày (3 bữa)</button>
+            <button type="button" class="quick-chip" data-quick-preset="lunch-dinner">Trưa, tối (2 bữa)</button>
+          </div>
+        </div>
+        <div class="planning-day-picker" aria-label="Chọn ngày" hidden></div>
+        <div id="planning-days" hidden></div>
+        <div id="planning-custom-types" hidden></div>
+      </div>
+      <div class="flow-step" data-flow-step="3" hidden>
+        <p class="flow-wizard-eyebrow">Tùy chọn · Có thể bỏ qua</p>
+        <section aria-labelledby="planning-priority-title">
+          <h3 id="planning-priority-title" class="flow-wizard-question">Ưu tiên gợi ý món theo tiêu chí nào?</h3>
+          <details class="planning-extra-opts" open>
+            <summary><span>Chọn tiêu chí ưu tiên</span><span class="planning-details-chevron" aria-hidden="true"></span></summary>
+            <p class="auth-copy" id="planning-priority-help">Chọn tiêu chí quan trọng nhất trước.</p>
+            <div class="planning-priority-toggles">
+              <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="OWN" aria-describedby="planning-priority-help"><span>Món mình đề xuất</span><output class="planning-priority-rank" aria-live="polite"></output></label>
+              <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="FAVORITES" aria-describedby="planning-priority-help"><span>Món yêu thích</span><output class="planning-priority-rank" aria-live="polite"></output></label>
+              <label class="planning-ricecooker-toggle"><input type="checkbox" data-priority="PANTRY" aria-describedby="planning-priority-help"><span>Món dùng nguyên liệu có sẵn</span><output class="planning-priority-rank" aria-live="polite"></output></label>
+            </div>
+          </details>
+        </section>
+      </div>
       <p id="planning-feedback" role="alert" aria-live="polite"></p>
-      <div class="editor-actions"><button type="button" class="auth-secondary" id="planning-cancel">Hủy</button><button type="button" class="auth-primary" id="planning-generate">Xem gợi ý</button></div>
+      <div class="editor-actions flow-wizard-footer">
+        <button type="button" class="auth-secondary" id="planning-step-back" hidden>Quay lại</button>
+        <button type="button" class="auth-secondary" id="planning-cancel">Hủy</button>
+        <button type="button" class="auth-primary" id="planning-step-next">Tiếp tục</button>
+        <button type="button" class="auth-primary" id="planning-generate" hidden>Xem gợi ý</button>
+      </div>
     </section>`;
+    const flowSteps = [...trang.vung_chua.querySelectorAll('.flow-step')];
+    const flowFill = trang.vung_chua.querySelector('.flow-wizard-fill');
+    const flowTrack = trang.vung_chua.querySelector('.flow-wizard-track');
+    const flowCounter = trang.vung_chua.querySelector('#planning-step-counter');
+    const flowSkip = trang.vung_chua.querySelector('#planning-step-skip');
+    const flowBack = trang.vung_chua.querySelector('#planning-step-back');
+    const flowCancel = trang.vung_chua.querySelector('#planning-cancel');
+    const flowNext = trang.vung_chua.querySelector('#planning-step-next');
+    const flowGen = trang.vung_chua.querySelector('#planning-generate');
+    let planningStep = 1;
+    const setPlanningStep = (nextIdx, dir = 'next') => {
+      planningStep = nextIdx;
+      const fbEl = trang.vung_chua.querySelector('#planning-feedback');
+      if (fbEl) {
+        fbEl.textContent = '';
+        fbEl.classList.remove('planning-error');
+      }
+      flowSteps.forEach((el) => {
+        const idx = Number(el.dataset.flowStep);
+        const on = idx === planningStep;
+        el.hidden = !on;
+        el.classList.remove('is-active', 'anim-next', 'anim-prev');
+        if (on) el.classList.add('is-active', dir === 'prev' ? 'anim-prev' : 'anim-next');
+      });
+      flowFill.style.width = `${Math.round((planningStep / flowSteps.length) * 100)}%`;
+      flowTrack.setAttribute('aria-valuenow', String(planningStep));
+      flowCounter.textContent = `Bước ${planningStep} / ${flowSteps.length}`;
+      flowCancel.hidden = planningStep !== 1;
+      flowBack.hidden = planningStep === 1;
+      flowNext.hidden = planningStep === flowSteps.length;
+      flowGen.hidden = planningStep !== flowSteps.length;
+      flowSkip.hidden = planningStep !== flowSteps.length;
+    };
+    flowBack.onclick = () => setPlanningStep(Math.max(1, planningStep - 1), 'prev');
+    flowNext.onclick = () => {
+      if (planningStep === 2 && trang.da_chon.size === 0) {
+        const fbEl = trang.vung_chua.querySelector('#planning-feedback');
+        if (fbEl) trang.hien_loi(fbEl, 'Vui lòng chọn ít nhất 1 bữa tự nấu trước khi tiếp tục.');
+        return;
+      }
+      setPlanningStep(Math.min(flowSteps.length, planningStep + 1), 'next');
+    };
+    flowSkip.onclick = () => flowGen.click();
     const priorityInputs = trang.vung_chua.querySelectorAll('[data-priority]');
     const renderRanks = () => {
       const thu_tu = [...trang.uu_tien_thu_tu];
