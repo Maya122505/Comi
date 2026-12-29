@@ -3667,12 +3667,20 @@ body[data-role=student] #main-content #statistics .stats-ratio-bar {
   background: #edf0f5 !important;
   gap: 2px !important;
 }
-body[data-role=student] #main-content #statistics .stats-ratio-market {
-  background: #8bb63d !important;
-  height: 100% !important;
+body[data-role=student] #main-content #statistics .stats-ratio-market,
+body[data-role=student] #main-content #statistics .stats-vchart-stack .seg-market,
+body[data-role=student] #main-content #statistics .stats-chart-legend .dot-market,
+body[data-role=student] #main-content #statistics .dot-market {
+  background: #10b981 !important;
 }
+body[data-role=student] #main-content #statistics .stats-ratio-eatout,
+body[data-role=student] #main-content #statistics .stats-vchart-stack .seg-eatout,
+body[data-role=student] #main-content #statistics .stats-chart-legend .dot-eatout,
+body[data-role=student] #main-content #statistics .dot-eatout {
+  background: #f59e0b !important;
+}
+body[data-role=student] #main-content #statistics .stats-ratio-market,
 body[data-role=student] #main-content #statistics .stats-ratio-eatout {
-  background: #d48b28 !important;
   height: 100% !important;
 }
 body[data-role=student] #main-content #statistics .stats-ratio-labels {
@@ -3695,10 +3703,10 @@ body[data-role=student] #main-content #statistics .stats-ratio-labels i {
   border-radius: 999px !important;
 }
 body[data-role=student] #main-content #statistics .dot-market {
-  background: #8bb63d !important;
+  background: #10b981 !important;
 }
 body[data-role=student] #main-content #statistics .dot-eatout {
-  background: #d48b28 !important;
+  background: #f59e0b !important;
 }
 body[data-role=student] #main-content #statistics .stats-budget-strip {
   display: grid !important;
@@ -3746,12 +3754,12 @@ body[data-role=student] #main-content #statistics .stats-mini-icon svg {
   height: 16px !important;
 }
 body[data-role=student] #main-content #statistics .stats-mini-icon.is-market {
-  background: #eff7e0 !important;
-  color: #5c8415 !important;
+  background: #ecfdf5 !important;
+  color: #059669 !important;
 }
 body[data-role=student] #main-content #statistics .stats-mini-icon.is-eatout {
-  background: #fdf2e3 !important;
-  color: #b4690e !important;
+  background: #fffbeb !important;
+  color: #d97706 !important;
 }
 body[data-role=student] #main-content #statistics .stats-mini-title {
   font-size: 13.5px !important;
@@ -3914,4 +3922,285 @@ body:is([data-role=student], [data-role=admin]) dialog .recipe-ingredients-list 
   width: 100% !important;
   justify-content: space-between !important;
   align-items: center !important;
+}
+
+/* 37. Thống kê kiểu Duolingo: 2 tab Chi tiêu | Thành tích, màu biểu đồ tươi sạch & huy hiệu bắt mắt */
+body[data-role=student] #main-content #statistics .stats-view-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  margin: 0 0 14px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content #statistics .stats-view-tab {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: var(--workspace-text) !important;
+  font-weight: 600 !important;
+  min-height: 40px !important;
+  padding: 8px 14px !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+body[data-role=student] #main-content #statistics .stats-view-tab.is-active {
+  background: var(--primary, #cc010a) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+body[data-role=student] #main-content #statistics .stats-view-panel.is-active {
+  animation: comiPageEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body[data-role=student] #main-content #statistics .duo-achievements-wrap {
+  display: grid !important;
+  gap: 14px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-hero {
+  background: linear-gradient(135deg, #e11d48 0%, #cc010a 55%, #f97316 100%) !important;
+  color: #ffffff !important;
+  border-radius: 22px !important;
+  padding: 20px !important;
+  box-shadow: 0 12px 28px -8px rgba(204, 1, 10, 0.35) !important;
+  display: grid !important;
+  gap: 16px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-top {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-eyebrow {
+  display: inline-block !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  margin-bottom: 4px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-title {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body[data-role=student] #main-content #statistics .duo-flame-icon {
+  width: 22px !important;
+  height: 22px !important;
+  color: #fde047 !important;
+}
+body[data-role=student] #main-content #statistics .duo-wrapped-btn {
+  flex: 0 0 auto !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  min-height: 36px !important;
+  font-size: var(--workspace-secondary) !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(6px) !important;
+}
+body[data-role=student] #main-content #statistics .duo-wrapped-btn:hover {
+  background: #ffffff !important;
+  color: #cc010a !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-stats {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-pill {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-pill span {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+body[data-role=student] #main-content #statistics .duo-streak-pill strong {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+body[data-role=student] #main-content #statistics .duo-section-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+body[data-role=student] #main-content #statistics .duo-section-head h3 {
+  margin: 0 !important;
+  font-size: var(--workspace-section) !important;
+  font-weight: 750 !important;
+  color: var(--ink) !important;
+}
+body[data-role=student] #main-content #statistics .duo-count-pill {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #cc010a !important;
+  background: #fff1f2 !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 8px !important;
+  padding: 16px 12px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.08) !important;
+  background: #ffffff !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-unlocked {
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-locked {
+  background: #f8fafc !important;
+  opacity: 0.8 !important;
+}
+body[data-role=student] #main-content #statistics .duo-medal {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.22) !important;
+}
+body[data-role=student] #main-content #statistics .duo-medal svg {
+  width: 26px !important;
+  height: 26px !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-gold .duo-medal {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-emerald .duo-medal {
+  background: linear-gradient(135deg, #34d399, #10b981) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-rose .duo-medal {
+  background: linear-gradient(135deg, #fb7185, #e11d48) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-violet .duo-medal {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-sky .duo-medal {
+  background: linear-gradient(135deg, #38bdf8, #0284c7) !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-locked .duo-medal {
+  background: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-title {
+  font-size: var(--workspace-text) !important;
+  font-weight: 750 !important;
+  color: var(--ink) !important;
+  line-height: 1.3 !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-desc {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+  line-height: 1.4 !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-state {
+  margin-top: auto !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-unlocked .duo-badge-state {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+}
+body[data-role=student] #main-content #statistics .duo-badge-card.is-locked .duo-badge-state {
+  background: #e2e8f0 !important;
+  color: #64748b !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-item.is-done {
+  background: #ecfdf5 !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 36px !important;
+  background: #fffbeb !important;
+  color: #f59e0b !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-item.is-done .duo-quest-icon {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-body strong {
+  font-size: var(--workspace-text) !important;
+  color: var(--ink) !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-body span {
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-badge {
+  flex: 0 0 auto !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+}
+body[data-role=student] #main-content #statistics .duo-quest-item.is-done .duo-quest-badge {
+  background: #10b981 !important;
+  color: #ffffff !important;
 }

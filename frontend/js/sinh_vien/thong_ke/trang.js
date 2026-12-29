@@ -2,15 +2,15 @@ import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-h
 import {
   yeu_cau_xac_thuc,
   yeu_cau_du_lieu,
-} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+} from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
 import { gan_ban_nhap } from '../../dung_chung/bieu_mau/ban_nhap.js?v=20261224-hero-contrast-fix';
 import {
   cai_dat_chon_ngay,
   cai_dat_chon_thang,
 } from '../../dung_chung/bieu_mau/o_chon_ngay.js?v=20261224-hero-contrast-fix';
 import { sap_xep_hop_thoai } from '../../dung_chung/hop_thoai/noi_dung.js?v=20261224-hero-contrast-fix';
-import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261224-hero-contrast-fix';
-import { hien_thi_gamification } from './wrapped.js?v=20261228-first-time-ux-v7';
+import { kiem_tra_canh_bao_ngan_sach } from '../cai_dat/nhac_nho.js?v=20261228-audit-fix-v1';
+import { hien_thi_gamification } from './wrapped.js?v=20261229-duolingo-stats-v1';
 import { thoat_html } from '../../dung_chung/van_ban/thoat_html.js?v=20261224-hero-contrast-fix';
 import { TrangCoSo } from '../../dung_chung/khung_trang/trang_co_so.js?v=20261224-hero-contrast-fix';
 function phan_tu(the, van_ban, lop_css) {
@@ -84,43 +84,69 @@ export class TrangThongKe extends TrangCoSo {
     }
     if (!trang.vung_chua.isConnected) return;
     trang.vung_chua.innerHTML = `
-    <!-- Modern Balanced Toolbar: Segmented Switcher + Period Navigator -->
-    <section class="card statistics-toolbar stats-clean-toolbar">
-      <!-- Left: Segmented Switcher (Tuần / Tháng) -->
-      <div class="stats-segmented-control" role="tablist" aria-label="Chế độ xem thống kê">
-        <button type="button" class="stats-seg-btn is-active" data-val="week" role="tab" aria-selected="true">Theo tuần</button>
-        <button type="button" class="stats-seg-btn" data-val="month" role="tab" aria-selected="false">Theo tháng</button>
-      </div>
+    <div class="stats-view-tabs" role="tablist" aria-label="Phân mục thống kê">
+      <button type="button" class="stats-view-tab is-active" data-stats-view="spending" role="tab" aria-selected="true">Chi tiêu</button>
+      <button type="button" class="stats-view-tab" data-stats-view="achievements" role="tab" aria-selected="false">Thành tích</button>
+    </div>
 
-      <!-- Right: Unified Date & Period Navigator -->
-      <div class="stats-period-navigator">
-        <button type="button" class="stats-step-btn" id="stats-prev-period" title="Kỳ trước" aria-label="Kỳ trước">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-
-        <div class="stats-picker-container" id="statistics-week-label">
-          <input type="date" id="statistics-week" aria-label="Chọn ngày trong tuần">
+    <div id="statistics-spending-panel" class="stats-view-panel is-active">
+      <!-- Modern Balanced Toolbar: Segmented Switcher + Period Navigator -->
+      <section class="card statistics-toolbar stats-clean-toolbar">
+        <!-- Left: Segmented Switcher (Tuần / Tháng) -->
+        <div class="stats-segmented-control" role="tablist" aria-label="Chế độ xem thống kê">
+          <button type="button" class="stats-seg-btn is-active" data-val="week" role="tab" aria-selected="true">Theo tuần</button>
+          <button type="button" class="stats-seg-btn" data-val="month" role="tab" aria-selected="false">Theo tháng</button>
         </div>
 
-        <div class="stats-picker-container" id="statistics-month-label" hidden>
-          <input type="month" id="statistics-month" aria-label="Chọn tháng">
+        <!-- Right: Unified Date & Period Navigator -->
+        <div class="stats-period-navigator">
+          <button type="button" class="stats-step-btn" id="stats-prev-period" title="Kỳ trước" aria-label="Kỳ trước">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <div class="stats-picker-container" id="statistics-week-label">
+            <input type="date" id="statistics-week" aria-label="Chọn ngày trong tuần">
+          </div>
+
+          <div class="stats-picker-container" id="statistics-month-label" hidden>
+            <input type="month" id="statistics-month" aria-label="Chọn tháng">
+          </div>
+
+          <button type="button" class="stats-step-btn" id="stats-next-period" title="Kỳ sau" aria-label="Kỳ sau">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
 
-        <button type="button" class="stats-step-btn" id="stats-next-period" title="Kỳ sau" aria-label="Kỳ sau">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
+        <!-- Visually-hidden select strictly for test automation compatibility -->
+        <select id="statistics-mode" class="stats-sr-only" hidden tabindex="-1" aria-hidden="true">
+          <option value="week">Theo tuần thực đơn</option>
+          <option value="month">Theo tháng mua</option>
+        </select>
+      </section>
 
-      <!-- Visually-hidden select strictly for test automation compatibility -->
-      <select id="statistics-mode" class="stats-sr-only" hidden tabindex="-1" aria-hidden="true">
-        <option value="week">Theo tuần thực đơn</option>
-        <option value="month">Theo tháng mua</option>
-      </select>
-    </section>
+      <div id="statistics-body" aria-live="polite"></div>
+    </div>
 
-    <div id="statistics-body" aria-live="polite"></div>
-    <div id="statistics-gamification"></div>
+    <div id="statistics-gamification" class="stats-view-panel" hidden></div>
   `;
+    const spendingPanel = trang.vung_chua.querySelector('#statistics-spending-panel');
+    const gamifPanel = trang.vung_chua.querySelector('#statistics-gamification');
+    trang.vung_chua.querySelectorAll('.stats-view-tab').forEach((tabBtn) => {
+      tabBtn.onclick = () => {
+        const view = tabBtn.dataset.statsView;
+        trang.vung_chua.querySelectorAll('.stats-view-tab').forEach((b) => {
+          const on = b === tabBtn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        spendingPanel.hidden = view !== 'spending';
+        gamifPanel.hidden = view !== 'achievements';
+        const activePanel = view === 'spending' ? spendingPanel : gamifPanel;
+        activePanel.classList.remove('is-active');
+        void activePanel.offsetWidth;
+        activePanel.classList.add('is-active');
+      };
+    });
     trang.che_do = trang.vung_chua.querySelector('#statistics-mode');
     trang.tuan = trang.vung_chua.querySelector('#statistics-week');
     trang.thang = trang.vung_chua.querySelector('#statistics-month');

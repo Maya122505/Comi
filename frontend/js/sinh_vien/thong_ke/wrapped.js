@@ -1,5 +1,5 @@
 import { bieu_tuong } from '../../dung_chung/hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
-import { yeu_cau_du_lieu, hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+import { yeu_cau_du_lieu, hien_goi_y } from '../../dung_chung/ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
 
 const vnd = (n) => `${Math.round(Number(n || 0)).toLocaleString('vi-VN')}đ`;
 
@@ -133,63 +133,84 @@ export async function hien_thi_gamification(vung_chua, phien) {
   try {
     const data = await yeu_cau_du_lieu('/statistics/gamification');
     if (!vung_chua.isConnected) return;
-    const unlockedCount = data.badges.filter((b) => b.unlocked).length;
-    const doneChallenges = data.challenges.filter((c) => c.completed).length;
-    const sec = document.createElement('section');
-    sec.className = 'card gamification-card gamification-compact';
-    sec.innerHTML = `
-      <div class="gamification-head">
-        <div>
-          <h2>Thành tích tự nấu · ${data.monthLabel}</h2>
-          <p class="gamification-sub">Tự nấu đều đặn để tối ưu ngân sách sinh viên.</p>
-        </div>
-        <button type="button" class="auth-secondary" id="comi-wrapped-btn">Tải ảnh Wrapped</button>
-      </div>
-      <div class="gamification-metrics">
-        <div class="gamification-tile is-streak">
-          <span>Chuỗi tự nấu</span>
-          <strong>${bieu_tuong('flame', 'feature-icon is-accent')} ${data.streakDays} ngày</strong>
-        </div>
-        <div class="gamification-tile is-saved">
-          <span>Tiết kiệm ước tính</span>
-          <strong>~${vnd(data.savedVsEatOutMonth)}</strong>
-        </div>
-        <div class="gamification-tile">
-          <span>Bữa tự nấu tháng</span>
-          <strong>${data.cookedMealsMonth} bữa</strong>
-        </div>
-      </div>
-      <details class="gamification-details">
-        <summary>Huy hiệu (${unlockedCount}/${data.badges.length}) &amp; Thử thách tuần (${doneChallenges}/${data.challenges.length})</summary>
-        <div class="gamification-split">
-          <div class="gamification-block">
-            <h3>Huy hiệu</h3>
-            <ul class="badge-list">
-              ${data.badges
-                .map(
-                  (b) =>
-                    `<li class="badge-item ${b.unlocked ? 'is-unlocked' : 'is-locked'}"><strong>${bieu_tuong(b.unlocked ? 'star' : 'circle', `feature-icon ${b.unlocked ? 'is-accent' : ''}`)} ${b.title}</strong><span>${b.desc}</span></li>`,
-                )
-                .join('')}
-            </ul>
+    const badges = Array.isArray(data.badges) ? data.badges : [];
+    const challenges = Array.isArray(data.challenges) ? data.challenges : [];
+    const unlockedCount = badges.filter((b) => b.unlocked).length;
+    const doneChallenges = challenges.filter((c) => c.completed).length;
+    const medalTones = ['is-gold', 'is-emerald', 'is-rose', 'is-violet', 'is-sky'];
+    const medalIcons = ['flame', 'star', 'dishes', 'shopping', 'check'];
+    const wrap = document.createElement('div');
+    wrap.className = 'duo-achievements-wrap';
+    wrap.innerHTML = `
+      <section class="duo-streak-hero">
+        <div class="duo-streak-top">
+          <div>
+            <span class="duo-streak-eyebrow">Thành tích · ${data.monthLabel || 'Tháng này'}</span>
+            <h2 class="duo-streak-title">${bieu_tuong('flame', 'duo-flame-icon')} ${data.streakDays || 0} ngày tự nấu liên tiếp</h2>
           </div>
-          <div class="gamification-block">
-            <h3>Thử thách tuần</h3>
-            <ul class="challenge-list">
-              ${data.challenges
-                .map(
-                  (c) =>
-                    `<li class="challenge-item ${c.completed ? 'is-done' : ''}"><strong>${c.completed ? bieu_tuong('check', 'feature-icon is-positive') + ' ' : ''}${c.title}</strong><span>${c.statusText}</span></li>`,
-                )
-                .join('')}
-            </ul>
+          <button type="button" class="duo-wrapped-btn" id="comi-wrapped-btn">Tải Wrapped</button>
+        </div>
+        <div class="duo-streak-stats">
+          <div class="duo-streak-pill">
+            <span>Tiết kiệm ước tính</span>
+            <strong>~${vnd(data.savedVsEatOutMonth)}</strong>
+          </div>
+          <div class="duo-streak-pill">
+            <span>Bữa tự nấu tháng</span>
+            <strong>${data.cookedMealsMonth || 0} bữa</strong>
           </div>
         </div>
-      </details>
+      </section>
+
+      <section class="card duo-trophy-section">
+        <div class="duo-section-head">
+          <h3>Danh hiệu của bạn</h3>
+          <span class="duo-count-pill">${unlockedCount}/${badges.length} đã mở</span>
+        </div>
+        <div class="duo-badge-grid">
+          ${badges
+            .map((b, idx) => {
+              const tone = medalTones[idx % medalTones.length];
+              const icon = medalIcons[idx % medalIcons.length];
+              return `<article class="duo-badge-card ${b.unlocked ? `is-unlocked ${tone}` : 'is-locked'}">
+                <div class="duo-medal">${bieu_tuong(b.unlocked ? icon : 'circle')}</div>
+                <strong class="duo-badge-title">${b.title}</strong>
+                <p class="duo-badge-desc">${b.desc || ''}</p>
+                <span class="duo-badge-state">${b.unlocked ? 'Đã đạt' : 'Chưa mở'}</span>
+              </article>`;
+            })
+            .join('')}
+        </div>
+      </section>
+
+      ${
+        challenges.length
+          ? `<section class="card duo-quest-section">
+        <div class="duo-section-head">
+          <h3>Thử thách tuần</h3>
+          <span class="duo-count-pill">${doneChallenges}/${challenges.length} hoàn thành</span>
+        </div>
+        <ul class="duo-quest-list">
+          ${challenges
+            .map(
+              (c) => `<li class="duo-quest-item ${c.completed ? 'is-done' : ''}">
+                <span class="duo-quest-icon">${bieu_tuong(c.completed ? 'check' : 'star')}</span>
+                <div class="duo-quest-body">
+                  <strong>${c.title}</strong>
+                  <span>${c.statusText || ''}</span>
+                </div>
+                <span class="duo-quest-badge">${c.completed ? 'Xong' : 'Đang làm'}</span>
+              </li>`,
+            )
+            .join('')}
+        </ul>
+      </section>`
+          : ''
+      }
     `;
-    sec.querySelector('#comi-wrapped-btn').onclick = () =>
+    wrap.querySelector('#comi-wrapped-btn').onclick = () =>
       tai_anh_wrapped(data, phien?.account?.hoTen || 'Sinh viên Comi');
-    vung_chua.replaceChildren(sec);
+    vung_chua.replaceChildren(wrap);
   } catch {
     /* Optional widget: keep page usable if unavailable */
   }
