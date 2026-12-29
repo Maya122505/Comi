@@ -1,10 +1,10 @@
-import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261224-hero-contrast-fix';
+import { yeu_cau_du_lieu } from '../ket_noi/yeu_cau_api.js?v=20261228-audit-fix-v1';
 import { bieu_tuong } from '../hinh_anh/bieu_tuong.js?v=20261224-hero-contrast-fix';
 import { thoat_html } from '../van_ban/thoat_html.js?v=20261224-hero-contrast-fix';
 import {
   mo_lich_su_de_xuat,
   mo_sua_de_xuat,
-} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261224-hero-contrast-fix';
+} from '../../sinh_vien/de_xuat_mon/trang.js?v=20261228-audit-fix-v1';
 function doc_thong_bao(van_ban) {
   const la_bi_tu_choi = /từ chối/i.test(van_ban);
   const la_da_duyet = /được duyệt|phê duyệt/i.test(van_ban);
@@ -287,9 +287,10 @@ function doc_thong_bao(van_ban) {
         `Thông báo: ${dong.noiDung}. Nhấn để xem trong Đề xuất của tôi.`,
       );
 
+      const isProposal = Boolean(dong.maDeXuat);
       // Left Icon Avatar
       const avatar = document.createElement('div');
-      avatar.className = `notif-avatar ${parsed.isApproved ? 'avatar-approved' : 'avatar-rejected'}`;
+      avatar.className = `notif-avatar ${!isProposal ? 'avatar-info' : parsed.isApproved ? 'avatar-approved' : 'avatar-rejected'}`;
       avatar.innerHTML = parsed.isApproved
         ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
         : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
@@ -303,10 +304,12 @@ function doc_thong_bao(van_ban) {
       const headerLine = document.createElement('div');
       headerLine.className = 'notif-header-line';
       const kindTitle = document.createElement('strong');
-      kindTitle.className = `notif-kind-title ${parsed.isApproved ? 'approved' : 'rejected'}`;
-      kindTitle.textContent = parsed.isApproved
-        ? 'Đề xuất đã được duyệt'
-        : 'Đề xuất chưa được duyệt';
+      kindTitle.className = `notif-kind-title ${!isProposal ? 'info' : parsed.isApproved ? 'approved' : 'rejected'}`;
+      kindTitle.textContent = !isProposal
+        ? 'Thông báo hệ thống'
+        : parsed.isApproved
+          ? 'Đề xuất đã được duyệt'
+          : 'Đề xuất chưa được duyệt';
       const cac_thao_tac_khung = document.createElement('div');
       cac_thao_tac_khung.className = 'notif-state-actions';
       const trang_thai = document.createElement('span');
@@ -371,10 +374,12 @@ function doc_thong_bao(van_ban) {
       // Action hint link and footer
       const footerLine = document.createElement('div');
       footerLine.className = 'notif-card-footer';
-      const thao_tac_goi_y = document.createElement('div');
-      thao_tac_goi_y.className = 'notif-action-hint';
-      thao_tac_goi_y.innerHTML = `<span>Xem chi tiết công thức</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
-      footerLine.append(thao_tac_goi_y);
+      if (isProposal) {
+        const thao_tac_goi_y = document.createElement('div');
+        thao_tac_goi_y.className = 'notif-action-hint';
+        thao_tac_goi_y.innerHTML = `<span>Xem công thức</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+        footerLine.append(thao_tac_goi_y);
+      }
       if (doc) {
         footerLine.append(doc);
       }

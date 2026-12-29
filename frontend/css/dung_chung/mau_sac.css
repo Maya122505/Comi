@@ -4293,3 +4293,30 @@ body[data-role=student] dialog .shopping-sync-personal-prices input[type="checkb
   height: 18px !important;
   margin: 2px 0 0 !important;
 }
+
+/* 39. Chuẩn hóa bảng Thông báo & Popover Tài khoản */
+.notif-kind-title.approved {
+  background: transparent !important;
+  color: #059669 !important;
+}
+.notif-kind-title.info {
+  background: transparent !important;
+  color: #0284c7 !important;
+}
+.notif-avatar.avatar-info {
+  background: #e0f2fe !important;
+  color: #0284c7 !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
+}
+.notif-action-hint {
+  white-space: nowrap !important;
+}
+#account-popover button.account-popover-action {
+  font-size: var(--workspace-text) !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+#account-popover button.account-popover-action svg {
+  color: var(--primary, #cc010a) !important;
+  stroke: var(--primary, #cc010a) !important;
+}
